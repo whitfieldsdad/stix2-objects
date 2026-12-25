@@ -1,0 +1,157 @@
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string"
+        },
+        "objects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "kill_chain_phases": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "phase_name": {
+                                    "type": "string"
+                                },
+                                "kill_chain_name": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "kill_chain_name",
+                                "phase_name"
+                            ]
+                        }
+                    },
+                    "object_marking_refs": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "external_references": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "source_name": {
+                                    "type": "string"
+                                },
+                                "url": {
+                                    "type": "string"
+                                },
+                                "external_id": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "source_name"
+                            ]
+                        }
+                    },
+                    "created": {
+                        "type": "string"
+                    },
+                    "x_mitre_detection": {
+                        "type": "string"
+                    },
+                    "x_mitre_platforms": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "x_mitre_old_attack_id": {
+                        "type": "string"
+                    },
+                    "created_by_ref": {
+                        "type": "string"
+                    },
+                    "modified": {
+                        "type": "string"
+                    },
+                    "x_mitre_version": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "x_mitre_tactic_type": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_attack_spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_domains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "x_mitre_modified_by_ref": {
+                        "type": "string"
+                    },
+                    "x_mitre_contributors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "x_mitre_is_subtechnique": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "created",
+                    "created_by_ref",
+                    "description",
+                    "external_references",
+                    "id",
+                    "kill_chain_phases",
+                    "modified",
+                    "name",
+                    "object_marking_refs",
+                    "spec_version",
+                    "type",
+                    "x_mitre_attack_spec_version",
+                    "x_mitre_domains",
+                    "x_mitre_modified_by_ref",
+                    "x_mitre_platforms",
+                    "x_mitre_tactic_type",
+                    "x_mitre_version"
+                ]
+            }
+        }
+    },
+    "required": [
+        "id",
+        "objects",
+        "type"
+    ]
+}

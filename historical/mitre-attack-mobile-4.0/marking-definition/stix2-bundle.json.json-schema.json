@@ -1,0 +1,74 @@
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string"
+        },
+        "objects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "definition_type": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "created": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "object",
+                        "properties": {
+                            "statement": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "statement"
+                        ]
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "created_by_ref": {
+                        "type": "string"
+                    },
+                    "spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_attack_spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_domains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "created",
+                    "created_by_ref",
+                    "definition",
+                    "definition_type",
+                    "id",
+                    "spec_version",
+                    "type",
+                    "x_mitre_attack_spec_version",
+                    "x_mitre_domains"
+                ]
+            }
+        }
+    },
+    "required": [
+        "id",
+        "objects",
+        "type"
+    ]
+}

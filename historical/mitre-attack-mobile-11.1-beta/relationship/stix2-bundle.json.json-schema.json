@@ -1,0 +1,119 @@
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string"
+        },
+        "objects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "object_marking_refs": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "created": {
+                        "type": "string"
+                    },
+                    "x_mitre_version": {
+                        "type": "string"
+                    },
+                    "external_references": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "source_name": {
+                                    "type": "string"
+                                },
+                                "url": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "description",
+                                "source_name"
+                            ]
+                        }
+                    },
+                    "x_mitre_deprecated": {
+                        "type": "boolean"
+                    },
+                    "revoked": {
+                        "type": "boolean"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "modified": {
+                        "type": "string"
+                    },
+                    "created_by_ref": {
+                        "type": "string"
+                    },
+                    "relationship_type": {
+                        "type": "string"
+                    },
+                    "source_ref": {
+                        "type": "string"
+                    },
+                    "target_ref": {
+                        "type": "string"
+                    },
+                    "x_mitre_attack_spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_modified_by_ref": {
+                        "type": "string"
+                    },
+                    "spec_version": {
+                        "type": "string"
+                    },
+                    "x_mitre_domains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "created",
+                    "external_references",
+                    "id",
+                    "modified",
+                    "object_marking_refs",
+                    "relationship_type",
+                    "source_ref",
+                    "spec_version",
+                    "target_ref",
+                    "type",
+                    "x_mitre_attack_spec_version",
+                    "x_mitre_domains",
+                    "x_mitre_modified_by_ref",
+                    "x_mitre_version"
+                ]
+            }
+        }
+    },
+    "required": [
+        "id",
+        "objects",
+        "type"
+    ]
+}
