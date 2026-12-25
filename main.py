@@ -1,11 +1,12 @@
+import collections
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Iterable, Iterator, List, Optional
 
 import concurrent.futures
 import dataclasses
 import datetime
 import os
 import click
-from typing import TYPE_CHECKING, Optional
 import uuid
 import logging
 import rfc8785
@@ -24,16 +25,28 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
+JSON_INDENT = 4
+
 # UUID namespace used when calculating object IDs
 UUID_NAMESPACE = 'f8abb81f-8c6b-45b0-b315-14efbd7f4322'
 
 DEFAULT_DOWNLOAD_DIR = '.'
-DEFAULT_STIX2_BUNDLE_FILENAME = 'stix2-bundle.json'
+DEFAULT_STIX_BUNDLE_FILENAME = 'stix2-bundle.json'
 
-JSON_INDENT = 4
 DEFAULT_SKIP_EXISTING = False
 DEFAULT_FORCE_OVERWRITE = False
 DATASETS_ARE_ENABLED_BY_DEFAULT = False
+
+DEFAULT_INCLUDE_REVOKED = False
+DEFAULT_INCLUDE_DEPRECATED = False
+
+DEFAULT_REVOCATION_KEYS = [
+    'revoked'
+]
+
+DEFAULT_DEPRECATION_KEYS = [
+    'x_mitre_deprecated'
+]
 
 DOWNLOAD_TIMEOUT = (10, 60) # connect and read timeouts in seconds
 
@@ -61,7 +74,7 @@ class Dataset:
     enabled: Optional[bool] = DATASETS_ARE_ENABLED_BY_DEFAULT
 
     def get_local_path(self, base_dir: Optional[str] = DEFAULT_DOWNLOAD_DIR) -> str:
-        return os.path.join(base_dir or DEFAULT_DOWNLOAD_DIR, self.short_name, DEFAULT_STIX2_BUNDLE_FILENAME)
+        return os.path.join(base_dir or DEFAULT_DOWNLOAD_DIR, self.short_name, DEFAULT_STIX_BUNDLE_FILENAME)
 
     def download(self, path: str, skip_existing: bool = DEFAULT_SKIP_EXISTING, force_overwrite: bool = DEFAULT_FORCE_OVERWRITE) -> None:
         """
@@ -157,6 +170,100 @@ def get_deterministic_uuid_from_json_like_data(data: dict | list | DataclassInst
     return uuid.uuid5(uuid.UUID(UUID_NAMESPACE), canonical_json)
 
 
+def new_stix_bundle_file(path: str, objects: List[dict]):
+    bundle = new_stix_bundle(objects)
+    with open(path, 'w') as fp:
+        json.dump(bundle, fp, indent=JSON_INDENT)
+
+
+def new_stix_bundle(objects: List[dict]) -> dict:
+    bundle_id = get_deterministic_uuid_from_json_like_data(objects)
+    bundle_id_str = f'bundle--{bundle_id}'
+    return {
+        'id': bundle_id_str,
+        'type': 'bundle',
+        'objects': objects,
+    }
+
+
+def read_stix_objects(
+        path: str, 
+        include_revoked: bool = DEFAULT_INCLUDE_REVOKED, 
+        include_deprecated: bool = DEFAULT_INCLUDE_DEPRECATED,
+        revocation_keys: Optional[Iterable[str]] = None,
+        deprecation_keys: Optional[Iterable[str]] = None) -> Iterator[dict]:
+
+    if include_deprecated is False:
+        deprecation_keys = deprecation_keys or DEFAULT_DEPRECATION_KEYS
+    
+    if include_revoked is False:
+        revocation_keys = revocation_keys or DEFAULT_REVOCATION_KEYS
+
+    with open(path) as fp:
+        bundle = json.load(fp)
+        for o in bundle['objects']:
+            
+            if include_revoked is False and any(k in o and o[k] for k in revocation_keys):
+                continue
+
+            if include_deprecated is False and any(k in o and o[k] for k in deprecation_keys):
+                continue
+
+            yield o
+
+
+def expand_stix_bundle_file(
+        input_file: str, 
+        output_dir: str,
+        include_revoked: bool = DEFAULT_INCLUDE_REVOKED,
+        include_deprecated: bool = DEFAULT_INCLUDE_DEPRECATED,
+        revocation_keys: Iterable[str] = DEFAULT_REVOCATION_KEYS,
+        deprecation_keys: Iterable[str] = DEFAULT_DEPRECATION_KEYS, 
+        skip_existing: bool = DEFAULT_SKIP_EXISTING):
+
+    if skip_existing and os.path.exists(os.path.join(output_dir, DEFAULT_STIX_BUNDLE_FILENAME)):
+        logger.info("Skipping already unpacked bundle at %s", os.path.join(output_dir, DEFAULT_STIX_BUNDLE_FILENAME))
+        return
+
+    objects = list(read_stix_objects(
+        path=input_file,
+        include_revoked=include_revoked,
+        include_deprecated=include_deprecated,
+        revocation_keys=revocation_keys,
+        deprecation_keys=deprecation_keys
+    ))
+
+    # Create the output directory if it doesn't exist
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Write the filtered set of objects to the output directory as a single STIX 2 bundle
+    new_stix_bundle_file(os.path.join(output_dir, DEFAULT_STIX_BUNDLE_FILENAME), objects)
+
+    # Group objects by type
+    objects_by_type = collections.defaultdict(list)
+    for o in objects:
+        t = o['type']
+        objects_by_type[t].append(o)
+    
+    for t, objects_of_type in objects_by_type.items():
+        object_dir = os.path.join(output_dir, t)
+        os.makedirs(object_dir, exist_ok=True)
+
+        # Generate one STIX 2 bundle per object type
+        output_path = os.path.join(object_dir, DEFAULT_STIX_BUNDLE_FILENAME)
+        new_stix_bundle_file(output_path, objects_of_type)
+
+        # Generate one STIX 2 bundle per object
+        for o in objects_of_type:
+            object_id = o['id']
+            output_path = os.path.join(object_dir, f'{object_id}.json')
+            with open(output_path, 'w') as fp:
+                bundle = new_stix_bundle([o])
+                json.dump(bundle, fp, indent=JSON_INDENT)
+
+    return objects
+
+
 @click.group()
 def main():
     """
@@ -179,6 +286,30 @@ def _download_bundles(datasets_file: str, output_dir: Optional[str], skip_existi
     )
     if failed:
         raise click.ClickException(f"Failed to download {len(failed)} dataset(s): {', '.join(d.name for d in failed)}")
+
+
+
+@main.command('expand')
+@click.argument('input_file', type=click.Path(exists=True), required=True)
+@click.option('--output-dir', '-o', type=click.Path(), required=False, default=DEFAULT_DOWNLOAD_DIR)
+@click.option('--include-revoked', is_flag=True, default=DEFAULT_INCLUDE_REVOKED, help="Include revoked objects")
+@click.option('--include-deprecated', is_flag=True, default=DEFAULT_INCLUDE_DEPRECATED, help="Include deprecated objects")
+@click.option('--skip-existing', is_flag=True, default=DEFAULT_SKIP_EXISTING, help="Skip expanding if the bundle has already been unpacked")
+def _expand_bundle(input_file: str, output_dir: Optional[str], include_revoked: bool, include_deprecated: bool, skip_existing: bool):
+    """
+    Expand a STIX 2 bundle into a directory partitioning objects by type and ID.
+
+    - The input STIX 2 bundle is filtered to optionally remove revoked and deprecated objects
+    - One STIX 2 bundle is created per object type (e.g. mitre-attack-enterprise/attack-pattern)
+    - One directory of STIX 2 objects by ID per object type (e.g. mitre-attack-enterprise/attack-pattern/attack-pattern--1234abcd)
+    """
+    expand_stix_bundle_file(
+        input_file=input_file,
+        output_dir=output_dir,
+        include_revoked=include_revoked,
+        include_deprecated=include_deprecated,
+        skip_existing=skip_existing
+    )
 
 
 if __name__ == "__main__":
