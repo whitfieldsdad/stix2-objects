@@ -1,6 +1,6 @@
 {
+    "id": "bundle--6f80bccb-a1b4-54a0-8648-92ac4ce98466",
     "type": "bundle",
-    "id": "bundle--afbe7faa-1b31-4738-b702-c698024876c8",
     "objects": [
         {
             "type": "x-mitre-collection",
@@ -7342,47 +7342,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--23270e54-1d68-4c3b-b763-b25607bcef80",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0850",
-                    "external_id": "T0850"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:51.553Z",
-            "name": "Role Identification",
-            "description": "Adversaries may perform role identification of devices involved with physical processes of interest in a target control system. Control systems devices often work in concert to control a physical process. Each device can have one or more roles that it performs within that control process. By collecting this role-based data, an adversary can construct a more targeted attack.\n\nFor example, a power generation plant may have unique devices such as one that monitors power output of a generator and another that controls the speed of a turbine. Examining devices roles allows the adversary to observe how the two devices work together to monitor and control a physical process. Understanding the role of a target device can inform the adversary's decision on what action to take, in order to cause Impact and influence or disrupt the integrity of operations. Furthermore, an adversary may be able to capture control system protocol traffic. By studying this traffic, the adversary may be able to determine which devices are outstations, and which are masters. Understanding of master devices and their role within control processes can enable the use of Rogue Master Device",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "collection"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Human-Machine Interface",
-                "Control Server",
-                "Data Historian",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--24a9253e-8948-4c98-b751-8e2aee53127c",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -8622,89 +8581,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--50d3222f-7550-4a3c-94e1-78cb6c81d064",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0810",
-                    "external_id": "T0810"
-                },
-                {
-                    "source_name": "Industroyer - Dragos - 201810",
-                    "description": "Dragos. (2018, October 12). Anatomy of an Attack: Detecting and Defeating CRASHOVERRIDE. Retrieved October 14, 2019.",
-                    "url": "https://dragos.com/wp-content/uploads/CRASHOVERRIDE2018.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:51.727Z",
-            "name": "Data Historian Compromise",
-            "description": "Adversaries may compromise and gain control of a data historian to gain a foothold into the control system environment. Access to a data historian may be used to learn stored database archival and analysis information on the control system. A dual-homed data historian may provide adversaries an interface from the IT environment to the OT environment. \n\nDragos has released an updated analysis on CrashOverride that outlines the attack from the ICS network breach to payload delivery and execution.  (Citation: Industroyer - Dragos - 201810) The report summarized that CrashOverride represents a new application of malware, but relied on standard intrusion techniques. In particular, new artifacts include references to a Microsoft Windows Server 2003 host, with a SQL Server. Within the ICS environment, such a database server can act as a data historian. Dragos noted a device with this role should be \"expected to have extensive connections\" within the ICS environment. Adversary activity leveraged database capabilities to perform reconnaissance, including directory queries and network connectivity checks.\n\nPermissions Required: Administrator\n\nContributors: Joe Slowik - Dragos",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "initial-access"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_contributors": [
-                "Joe Slowik - Dragos"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
-            "id": "attack-pattern--539d0484-fe95-485a-b654-86991c0d0d00",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0841",
-                    "external_id": "T0841"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:51.904Z",
-            "name": "Network Service Scanning",
-            "description": "Network Service Scanning is the process of discovering services on networked systems.  This can be achieved through a technique called port scanning or probing.  Port scanning interacts with the TCP/IP ports on a target system to determine whether ports are open, closed, or filtered by a firewall.  This does not reveal the service that is running behind the port, but since many common services are run on [https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml specific port numbers], the type of service can be assumed.  More in-depth testing includes interaction with the actual service to determine the service type and specific version.  One of the most-popular tools to use for Network Service Scanning is [https://nmap.org/ Nmap].\n\nAn adversary may attempt to gain information about a target device and its role on the network via Network Service Scanning techniques, such as port scanning.  Network Service Scanning is useful for determining potential vulnerabilities in services on target devices.  Network Service Scanning is closely tied to .\n\nScanning ports can be noisy on a network. In some attacks, adversaries probe for specific ports using custom tools. This was specifically seen in the Triton and PLC-Blaster attacks.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "discovery"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -8951,45 +8827,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--5f3da2f3-91c8-4d8b-a02f-bf43a11def55",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0854",
-                    "external_id": "T0854"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:52.087Z",
-            "name": "Serial Connection Enumeration",
-            "description": "Adversaries may perform serial connection enumeration to gather situational awareness after gaining access to devices in the OT network. Control systems devices often communicate to each other via various types of serial communication mediums. These serial communications are used to facilitate informational communication, as well as commands.  Serial Connection Enumeration differs from I/O Module Discovery, as I/O modules are auxiliary systems to the main system, and devices that are connected via serial connection are normally discrete systems.\n\nWhile IT and OT networks may work in tandem, the exact structure of the OT network may not be discernible from the IT network alone. After gaining access to a device on the OT network, an adversary may be able to enumerate the serial connections. From this perspective, the adversary can see the specific physical devices to which the compromised device is connected to. This gives the adversary greater situational awareness and can influence the actions that the adversary can take in an attack.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "discovery"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Input/Output Server",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -9134,49 +8971,6 @@
                 "Network Traffic: Network Traffic Content",
                 "Application Log: Application Log Content"
             ],
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
-            "id": "attack-pattern--7374ab87-0782-41f8-b415-678c0950bb2a",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0825",
-                    "external_id": "T0825"
-                },
-                {
-                    "source_name": "Guidance - NIST SP800-82",
-                    "description": "Keith Stouffer. (2015, May). Guide to Industrial Control Systems (ICS) Security. Retrieved March 28, 2018.",
-                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r2.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:52.279Z",
-            "name": "Location Identification",
-            "description": "Adversaries may perform location identification using device data to inform operations and targeted impact for attacks. Location identification data can come in a number of forms, including geographic location, location relative to other control system devices, time zone, and current time. An adversary may use an embedded global positioning system (GPS) module in a device to figure out the physical coordinates of a device. NIST SP800-82 recommends that devices utilize GPS or another location determining mechanism to attach appropriate timestamps to log entries (Citation: Guidance - NIST SP800-82). While this assists in logging and event tracking, an adversary could use the underlying positioning mechanism to determine the general location of a device. An adversary can also infer the physical location of serially connected devices by using serial connection enumeration. \n\nAn adversary attempt to attack and cause Impact could potentially affect other control system devices in close proximity. Device local-time and time-zone settings can also provide adversaries a rough indicator of device location, when specific geographic identifiers cannot be determined from the system.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "collection"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Control Server"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
             "spec_version": "2.1"
         },
         {
@@ -9588,44 +9382,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--94f042ae-3033-4a8d-9ec3-26396533a541",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0870",
-                    "external_id": "T0870"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:52.452Z",
-            "name": "Detect Program State",
-            "description": "Adversaries may seek to gather information about the current state of a program on a PLC. State information reveals information about the program, including whether it's running, halted, stopped, or has generated an exception. This information may be leveraged as a verification of malicious program execution or to determine if a PLC is ready to download a new program.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "collection"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -9790,47 +9546,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--a8cfd474-9358-464f-a169-9c6f099a8e8a",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0875",
-                    "external_id": "T0875"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:52.634Z",
-            "name": "Change Program State",
-            "description": "Adversaries may attempt to change the state of the current program on a control device. Program state changes may be used to allow for another program to take over control or be loaded onto the device.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "execution"
-                },
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "impair-process-control"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -9884,102 +9599,6 @@
                 "Process: OS API Execution",
                 "Process: Process Metadata"
             ],
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
-            "id": "attack-pattern--abb0a255-eb9c-48d0-8f5c-874bb84c0e45",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0808",
-                    "external_id": "T0808"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:52.814Z",
-            "name": "Control Device Identification",
-            "description": "Adversaries may perform control device identification to determine the make and model of a target device. Management software and device APIs may be utilized by the adversary to gain this information. By identifying and obtaining device specifics, the adversary may be able to determine device vulnerabilities. This device information can also be used to understand device functionality and inform the decision to target the environment.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "discovery"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
-            "id": "attack-pattern--ae62fe1a-ea1a-479b-8dc0-65d250bd8bc7",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0844",
-                    "external_id": "T0844"
-                },
-                {
-                    "source_name": "Guidance - IEC61131",
-                    "description": "John Karl-Heinz. (n.d.). Programming Industrial Automation Systems. Retrieved October 22, 2019.",
-                    "url": "http://www.dee.ufrj.br/controle%20automatico/cursos/IEC61131-3%20Programming%20Industrial%20Automation%20Systems.pdf"
-                },
-                {
-                    "source_name": "PLCBlaster - Spenneberg",
-                    "description": "Spenneberg, Ralf, Maik Br\u00fcggemann, and Hendrik Schwartke. (2016, March 31). Plc-blaster: A worm living solely in the plc.. Retrieved September 19, 2017.",
-                    "url": "https://www.blackhat.com/docs/asia-16/materials/asia-16-Spenneberg-PLC-Blaster-A-Worm-Living-Solely-In-The-PLC-wp.pdf"
-                },
-                {
-                    "source_name": "Stuxnet - Symantec - 201102",
-                    "description": "Nicolas Falliere, Liam O Murchu, Eric Chien. (2011, February). W32.Stuxnet Dossier (Version 1.4). Retrieved September 22, 2017.",
-                    "url": "https://www.symantec.com/content/en/us/enterprise/media/security%20response/whitepapers/w32%20stuxnet%20dossier.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:53.005Z",
-            "name": "Program Organization Units",
-            "description": "Program Organizational Units (POUs) are block structures used within PLC programming to create programs and projects. (Citation: Guidance - IEC61131) POUs can be used to hold user programs written in IEC 61131-3 languages: Structured text, Instruction list, Function block, and Ladder logic. (Citation: Guidance - IEC61131) Application - 201203 They can also provide additional functionality, such as establishing connections between the PLC and other devices using TCON. (Citation: PLCBlaster - Spenneberg)\n  \nStuxnet uses a simple code-prepending infection technique to infect Organization Blocks (OB). For example, the following sequence of actions is performed when OB1 is infected  (Citation: Stuxnet - Symantec - 201102):\n*Increase the size of the original block.\n*Write malicious code to the beginning of the block.\n*Insert the original OB1 code after the malicious code.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "lateral-movement"
-                },
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "execution"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Safety Instrumented System/Protection Relay",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
             "spec_version": "2.1"
         },
         {
@@ -10725,46 +10344,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--d614a9cf-18eb-4800-81e4-ab8ddf0baa73",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0818",
-                    "external_id": "T0818"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:53.188Z",
-            "name": "Engineering Workstation Compromise",
-            "description": "Adversaries will compromise and gain control of an engineering workstation for Initial Access into the control system environment. Access to an engineering workstation may occur through or physical means, such as a Valid Accounts with privileged access or infection by removable media. A dual-homed engineering workstation may allow the adversary access into multiple networks. For example, unsegregated process control, safety system, or information system networks. An Engineering Workstation is designed as a reliable computing platform that configures, maintains, and diagnoses control system equipment and applications. Compromise of an engineering workstation may provide access to, and control of, other control system applications and equipment. In the Maroochy attack, the adversary utilized a computer, possibly stolen, with proprietary engineering software to communicate with a wastewater system.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "initial-access"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_contributors": [
-                "Joe Slowik - Dragos"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Engineering Workstation"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4",
             "created": "2020-05-21T17:43:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -10853,58 +10432,6 @@
         },
         {
             "type": "attack-pattern",
-            "id": "attack-pattern--e0d74479-86d2-465d-bf36-903ebecef43e",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0833",
-                    "external_id": "T0833"
-                },
-                {
-                    "source_name": "Stuxnet - Langner - 201311",
-                    "description": "Ralph Langner. (2013, November). To Kill a Centrifuge: A Technical Analysis of What Stuxnet's Creators Tried to Achieve. Retrieved March 27, 2018.",
-                    "url": "https://www.langner.com/wp-content/uploads/2017/03/to-kill-a-centrifuge.pdf"
-                },
-                {
-                    "source_name": "Maroochy - MITRE - 200808",
-                    "description": "Marshall Abrams. (2008, July 23). Malicious Control System Cyber Security Attack Case Study\u2013 Maroochy Water Services, Australia. Retrieved March 27, 2018.",
-                    "url": "https://www.mitre.org/sites/default/files/pdf/08%201145.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:53.367Z",
-            "name": "Modify Control Logic",
-            "description": "Adversaries may place malicious code in a system, which can cause the system to malfunction by modifying its control logic. Control system devices use programming languages (e.g. relay ladder logic) to control physical processes by affecting actuators, which cause machines to operate, based on environment sensor readings. These devices often include the ability to perform remote control logic updates. \n\nProgram code is normally edited in a vendor-specific Integrated Development Environment (IDE) that relies on proprietary tools and features. These IDEs allow an engineer to perform host target development and may have the ability to run the code on the machine it is programmed for. The IDE will transmit the control logic to the testing device, and will perform the required device-specific functions to apply the changes and make them active.\n\nAn adversary may attempt to use this host target IDE to modify device control logic. Even though proprietary tools are often used to edit and update control logic, the process can usually be reverse-engineered and reproduced with open-source tools.\n\nAn adversary can de-calibrate a sensor by removing functions in control logic that account for sensor error. This can be used to change a control process without actually spoofing command messages to a controller or device. \n\nIt is believed this process happened in the lesser known over-pressurizer attacks build into Stuxnet. Pressure sensors are not perfect at translating pressure into an analog output signal, but their errors can be corrected by calibration. The pressure controller can be told what the \u201creal\u201d pressure is for given analog signals and then automatically linearize the measurement to what would be the \u201creal\u201d pressure. If the linearization is overwritten by malicious code on the S7-417 controller, analog pressure readings will be \u201ccorrected\u201d during the attack by the pressure controller, which then interprets all analog pressure readings as perfectly normal pressure no matter how high or low their analog values are. The pressure controller then acts accordingly by never opening the stage exhaust valves. In the meantime, actual pressure keeps rising. (Citation: Stuxnet - Langner - 201311)\n\nIn the Maroochy Attack, Vitek Boden gained remote computer access to the control system and altered data so that whatever function should have occurred at affected pumping stations did not occur or occurred in a different way. The software program installed in the laptop was one developed by Hunter Watertech for its use in changing configurations in the PDS computers. This ultimately led to 800,000 liters of raw sewage being spilled out into the community. (Citation: Maroochy - MITRE - 200808)",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "impair-process-control"
-                },
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "inhibit-response-function"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Safety Instrumented System/Protection Relay",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
             "id": "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf",
             "created": "2021-04-12T19:26:26.506Z",
             "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
@@ -10976,44 +10503,6 @@
                 "Network Traffic: Network Connection Creation",
                 "Network Share: Network Share Access"
             ],
-            "spec_version": "2.1"
-        },
-        {
-            "type": "attack-pattern",
-            "id": "attack-pattern--e2994b6a-122b-4043-b654-7411c5198ec0",
-            "created": "2020-05-21T17:43:26.506Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://attack.mitre.org/techniques/T0824",
-                    "external_id": "T0824"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:53.554Z",
-            "name": "I/O Module Discovery",
-            "description": "Adversaries may use input/output (I/O) module discovery to gather key information about a control system device. An I/O module is a device that allows the control system device to either receive or send signals to other devices. These signals can be analog or digital, and may support a number of different protocols. Devices are often able to use attachable I/O modules to increase the number of inputs and outputs that it can utilize. An adversary with access to a device can use native device functions to enumerate I/O modules that are connected to the device. Information regarding the I/O modules can aid the adversary in understanding related control processes.",
-            "kill_chain_phases": [
-                {
-                    "kill_chain_name": "mitre-ics-attack",
-                    "phase_name": "discovery"
-                }
-            ],
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows",
-                "Field Controller/RTU/PLC/IED"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_is_subtechnique": false,
             "spec_version": "2.1"
         },
         {
@@ -11736,56 +11225,6 @@
             "x_mitre_domains": [
                 "ics-attack",
                 "enterprise-attack"
-            ],
-            "spec_version": "2.1"
-        },
-        {
-            "type": "campaign",
-            "id": "campaign--65281d3e-b03c-46b8-8cd8-716363ac3cb2",
-            "created": "2022-09-20T20:53:14.373Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "revoked": false,
-            "external_references": [
-                {
-                    "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/campaigns/C0009",
-                    "external_id": "C0009"
-                },
-                {
-                    "source_name": "CISA AA21-042A Water Treatment Intrusion Feb 2021",
-                    "description": "CISA. (2021, February 11). Compromise of U.S. Water Treatment Facility . Retrieved October 18, 2022.",
-                    "url": "https://www.cisa.gov/uscert/ncas/alerts/aa21-042a"
-                },
-                {
-                    "source_name": "Pinellas County Sheriffs Office February 2021",
-                    "description": "Pinellas County Sheriffs Office 2021, February 8 Treatment Plant Intrusion Press Conference Retrieved. 2021/10/08 ",
-                    "url": "https://www.youtube.com/watch?v=MkXDSOgLQ6M"
-                },
-                {
-                    "source_name": "Dragos Oldsmar Feb 2021",
-                    "description": "Serino, G., et al . (2021, February 8). Recommendations Following the Oldsmar Water Treatment Facility Cyber Attack. Retrieved October 21, 2022.",
-                    "url": "https://www.dragos.com/blog/industry-news/recommendations-following-the-oldsmar-water-treatment-facility-cyber-attack/"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:54.375Z",
-            "name": "Oldsmar Treatment Plant Intrusion",
-            "description": "[Oldsmar Treatment Plant Intrusion](https://attack.mitre.org/campaigns/C0009) was a cyber incident involving a water treatment facility in Florida. During this incident, unidentified threat actors leveraged features of the system to access and modify setpoints for a specific chemical required in the treatment process. The incident was detected immediately and prevented before it could cause any harm to the public.(Citation: Pinellas County Sheriffs Office February 2021)(Citation: CISA AA21-042A Water Treatment Intrusion Feb 2021)(Citation: Dragos Oldsmar Feb 2021)",
-            "aliases": [
-                "Oldsmar Treatment Plant Intrusion"
-            ],
-            "first_seen": "2021-02-01T05:00:00.000Z",
-            "last_seen": "2021-02-01T05:00:00.000Z",
-            "x_mitre_first_seen_citation": "(Citation: Pinellas County Sheriffs Office February 2021)",
-            "x_mitre_last_seen_citation": "(Citation: Pinellas County Sheriffs Office February 2021)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_deprecated": true,
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_domains": [
-                "ics-attack"
             ],
             "spec_version": "2.1"
         },
@@ -14587,112 +14026,6 @@
             "spec_version": "2.1"
         },
         {
-            "type": "intrusion-set",
-            "id": "intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6",
-            "created": "2018-01-16T16:13:52.465Z",
-            "revoked": true,
-            "external_references": [
-                {
-                    "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/groups/G0057",
-                    "external_id": "G0057"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T17:59:29.085Z",
-            "name": "APT34",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "spec_version": "2.1"
-        },
-        {
-            "type": "intrusion-set",
-            "id": "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71",
-            "created": "2018-10-17T00:14:20.652Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "revoked": true,
-            "external_references": [
-                {
-                    "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/groups/G0074",
-                    "external_id": "G0074"
-                },
-                {
-                    "source_name": "DYMALLOY",
-                    "description": "(Citation: Dragos DYMALLOY )"
-                },
-                {
-                    "source_name": "Berserk Bear",
-                    "description": "(Citation: Fortune Dragonfly 2.0 Sept 2017)"
-                },
-                {
-                    "source_name": "IRON LIBERTY",
-                    "description": "(Citation: Secureworks MCMD July 2019)(Citation: Secureworks IRON LIBERTY)"
-                },
-                {
-                    "source_name": "Dragonfly 2.0",
-                    "description": "(Citation: US-CERT TA18-074A) (Citation: Symantec Dragonfly Sept 2017) (Citation: Fortune Dragonfly 2.0 Sept 2017)"
-                },
-                {
-                    "source_name": "Dragos DYMALLOY ",
-                    "description": "Dragos. (n.d.). DYMALLOY. Retrieved August 20, 2020.",
-                    "url": "https://www.dragos.com/threat/dymalloy/"
-                },
-                {
-                    "source_name": "Fortune Dragonfly 2.0 Sept 2017",
-                    "description": "Hackett, R. (2017, September 6). Hackers Have Penetrated Energy Grid, Symantec Warns. Retrieved June 6, 2018.",
-                    "url": "http://fortune.com/2017/09/06/hack-energy-grid-symantec/"
-                },
-                {
-                    "source_name": "Secureworks MCMD July 2019",
-                    "description": "Secureworks. (2019, July 24). MCMD Malware Analysis. Retrieved August 13, 2020.",
-                    "url": "https://www.secureworks.com/research/mcmd-malware-analysis"
-                },
-                {
-                    "source_name": "Secureworks IRON LIBERTY",
-                    "description": "Secureworks. (n.d.). IRON LIBERTY. Retrieved October 15, 2020.",
-                    "url": "https://www.secureworks.com/research/threat-profiles/iron-liberty"
-                },
-                {
-                    "source_name": "Symantec Dragonfly Sept 2017",
-                    "description": "Symantec Security Response. (2017, September 6). Dragonfly: Western energy sector targeted by sophisticated attack group. Retrieved September 9, 2017.",
-                    "url": "https://www.symantec.com/connect/blogs/dragonfly-western-energy-sector-targeted-sophisticated-attack-group"
-                },
-                {
-                    "source_name": "US-CERT TA18-074A",
-                    "description": "US-CERT. (2018, March 16). Alert (TA18-074A): Russian Government Cyber Activity Targeting Energy and Other Critical Infrastructure Sectors. Retrieved June 6, 2018.",
-                    "url": "https://www.us-cert.gov/ncas/alerts/TA18-074A"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T17:59:27.618Z",
-            "name": "Dragonfly 2.0",
-            "description": "[Dragonfly 2.0](https://attack.mitre.org/groups/G0074) is a suspected Russian group that has targeted government entities and multiple U.S. critical infrastructure sectors since at least December 2015. (Citation: US-CERT TA18-074A) (Citation: Symantec Dragonfly Sept 2017) There is debate over the extent of overlap between [Dragonfly 2.0](https://attack.mitre.org/groups/G0074) and [Dragonfly](https://attack.mitre.org/groups/G0035), but there is sufficient evidence to lead to these being tracked as two separate groups. (Citation: Fortune Dragonfly 2.0 Sept 2017)(Citation: Dragos DYMALLOY )",
-            "aliases": [
-                "Dragonfly 2.0",
-                "IRON LIBERTY",
-                "DYMALLOY",
-                "Berserk Bear"
-            ],
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_deprecated": false,
-            "x_mitre_domains": [
-                "enterprise-attack",
-                "ics-attack"
-            ],
-            "x_mitre_version": "2.1",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "spec_version": "2.1"
-        },
-        {
             "modified": "2024-04-17T16:13:43.697Z",
             "name": "TEMP.Veles",
             "description": "[TEMP.Veles](https://attack.mitre.org/groups/G0088) is a Russia-based threat group that has targeted critical infrastructure. The group has been observed utilizing [TRITON](https://attack.mitre.org/software/S0609), a malware framework designed to manipulate industrial safety systems.(Citation: FireEye TRITON 2019)(Citation: FireEye TEMP.Veles 2018)(Citation: FireEye TEMP.Veles JSON April 2019)",
@@ -15431,116 +14764,6 @@
             "is_family": true
         },
         {
-            "type": "malware",
-            "id": "malware--1d8dccb3-e779-4702-aeb1-6627a22cc585",
-            "created": "2017-05-31T21:33:21.973Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0001",
-                    "external_id": "S1004"
-                },
-                {
-                    "source_name": "ESET Win32/Industroyer",
-                    "description": "Anton Cherepanov, ESET. (2017, June 12). Win32/Industroyer: A new threat for industrial control systems. Retrieved September 15, 2017.",
-                    "url": "https://www.welivesecurity.com/wp-content/uploads/2017/06/Win32_Industroyer.pdf"
-                },
-                {
-                    "source_name": "Dragos Crashoverride",
-                    "description": "Dragos Inc.. (2017, June 13). Industroyer - Dragos - 201706: Analysis of the Threat to Electic Grid Operations. Retrieved September 18, 2017.",
-                    "url": "https://www.dragos.com/wp-content/uploads/CrashOverride-01.pdf"
-                },
-                {
-                    "source_name": "CISA Alert TA17-163A CrashOverride June 2017",
-                    "description": "CISA. (2017, June 12). Alert (TA17-163A). Retrieved October 22, 2019.",
-                    "url": "https://us-cert.cisa.gov/ncas/alerts/TA17-163A"
-                },
-                {
-                    "source_name": "Dragos Crashoverride 2018",
-                    "description": "Dragos. (2018, October 12). Anatomy of an Attack: Detecting and Defeating CRASHOVERRIDE. Retrieved October 14, 2019.",
-                    "url": "https://www.dragos.com/wp-content/uploads/CRASHOVERRIDE2018.pdf"
-                },
-                {
-                    "source_name": "Dragos Crashoverride 2019",
-                    "description": "Joe Slowik. (2019, August 15). CRASHOVERRIDE: Reassessing the 2016 Ukraine Electric Power Event as a Protection-Focused Attack. Retrieved October 22, 2019.",
-                    "url": "https://dragos.com/wp-content/uploads/CRASHOVERRIDE.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:54.754Z",
-            "name": "Industroyer",
-            "description": "[Industroyer](https://collaborate.mitre.org/attackics/index.php/Software/S0001) is a sophisticated piece of malware designed to cause an [Impact](https://collaborate.mitre.org/attackics/index.php/Impact) to the working processes of Industrial Control Systems (ICS), specifically ICSs used in electrical substations.(Citation: ESET Win32/Industroyer) Industroyer was alleged to be used in the attacks on the Ukrainian power grid in December 2016.(Citation: Dragos Crashoverride)(Citation: CISA Alert (TA17-163A))(Citation: Dragos Crashoverride 2018)(Citation: Dragos Crashoverride 2019)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "Industroyer",
-                "CRASHOVERRIDE"
-            ],
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
-            "type": "malware",
-            "id": "malware--242622ca-3903-43d5-8aa0-3bbdaa3020ec",
-            "created": "2017-05-31T21:32:59.661Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0005",
-                    "external_id": "S1001"
-                },
-                {
-                    "source_name": "ESET Bad Rabbit Oct 2017",
-                    "description": "https://www.welivesecurity.com/2017/10/24/bad-rabbit-not-petya-back/",
-                    "url": "https://www.welivesecurity.com/2017/10/24/bad-rabbit-not-petya-back/"
-                },
-                {
-                    "source_name": "Kaspersky Bad Rabbit Oct 2017",
-                    "description": "Orkhan Mamedov, Fedor Sinitsyn, Anton Ivanov. (2017, October 27). Bad Rabbit Ransomware. Retrieved October 27, 2019.",
-                    "url": "https://securelist.com/bad-rabbit-ransomware/82851/"
-                },
-                {
-                    "source_name": "Dragos IT Ransomware for ICS Environments Apr 2019",
-                    "description": "Joe Slowik. (2019, April 10). Implications of IT Ransomware for ICS Environments. Retrieved October 27, 2019.",
-                    "url": "https://dragos.com/blog/industry-news/implications-of-it-ransomware-for-ics-environments/"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:54.935Z",
-            "name": "Bad Rabbit",
-            "description": "[Bad Rabbit](https://collaborate.mitre.org/attackics/index.php/Software/S0005) is a self-propagating (\u201cwormable\u201d) ransomware that affected the transportation sector in Ukraine. (Citation: ESET Bad Rabbit Oct 2017)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "Bad Rabbit",
-                "Diskcoder.D"
-            ],
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
             "modified": "2025-01-02T19:45:31.402Z",
             "name": "Bad Rabbit",
             "description": "[Bad Rabbit](https://attack.mitre.org/software/S0606) is a self-propagating ransomware that affected the Ukrainian transportation sector in 2017. [Bad Rabbit](https://attack.mitre.org/software/S0606) has also targeted organizations and consumers in Russia. (Citation: Secure List Bad Rabbit)(Citation: ESET Bad Rabbit)(Citation: Dragos Apr 2019)",
@@ -15589,111 +14812,6 @@
             ],
             "x_mitre_attack_spec_version": "3.2.0",
             "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
-            "type": "malware",
-            "id": "malware--496bff4d-0700-4b28-b06f-f30a63002be7",
-            "created": "2019-03-26T15:02:14.907Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0010",
-                    "external_id": "S1008"
-                },
-                {
-                    "source_name": "Wired W32.Stuxnet Dossier Feb 2011",
-                    "description": "Nicolas Falliere, Liam O Murchu, Eric Chien. (2011, February). W32.Stuxnet Dossier (Version 1.4). Retrieved September 22, 2017.",
-                    "url": "https://www.wired.com/images_blogs/threatlevel/2010/11/w32_stuxnet_dossier.pdf"
-                },
-                {
-                    "source_name": "Symantec W32.Stuxnet Writeup",
-                    "description": "Jarrad Shearer. (n.d.). W32.Stuxnet Writeup. Retrieved October 22, 2019.",
-                    "url": "https://www.symantec.com/security-center/writeup/2010-071400-3123-99"
-                },
-                {
-                    "source_name": "CISA ICS Advisory ICSA-10-238-01B Stuxnet January 2014",
-                    "description": "CISA. (2014, January 08). Stuxnet Malware Mitigation (Update B). Retrieved October 22, 2019.",
-                    "url": "https://www.us-cert.gov/ics/advisories/ICSA-10-238-01B"
-                },
-                {
-                    "source_name": "SCADAhacker Stuxnet Mitigation Jan 2014",
-                    "description": "Joel Langill. (2014, January 21). Stuxnet Mitigation. Retrieved October 22, 2019.",
-                    "url": "https://scadahacker.com/resources/stuxnet-mitigation.html"
-                },
-                {
-                    "source_name": "Langer Stuxnet Analysis Nov 2013",
-                    "description": "Ralph Langner. (2013, November). To Kill a Centrifuge: A Technical Analysis of What Stuxnet's Creators Tried to Achieve. Retrieved March 27, 2018.",
-                    "url": "https://www.langner.com/wp-content/uploads/2017/03/to-kill-a-centrifuge.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:55.125Z",
-            "name": "Stuxnet",
-            "description": "[Stuxnet](https://collaborate.mitre.org/attackics/index.php/Software/S0010) was the first publicly reported piece of malware to specifically target industrial control systems devices. Stuxnet is a large and complex piece of malware that utilized multiple different complex tactics including multiple zero-day vulnerabilites, a sophisticated Windows rootkit, and network infection routines.(Citation: Wired W32.Stuxnet Dossier Feb 2011)(Citation: Symantec W32.Stuxnet Writeup)(Citation: CISA ICS Advisory (ICSA-10-238-01B))(Citation: SCADAhacker Stuxnet Mitigation Jan 2014)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "Stuxnet"
-            ],
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
-            "type": "malware",
-            "id": "malware--49c04994-1035-4b58-89b7-cf8956e3b423",
-            "created": "2017-05-31T21:32:59.661Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0012",
-                    "external_id": "S1003"
-                },
-                {
-                    "source_name": "Malware Shuts Down German Nuclear Power Plant on Chernobyl's 30th Anniversary",
-                    "description": "Catalin Cimpanu. (2016, April 26). Malware Shuts Down German Nuclear Power Plant on Chernobyl's 30th Anniversary. Retrieved October 14, 2019.",
-                    "url": "https://news.softpedia.com/news/on-chernobyl-s-30th-anniversary-malware-shuts-down-german-nuclear-power-plant-503429.shtml"
-                },
-                {
-                    "source_name": "Symantec Conficker Jun 2015",
-                    "description": "Symantec. (2015, June 30). Simple steps to protect yourself from the Conficker Worm. Retrieved December 5, 2019.",
-                    "url": "https://support.symantec.com/us/en/article.tech93179.html"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:55.301Z",
-            "name": "Conficker",
-            "description": "[Conficker](https://collaborate.mitre.org/attackics/index.php/Software/S0012) is a computer worm that targets Microsoft Windows and was first detected in November 2008. It targets a vulnerability (MS08-067) in Windows OS software and dictionary attacks on administrator passwords to propagate while forming a botnet. Conficker made its way onto computers and removable disk drives in a nuclear power plant. (Citation: Malware Shuts Down German Nuclear Power Plant on Chernobyl's 30th Anniversary)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "Conficker",
-                "Downadup",
-                "Kido"
-            ],
             "spec_version": "2.1",
             "is_family": true
         },
@@ -16103,50 +15221,6 @@
             "is_family": true
         },
         {
-            "type": "malware",
-            "id": "malware--736a3b71-eccc-48b7-b5ed-adb2b74ca830",
-            "created": "2017-05-31T21:33:21.973Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0016",
-                    "external_id": "S1005"
-                },
-                {
-                    "source_name": "ESET BlackEnergy Jan 2016",
-                    "description": "Anton Cherepanov. (n.d.). BlackEnergy by the SSHBearDoor: attacks against Ukrainian news media and electric industry. Retrieved October 29, 2019.",
-                    "url": "https://www.welivesecurity.com/2016/01/03/blackenergy-sshbeardoor-details-2015-attacks-ukrainian-news-media-electric-industry/"
-                },
-                {
-                    "source_name": "Booz Allen Hamilton",
-                    "description": "Booz Allen Hamilton. (n.d.). When The Lights Went Out. Retrieved October 22, 2019.",
-                    "url": "https://www.boozallen.com/content/dam/boozallen/documents/2016/09/ukraine-report-when-the-lights-went-out.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:55.503Z",
-            "name": "Killdisk",
-            "description": "In 2015 the BlackEnergy malware contained a component called KillDisk. KillDisk's main functionality is to overwrite files with random data, rendering the OS unbootable. (Citation: ESET BlackEnergy Jan 2016)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "Killdisk"
-            ],
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
             "modified": "2024-12-09T02:29:13.859Z",
             "name": "WannaCry",
             "description": "[WannaCry](https://attack.mitre.org/software/S0366) is ransomware that was first seen in a global attack during May 2017, which affected more than 150 countries. It contains worm-like features to spread itself across a computer network using the SMBv1 exploit EternalBlue.(Citation: LogRhythm WannaCry)(Citation: US-CERT WannaCry 2017)(Citation: Washington Post WannaCry 2017)(Citation: FireEye WannaCry 2017)",
@@ -16300,45 +15374,6 @@
             "is_family": true
         },
         {
-            "type": "malware",
-            "id": "malware--89ab0ca5-f7e0-4d16-bf2a-17d68117fa4b",
-            "created": "2017-05-31T21:32:59.661Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0004",
-                    "external_id": "S1002"
-                },
-                {
-                    "source_name": "Booz Allen Hamilton",
-                    "description": "Booz Allen Hamilton. (n.d.). When The Lights Went Out. Retrieved October 22, 2019.",
-                    "url": "https://www.boozallen.com/content/dam/boozallen/documents/2016/09/ukraine-report-when-the-lights-went-out.pdf"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:55.679Z",
-            "name": "BlackEnergy 3",
-            "description": "[BlackEnergy 3](https://collaborate.mitre.org/attackics/index.php/Software/S0004) is a malware toolkit that has been used by both criminal and APT actors. It support various plug-ins including a variant of KillDisk. It is known to have been used against the Ukrainian power grid. (Citation: Booz Allen Hamilton)",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "BlackEnergy 3"
-            ],
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
             "modified": "2024-09-12T14:43:31.224Z",
             "name": "Fuxnet",
             "description": "[Fuxnet](https://attack.mitre.org/software/S1157) is malware designed to impact the industrial network infrastructure managing control system sensors for utility operations in Moscow. [Fuxnet](https://attack.mitre.org/software/S1157) is linked to an entity referred to as the Blackjack hacking group, which is assessed to be linked to Ukrainian intelligence services.(Citation: Claroty Fuxnet 2024)",
@@ -16379,71 +15414,6 @@
             ],
             "x_mitre_attack_spec_version": "3.2.0",
             "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "spec_version": "2.1",
-            "is_family": true
-        },
-        {
-            "type": "malware",
-            "id": "malware--9e3c9495-5fbd-4676-b3ac-ddecceb57b8f",
-            "created": "2021-04-13T12:28:31.188Z",
-            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "external_references": [
-                {
-                    "source_name": "mitre-ics-attack",
-                    "url": "https://collaborate.mitre.org/attackics/index.php/Software/S0017",
-                    "external_id": "S0017"
-                },
-                {
-                    "source_name": "Forbes Snake Ransomware June 2020",
-                    "description": "Davey Winder. (2020, June 10). Honda Hacked: Japanese Car Giant Confirms Cyber Attack On Global Operations. Retrieved April 12, 2021.",
-                    "url": "https://www.forbes.com/sites/daveywinder/2020/06/10/honda-hacked-japanese-car-giant-confirms-cyber-attack-on-global-operations-snake-ransomware/?sh=2725c35753ad"
-                },
-                {
-                    "source_name": "MalwareByes Honda and Enel Ransomware June 2020",
-                    "description": "MalwareBytes. (2020, June 09). Honda and Enel impacted by cyber attack suspected to be ransomware. Retrieved April 12, 2021.",
-                    "url": "https://blog.malwarebytes.com/threat-analysis/2020/06/honda-and-enel-impacted-by-cyber-attack-suspected-to-be-ransomware/"
-                },
-                {
-                    "source_name": "Dragos EKANS February 2020",
-                    "description": "Dragos Threat Intelligence. (2020, February 03). EKANS Ransomware and ICS Operations. Retrieved April 12, 2021.",
-                    "url": "https://www.dragos.com/blog/industry-news/ekans-ransomware-and-ics-operations/"
-                },
-                {
-                    "source_name": "FireEye OT Ransomware July 2020",
-                    "description": "Nathan Brubaker, Daniel Kapellmann Zafra, Keith Lunden, Ken Proska, Corey Hildebrandt. (2020, July 15). Financially Motivated Actors Are Expanding Access Into OT: Analysis of Kill Lists That Include OT Processes Used With Seven Malware Families. Retrieved April 12, 2021.",
-                    "url": "https://www.fireeye.com/blog/threat-research/2020/07/financially-motivated-actors-are-expanding-access-into-ot.html"
-                },
-                {
-                    "source_name": "Pylos January 2020",
-                    "description": "Joe Slowik. (2020, January 28). Getting the Story Right, and Why It Matters. Retrieved April 12, 2021.",
-                    "url": "https://pylos.co/2020/01/28/getting-the-story-right-and-why-it-matters/"
-                },
-                {
-                    "source_name": "Dragos EKANS June 2020",
-                    "description": "Joe Slowik. (2020, June 18). EKANS Ransomware Misconceptions and Misunderstandings. Retrieved April 12, 2021.",
-                    "url": "https://www.dragos.com/blog/industry-news/ekans-ransomware-misconceptions-and-misunderstandings/#_edn7"
-                }
-            ],
-            "object_marking_refs": [
-                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
-            ],
-            "modified": "2025-04-18T18:00:55.859Z",
-            "name": "EKANS",
-            "description": "[EKANS](https://collaborate.mitre.org/attackics/index.php/Software/S0017) is ransomware that was first seen December 2019 and later reported to have impacted operations at Honda automotive production facilities.(Citation: Forbes Snake Ransomware June 2020)(Citation: MalwareByes Honda and Enel Ransomware June 2020)(Citation: Dragos EKANS February 2020) EKANS has a hard-coded kill-list of processes, including some associated with common ICS software platforms (e.g., GE Proficy historian, Honeywell HMIWeb).(Citation: Dragos EKANS February 2020) If the malware discovers these processes on the target system, it will stop, encrypt, and rename the process to prevent the program from restarting. This malware should not be confused with the \u201cSnake\u201d malware associated with the Turla group. The ICS processes documented within the malware\u2019s kill-list is similar to those defined by the MEGACORTEX software.(Citation: FireEye OT Ransomware July 2020)(Citation: Pylos January 2020)(Citation: Dragos EKANS June 2020)The ransomware was initially reported as \u201cSnake\u201d, however, to avoid confusion with the unrelated Turla APT group security researchers spelled it backwards as EKANS.",
-            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
-            "x_mitre_platforms": [
-                "Windows"
-            ],
-            "x_mitre_deprecated": true,
-            "x_mitre_domains": [
-                "ics-attack"
-            ],
-            "x_mitre_version": "1.0",
-            "x_mitre_attack_spec_version": "3.2.0",
-            "x_mitre_aliases": [
-                "EKANS",
-                "SNAKEHOSE"
-            ],
             "spec_version": "2.1",
             "is_family": true
         },
@@ -48487,6 +47457,5 @@
             "x_mitre_attack_spec_version": "3.2.0",
             "spec_version": "2.1"
         }
-    ],
-    "spec_version": "2.1"
+    ]
 }
