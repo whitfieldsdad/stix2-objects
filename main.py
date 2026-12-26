@@ -33,6 +33,9 @@ UUID_NAMESPACE = 'f8abb81f-8c6b-45b0-b315-14efbd7f4322'
 DEFAULT_DOWNLOAD_DIR = '.'
 DEFAULT_STIX_BUNDLE_FILENAME = 'stix2-bundle.json'
 
+DEFAULT_GENERATE_ONE_BUNDLE_PER_ID = True
+DEFAULT_GENERATE_ONE_BUNDLE_PER_TYPE = True
+
 DEFAULT_SKIP_EXISTING = False
 DEFAULT_FORCE_OVERWRITE = False
 DATASETS_ARE_ENABLED_BY_DEFAULT = False
@@ -213,8 +216,10 @@ def read_stix_objects(
 
 
 def expand_stix_bundle_file(
-        input_file: str, 
+        input_file: str,
         output_dir: str,
+        generate_one_bundle_per_object_id: bool = DEFAULT_GENERATE_ONE_BUNDLE_PER_ID,
+        generate_one_bundle_per_object_type: bool = DEFAULT_GENERATE_ONE_BUNDLE_PER_TYPE,
         include_revoked: bool = DEFAULT_INCLUDE_REVOKED,
         include_deprecated: bool = DEFAULT_INCLUDE_DEPRECATED,
         revocation_keys: Iterable[str] = DEFAULT_REVOCATION_KEYS,
@@ -250,16 +255,25 @@ def expand_stix_bundle_file(
         os.makedirs(object_dir, exist_ok=True)
 
         # Generate one STIX 2 bundle per object type
-        output_path = os.path.join(object_dir, DEFAULT_STIX_BUNDLE_FILENAME)
-        new_stix_bundle_file(output_path, objects_of_type)
+        if generate_one_bundle_per_object_type:
+            output_path = os.path.join(object_dir, DEFAULT_STIX_BUNDLE_FILENAME)
+            if skip_existing and os.path.exists(output_path):
+                logger.info("Skipping already unpacked bundle at %s", output_path)
+            else:
+                new_stix_bundle_file(output_path, objects_of_type)
 
         # Generate one STIX 2 bundle per object
-        for o in objects_of_type:
-            object_id = o['id']
-            output_path = os.path.join(object_dir, f'{object_id}.json')
-            with open(output_path, 'w') as fp:
-                bundle = new_stix_bundle([o])
-                json.dump(bundle, fp, indent=JSON_INDENT)
+        if generate_one_bundle_per_object_id:
+            for o in objects_of_type:
+                object_id = o['id']
+                output_path = os.path.join(object_dir, f'{object_id}.json')
+                if skip_existing and os.path.exists(output_path):
+                    logger.info("Skipping already unpacked object at %s", output_path)
+                    continue
+
+                with open(output_path, 'w') as fp:
+                    bundle = new_stix_bundle([o])
+                    json.dump(bundle, fp, indent=JSON_INDENT)
 
     return objects
 
@@ -294,8 +308,16 @@ def _download_bundles(datasets_file: str, output_dir: Optional[str], skip_existi
 @click.option('--output-dir', '-o', type=click.Path(), required=False, default=DEFAULT_DOWNLOAD_DIR)
 @click.option('--include-revoked', is_flag=True, default=DEFAULT_INCLUDE_REVOKED, help="Include revoked objects")
 @click.option('--include-deprecated', is_flag=True, default=DEFAULT_INCLUDE_DEPRECATED, help="Include deprecated objects")
+@click.option('--generate-one-bundle-per-object-type/--no-generate-one-bundle-per-object-type', default=DEFAULT_GENERATE_ONE_BUNDLE_PER_TYPE, help="Generate one bundle per object type")
+@click.option('--generate-one-bundle-per-object-id/--no-generate-one-bundle-per-object-id', default=DEFAULT_GENERATE_ONE_BUNDLE_PER_ID, help="Generate one bundle per object ID")
 @click.option('--skip-existing', is_flag=True, default=DEFAULT_SKIP_EXISTING, help="Skip expanding if the bundle has already been unpacked")
-def _expand_bundle(input_file: str, output_dir: Optional[str], include_revoked: bool, include_deprecated: bool, skip_existing: bool):
+def _expand_bundle(
+    input_file: str, 
+    output_dir: Optional[str], 
+    include_revoked: bool, include_deprecated: bool, 
+    generate_one_bundle_per_object_type: bool, 
+    generate_one_bundle_per_object_id: bool, 
+    skip_existing: bool):
     """
     Expand a STIX 2 bundle into a directory partitioning objects by type and ID.
 
@@ -308,6 +330,8 @@ def _expand_bundle(input_file: str, output_dir: Optional[str], include_revoked: 
         output_dir=output_dir,
         include_revoked=include_revoked,
         include_deprecated=include_deprecated,
+        generate_one_bundle_per_object_type=generate_one_bundle_per_object_type,
+        generate_one_bundle_per_object_id=generate_one_bundle_per_object_id,
         skip_existing=skip_existing
     )
 
