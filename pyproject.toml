@@ -11,9 +11,9 @@ dependencies = [
     "requests (>=2.34.2,<3.0.0)",
     "rfc8785 (>=0.1.4,<0.2.0)",
     "dacite (>=1.9.3,<2.0.0)",
-    "hodgepodge @ file:///home/tyler/src/whitfieldsdad/hodgepodge",
+    "hodgepodge @ git+https://github.com/whitfieldsdad/hodgepodge.git",
     "metaflow (>=2.19)",
-    "stix2graph @ file:///home/tyler/src/whitfieldsdad/stix2graph",
+    "stix2graph @ git+https://github.com/whitfieldsdad/stix2graph.git",
 ]
 
 [project.scripts]
@@ -22,11 +22,6 @@ pipeline = "pipeline.run:main"
 
 [tool.poetry]
 packages = [{ include = "pipeline" }]
-
-# Install hodgepodge in editable mode so that changes to the working copy are picked up immediately
-[tool.poetry.dependencies]
-hodgepodge = {path = "../hodgepodge", develop = true}
-stix2graph = {develop = true}
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
