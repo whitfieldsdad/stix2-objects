@@ -5,13 +5,29 @@ description = ""
 authors = [
     {name = "Tyler Fisher",email = "tylerfisher@tylerfisher.ca"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14,!=3.14.1"
 dependencies = [
     "click (>=8.5.1,<9.0.0)",
     "requests (>=2.34.2,<3.0.0)",
     "rfc8785 (>=0.1.4,<0.2.0)",
-    "dacite (>=1.9.3,<2.0.0)"
+    "dacite (>=1.9.3,<2.0.0)",
+    "hodgepodge @ file:///home/tyler/src/whitfieldsdad/hodgepodge",
+    "metaflow (>=2.19)",
+    "stix2graph @ file:///home/tyler/src/whitfieldsdad/stix2graph",
 ]
 
+[project.scripts]
+stix2-objects = "pipeline.run:main"
+pipeline = "pipeline.run:main"
+
 [tool.poetry]
-package-mode = false
+packages = [{ include = "pipeline" }]
+
+# Install hodgepodge in editable mode so that changes to the working copy are picked up immediately
+[tool.poetry.dependencies]
+hodgepodge = {path = "../hodgepodge", develop = true}
+stix2graph = {develop = true}
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
