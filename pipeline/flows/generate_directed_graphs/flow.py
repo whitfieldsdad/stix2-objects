@@ -5,6 +5,7 @@ import os
 from hodgepodge.json_schema import to_json_file
 from metaflow import FlowSpec, Parameter, step
 from networkx import MultiDiGraph
+from stix2graph.constants import REVOKED_BY
 from stix2graph.graph_builder import GraphBuilder
 from stix2graph.graph_nodes import format_object
 from stix2graph.graph_operations import summarize_by_type
@@ -26,6 +27,8 @@ NODES_FILENAME = "nodes-basic.json"
 EDGE_TRIPLES_HEADER = ["source", "relationship", "target"]
 
 RELATIONSHIP_GRAPH_NAME = "relationships-between-objects-by-type"
+
+RELATIONSHIP_GRAPH_ATTRIBUTES = {"ranksep": 0.25, "nodesep": 0.15}
 
 
 def get_basic_objects(objects: list[dict]) -> dict[str, dict]:
@@ -65,11 +68,34 @@ def get_nodes(graph: MultiDiGraph, objects: list[dict], directory: str) -> dict[
     }
 
 
+def remove_revoked_by_edges(graph: MultiDiGraph) -> MultiDiGraph:
+    """
+    Get a copy of a graph without `revoked-by` edges, or revoked objects that aren't in the bundle and aren't used elsewhere.
+    """
+    graph = graph.copy()
+    graph.remove_edges_from([edge for edge in graph.edges(keys=True) if edge[2] == REVOKED_BY])
+    graph.remove_nodes_from([node for node, data in graph.nodes(data=True) if not data and not graph.degree(node)])
+    return graph
+
+
+def get_relationship_graph_direction(summary: MultiDiGraph) -> str:
+    """
+    Choose which direction to draw a graph in, based on how many types of objects it has.
+
+    Graphs are more compact from top to bottom, since labels go beside edges instead of between nodes. With one or two types,
+    every edge is between the same nodes, and their labels are easier to read when they're stacked from left to right.
+    """
+    return "LR" if len(summary) <= 2 else "TB"
+
+
 def write_relationship_graph(graph: MultiDiGraph, directory: str):
     """
     Draw how each type of object is related, with the number of objects and edges (e.g. malware uses attack-pattern), since
     graphs with thousands of objects are too large to draw.
+
+    Only objects in the bundle are counted. `revoked-by` edges are left out, since they're usually from objects that aren't.
     """
+    graph = remove_revoked_by_edges(graph)
     summary = summarize_by_type(graph)
     for extension, convert in (
         ("dot", convert_directed_graph_to_dot_file),
@@ -78,7 +104,14 @@ def write_relationship_graph(graph: MultiDiGraph, directory: str):
         output_file = os.path.join(directory, f"{RELATIONSHIP_GRAPH_NAME}.{extension}")
         if graph.number_of_edges():
             with replace_file_when_complete(output_file) as path:
-                convert(summary, path, key_for_node_labels="label", key_for_edge_labels="label")
+                convert(
+                    summary,
+                    path,
+                    key_for_node_labels="label",
+                    key_for_edge_labels="label",
+                    rankdir=get_relationship_graph_direction(summary),
+                    graph_attributes=RELATIONSHIP_GRAPH_ATTRIBUTES,
+                )
         elif os.path.exists(output_file):
             os.remove(output_file)
 
@@ -90,7 +123,7 @@ def generate_directed_graph_files(bundle_path: str):
     - `nodes-basic.json`: basic details of each object in the graph, including objects that are only referred to
     - `edge-triples.csv`: each edge, with the STIX 2 IDs of the objects at both ends
     - `relationships-between-objects-by-type.{dot,svg}`: how each type of object is related, with the number of objects and
-      edges
+      edges. `revoked-by` edges are left out
 
     References to revoked objects are replaced with the objects that they were revoked by.
 

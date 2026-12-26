@@ -89,8 +89,8 @@ def generate_notebook(bundle_path: str, title: str, url: str | None) -> str:
             "",
             "## Graph",
             "",
-            "Objects that are referred to, but aren't in the dataset, are counted here too. Relationships, identities, and "
-            "marking definitions are left out.",
+            "Only objects in the dataset are counted. Types without a number are referred to, but aren't in the dataset. "
+            "Relationships, identities, marking definitions, and `revoked-by` edges are left out.",
             "",
             f"![How each type of object is related]({graph_filename})",
         ]
