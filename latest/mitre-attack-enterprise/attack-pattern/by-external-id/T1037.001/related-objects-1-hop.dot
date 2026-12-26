@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="T1037.001: Logon Script (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" [label="G0080: Cobalt Group"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--8ae43c46-57ef-47d5-a77a-eebb35628db2" [label="S0044: JHUHUGIT"];
+        "malware--a4f57468-fbd5-49e4-8476-52088220b92d" [label="S0251: Zebrocy"];
+        "malware--8f423bd7-6ca7-4303-9e85-008c7ad5fdaa" [label="S0438: Attor"];
+        "malware--8bdfe255-e658-4ddd-a11c-b854762e451d" [label="S0526: KGH_SPY"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" [label="DET0072: Detect Logon Script Modifications and Execution"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="subtechnique-of"];
+    "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "malware--8ae43c46-57ef-47d5-a77a-eebb35628db2" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "malware--a4f57468-fbd5-49e4-8476-52088220b92d" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "malware--8f423bd7-6ca7-4303-9e85-008c7ad5fdaa" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "malware--8bdfe255-e658-4ddd-a11c-b854762e451d" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="uses"];
+    "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="detects"];
+}

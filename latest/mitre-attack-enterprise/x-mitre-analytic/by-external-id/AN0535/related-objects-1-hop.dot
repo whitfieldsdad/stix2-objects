@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" [label="AN0535: Analytic 0535", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cfedfc6c-6e31-481b-be1e-e23a760fec44" [label="DET0187: Detect Disabled Windows Event Log"];
+    }
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--705168ad-1701-453c-9aea-c75029492b89" -> "x-mitre-detection-strategy--cfedfc6c-6e31-481b-be1e-e23a760fec44" [label="related-to"];
+}

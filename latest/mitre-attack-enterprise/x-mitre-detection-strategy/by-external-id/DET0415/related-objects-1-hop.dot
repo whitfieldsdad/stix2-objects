@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" [label="DET0415: Application Exhaustion Flood Detection Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--18cffc21-3260-437e-80e4-4ab8bf2ba5e9" [label="T1499.003: Application Exhaustion Flood"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0b514d96-12ce-41e2-b870-b35933d7faa6" [label="AN1165: Analytic 1165"];
+        "x-mitre-analytic--35c7be24-c1c0-4ddc-9356-dec5e39414be" [label="AN1166: Analytic 1166"];
+        "x-mitre-analytic--ade844ef-f156-4db2-bc11-9dbdc006c8d6" [label="AN1167: Analytic 1167"];
+        "x-mitre-analytic--867239cd-7939-446c-9efb-b2a7a5bd5403" [label="AN1168: Analytic 1168"];
+    }
+    "x-mitre-analytic--0b514d96-12ce-41e2-b870-b35933d7faa6" -> "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" [label="related-to"];
+    "x-mitre-analytic--35c7be24-c1c0-4ddc-9356-dec5e39414be" -> "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" [label="related-to"];
+    "x-mitre-analytic--ade844ef-f156-4db2-bc11-9dbdc006c8d6" -> "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" [label="related-to"];
+    "x-mitre-analytic--867239cd-7939-446c-9efb-b2a7a5bd5403" -> "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" [label="related-to"];
+    "x-mitre-detection-strategy--430abda8-2a2c-4ab8-bbd6-eb205a189362" -> "attack-pattern--18cffc21-3260-437e-80e4-4ab8bf2ba5e9" [label="detects"];
+}

@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="T1552.006: Group Policy Preferences", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" [label="G0064: APT33"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2f851d4a-18cc-4d7f-9408-b10ef02ee936" [label="S9022: MirrorStealer"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="S0194: PowerSploit"];
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--69b08c7a-c2ab-4e56-935d-ec28143372de" [label="DET0381: Detect Access and Decryption of Group Policy Preference (GPP) Credentials in SYSVOL"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="subtechnique-of"];
+    "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="mitigates"];
+    "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "malware--2f851d4a-18cc-4d7f-9408-b10ef02ee936" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "x-mitre-detection-strategy--69b08c7a-c2ab-4e56-935d-ec28143372de" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="detects"];
+}

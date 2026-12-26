@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d881e35b-5401-46c0-b966-8880c64681ab" [label="DET0113: Detect AS-REP Roasting Attempts (T1558.004)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3986e7fd-a8e9-4ecb-bfc6-55920855912b" [label="T1558.004: AS-REP Roasting"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7687688c-f91c-4487-948e-1d5b372fcdac" [label="AN0316: Analytic 0316"];
+    }
+    "x-mitre-analytic--7687688c-f91c-4487-948e-1d5b372fcdac" -> "x-mitre-detection-strategy--d881e35b-5401-46c0-b966-8880c64681ab" [label="related-to"];
+    "x-mitre-detection-strategy--d881e35b-5401-46c0-b966-8880c64681ab" -> "attack-pattern--3986e7fd-a8e9-4ecb-bfc6-55920855912b" [label="detects"];
+}

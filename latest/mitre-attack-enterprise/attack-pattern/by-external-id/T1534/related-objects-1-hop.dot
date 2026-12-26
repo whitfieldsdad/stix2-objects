@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="T1534: Internal Spearphishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+        "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3" [label="G1001: HEXANE"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" [label="S9030: SameCoin"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="DET0054: Internal Spearphishing via Trusted Accounts"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="uses"];
+    "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="detects"];
+}

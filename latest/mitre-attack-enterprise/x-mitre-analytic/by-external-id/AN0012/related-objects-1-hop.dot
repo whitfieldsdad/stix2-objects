@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" [label="AN0012: Analytic 0012", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="DET0005: Renamed Legitimate Utility Execution with Metadata Mismatch and Suspicious Path"];
+    }
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" -> "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="related-to"];
+}

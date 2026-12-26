@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" [label="AN0045: Analytic 0045", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="DET0015: Detection Strategy for Exclusive Control"];
+    }
+    "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" -> "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="related-to"];
+}

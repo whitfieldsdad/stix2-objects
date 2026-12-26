@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="S0075: Reg", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="T1012: Query Registry"];
+        "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="T1112: Modify Registry"];
+        "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="T1552.002: Credentials in Registry"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4553292d-12c6-4a93-934d-12160370d4e0" [label="C0006: Operation Honeybee"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" [label="G0075: Rancor"];
+        "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" [label="G0093: GALLIUM"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" [label="G1034: Daggerfly"];
+    }
+    "campaign--4553292d-12c6-4a93-934d-12160370d4e0" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" -> "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="uses"];
+    "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" -> "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="uses"];
+    "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" -> "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="uses"];
+}

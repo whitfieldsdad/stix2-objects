@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="T1598.004: Spearphishing Voice", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="T1598: Phishing for Information"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" [label="C0027: C0027"];
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ce26e75b-f8bf-45d5-b0fd-601e3d8fd800" [label="DET0886: Detection of Spearphishing Voice"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" -> "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="subtechnique-of"];
+    "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="uses"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="uses"];
+    "x-mitre-detection-strategy--ce26e75b-f8bf-45d5-b0fd-601e3d8fd800" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="detects"];
+}

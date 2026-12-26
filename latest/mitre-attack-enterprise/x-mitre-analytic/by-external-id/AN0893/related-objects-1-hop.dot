@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--dc5bfda5-057d-4bec-b3e6-a6b2117a4134" [label="AN0893: Analytic 0893", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    "x-mitre-analytic--dc5bfda5-057d-4bec-b3e6-a6b2117a4134" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+}

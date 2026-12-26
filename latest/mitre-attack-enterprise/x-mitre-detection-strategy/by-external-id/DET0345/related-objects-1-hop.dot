@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="DET0345: Detection Strategy for Abuse Elevation Control Mechanism (T1548)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--11f18771-dd49-45f7-8ef5-05d3426d82d5" [label="AN0975: Analytic 0975"];
+        "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" [label="AN0976: Analytic 0976"];
+        "x-mitre-analytic--d8b422b3-50e7-48cc-bfa1-a6e0cecf5761" [label="AN0977: Analytic 0977"];
+        "x-mitre-analytic--6385ccc0-f1a9-4198-997e-dec943e88db7" [label="AN0978: Analytic 0978"];
+        "x-mitre-analytic--9465ea54-a81a-4d00-a75d-e0b7f3392bb8" [label="AN0979: Analytic 0979"];
+    }
+    "x-mitre-analytic--11f18771-dd49-45f7-8ef5-05d3426d82d5" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+    "x-mitre-analytic--d8b422b3-50e7-48cc-bfa1-a6e0cecf5761" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+    "x-mitre-analytic--6385ccc0-f1a9-4198-997e-dec943e88db7" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+    "x-mitre-analytic--9465ea54-a81a-4d00-a75d-e0b7f3392bb8" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+    "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="detects"];
+}

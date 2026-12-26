@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="T1505.001: SQL Stored Procedures", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" [label="C0025: 2016 Ukraine Electric Power Attack"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" [label="DET0181: Detection Strategy for SQL Stored Procedures Abuse via T1505.001"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="subtechnique-of"];
+    "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="uses"];
+    "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="detects"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" [label="G0003: Cleaver", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="T1557.002: ARP Cache Poisoning"];
+        "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" [label="T1585.001: Social Media Accounts"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--c0c45d38-fe57-4cd4-b2b2-9ecd0ddd4ca9" [label="S0004: TinyZBot"];
+        "malware--fde50aaa-f5de-4cb8-989a-babb57d6a704" [label="S0056: Net Crawler"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="S0029: PsExec"];
+    }
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "malware--c0c45d38-fe57-4cd4-b2b2-9ecd0ddd4ca9" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "malware--fde50aaa-f5de-4cb8-989a-babb57d6a704" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="uses"];
+}

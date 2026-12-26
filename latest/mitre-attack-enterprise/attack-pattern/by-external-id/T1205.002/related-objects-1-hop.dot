@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="T1205.002: Socket Filters", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--451a9977-d255-43c9-b431-66de80130c8c" [label="T1205: Traffic Signaling"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--d18cb958-f4ad-4fb3-bb4f-e8994d206550" [label="S0587: Penquin"];
+        "malware--d79b1800-3b5d-4a4f-8863-8251eca793e2" [label="S1123: PITSTOP"];
+        "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" [label="S1161: BPFDoor"];
+        "malware--15c7bcdb-23e1-4ce3-81a7-b109b4d2a4f1" [label="S1224: CASTLETAP"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b4cdf164-9cb7-4cad-bdc3-81b5574f364a" [label="DET0162: Socket-filter trigger → on-host raw-socket activity → reverse connection (T1205.002)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" -> "attack-pattern--451a9977-d255-43c9-b431-66de80130c8c" [label="subtechnique-of"];
+    "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="mitigates"];
+    "malware--d18cb958-f4ad-4fb3-bb4f-e8994d206550" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="uses"];
+    "malware--d79b1800-3b5d-4a4f-8863-8251eca793e2" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="uses"];
+    "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="uses"];
+    "malware--15c7bcdb-23e1-4ce3-81a7-b109b4d2a4f1" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="uses"];
+    "x-mitre-detection-strategy--b4cdf164-9cb7-4cad-bdc3-81b5574f364a" -> "attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520" [label="detects"];
+}

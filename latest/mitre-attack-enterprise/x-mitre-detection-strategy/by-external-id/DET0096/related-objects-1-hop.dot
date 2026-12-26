@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="DET0096: Account Manipulation Behavior Chain Detection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="T1098: Account Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--842ba5ee-dcd0-42bd-9ef8-867a4ab1c703" [label="AN0265: Analytic 0265"];
+        "x-mitre-analytic--0eb6cf59-4ba8-4cea-b64a-686ce7c69f70" [label="AN0266: Analytic 0266"];
+        "x-mitre-analytic--616ccbf4-08f2-4b54-8e41-a8e362e31827" [label="AN0267: Analytic 0267"];
+        "x-mitre-analytic--5c69f3b9-8f73-455e-8eb1-5281cd6ce6d5" [label="AN0268: Analytic 0268"];
+        "x-mitre-analytic--74565d24-df58-49b6-86e0-01a03d6dc2a7" [label="AN0269: Analytic 0269"];
+        "x-mitre-analytic--eb4a55f0-eff2-40f8-912e-43ba7e34603c" [label="AN0270: Analytic 0270"];
+    }
+    "x-mitre-analytic--842ba5ee-dcd0-42bd-9ef8-867a4ab1c703" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-analytic--0eb6cf59-4ba8-4cea-b64a-686ce7c69f70" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-analytic--616ccbf4-08f2-4b54-8e41-a8e362e31827" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-analytic--5c69f3b9-8f73-455e-8eb1-5281cd6ce6d5" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-analytic--74565d24-df58-49b6-86e0-01a03d6dc2a7" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-analytic--eb4a55f0-eff2-40f8-912e-43ba7e34603c" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+    "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" -> "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="detects"];
+}

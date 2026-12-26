@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" [label="AN1244: Analytic 1244", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--23e4ee78-26f3-4fcf-ba43-ab953962f96c" [label="DC0031: Kernel Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="DET0450: Detection Strategy for Kernel Modules and Extensions Autostart Execution"];
+    }
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-data-component--23e4ee78-26f3-4fcf-ba43-ab953962f96c" [label="related-to"];
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="related-to"];
+}

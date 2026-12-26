@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="T1220: XSL Script Processing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" [label="G0080: Cobalt Group"];
+        "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3" [label="G0126: Higaisa"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--edb24a93-1f7a-4bbf-a738-1397a14662c6" [label="S0373: Astaroth"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" [label="DET0205: Detect XSL Script Abuse via msxsl and wmic"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="uses"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="mitigates"];
+    "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="uses"];
+    "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="uses"];
+    "malware--edb24a93-1f7a-4bbf-a738-1397a14662c6" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="uses"];
+    "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="detects"];
+}

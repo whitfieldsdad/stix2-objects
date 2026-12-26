@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="DET0094: Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="T1053: Scheduled Task/Job"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a0714b4d-5dbf-499e-a737-7b00478267ee" [label="AN0258: Analytic 0258"];
+        "x-mitre-analytic--3374a404-06f9-4b32-bf94-5ac688fb9dad" [label="AN0259: Analytic 0259"];
+        "x-mitre-analytic--8cbda989-39e6-4f9e-8e23-213f92b3479d" [label="AN0260: Analytic 0260"];
+        "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" [label="AN0261: Analytic 0261"];
+        "x-mitre-analytic--e5adcc7e-5d68-4080-bb87-e901f297485d" [label="AN0262: Analytic 0262"];
+    }
+    "x-mitre-analytic--a0714b4d-5dbf-499e-a737-7b00478267ee" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+    "x-mitre-analytic--3374a404-06f9-4b32-bf94-5ac688fb9dad" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+    "x-mitre-analytic--8cbda989-39e6-4f9e-8e23-213f92b3479d" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+    "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+    "x-mitre-analytic--e5adcc7e-5d68-4080-bb87-e901f297485d" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+    "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="detects"];
+}

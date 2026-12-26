@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="DC0096: Passive DNS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0cadbf9f-befa-4bd8-85b8-e5af53383953" [label="AN1995: Analytic 1995"];
+        "x-mitre-analytic--816aaddd-dc6d-49da-8ecd-8afde6278181" [label="AN2017: Analytic 2017"];
+        "x-mitre-analytic--9eb9a81f-cf55-48f8-a8da-217a7684aff4" [label="AN2023: Analytic 2023"];
+        "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" [label="AN2024: Analytic 2024"];
+        "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" [label="AN2027: Analytic 2027"];
+    }
+    "x-mitre-analytic--0cadbf9f-befa-4bd8-85b8-e5af53383953" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--816aaddd-dc6d-49da-8ecd-8afde6278181" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--9eb9a81f-cf55-48f8-a8da-217a7684aff4" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+}

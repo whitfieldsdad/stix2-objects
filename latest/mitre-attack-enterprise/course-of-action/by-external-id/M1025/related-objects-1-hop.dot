@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" [label="M1025: Privileged Process Integrity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="T1547.002: Authentication Package"];
+        "attack-pattern--5095a853-299c-4876-abd7-ac0050fb5462" [label="T1547.005: Security Support Provider"];
+        "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="T1547.008: LSASS Driver"];
+        "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="T1556.001: Domain Controller Authentication"];
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--5095a853-299c-4876-abd7-ac0050fb5462" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="mitigates"];
+}

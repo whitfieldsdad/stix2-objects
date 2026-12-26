@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" [label="AN0419: Analytic 0419", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="DC0007: Web Credential Usage"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="DET0148: Detection Strategy for Forged SAML Tokens"];
+    }
+    "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" -> "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="related-to"];
+    "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+}

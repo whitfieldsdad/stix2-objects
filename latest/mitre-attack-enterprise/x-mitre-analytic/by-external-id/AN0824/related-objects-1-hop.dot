@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" [label="AN0824: Analytic 0824", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="DET0296: Detect Adversary-in-the-Middle via Network and Configuration Anomalies"];
+    }
+    "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" -> "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--000d7b6f-0bb5-4144-a3eb-1aa822433da1" [label="DET0535: Detect Abuse of vSphere Installation Bundles (VIBs) for Persistent Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="T1505.006: vSphere Installation Bundles"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" [label="AN1475: Analytic 1475"];
+    }
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" -> "x-mitre-detection-strategy--000d7b6f-0bb5-4144-a3eb-1aa822433da1" [label="related-to"];
+    "x-mitre-detection-strategy--000d7b6f-0bb5-4144-a3eb-1aa822433da1" -> "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="detects"];
+}

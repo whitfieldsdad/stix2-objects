@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="DET0019: Detection Strategy for Stripped Payloads Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2f41939b-54c3-41d6-8f8b-35f1ec18ed97" [label="T1027.008: Stripped Payloads"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" [label="AN0055: Analytic 0055"];
+        "x-mitre-analytic--52d150da-36f4-43b4-96c4-b4fe33b012a2" [label="AN0056: Analytic 0056"];
+        "x-mitre-analytic--1b5b9ee8-69e6-41d4-a529-aa18afcdf453" [label="AN0057: Analytic 0057"];
+        "x-mitre-analytic--a53e2979-2c41-44bc-b46e-13a19305e00d" [label="AN0058: Analytic 0058"];
+    }
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" -> "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="related-to"];
+    "x-mitre-analytic--52d150da-36f4-43b4-96c4-b4fe33b012a2" -> "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="related-to"];
+    "x-mitre-analytic--1b5b9ee8-69e6-41d4-a529-aa18afcdf453" -> "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="related-to"];
+    "x-mitre-analytic--a53e2979-2c41-44bc-b46e-13a19305e00d" -> "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="related-to"];
+    "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" -> "attack-pattern--2f41939b-54c3-41d6-8f8b-35f1ec18ed97" [label="detects"];
+}

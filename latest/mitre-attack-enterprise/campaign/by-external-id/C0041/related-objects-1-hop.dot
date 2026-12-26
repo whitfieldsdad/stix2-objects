@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" [label="C0041: FrostyGoop Incident", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="T1003.002: Security Account Manager"];
+        "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="T1071: Application Layer Protocol"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="T1505.003: Web Shell"];
+        "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="T1689: Downgrade Attack"];
+    }
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="uses"];
+}

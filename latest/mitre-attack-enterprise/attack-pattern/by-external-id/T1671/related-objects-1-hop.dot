@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="T1671: Cloud Application Integration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8bc479cf-727b-40d1-92d2-5755766d8544" [label="DET0539: Detection Strategy for Cloud Application Integration"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="uses"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="mitigates"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="uses"];
+    "x-mitre-detection-strategy--8bc479cf-727b-40d1-92d2-5755766d8544" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="detects"];
+}

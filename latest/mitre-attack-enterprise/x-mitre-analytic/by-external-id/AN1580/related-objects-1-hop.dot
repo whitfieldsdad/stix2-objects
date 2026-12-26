@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" [label="AN1580: Analytic 1580", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--45977f14-1bcc-4ec4-ac14-a30fd3a11f44" [label="DC0023: Cloud Storage Modification"];
+        "x-mitre-data-component--3da222e6-53f3-451c-a239-0b405c009432" [label="DC0057: Snapshot Creation"];
+        "x-mitre-data-component--f1eb6ea9-f3ab-414f-af35-2d5427199984" [label="DC0058: Snapshot Modification"];
+        "x-mitre-data-component--8bc66f94-54a9-4be4-bdd1-fe90df643774" [label="DC0062: Snapshot Metadata"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="DET0573: Cross-Platform Detection of Data Transfer to Cloud Account"];
+    }
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-data-component--45977f14-1bcc-4ec4-ac14-a30fd3a11f44" [label="related-to"];
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-data-component--3da222e6-53f3-451c-a239-0b405c009432" [label="related-to"];
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-data-component--f1eb6ea9-f3ab-414f-af35-2d5427199984" [label="related-to"];
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-data-component--8bc66f94-54a9-4be4-bdd1-fe90df643774" [label="related-to"];
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="related-to"];
+}

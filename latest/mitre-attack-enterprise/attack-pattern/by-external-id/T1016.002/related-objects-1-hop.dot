@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="T1016.002: Wi-Fi Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" [label="C0051: APT28 Nearest Neighbor Campaign"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" [label="S0331: Agent Tesla"];
+        "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023" [label="S0367: Emotet"];
+        "malware--35cd1d01-1ede-44d2-b073-a264d727bc04" [label="S0409: Machete"];
+        "malware--7acb15b6-fe2c-4319-b136-6ab36ff0b2d4" [label="S0674: CharmPower"];
+        "malware--3824852d-1957-4712-9da0-38143723c060" [label="S1228: PUBLOAD"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" [label="DET0464: Behavioral Detection of Wi-Fi Discovery Activity"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="subtechnique-of"];
+    "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "malware--35cd1d01-1ede-44d2-b073-a264d727bc04" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "malware--7acb15b6-fe2c-4319-b136-6ab36ff0b2d4" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "malware--3824852d-1957-4712-9da0-38143723c060" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="detects"];
+}

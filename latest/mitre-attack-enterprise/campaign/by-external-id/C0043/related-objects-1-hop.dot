@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" [label="C0043: Indian Critical Infrastructure Intrusions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="T1568: Dynamic Resolution"];
+        "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="T1571: Non-Standard Port"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+        "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="T1588.004: Digital Certificates"];
+        "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="T1599: Network Boundary Bridging"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--ec9e00dd-0313-4d5b-8105-c20aa47abffc" [label="S0596: ShadowPad"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="S1144: FRP"];
+    }
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "malware--ec9e00dd-0313-4d5b-8105-c20aa47abffc" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+}

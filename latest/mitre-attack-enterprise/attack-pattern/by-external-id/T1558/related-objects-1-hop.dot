@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="T1558.001: Golden Ticket"];
+        "attack-pattern--d273434a-448e-4598-8e14-607f4a0d5e27" [label="T1558.002: Silver Ticket"];
+        "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="T1558.003: Kerberoasting"];
+        "attack-pattern--3986e7fd-a8e9-4ecb-bfc6-55920855912b" [label="T1558.004: AS-REP Roasting"];
+        "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="T1558.005: Ccache Files"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+        "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" [label="M1043: Credential Access Protection"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" [label="DET0522: Detect Kerberos Ticket Theft or Forgery (T1558)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--d273434a-448e-4598-8e14-607f4a0d5e27" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--3986e7fd-a8e9-4ecb-bfc6-55920855912b" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="uses"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="uses"];
+    "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="detects"];
+}

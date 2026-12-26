@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7c27cb31-4806-479f-a07b-900450236a57" [label="DET0572: Suspicious RoleBinding or ClusterRoleBinding Assignment in Kubernetes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--35d30338-5bfa-41b0-a170-ec06dfd75f64" [label="T1098.006: Additional Container Cluster Roles"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b721ae18-79fc-4b82-8991-93980b14ded5" [label="AN1579: Analytic 1579"];
+    }
+    "x-mitre-analytic--b721ae18-79fc-4b82-8991-93980b14ded5" -> "x-mitre-detection-strategy--7c27cb31-4806-479f-a07b-900450236a57" [label="related-to"];
+    "x-mitre-detection-strategy--7c27cb31-4806-479f-a07b-900450236a57" -> "attack-pattern--35d30338-5bfa-41b0-a170-ec06dfd75f64" [label="detects"];
+}

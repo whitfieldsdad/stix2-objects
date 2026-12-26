@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" [label="AN0791: Analytic 0791", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" [label="DET0285: Multi-Event Behavioral Detection for DCOM-Based Remote Code Execution"];
+    }
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" [label="related-to"];
+}

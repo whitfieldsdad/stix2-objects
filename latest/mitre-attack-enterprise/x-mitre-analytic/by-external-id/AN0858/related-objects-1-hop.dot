@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" [label="AN0858: Analytic 0858", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="DET0307: Detect Access to Unsecured Credential Files Across Platforms"];
+    }
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+}

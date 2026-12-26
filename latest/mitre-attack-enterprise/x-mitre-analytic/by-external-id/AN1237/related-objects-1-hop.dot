@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--45e8fdaf-60cc-46db-a9fd-5dc18c8db6bb" [label="AN1237: Analytic 1237", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2250ba04-1b95-4c72-9373-d87e8c1d7869" [label="DET0447: T1136.001 Detection Strategy - Local Account Creation Across Platforms"];
+    }
+    "x-mitre-analytic--45e8fdaf-60cc-46db-a9fd-5dc18c8db6bb" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--45e8fdaf-60cc-46db-a9fd-5dc18c8db6bb" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--45e8fdaf-60cc-46db-a9fd-5dc18c8db6bb" -> "x-mitre-detection-strategy--2250ba04-1b95-4c72-9373-d87e8c1d7869" [label="related-to"];
+}

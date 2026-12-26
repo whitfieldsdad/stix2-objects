@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" [label="C0044: Juicy Mix", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="T1059.005: Visual Basic"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="T1074.001: Local Data Staging"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c" [label="T1132.001: Standard Encoding"];
+        "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="T1140: Deobfuscate/Decode Files or Information"];
+        "attack-pattern--5e4a2073-9643-44cb-a0b5-e7f4048446c7" [label="T1217: Browser Information Discovery"];
+        "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="T1518: Software Discovery"];
+        "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="T1555.003: Credentials from Web Browsers"];
+        "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="T1555.004: Windows Credential Manager"];
+        "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" [label="T1584.004: Server"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--c5ec3344-e156-4b41-accb-274362e5dae8" [label="S1169: Mango"];
+    }
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--5e4a2073-9643-44cb-a0b5-e7f4048446c7" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="attributed-to"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "malware--c5ec3344-e156-4b41-accb-274362e5dae8" [label="uses"];
+}

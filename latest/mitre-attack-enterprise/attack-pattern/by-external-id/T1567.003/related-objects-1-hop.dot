@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" [label="T1567.003: Exfiltration to Text Storage Sites", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6ab41bc0-2d89-4173-8149-728fbc2698b6" [label="DET0284: Detection Strategy for Exfiltration to Text Storage Sites"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="subtechnique-of"];
+    "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" [label="uses"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" [label="mitigates"];
+    "x-mitre-detection-strategy--6ab41bc0-2d89-4173-8149-728fbc2698b6" -> "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" [label="detects"];
+}

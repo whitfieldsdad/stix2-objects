@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" [label="G0020: Equation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="T1120: Peripheral Device Discovery"];
+        "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="T1480.001: Environmental Keying"];
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+        "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="T1564.005: Hidden File System"];
+    }
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="uses"];
+}

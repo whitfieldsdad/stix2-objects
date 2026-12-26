@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="T1526: Cloud Service Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+        "tool--6dbdc657-d8e0-4f2f-909b-7251b3e72c6d" [label="S0684: ROADTools"];
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+        "tool--76f8a686-3157-481f-9af6-e8558883a8d6" [label="S9009: TruffleHog"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="DET0402: Detection Strategy for Cloud Service Discovery"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--6dbdc657-d8e0-4f2f-909b-7251b3e72c6d" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="detects"];
+}

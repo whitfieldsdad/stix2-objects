@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="DET0153: Detection Strategy for Exfiltration Over Webhook", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="T1567.004: Exfiltration Over Webhook"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--98bd8e15-68ea-43a3-982b-66fcd1142c9a" [label="AN0436: Analytic 0436"];
+        "x-mitre-analytic--053dd0c5-9746-46ea-bdeb-b385bf5cbbf8" [label="AN0437: Analytic 0437"];
+        "x-mitre-analytic--d7f9b07f-401c-4685-a014-6a824f95f866" [label="AN0438: Analytic 0438"];
+        "x-mitre-analytic--37166782-8770-4812-b70c-27f3c705489b" [label="AN0439: Analytic 0439"];
+        "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" [label="AN0440: Analytic 0440"];
+    }
+    "x-mitre-analytic--98bd8e15-68ea-43a3-982b-66fcd1142c9a" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+    "x-mitre-analytic--053dd0c5-9746-46ea-bdeb-b385bf5cbbf8" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+    "x-mitre-analytic--d7f9b07f-401c-4685-a014-6a824f95f866" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+    "x-mitre-analytic--37166782-8770-4812-b70c-27f3c705489b" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+    "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+    "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="detects"];
+}

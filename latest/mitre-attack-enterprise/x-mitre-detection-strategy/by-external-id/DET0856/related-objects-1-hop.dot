@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3ada68d4-a4ab-4c06-98ce-33aaef54a115" [label="DET0856: Detection of Search Open Websites/Domains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="T1593: Search Open Websites/Domains"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c752faa1-9cc2-421a-b646-0efe4da990c9" [label="AN1988: Analytic 1988"];
+    }
+    "x-mitre-analytic--c752faa1-9cc2-421a-b646-0efe4da990c9" -> "x-mitre-detection-strategy--3ada68d4-a4ab-4c06-98ce-33aaef54a115" [label="related-to"];
+    "x-mitre-detection-strategy--3ada68d4-a4ab-4c06-98ce-33aaef54a115" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="detects"];
+}

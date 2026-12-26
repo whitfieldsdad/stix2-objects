@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6e53a352-9654-41fe-bf43-50e6b23a4ac1" [label="DET0838: Detection of Virtual Private Server", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="T1583.003: Virtual Private Server"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" [label="AN1970: Analytic 1970"];
+    }
+    "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" -> "x-mitre-detection-strategy--6e53a352-9654-41fe-bf43-50e6b23a4ac1" [label="related-to"];
+    "x-mitre-detection-strategy--6e53a352-9654-41fe-bf43-50e6b23a4ac1" -> "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="detects"];
+}

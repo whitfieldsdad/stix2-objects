@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--26580351-9bc3-4e03-b5ad-139d38303707" [label="DET0083: Container CLI and API Abuse via Docker/Kubernetes (T1059.013)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c283d88f-8c23-4318-9da5-3d50cecad756" [label="T1059.013: Container CLI/API"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e4dd4100-2387-4029-a478-35aefd37c288" [label="AN0233: Analytic 0233"];
+    }
+    "x-mitre-analytic--e4dd4100-2387-4029-a478-35aefd37c288" -> "x-mitre-detection-strategy--26580351-9bc3-4e03-b5ad-139d38303707" [label="related-to"];
+    "x-mitre-detection-strategy--26580351-9bc3-4e03-b5ad-139d38303707" -> "attack-pattern--c283d88f-8c23-4318-9da5-3d50cecad756" [label="detects"];
+}

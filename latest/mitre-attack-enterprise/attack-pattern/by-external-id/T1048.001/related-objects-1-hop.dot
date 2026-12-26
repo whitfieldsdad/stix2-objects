@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="T1048.001: Exfiltration Over Symmetric Encrypted Non-C2 Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="T1048: Exfiltration Over Alternative Protocol"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5d368ccf-2946-4a01-bfae-c18064b6187a" [label="DET0503: Behavioral Detection Strategy for Exfiltration Over Symmetric Encrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" -> "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="subtechnique-of"];
+    "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="mitigates"];
+    "x-mitre-detection-strategy--5d368ccf-2946-4a01-bfae-c18064b6187a" -> "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="detects"];
+}

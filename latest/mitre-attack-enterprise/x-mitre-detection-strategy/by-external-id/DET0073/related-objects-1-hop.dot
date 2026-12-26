@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8a9b730a-b290-40ce-b182-dbcb06fbad3d" [label="DET0073: Detection Strategy for System Services: Systemctl", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4b46767d-4a61-4f30-995e-c19a75c2e536" [label="T1569.003: Systemctl"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--756d5795-ef61-4115-80d2-f2e7440dff56" [label="AN0200: Analytic 0200"];
+    }
+    "x-mitre-analytic--756d5795-ef61-4115-80d2-f2e7440dff56" -> "x-mitre-detection-strategy--8a9b730a-b290-40ce-b182-dbcb06fbad3d" [label="related-to"];
+    "x-mitre-detection-strategy--8a9b730a-b290-40ce-b182-dbcb06fbad3d" -> "attack-pattern--4b46767d-4a61-4f30-995e-c19a75c2e536" [label="detects"];
+}

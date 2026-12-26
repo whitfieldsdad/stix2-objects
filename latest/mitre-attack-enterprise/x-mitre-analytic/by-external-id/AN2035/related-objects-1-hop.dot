@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" [label="AN2035: Analytic 2035", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="DET0899: Detect Social Engineering"];
+    }
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+}

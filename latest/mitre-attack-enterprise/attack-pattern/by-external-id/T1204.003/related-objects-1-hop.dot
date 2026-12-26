@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="T1204.003: Malicious Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="T1204: User Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ee7bd8ff-fbfd-4bb2-9d23-cf3f6ed342c7" [label="DET0248: User Execution – Malicious Image (containers & IaaS) – pull/run → start → anomalous behavior (T1204.003)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" -> "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="subtechnique-of"];
+    "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="mitigates"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="uses"];
+    "x-mitre-detection-strategy--ee7bd8ff-fbfd-4bb2-9d23-cf3f6ed342c7" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="detects"];
+}

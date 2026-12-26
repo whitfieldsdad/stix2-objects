@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="T1553.006: Code Signing Policy Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" [label="G0087: APT39"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--95047f03-4811-4300-922e-1ba937d53a61" [label="S0009: Hikit"];
+        "malware--54cc1d4f-5c53-4f0e-9ef5-11b4998e82e4" [label="S0089: BlackEnergy"];
+        "malware--a545456a-f9a7-47ad-9ea6-8b017def38d1" [label="S0664: Pandora"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" [label="DET0523: Detect Code Signing Policy Modification (Windows & macOS)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="mitigates"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="uses"];
+    "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="uses"];
+    "malware--95047f03-4811-4300-922e-1ba937d53a61" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="uses"];
+    "malware--54cc1d4f-5c53-4f0e-9ef5-11b4998e82e4" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="uses"];
+    "malware--a545456a-f9a7-47ad-9ea6-8b017def38d1" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="uses"];
+    "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="detects"];
+}

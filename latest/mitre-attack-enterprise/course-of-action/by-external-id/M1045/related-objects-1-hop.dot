@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="T1036.001: Invalid Code Signature"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--37b11151-1776-4f8f-b328-30939fbf2ceb" [label="T1059.002: AppleScript"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--cc279e50-df85-4c8e-be80-6dc2eda8849c" [label="T1127.002: ClickOnce"];
+        "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="T1204.003: Malicious Image"];
+        "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="T1505.001: SQL Stored Procedures"];
+        "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="T1505.002: Transport Agent"];
+        "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="T1505.004: IIS Components"];
+        "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="T1505.006: vSphere Installation Bundles"];
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+        "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="T1525: Implant Internal Image"];
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+        "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="T1543: Create or Modify System Process"];
+        "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="T1546.006: LC_LOAD_DYLIB Addition"];
+        "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="T1546.013: PowerShell Profile"];
+        "attack-pattern--960c3c86-1480-4d72-b4e0-8c242e84a5c5" [label="T1554: Compromise Host Software Binary"];
+        "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="T1601.001: Patch System Image"];
+        "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="T1601.002: Downgrade System Image"];
+        "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="T1601: Modify System Image"];
+    }
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--37b11151-1776-4f8f-b328-30939fbf2ceb" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--cc279e50-df85-4c8e-be80-6dc2eda8849c" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b0c74ef9-c61e-4986-88cb-78da98a355ec" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--960c3c86-1480-4d72-b4e0-8c242e84a5c5" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="mitigates"];
+}

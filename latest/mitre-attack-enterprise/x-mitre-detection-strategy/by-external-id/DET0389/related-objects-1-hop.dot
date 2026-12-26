@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e9c54806-2d8e-4722-805c-4a1e7f6a1986" [label="DET0389: Behavioral Detection of DLL Injection via Windows API", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4599aa0-4f85-4a32-80ea-fc39dc965945" [label="T1055.001: Dynamic-link Library Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a06e9154-5584-4f5d-be47-b420d79674c7" [label="AN1095: Analytic 1095"];
+    }
+    "x-mitre-analytic--a06e9154-5584-4f5d-be47-b420d79674c7" -> "x-mitre-detection-strategy--e9c54806-2d8e-4722-805c-4a1e7f6a1986" [label="related-to"];
+    "x-mitre-detection-strategy--e9c54806-2d8e-4722-805c-4a1e7f6a1986" -> "attack-pattern--f4599aa0-4f85-4a32-80ea-fc39dc965945" [label="detects"];
+}

@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="T1584.006: Web Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--455b011a-2510-49ab-a96f-2f84d6a80189" [label="C0048: Operation MidnightEclipse"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+        "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a" [label="G1012: CURIUM"];
+        "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" [label="G1035: Winter Vivern"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--396c18b9-26fb-4435-8589-fb856502e4c4" [label="S1138: Gootloader"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f33df6a5-7f05-415c-9971-18918c8ed4fa" [label="DET0882: Detection of Web Services"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--455b011a-2510-49ab-a96f-2f84d6a80189" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="mitigates"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "malware--396c18b9-26fb-4435-8589-fb856502e4c4" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="uses"];
+    "x-mitre-detection-strategy--f33df6a5-7f05-415c-9971-18918c8ed4fa" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="detects"];
+}

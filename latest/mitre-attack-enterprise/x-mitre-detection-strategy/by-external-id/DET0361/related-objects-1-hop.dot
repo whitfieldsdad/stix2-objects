@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9c03f003-b859-42c6-b16d-c0979dfc202b" [label="DET0361: Detecting .NET COM Registration Abuse via Regsvcs/Regasm", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c48a67ee-b657-45c1-91bf-6cdbe27205f8" [label="T1218.009: Regsvcs/Regasm"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a5e9fb06-ab75-415d-beff-206aa059e096" [label="AN1028: Analytic 1028"];
+    }
+    "x-mitre-analytic--a5e9fb06-ab75-415d-beff-206aa059e096" -> "x-mitre-detection-strategy--9c03f003-b859-42c6-b16d-c0979dfc202b" [label="related-to"];
+    "x-mitre-detection-strategy--9c03f003-b859-42c6-b16d-c0979dfc202b" -> "attack-pattern--c48a67ee-b657-45c1-91bf-6cdbe27205f8" [label="detects"];
+}

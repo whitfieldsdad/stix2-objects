@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f40c0c98-76fe-4e2a-970a-0491f52a9a47" [label="DET0211: Detection of Direct VM Console Access via Cloud-Native Methods", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="T1021.008: Direct Cloud VM Connections"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--926f4550-8c47-4882-afb3-1f0832c8d3b9" [label="AN0594: Analytic 0594"];
+    }
+    "x-mitre-analytic--926f4550-8c47-4882-afb3-1f0832c8d3b9" -> "x-mitre-detection-strategy--f40c0c98-76fe-4e2a-970a-0491f52a9a47" [label="related-to"];
+    "x-mitre-detection-strategy--f40c0c98-76fe-4e2a-970a-0491f52a9a47" -> "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="detects"];
+}

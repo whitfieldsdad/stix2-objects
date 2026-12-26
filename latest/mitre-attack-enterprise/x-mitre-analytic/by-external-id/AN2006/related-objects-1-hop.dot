@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0fc0c7ce-e56d-4f3f-ab91-903861124816" [label="AN2006: Analytic 2006", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+        "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="DC0106: Response Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6bf8b26d-aa2d-4a8f-a1e4-c9cc4aef318d" [label="DET0874: Detection of Server"];
+    }
+    "x-mitre-analytic--0fc0c7ce-e56d-4f3f-ab91-903861124816" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--0fc0c7ce-e56d-4f3f-ab91-903861124816" -> "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="related-to"];
+    "x-mitre-analytic--0fc0c7ce-e56d-4f3f-ab91-903861124816" -> "x-mitre-detection-strategy--6bf8b26d-aa2d-4a8f-a1e4-c9cc4aef318d" [label="related-to"];
+}

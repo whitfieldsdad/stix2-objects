@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" [label="AN0911: Analytic 0911", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="DET0321: Detection Strategy for Hidden Virtual Instance Execution"];
+    }
+    "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" -> "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="related-to"];
+}

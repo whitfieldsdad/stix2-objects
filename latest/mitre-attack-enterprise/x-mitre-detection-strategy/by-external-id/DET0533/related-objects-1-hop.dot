@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cad3cfb6-1838-4fa3-abfc-aa590f613436" [label="DET0533: Detection Strategy for Poisoned Pipeline Execution via SaaS CI/CD Workflows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="T1677: Poisoned Pipeline Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0391c880-fcb3-457f-b625-18f9453659b8" [label="AN1473: Analytic 1473"];
+    }
+    "x-mitre-analytic--0391c880-fcb3-457f-b625-18f9453659b8" -> "x-mitre-detection-strategy--cad3cfb6-1838-4fa3-abfc-aa590f613436" [label="related-to"];
+    "x-mitre-detection-strategy--cad3cfb6-1838-4fa3-abfc-aa590f613436" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="detects"];
+}

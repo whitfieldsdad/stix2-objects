@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" [label="DET0810: Detection of Search Victim-Owned Websites", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="T1594: Search Victim-Owned Websites"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5c5afe0d-b967-49ac-8c3e-eeb9cc01667d" [label="AN1942: Analytic 1942"];
+    }
+    "x-mitre-analytic--5c5afe0d-b967-49ac-8c3e-eeb9cc01667d" -> "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" [label="related-to"];
+    "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="detects"];
+}

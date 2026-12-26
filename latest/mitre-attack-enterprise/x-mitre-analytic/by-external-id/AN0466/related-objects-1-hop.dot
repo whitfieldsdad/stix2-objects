@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--10d8886b-6cf6-45af-b187-04541e2ffaa4" [label="AN0466: Analytic 0466", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8f268381-938f-454e-8d19-f266b69958ea" [label="DET0164: Detection Strategy for Overwritten Process Arguments Masquerading"];
+    }
+    "x-mitre-analytic--10d8886b-6cf6-45af-b187-04541e2ffaa4" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--10d8886b-6cf6-45af-b187-04541e2ffaa4" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--10d8886b-6cf6-45af-b187-04541e2ffaa4" -> "x-mitre-detection-strategy--8f268381-938f-454e-8d19-f266b69958ea" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--33040f26-43e3-4c1d-8557-02f306bb028f" [label="DET0814: Detection of Email Addresses", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--69f897fd-12a9-4c89-ad6a-46d2f3c38262" [label="T1589.002: Email Addresses"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b123fe68-1da5-4c80-b4f0-f3d476891e11" [label="AN1946: Analytic 1946"];
+    }
+    "x-mitre-analytic--b123fe68-1da5-4c80-b4f0-f3d476891e11" -> "x-mitre-detection-strategy--33040f26-43e3-4c1d-8557-02f306bb028f" [label="related-to"];
+    "x-mitre-detection-strategy--33040f26-43e3-4c1d-8557-02f306bb028f" -> "attack-pattern--69f897fd-12a9-4c89-ad6a-46d2f3c38262" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" [label="AN0822: Analytic 0822", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--47dd679b-1bd4-4bb7-a946-5d77fd49a939" [label="DET0295: Behavioral Detection of Thread Execution Hijacking via Thread Suspension and Context Switching"];
+    }
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-detection-strategy--47dd679b-1bd4-4bb7-a946-5d77fd49a939" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f0f7aa93-71bc-4c55-9f96-9c74a7d45a83" [label="DET0006: Detection Strategy for Network Boundary Bridging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="T1599: Network Boundary Bridging"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--32d56b42-ff83-46d2-aeea-57a6958d3e83" [label="AN0015: Analytic 0015"];
+    }
+    "x-mitre-analytic--32d56b42-ff83-46d2-aeea-57a6958d3e83" -> "x-mitre-detection-strategy--f0f7aa93-71bc-4c55-9f96-9c74a7d45a83" [label="related-to"];
+    "x-mitre-detection-strategy--f0f7aa93-71bc-4c55-9f96-9c74a7d45a83" -> "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="detects"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--10222534-1e1d-473c-a2cb-674126f87ad8" [label="AN1960: Analytic 1960", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d50064d2-b166-4da7-9f9b-b56b7cf16e0a" [label="DET0828: Detection of Network Trust Dependencies"];
+    }
+    "x-mitre-analytic--10222534-1e1d-473c-a2cb-674126f87ad8" -> "x-mitre-detection-strategy--d50064d2-b166-4da7-9f9b-b56b7cf16e0a" [label="related-to"];
+}

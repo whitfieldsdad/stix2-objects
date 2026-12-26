@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="DET0488: Detect abuse of Trusted Relationships (third-party and delegated admin access)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="T1199: Trusted Relationship"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--46630fc8-75de-4b73-b46e-0a4eeb7ad310" [label="AN1344: Analytic 1344"];
+        "x-mitre-analytic--e19cbf11-fabf-4dfd-aeb2-1c62660ebd8f" [label="AN1345: Analytic 1345"];
+        "x-mitre-analytic--7c28e2f5-c944-4974-810f-81bcfdc8b6cc" [label="AN1346: Analytic 1346"];
+        "x-mitre-analytic--f0e2baa2-3bb7-4587-8eae-6abddd1cf140" [label="AN1347: Analytic 1347"];
+        "x-mitre-analytic--c526f8c1-95ec-494f-b7bf-49a95a803f2a" [label="AN1348: Analytic 1348"];
+        "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" [label="AN1349: Analytic 1349"];
+        "x-mitre-analytic--b5985d46-1d54-4a6d-81c8-0b577b5d8d17" [label="AN1350: Analytic 1350"];
+    }
+    "x-mitre-analytic--46630fc8-75de-4b73-b46e-0a4eeb7ad310" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--e19cbf11-fabf-4dfd-aeb2-1c62660ebd8f" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--7c28e2f5-c944-4974-810f-81bcfdc8b6cc" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--f0e2baa2-3bb7-4587-8eae-6abddd1cf140" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--c526f8c1-95ec-494f-b7bf-49a95a803f2a" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-analytic--b5985d46-1d54-4a6d-81c8-0b577b5d8d17" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+    "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" -> "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="detects"];
+}

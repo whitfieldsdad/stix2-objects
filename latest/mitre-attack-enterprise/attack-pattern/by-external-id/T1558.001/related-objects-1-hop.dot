@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="T1558.001: Golden Ticket", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" [label="G1060: VAPOR PANDA"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+        "tool--11f8d7eb-1927-4806-9267-3a11d4d4d6be" [label="S0633: Sliver"];
+        "tool--e33267fe-099f-4af2-8730-63d49f8813b2" [label="S1071: Rubeus"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cbf5f016-0801-4861-93d8-d372645778d5" [label="DET0144: Detect Forged Kerberos Golden Tickets (T1558.001)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="mitigates"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "tool--11f8d7eb-1927-4806-9267-3a11d4d4d6be" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "tool--e33267fe-099f-4af2-8730-63d49f8813b2" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="uses"];
+    "x-mitre-detection-strategy--cbf5f016-0801-4861-93d8-d372645778d5" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="detects"];
+}

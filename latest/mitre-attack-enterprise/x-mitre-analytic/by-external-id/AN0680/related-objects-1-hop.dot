@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--544c832f-4849-4fb7-a851-5f69ec0692a9" [label="AN0680: Analytic 0680", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--18fe3660-c079-4522-b1d7-7ce7f65f9686" [label="DET0242: Suspicious Database Access and Dump Activity Across Environments (T1213.006)"];
+    }
+    "x-mitre-analytic--544c832f-4849-4fb7-a851-5f69ec0692a9" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--544c832f-4849-4fb7-a851-5f69ec0692a9" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--544c832f-4849-4fb7-a851-5f69ec0692a9" -> "x-mitre-detection-strategy--18fe3660-c079-4522-b1d7-7ce7f65f9686" [label="related-to"];
+}

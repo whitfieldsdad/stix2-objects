@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" [label="G0041: Strider", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="T1090.001: Internal Proxy"];
+        "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="T1556.002: Password Filter DLL"];
+        "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="T1564.005: Hidden File System"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="S0125: Remsec"];
+    }
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" -> "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="uses"];
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="uses"];
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" -> "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="uses"];
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" -> "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="uses"];
+}

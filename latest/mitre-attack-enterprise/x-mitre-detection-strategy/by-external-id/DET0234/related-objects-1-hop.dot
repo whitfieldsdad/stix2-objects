@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8b8cfd0f-bbe2-417b-b1d2-eebf84d3f008" [label="DET0234: Credential Dumping via Sensitive Memory and Registry Access Correlation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5a5d5ff5-e2bb-4ba9-9f95-504c86b1a1cf" [label="AN0648: Analytic 0648"];
+        "x-mitre-analytic--82cdec5a-52af-4489-b002-b0256e5ba60e" [label="AN0649: Analytic 0649"];
+        "x-mitre-analytic--29370f2b-0877-458c-8ade-a9a23b8fb7b2" [label="AN0650: Analytic 0650"];
+    }
+    "x-mitre-analytic--5a5d5ff5-e2bb-4ba9-9f95-504c86b1a1cf" -> "x-mitre-detection-strategy--8b8cfd0f-bbe2-417b-b1d2-eebf84d3f008" [label="related-to"];
+    "x-mitre-analytic--82cdec5a-52af-4489-b002-b0256e5ba60e" -> "x-mitre-detection-strategy--8b8cfd0f-bbe2-417b-b1d2-eebf84d3f008" [label="related-to"];
+    "x-mitre-analytic--29370f2b-0877-458c-8ade-a9a23b8fb7b2" -> "x-mitre-detection-strategy--8b8cfd0f-bbe2-417b-b1d2-eebf84d3f008" [label="related-to"];
+    "x-mitre-detection-strategy--8b8cfd0f-bbe2-417b-b1d2-eebf84d3f008" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="detects"];
+}

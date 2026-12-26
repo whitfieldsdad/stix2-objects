@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1a8d87f1-48ca-4929-a5cc-2b2a03983f12" [label="DET0217: Detection Strategy for Extra Window Memory (EWM) Injection on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="T1055.011: Extra Window Memory Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6ec034ac-289d-48d1-b310-021dfbf7087b" [label="AN0608: Analytic 0608"];
+    }
+    "x-mitre-analytic--6ec034ac-289d-48d1-b310-021dfbf7087b" -> "x-mitre-detection-strategy--1a8d87f1-48ca-4929-a5cc-2b2a03983f12" [label="related-to"];
+    "x-mitre-detection-strategy--1a8d87f1-48ca-4929-a5cc-2b2a03983f12" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="detects"];
+}

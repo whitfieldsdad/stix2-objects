@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--19831744-fde0-49e1-af8f-6ae09c824524" [label="DET0943: Adversarial Content Inducing Autonomous Defense Impairment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6aa4bc38-0713-4d40-ad0b-949d912da852" [label="T1685.007: Impair Autonomous Defenses"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5f208b6c-0c6a-47fa-9daf-03cf6d69ff81" [label="AN2294: Analytic 2294"];
+    }
+    "x-mitre-analytic--5f208b6c-0c6a-47fa-9daf-03cf6d69ff81" -> "x-mitre-detection-strategy--19831744-fde0-49e1-af8f-6ae09c824524" [label="related-to"];
+    "x-mitre-detection-strategy--19831744-fde0-49e1-af8f-6ae09c824524" -> "attack-pattern--6aa4bc38-0713-4d40-ad0b-949d912da852" [label="detects"];
+}

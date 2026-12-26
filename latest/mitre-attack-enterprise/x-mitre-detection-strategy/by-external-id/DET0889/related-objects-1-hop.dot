@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fb15f9a5-8561-4c67-b50b-f72039ff9a44" [label="DET0889: Detection of Network Security Appliances", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="T1590.006: Network Security Appliances"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e1f67192-803a-4cd3-a455-64bb623263d6" [label="AN2021: Analytic 2021"];
+    }
+    "x-mitre-analytic--e1f67192-803a-4cd3-a455-64bb623263d6" -> "x-mitre-detection-strategy--fb15f9a5-8561-4c67-b50b-f72039ff9a44" [label="related-to"];
+    "x-mitre-detection-strategy--fb15f9a5-8561-4c67-b50b-f72039ff9a44" -> "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="detects"];
+}

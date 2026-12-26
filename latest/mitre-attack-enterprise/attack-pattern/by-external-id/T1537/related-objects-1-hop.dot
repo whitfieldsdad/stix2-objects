@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="T1537: Transfer Data to Cloud Account", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+        "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" [label="M1057: Data Loss Prevention"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+        "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" [label="G1039: RedCurl"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="DET0573: Cross-Platform Detection of Data Transfer to Cloud Account"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="mitigates"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="uses"];
+    "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="uses"];
+    "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="detects"];
+}

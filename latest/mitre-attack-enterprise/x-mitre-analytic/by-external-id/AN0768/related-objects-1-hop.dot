@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c4866ad5-310c-4a72-89b5-1e5a8683d286" [label="AN0768: Analytic 0768", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5b3bf2de-d91e-4272-97a8-5df6f4071e45" [label="DET0275: Detect Adversary Deobfuscation or Decoding of Files and Payloads"];
+    }
+    "x-mitre-analytic--c4866ad5-310c-4a72-89b5-1e5a8683d286" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--c4866ad5-310c-4a72-89b5-1e5a8683d286" -> "x-mitre-detection-strategy--5b3bf2de-d91e-4272-97a8-5df6f4071e45" [label="related-to"];
+}

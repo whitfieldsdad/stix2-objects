@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="DET0493: Detect Abuse of Inter-Process Communication (T1559)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="T1559: Inter-Process Communication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0c6a8e7a-f9d0-479a-88c1-4ce26edba81c" [label="AN1357: Analytic 1357"];
+        "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" [label="AN1358: Analytic 1358"];
+        "x-mitre-analytic--3f42390d-2a44-4094-9cea-429f1286f8aa" [label="AN1359: Analytic 1359"];
+    }
+    "x-mitre-analytic--0c6a8e7a-f9d0-479a-88c1-4ce26edba81c" -> "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="related-to"];
+    "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" -> "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="related-to"];
+    "x-mitre-analytic--3f42390d-2a44-4094-9cea-429f1286f8aa" -> "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="related-to"];
+    "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" -> "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="detects"];
+}

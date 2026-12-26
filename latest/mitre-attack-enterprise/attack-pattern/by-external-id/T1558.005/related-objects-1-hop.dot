@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="T1558.005: Ccache Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" [label="M1043: Credential Access Protection"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--26c87906-d750-42c5-946c-d4162c73fc7b" [label="S0357: Impacket"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5c4334d0-cda0-4372-8572-fe2a109d39cb" [label="DET0024: Detect Kerberos Ccache File Theft or Abuse (T1558.005)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="mitigates"];
+    "tool--26c87906-d750-42c5-946c-d4162c73fc7b" -> "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="uses"];
+    "x-mitre-detection-strategy--5c4334d0-cda0-4372-8572-fe2a109d39cb" -> "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="detects"];
+}

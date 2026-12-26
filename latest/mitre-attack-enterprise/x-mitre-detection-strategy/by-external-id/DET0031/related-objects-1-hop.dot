@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="DET0031: Invalid Code Signature Execution Detection via Metadata and Behavioral Context", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="T1036.001: Invalid Code Signature"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" [label="AN0089: Analytic 0089"];
+        "x-mitre-analytic--35d9b6e6-aed8-4e9e-b6ee-e683d9c17fd0" [label="AN0090: Analytic 0090"];
+    }
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" -> "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="related-to"];
+    "x-mitre-analytic--35d9b6e6-aed8-4e9e-b6ee-e683d9c17fd0" -> "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="related-to"];
+    "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="detects"];
+}

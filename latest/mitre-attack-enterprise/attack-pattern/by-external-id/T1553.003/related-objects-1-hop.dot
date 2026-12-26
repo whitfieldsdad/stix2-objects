@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="T1553.003: SIP and Trust Provider Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+        "attack-pattern--72b5ef57-325c-411b-93ca-a3ca6fa17e31" [label="attack-pattern--72b5ef57-325c-411b-93ca-a3ca6fa17e31"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--541f2335-1046-4621-9829-1a4a305069c5" [label="DET0442: Detection Strategy for Subvert Trust Controls using SIP and Trust Provider Hijacking."];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--72b5ef57-325c-411b-93ca-a3ca6fa17e31" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="mitigates"];
+    "x-mitre-detection-strategy--541f2335-1046-4621-9829-1a4a305069c5" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="detects"];
+}

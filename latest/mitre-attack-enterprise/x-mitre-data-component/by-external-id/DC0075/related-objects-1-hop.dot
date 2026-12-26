@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--2a80d95f-08c4-48e3-833e-151ef19d90f5" [label="DC0075: Instance Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" [label="AN0481: Analytic 0481"];
+        "x-mitre-analytic--d664b158-5035-4e0b-a069-7a5b27ce0936" [label="AN1456: Analytic 1456"];
+    }
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-data-component--2a80d95f-08c4-48e3-833e-151ef19d90f5" [label="related-to"];
+    "x-mitre-analytic--d664b158-5035-4e0b-a069-7a5b27ce0936" -> "x-mitre-data-component--2a80d95f-08c4-48e3-833e-151ef19d90f5" [label="related-to"];
+}

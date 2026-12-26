@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="DET0274: Boot or Logon Autostart Execution Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--aa12f037-f724-43a6-97ca-e2e706859c1a" [label="AN0764: Analytic 0764"];
+        "x-mitre-analytic--156387d6-9b9a-49f8-834a-cf3cd5ede09c" [label="AN0765: Analytic 0765"];
+        "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" [label="AN0766: Analytic 0766"];
+    }
+    "x-mitre-analytic--aa12f037-f724-43a6-97ca-e2e706859c1a" -> "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="related-to"];
+    "x-mitre-analytic--156387d6-9b9a-49f8-834a-cf3cd5ede09c" -> "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="related-to"];
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" -> "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="related-to"];
+    "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="detects"];
+}

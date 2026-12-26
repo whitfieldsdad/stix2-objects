@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" [label="AN1110: Analytic 1110", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="DET0394: Web Shell Detection via Server Behavior and File Execution Chains"];
+    }
+    "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" -> "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="related-to"];
+}

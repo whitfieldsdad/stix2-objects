@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c3924c07-255d-4df9-8357-a47e68c04bbb" [label="DET0175: Detection Strategy for T1542.004 Pre-OS Boot: ROMMONkit", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" [label="T1542.004: ROMMONkit"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ca649f9b-2a1f-4d45-b61b-33ac38d6a4ee" [label="AN0497: Analytic 0497"];
+    }
+    "x-mitre-analytic--ca649f9b-2a1f-4d45-b61b-33ac38d6a4ee" -> "x-mitre-detection-strategy--c3924c07-255d-4df9-8357-a47e68c04bbb" [label="related-to"];
+    "x-mitre-detection-strategy--c3924c07-255d-4df9-8357-a47e68c04bbb" -> "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" [label="detects"];
+}

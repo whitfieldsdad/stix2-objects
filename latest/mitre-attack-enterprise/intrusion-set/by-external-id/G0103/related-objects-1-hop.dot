@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" [label="G0103: Mofang", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+        "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="T1027.015: Compression"];
+        "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="T1204.001: Malicious Link"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="T1566.002: Spearphishing Link"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5763217a-05b6-4edd-9bca-057e47b5e403" [label="S0444: ShimRat"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--115f88dd-0618-4389-83cb-98d33ae81848" [label="S0445: ShimRatReporter"];
+    }
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "malware--5763217a-05b6-4edd-9bca-057e47b5e403" [label="uses"];
+    "intrusion-set--88489675-d216-4884-a98f-49a89fcc1643" -> "tool--115f88dd-0618-4389-83cb-98d33ae81848" [label="uses"];
+}

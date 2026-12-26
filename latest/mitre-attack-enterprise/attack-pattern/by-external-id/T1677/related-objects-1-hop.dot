@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="T1677: Poisoned Pipeline Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" [label="G1056: TeamPCP"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+        "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e" [label="S9042: CanisterWorm"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cad3cfb6-1838-4fa3-abfc-aa590f613436" [label="DET0533: Detection Strategy for Poisoned Pipeline Execution via SaaS CI/CD Workflows"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="uses"];
+    "x-mitre-detection-strategy--cad3cfb6-1838-4fa3-abfc-aa590f613436" -> "attack-pattern--7655ac3b-dfde-49c5-a967-242856174434" [label="detects"];
+}

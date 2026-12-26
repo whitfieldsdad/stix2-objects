@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="T1683: Generate Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6a6f9892-c46a-46db-b331-c09a99200fcf" [label="T1683.001: Written Content"];
+        "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4" [label="T1683.002: Audio-Visual Content"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" [label="C0062: Anthropic AI-orchestrated Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--ab183324-4634-45bc-98af-9458bb94bcef" [label="S9045: BACKUPOSINT v9.0 APEX PREDATOR"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--732ae9e0-1ff8-40bf-bc13-ea3a0bb6fee0" [label="DET0916: Detection of Generate Content"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--6a6f9892-c46a-46db-b331-c09a99200fcf" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="subtechnique-of"];
+    "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="subtechnique-of"];
+    "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="mitigates"];
+    "malware--ab183324-4634-45bc-98af-9458bb94bcef" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="uses"];
+    "x-mitre-detection-strategy--732ae9e0-1ff8-40bf-bc13-ea3a0bb6fee0" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="detects"];
+}

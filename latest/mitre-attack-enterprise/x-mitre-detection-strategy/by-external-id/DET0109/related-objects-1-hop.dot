@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0548423e-c893-4474-9e5d-7fdd7c2a0a71" [label="DET0109: Detection Strategy for Plist File Modification (T1647)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="T1647: Plist File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--481966ed-de78-42e4-9c51-c69281a21650" [label="AN0306: Analytic 0306"];
+    }
+    "x-mitre-analytic--481966ed-de78-42e4-9c51-c69281a21650" -> "x-mitre-detection-strategy--0548423e-c893-4474-9e5d-7fdd7c2a0a71" [label="related-to"];
+    "x-mitre-detection-strategy--0548423e-c893-4474-9e5d-7fdd7c2a0a71" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="detects"];
+}

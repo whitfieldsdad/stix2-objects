@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--cfff571f-eb6b-41e2-a447-f69bc07aa77a" [label="AN1266: Analytic 1266", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="DET0460: Credential Stuffing Detection via Reused Breached Credentials Across Services"];
+    }
+    "x-mitre-analytic--cfff571f-eb6b-41e2-a447-f69bc07aa77a" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--cfff571f-eb6b-41e2-a447-f69bc07aa77a" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+}

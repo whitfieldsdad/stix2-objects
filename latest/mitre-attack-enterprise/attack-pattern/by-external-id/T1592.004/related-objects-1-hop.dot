@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="T1592.004: Client Configurations", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="T1592: Gather Victim Host Information"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" [label="C0062: Anthropic AI-orchestrated Campaign"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--87cb2c80-54e1-4ea1-abd7-81a096eb155e" [label="DET0820: Detection of Client Configurations"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" -> "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="mitigates"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="uses"];
+    "x-mitre-detection-strategy--87cb2c80-54e1-4ea1-abd7-81a096eb155e" -> "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="detects"];
+}

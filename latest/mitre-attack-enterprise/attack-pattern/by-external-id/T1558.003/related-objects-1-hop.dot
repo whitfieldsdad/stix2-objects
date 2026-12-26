@@ -1,0 +1,72 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="T1558.003: Kerberoasting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+        "attack-pattern--b39d03cb-7b98-41c4-a878-c40c1a913dc0" [label="attack-pattern--b39d03cb-7b98-41c4-a878-c40c1a913dc0"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" [label="C0014: Operation Wocao"];
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" [label="C0049: Leviathan Australian Intrusions"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" [label="G0119: Indrik Spider"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="S0194: PowerSploit"];
+        "tool--26c87906-d750-42c5-946c-d4162c73fc7b" [label="S0357: Impacket"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+        "tool--75d8b521-6b6a-42ff-8af3-d97e20ce12a5" [label="S1063: Brute Ratel C4"];
+        "tool--e33267fe-099f-4af2-8730-63d49f8813b2" [label="S1071: Rubeus"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f1fe6286-1f54-4dfc-b96a-31b10711e4b1" [label="DET0157: Detect Kerberoasting Attempts (T1558.003)"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="subtechnique-of"];
+    "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--b39d03cb-7b98-41c4-a878-c40c1a913dc0" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="revoked-by"];
+    "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="mitigates"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--26c87906-d750-42c5-946c-d4162c73fc7b" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--75d8b521-6b6a-42ff-8af3-d97e20ce12a5" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--e33267fe-099f-4af2-8730-63d49f8813b2" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "x-mitre-detection-strategy--f1fe6286-1f54-4dfc-b96a-31b10711e4b1" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="detects"];
+}

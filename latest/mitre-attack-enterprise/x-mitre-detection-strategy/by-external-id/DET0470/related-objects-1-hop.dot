@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" [label="DET0470: Detecting Protocol or Service Impersonation via Anomalous TLS, HTTP Header, and Port Mismatch Correlation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c325b232-d5bc-4dde-a3ec-71f3db9e8adc" [label="T1001.003: Protocol or Service Impersonation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bcf48294-2388-4ae6-be22-f9038c54e1db" [label="AN1294: Analytic 1294"];
+        "x-mitre-analytic--d27a6df2-b2df-443e-8e01-c90243465ceb" [label="AN1295: Analytic 1295"];
+        "x-mitre-analytic--a4119120-396e-4993-8f9d-bc7b5fc94e7e" [label="AN1296: Analytic 1296"];
+        "x-mitre-analytic--8307d1d4-4f50-481b-9126-3b145fd68a73" [label="AN1297: Analytic 1297"];
+    }
+    "x-mitre-analytic--bcf48294-2388-4ae6-be22-f9038c54e1db" -> "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" [label="related-to"];
+    "x-mitre-analytic--d27a6df2-b2df-443e-8e01-c90243465ceb" -> "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" [label="related-to"];
+    "x-mitre-analytic--a4119120-396e-4993-8f9d-bc7b5fc94e7e" -> "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" [label="related-to"];
+    "x-mitre-analytic--8307d1d4-4f50-481b-9126-3b145fd68a73" -> "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" [label="related-to"];
+    "x-mitre-detection-strategy--776a998c-481d-4193-934e-c0af3968c392" -> "attack-pattern--c325b232-d5bc-4dde-a3ec-71f3db9e8adc" [label="detects"];
+}

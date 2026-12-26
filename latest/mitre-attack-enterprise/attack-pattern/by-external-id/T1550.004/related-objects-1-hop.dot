@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="T1550.004: Web Session Cookie", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="T1550: Use Alternate Authentication Material"];
+        "attack-pattern--c5e31fb5-fcbd-48a4-af8c-5a6ed5b932e5" [label="attack-pattern--c5e31fb5-fcbd-48a4-af8c-5a6ed5b932e5"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" [label="G1033: Star Blizzard"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="DET0074: Detect Use of Stolen Web Session Cookies Across Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" -> "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="subtechnique-of"];
+    "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--c5e31fb5-fcbd-48a4-af8c-5a6ed5b932e5" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="revoked-by"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="uses"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="mitigates"];
+    "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="uses"];
+    "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="detects"];
+}

@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="T1218.012: Verclsid", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--ef2247bf-8062-404b-894f-d65d00564817" [label="S0499: Hancitor"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1d738832-3de4-45f0-98e5-ac37642619e8" [label="DET0042: Detection Strategy for T1218.012 Verclsid Abuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="mitigates"];
+    "malware--ef2247bf-8062-404b-894f-d65d00564817" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="uses"];
+    "x-mitre-detection-strategy--1d738832-3de4-45f0-98e5-ac37642619e8" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="detects"];
+}

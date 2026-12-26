@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--04cbfa17-64a5-454d-8734-cead02ba5c43" [label="DET0530: Multi-Event Detection for SMB Admin Share Lateral Movement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1a18402e-efb1-49c7-8615-dc907f838320" [label="AN1468: Analytic 1468"];
+    }
+    "x-mitre-analytic--1a18402e-efb1-49c7-8615-dc907f838320" -> "x-mitre-detection-strategy--04cbfa17-64a5-454d-8734-cead02ba5c43" [label="related-to"];
+    "x-mitre-detection-strategy--04cbfa17-64a5-454d-8734-cead02ba5c43" -> "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="detects"];
+}

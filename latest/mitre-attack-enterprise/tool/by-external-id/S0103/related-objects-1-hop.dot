@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" [label="S0103: route", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" [label="G0071: Orangeworm"];
+    }
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" [label="uses"];
+    "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+}

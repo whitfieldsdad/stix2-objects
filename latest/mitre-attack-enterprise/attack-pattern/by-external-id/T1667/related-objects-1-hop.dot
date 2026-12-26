@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" [label="T1667: Email Bombing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" [label="G1046: Storm-1811"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9a66295a-9f47-47a8-bda4-935cd311186a" [label="DET0355: Detection Strategy for Email Bombing"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" [label="mitigates"];
+    "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" -> "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" [label="uses"];
+    "x-mitre-detection-strategy--9a66295a-9f47-47a8-bda4-935cd311186a" -> "attack-pattern--bed81616-3dde-4685-be6e-ba9820f9a7ed" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" [label="DET0011: Detecting Junk Data in C2 Channels via Behavioral Analysis", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f7c0689c-4dbd-489b-81be-7cb7c7079ade" [label="T1001.001: Junk Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3e852bb9-785d-4bc4-9f7e-b7e43a5d8bc8" [label="AN0030: Analytic 0030"];
+        "x-mitre-analytic--4c7d92bb-4b46-44e4-b070-43c46d3193c4" [label="AN0031: Analytic 0031"];
+        "x-mitre-analytic--0519edaf-6485-40b2-8b91-13db29fb8cb8" [label="AN0032: Analytic 0032"];
+        "x-mitre-analytic--d3bad85b-9e86-4de8-9e4a-1666133af782" [label="AN0033: Analytic 0033"];
+    }
+    "x-mitre-analytic--3e852bb9-785d-4bc4-9f7e-b7e43a5d8bc8" -> "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" [label="related-to"];
+    "x-mitre-analytic--4c7d92bb-4b46-44e4-b070-43c46d3193c4" -> "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" [label="related-to"];
+    "x-mitre-analytic--0519edaf-6485-40b2-8b91-13db29fb8cb8" -> "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" [label="related-to"];
+    "x-mitre-analytic--d3bad85b-9e86-4de8-9e4a-1666133af782" -> "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" [label="related-to"];
+    "x-mitre-detection-strategy--bb40d0a9-b35b-4adc-8a69-a3002d53f5f7" -> "attack-pattern--f7c0689c-4dbd-489b-81be-7cb7c7079ade" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--759a29fb-8697-46f7-baa3-a891b28c064e" [label="DET0507: Detect browser session hijacking via privilege, handle access, and remote thread into browsers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--544b0346-29ad-41e1-a808-501bb4193f47" [label="T1185: Browser Session Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c3629243-7cd6-4e56-9275-73f5752f0f08" [label="AN1398: Analytic 1398"];
+    }
+    "x-mitre-analytic--c3629243-7cd6-4e56-9275-73f5752f0f08" -> "x-mitre-detection-strategy--759a29fb-8697-46f7-baa3-a891b28c064e" [label="related-to"];
+    "x-mitre-detection-strategy--759a29fb-8697-46f7-baa3-a891b28c064e" -> "attack-pattern--544b0346-29ad-41e1-a808-501bb4193f47" [label="detects"];
+}

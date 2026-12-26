@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="DC0028: Image Metadata", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6927a2ad-c56f-4e87-9392-6e3eef07e57e" [label="AN0358: Analytic 0358"];
+        "x-mitre-analytic--d677a72d-db0e-4332-a467-95b19836ef16" [label="AN0912: Analytic 0912"];
+        "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" [label="AN0986: Analytic 0986"];
+    }
+    "x-mitre-analytic--6927a2ad-c56f-4e87-9392-6e3eef07e57e" -> "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="related-to"];
+    "x-mitre-analytic--d677a72d-db0e-4332-a467-95b19836ef16" -> "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="related-to"];
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" -> "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="related-to"];
+}

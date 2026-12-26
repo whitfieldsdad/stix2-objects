@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" [label="DET0443: Detection Strategy for Masquerading via Breaking Process Trees", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="T1036.009: Break Process Trees"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d4a29d94-bce4-4069-a0b5-9e0e731cff97" [label="AN1223: Analytic 1223"];
+        "x-mitre-analytic--269ab5e4-4c45-4f7a-8d82-c235492ff83a" [label="AN1224: Analytic 1224"];
+    }
+    "x-mitre-analytic--d4a29d94-bce4-4069-a0b5-9e0e731cff97" -> "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" [label="related-to"];
+    "x-mitre-analytic--269ab5e4-4c45-4f7a-8d82-c235492ff83a" -> "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" [label="related-to"];
+    "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" -> "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="detects"];
+}

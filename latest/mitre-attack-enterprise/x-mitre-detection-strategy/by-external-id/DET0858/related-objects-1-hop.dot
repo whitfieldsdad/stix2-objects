@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fa1f7635-b4a2-4a2b-87ae-50cb4dbee328" [label="DET0858: Detection of Scan Databases", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="T1596.005: Scan Databases"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--db6010df-737d-4fa1-89af-dce6c4c3c305" [label="AN1990: Analytic 1990"];
+    }
+    "x-mitre-analytic--db6010df-737d-4fa1-89af-dce6c4c3c305" -> "x-mitre-detection-strategy--fa1f7635-b4a2-4a2b-87ae-50cb4dbee328" [label="related-to"];
+    "x-mitre-detection-strategy--fa1f7635-b4a2-4a2b-87ae-50cb4dbee328" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="detects"];
+}

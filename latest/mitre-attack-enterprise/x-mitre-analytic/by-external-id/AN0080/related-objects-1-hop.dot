@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c699a4ee-83dd-48d8-94ae-658204066ae9" [label="AN0080: Analytic 0080", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c0a23061-c4f3-4003-9e81-e81d50b6d1e2" [label="DET0028: Detect Excessive or Unauthorized Bandwidth Usage for Botnet, Proxyjacking, or Scanning Purposes"];
+    }
+    "x-mitre-analytic--c699a4ee-83dd-48d8-94ae-658204066ae9" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--c699a4ee-83dd-48d8-94ae-658204066ae9" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--c699a4ee-83dd-48d8-94ae-658204066ae9" -> "x-mitre-detection-strategy--c0a23061-c4f3-4003-9e81-e81d50b6d1e2" [label="related-to"];
+}

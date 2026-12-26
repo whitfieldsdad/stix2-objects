@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="DET0574: Detection Strategy for Remote System Enumeration Behavior", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="T1018: Remote System Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--498eb889-4468-4c55-9337-df219d5f142b" [label="AN1583: Analytic 1583"];
+        "x-mitre-analytic--f794d2f4-ad8e-4e11-b374-2c35f8ca38e9" [label="AN1584: Analytic 1584"];
+        "x-mitre-analytic--80c7f835-116d-4fa1-817a-08965efef16c" [label="AN1585: Analytic 1585"];
+        "x-mitre-analytic--88041144-900d-4968-9e8a-8f1f63ae8417" [label="AN1586: Analytic 1586"];
+        "x-mitre-analytic--aad71d3e-93b0-4cb6-8240-274369f8ad34" [label="AN1587: Analytic 1587"];
+    }
+    "x-mitre-analytic--498eb889-4468-4c55-9337-df219d5f142b" -> "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="related-to"];
+    "x-mitre-analytic--f794d2f4-ad8e-4e11-b374-2c35f8ca38e9" -> "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="related-to"];
+    "x-mitre-analytic--80c7f835-116d-4fa1-817a-08965efef16c" -> "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="related-to"];
+    "x-mitre-analytic--88041144-900d-4968-9e8a-8f1f63ae8417" -> "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="related-to"];
+    "x-mitre-analytic--aad71d3e-93b0-4cb6-8240-274369f8ad34" -> "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" [label="related-to"];
+    "x-mitre-detection-strategy--9ec6dafe-3e93-4ebb-943e-26b84136f6a9" -> "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="detects"];
+}

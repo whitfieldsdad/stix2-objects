@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" [label="DET0855: Detection of Business Relationships", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="T1591.002: Business Relationships"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--058452ee-f484-4e2f-b2ad-d562e34847fb" [label="AN1987: Analytic 1987"];
+    }
+    "x-mitre-analytic--058452ee-f484-4e2f-b2ad-d562e34847fb" -> "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" [label="related-to"];
+    "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="detects"];
+}

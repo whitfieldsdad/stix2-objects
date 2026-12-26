@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" [label="G0137: Ferocious Kitten", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="T1036.002: Right-to-Left Override"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--532c6004-b1e8-415b-9516-f7c14ba783b1" [label="S0652: MarkiRAT"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--64764dc6-a032-495f-8250-1e4c06bdc163" [label="S0190: BITSAdmin"];
+    }
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "malware--532c6004-b1e8-415b-9516-f7c14ba783b1" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "tool--64764dc6-a032-495f-8250-1e4c06bdc163" [label="uses"];
+}

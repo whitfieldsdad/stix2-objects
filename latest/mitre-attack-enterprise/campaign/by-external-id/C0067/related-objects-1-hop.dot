@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6151cbea-819b-455a-9fa6-99a1cc58797d" [label="T1078.001: Default Accounts"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="T1199: Trusted Relationship"];
+        "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="T1595: Active Scanning"];
+        "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="T1596.005: Scan Databases"];
+    }
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--6151cbea-819b-455a-9fa6-99a1cc58797d" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+}

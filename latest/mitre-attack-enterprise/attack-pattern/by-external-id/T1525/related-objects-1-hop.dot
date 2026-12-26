@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="T1525: Implant Internal Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c08df366-fa5a-4f34-a27e-b28e756f09f0" [label="DET0334: Detection Strategy for T1525 – Implant Internal Image"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="mitigates"];
+    "x-mitre-detection-strategy--c08df366-fa5a-4f34-a27e-b28e756f09f0" -> "attack-pattern--4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f" [label="detects"];
+}

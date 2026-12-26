@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="T1218.013: Mavinject", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" [label="S1239: TONESHELL"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--621ecbd0-a183-4dbd-913c-656436e62c1d" [label="DET0433: Detecting Code Injection via mavinject.exe (App-V Injector)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="mitigates"];
+    "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" -> "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="uses"];
+    "x-mitre-detection-strategy--621ecbd0-a183-4dbd-913c-656436e62c1d" -> "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="detects"];
+}

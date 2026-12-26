@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="S0591: ConnectWise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+        "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="T1125: Video Capture"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" [label="G0115: GOLD SOUTHFIELD"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+    }
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="uses"];
+    "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="uses"];
+    "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" -> "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="uses"];
+}

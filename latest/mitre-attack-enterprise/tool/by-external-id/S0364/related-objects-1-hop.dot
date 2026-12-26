@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" [label="S0364: RawDisk", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="T1485: Data Destruction"];
+        "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="T1561.001: Disk Content Wipe"];
+        "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="T1561.002: Disk Structure Wipe"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+    }
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" [label="uses"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" [label="uses"];
+    "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" -> "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="uses"];
+    "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" -> "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="uses"];
+    "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" [label="AN0440: Analytic 0440", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="DET0153: Detection Strategy for Exfiltration Over Webhook"];
+    }
+    "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--4b72b349-f810-4e34-9185-b5550147147e" -> "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="related-to"];
+}

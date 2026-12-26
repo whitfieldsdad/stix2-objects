@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" [label="M1049: Antivirus/Antimalware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062" [label="T1027.002: Software Packing"];
+        "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="T1027.009: Embedded Payloads"];
+        "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="T1027.010: Command Obfuscation"];
+        "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc" [label="T1027.012: LNK Icon Smuggling"];
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+        "attack-pattern--b577dfc1-0177-4522-8d5a-782127c8592b" [label="T1027.014: Polymorphic Code"];
+        "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="T1027.015: Compression"];
+        "attack-pattern--671cd17f-a765-48fd-adc4-dad1941b1ae3" [label="T1027.016: Junk Code Insertion"];
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+        "attack-pattern--208884f1-7b83-4473-ac22-4e1cf6c41471" [label="T1036.008: Masquerade File Type"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="T1059.005: Visual Basic"];
+        "attack-pattern--cc3502b5-30cc-4473-ad48-42d51a6ef6d1" [label="T1059.006: Python"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--246fd3c7-f5e3-466d-8787-4c13d9e3b61c" [label="T1080: Taint Shared Content"];
+        "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="T1221: Template Injection"];
+        "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="T1547.006: Kernel Modules and Extensions"];
+        "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" [label="T1564.012: File/Path Exclusions"];
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="T1566.003: Spearphishing via Service"];
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="T1566: Phishing"];
+    }
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--b577dfc1-0177-4522-8d5a-782127c8592b" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--671cd17f-a765-48fd-adc4-dad1941b1ae3" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--208884f1-7b83-4473-ac22-4e1cf6c41471" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--cc3502b5-30cc-4473-ad48-42d51a6ef6d1" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--246fd3c7-f5e3-466d-8787-4c13d9e3b61c" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="mitigates"];
+}

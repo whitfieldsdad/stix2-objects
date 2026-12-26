@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="T1593.003: Code Repositories", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="T1593: Search Open Websites/Domains"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9f2af07f-ef27-4737-b262-a8862faebffa" [label="DET0805: Detection of Code Repositories"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="subtechnique-of"];
+    "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="mitigates"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="uses"];
+    "x-mitre-detection-strategy--9f2af07f-ef27-4737-b262-a8862faebffa" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="detects"];
+}

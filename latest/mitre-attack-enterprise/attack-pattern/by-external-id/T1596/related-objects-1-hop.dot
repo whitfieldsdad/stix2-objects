@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="T1596: Search Open Technical Databases", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--17fd695c-b88c-455a-a3d1-43b6cb728532" [label="T1596.001: DNS/Passive DNS"];
+        "attack-pattern--166de1c6-2814-4fe5-8438-4e80f76b169f" [label="T1596.002: WHOIS"];
+        "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" [label="T1596.003: Digital Certificates"];
+        "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="T1596.004: CDNs"];
+        "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="T1596.005: Scan Databases"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dc9fa05f-7e98-41ef-9d40-21fd1425f5d5" [label="DET0860: Detection of Search Open Technical Databases"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--17fd695c-b88c-455a-a3d1-43b6cb728532" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--166de1c6-2814-4fe5-8438-4e80f76b169f" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="uses"];
+    "x-mitre-detection-strategy--dc9fa05f-7e98-41ef-9d40-21fd1425f5d5" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="detects"];
+}

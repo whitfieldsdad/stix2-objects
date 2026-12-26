@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--16e7016e-ce95-4eca-b340-ff158949d11d" [label="DET0821: Detection of Spearphishing Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6" [label="T1598.001: Spearphishing Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5880eb25-eec5-4b40-a3fa-6a3c633a3e56" [label="AN1953: Analytic 1953"];
+    }
+    "x-mitre-analytic--5880eb25-eec5-4b40-a3fa-6a3c633a3e56" -> "x-mitre-detection-strategy--16e7016e-ce95-4eca-b340-ff158949d11d" [label="related-to"];
+    "x-mitre-detection-strategy--16e7016e-ce95-4eca-b340-ff158949d11d" -> "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6" [label="detects"];
+}

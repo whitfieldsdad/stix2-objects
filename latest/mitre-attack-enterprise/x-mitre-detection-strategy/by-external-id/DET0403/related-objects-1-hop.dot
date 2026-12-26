@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--69c06a1c-5b36-432c-871b-813957b3c678" [label="DET0403: Detection Strategy for Traffic Duplication via Mirroring in IaaS and Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" [label="T1020.001: Traffic Duplication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7becb616-f907-4533-a425-08ca42440e3f" [label="AN1131: Analytic 1131"];
+        "x-mitre-analytic--0729dd54-2fda-460a-8bb3-eee02f0f3c4e" [label="AN1132: Analytic 1132"];
+    }
+    "x-mitre-analytic--7becb616-f907-4533-a425-08ca42440e3f" -> "x-mitre-detection-strategy--69c06a1c-5b36-432c-871b-813957b3c678" [label="related-to"];
+    "x-mitre-analytic--0729dd54-2fda-460a-8bb3-eee02f0f3c4e" -> "x-mitre-detection-strategy--69c06a1c-5b36-432c-871b-813957b3c678" [label="related-to"];
+    "x-mitre-detection-strategy--69c06a1c-5b36-432c-871b-813957b3c678" -> "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" [label="detects"];
+}

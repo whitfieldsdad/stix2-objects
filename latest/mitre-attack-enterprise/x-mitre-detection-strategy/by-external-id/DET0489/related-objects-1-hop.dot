@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eb751740-80cd-4ec1-a989-8691bf7f2039" [label="DET0489: Behavior-chain detection for T1134.004 Access Token Manipulation: Parent PID Spoofing (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="T1134.004: Parent PID Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--312f9f86-b987-483c-8b1d-955415eea946" [label="AN1351: Analytic 1351"];
+    }
+    "x-mitre-analytic--312f9f86-b987-483c-8b1d-955415eea946" -> "x-mitre-detection-strategy--eb751740-80cd-4ec1-a989-8691bf7f2039" [label="related-to"];
+    "x-mitre-detection-strategy--eb751740-80cd-4ec1-a989-8691bf7f2039" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="detects"];
+}

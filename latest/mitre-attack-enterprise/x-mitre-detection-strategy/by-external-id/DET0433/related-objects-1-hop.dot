@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--621ecbd0-a183-4dbd-913c-656436e62c1d" [label="DET0433: Detecting Code Injection via mavinject.exe (App-V Injector)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="T1218.013: Mavinject"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0fff438f-1aa9-4424-be94-a08b400adcb0" [label="AN1207: Analytic 1207"];
+    }
+    "x-mitre-analytic--0fff438f-1aa9-4424-be94-a08b400adcb0" -> "x-mitre-detection-strategy--621ecbd0-a183-4dbd-913c-656436e62c1d" [label="related-to"];
+    "x-mitre-detection-strategy--621ecbd0-a183-4dbd-913c-656436e62c1d" -> "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="detects"];
+}

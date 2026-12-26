@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" [label="C0026: C0026", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="T1030: Data Transfer Size Limits"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+        "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="T1568: Dynamic Resolution"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--dcd9548e-df9e-47c2-81f3-bc084289959d" [label="S1074: ANDROMEDA"];
+        "malware--09fcc02f-f9d4-43fa-8609-5e5e186b7103" [label="S1075: KOPILUWAK"];
+        "malware--93289ecf-4d15-4d6b-a9c3-4ab27e145ef4" [label="S1076: QUIETCANARY"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--03342581-f790-4f03-ba41-e82e67392e23" [label="S0039: Net"];
+        "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="S0099: Arp"];
+        "tool--4664b683-f578-434f-919b-1c1aad2a1111" [label="S0104: netstat"];
+    }
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "malware--dcd9548e-df9e-47c2-81f3-bc084289959d" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "malware--09fcc02f-f9d4-43fa-8609-5e5e186b7103" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "malware--93289ecf-4d15-4d6b-a9c3-4ab27e145ef4" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "tool--03342581-f790-4f03-ba41-e82e67392e23" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "tool--4664b683-f578-434f-919b-1c1aad2a1111" [label="uses"];
+}

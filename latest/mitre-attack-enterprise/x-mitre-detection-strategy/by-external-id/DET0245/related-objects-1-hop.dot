@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" [label="DET0245: Detection Strategy for Spearphishing Voice across OS platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb5e59c4-abe7-40c7-8196-e373cb1e5974" [label="T1566.004: Spearphishing Voice"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--caa11058-4906-48b4-ab3f-a650aab6968d" [label="AN0683: Analytic 0683"];
+        "x-mitre-analytic--c5134555-561a-4905-8601-a6ba307fc121" [label="AN0684: Analytic 0684"];
+        "x-mitre-analytic--756214e0-660d-4f32-a4f1-f8ff24a7852f" [label="AN0685: Analytic 0685"];
+        "x-mitre-analytic--345af006-d658-4f22-aef6-b1cfc0058875" [label="AN0686: Analytic 0686"];
+    }
+    "x-mitre-analytic--caa11058-4906-48b4-ab3f-a650aab6968d" -> "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" [label="related-to"];
+    "x-mitre-analytic--c5134555-561a-4905-8601-a6ba307fc121" -> "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" [label="related-to"];
+    "x-mitre-analytic--756214e0-660d-4f32-a4f1-f8ff24a7852f" -> "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" [label="related-to"];
+    "x-mitre-analytic--345af006-d658-4f22-aef6-b1cfc0058875" -> "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" [label="related-to"];
+    "x-mitre-detection-strategy--ec33e12c-e0f1-426d-a453-fa5ae4d3cf9a" -> "attack-pattern--bb5e59c4-abe7-40c7-8196-e373cb1e5974" [label="detects"];
+}

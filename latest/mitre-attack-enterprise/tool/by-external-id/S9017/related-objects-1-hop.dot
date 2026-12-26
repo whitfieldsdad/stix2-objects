@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" [label="S9017: DCRAT", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+    }
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" [label="uses"];
+    "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="uses"];
+    "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="uses"];
+    "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+    "tool--2f481072-e9f8-4452-be00-d1d7e43c2edc" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="uses"];
+}

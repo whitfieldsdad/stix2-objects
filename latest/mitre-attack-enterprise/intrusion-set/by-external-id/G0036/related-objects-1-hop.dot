@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f" [label="G0036: GCMAN", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="T1021.004: SSH"];
+        "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="T1021.005: VNC"];
+    }
+    "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f" -> "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="uses"];
+    "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+}

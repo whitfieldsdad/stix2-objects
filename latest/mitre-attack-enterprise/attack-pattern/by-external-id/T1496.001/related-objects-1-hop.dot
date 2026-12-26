@@ -1,0 +1,64 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="T1496.001: Compute Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="T1496: Resource Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" [label="C0045: ShadowRay"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" [label="G0106: Rocke"];
+        "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee" [label="G0108: Blue Mockingbird"];
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--f99f3dcc-683f-4936-8791-075ac5e58f10" [label="S0451: LoudMiner"];
+        "malware--4b68b5ea-2e1b-4225-845b-8632f702b9a0" [label="S0468: Skidmap"];
+        "malware--4c6d62c2-89f5-4159-8fab-0190b1f9d328" [label="S0486: Bonadan"];
+        "malware--eedc01d5-95e6-4d21-bcd4-1121b1df4586" [label="S0492: CookieMiner"];
+        "malware--54a73038-1937-4d71-a253-316e76d5413c" [label="S0532: Lucifer"];
+        "malware--d6e55656-e43f-411f-a7af-45df650471c5" [label="S0599: Kinsing"];
+        "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" [label="S0601: Hildegard"];
+        "malware--6f6f67c9-556d-4459-95c2-78d272190e52" [label="S1111: DarkGate"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--8f8cd191-902c-4e83-bf20-b57c8c4640e9" [label="S0434: Imminent Monitor"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" [label="DET0540: Multi-Platform Behavioral Detection for Compute Hijacking"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--f99f3dcc-683f-4936-8791-075ac5e58f10" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--4b68b5ea-2e1b-4225-845b-8632f702b9a0" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--4c6d62c2-89f5-4159-8fab-0190b1f9d328" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--eedc01d5-95e6-4d21-bcd4-1121b1df4586" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--54a73038-1937-4d71-a253-316e76d5413c" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--d6e55656-e43f-411f-a7af-45df650471c5" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "malware--6f6f67c9-556d-4459-95c2-78d272190e52" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "tool--8f8cd191-902c-4e83-bf20-b57c8c4640e9" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="uses"];
+    "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" -> "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="detects"];
+}

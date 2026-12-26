@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c7d19c6f-a7f8-4323-af57-c626ccb74d88" [label="DET0552: Detection of Windows Service Creation or Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ffaa281c-dd99-486d-bc7f-225580f784f4" [label="AN1527: Analytic 1527"];
+    }
+    "x-mitre-analytic--ffaa281c-dd99-486d-bc7f-225580f784f4" -> "x-mitre-detection-strategy--c7d19c6f-a7f8-4323-af57-c626ccb74d88" [label="related-to"];
+    "x-mitre-detection-strategy--c7d19c6f-a7f8-4323-af57-c626ccb74d88" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="detects"];
+}

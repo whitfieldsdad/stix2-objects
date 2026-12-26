@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="DET0460: Credential Stuffing Detection via Reused Breached Credentials Across Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="T1110.004: Credential Stuffing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e3e2d59b-220f-43b0-9891-7b299be27c50" [label="AN1262: Analytic 1262"];
+        "x-mitre-analytic--95d381e5-f2d6-4164-9917-57f9b070333b" [label="AN1263: Analytic 1263"];
+        "x-mitre-analytic--e2f104ac-b21a-4c48-8987-3e0ad73997df" [label="AN1264: Analytic 1264"];
+        "x-mitre-analytic--24e6cefb-6e1c-4676-9bb8-74f6a731703c" [label="AN1265: Analytic 1265"];
+        "x-mitre-analytic--cfff571f-eb6b-41e2-a447-f69bc07aa77a" [label="AN1266: Analytic 1266"];
+        "x-mitre-analytic--4a930e8d-75eb-469d-82d8-1e1d5764a6d4" [label="AN1267: Analytic 1267"];
+        "x-mitre-analytic--23c7fff8-de08-49dd-a101-0c35ad40bd7e" [label="AN1268: Analytic 1268"];
+        "x-mitre-analytic--1b3bbeab-2000-47d6-88f9-8ed519f9bed6" [label="AN1269: Analytic 1269"];
+        "x-mitre-analytic--de41a23b-b07d-411b-80f7-d1a8f55ba459" [label="AN1270: Analytic 1270"];
+    }
+    "x-mitre-analytic--e3e2d59b-220f-43b0-9891-7b299be27c50" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--95d381e5-f2d6-4164-9917-57f9b070333b" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--e2f104ac-b21a-4c48-8987-3e0ad73997df" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--24e6cefb-6e1c-4676-9bb8-74f6a731703c" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--cfff571f-eb6b-41e2-a447-f69bc07aa77a" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--4a930e8d-75eb-469d-82d8-1e1d5764a6d4" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--23c7fff8-de08-49dd-a101-0c35ad40bd7e" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--1b3bbeab-2000-47d6-88f9-8ed519f9bed6" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-analytic--de41a23b-b07d-411b-80f7-d1a8f55ba459" -> "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="related-to"];
+    "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="detects"];
+}

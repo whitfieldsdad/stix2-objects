@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="T1587.003: Digital Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="T1587: Develop Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac" [label="C0011: C0011"];
+        "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" [label="C0046: ArcaneDoor"];
+        "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" [label="C0050: J-magic Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" [label="G0056: PROMETHIUM"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2e8be762-9987-4f19-997d-2f7c7540b8e1" [label="DET0844: Detection of Digital Certificates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--b4e5a4a9-f3be-4631-ba8f-da6ebb067fac" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "x-mitre-detection-strategy--2e8be762-9987-4f19-997d-2f7c7540b8e1" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="detects"];
+}

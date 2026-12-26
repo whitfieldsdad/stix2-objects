@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="T1606.002: SAML Tokens", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="T1606: Forge Web Credentials"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="DET0148: Detection Strategy for Forged SAML Tokens"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="subtechnique-of"];
+    "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="uses"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="mitigates"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="uses"];
+    "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="detects"];
+}

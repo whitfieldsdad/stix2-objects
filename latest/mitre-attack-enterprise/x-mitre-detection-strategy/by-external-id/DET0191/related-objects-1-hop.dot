@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ec75b064-d8f1-40a7-832c-0ef0bb40214d" [label="DET0191: Behavior-chain detection strategy for T1127.002 Trusted Developer Utilities Proxy Execution: ClickOnce (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc279e50-df85-4c8e-be80-6dc2eda8849c" [label="T1127.002: ClickOnce"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dc4d944f-975a-4057-8edb-deb023db387c" [label="AN0550: Analytic 0550"];
+    }
+    "x-mitre-analytic--dc4d944f-975a-4057-8edb-deb023db387c" -> "x-mitre-detection-strategy--ec75b064-d8f1-40a7-832c-0ef0bb40214d" [label="related-to"];
+    "x-mitre-detection-strategy--ec75b064-d8f1-40a7-832c-0ef0bb40214d" -> "attack-pattern--cc279e50-df85-4c8e-be80-6dc2eda8849c" [label="detects"];
+}

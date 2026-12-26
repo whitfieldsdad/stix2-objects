@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="DET0386: Cloud Account Enumeration via API, CLI, and Scripting Interfaces", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8f104855-e5b7-4077-b1f5-bc3103b41abe" [label="T1087.004: Cloud Account"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f74ce996-0982-4e2a-86ee-5bce001ee9fc" [label="AN1087: Analytic 1087"];
+        "x-mitre-analytic--3d124174-1e58-44e2-9f5b-f63394fb7a2e" [label="AN1088: Analytic 1088"];
+        "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" [label="AN1089: Analytic 1089"];
+        "x-mitre-analytic--089d588f-a6aa-4083-a900-ebcae97b5bfa" [label="AN1090: Analytic 1090"];
+    }
+    "x-mitre-analytic--f74ce996-0982-4e2a-86ee-5bce001ee9fc" -> "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="related-to"];
+    "x-mitre-analytic--3d124174-1e58-44e2-9f5b-f63394fb7a2e" -> "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="related-to"];
+    "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" -> "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="related-to"];
+    "x-mitre-analytic--089d588f-a6aa-4083-a900-ebcae97b5bfa" -> "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="related-to"];
+    "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" -> "attack-pattern--8f104855-e5b7-4077-b1f5-bc3103b41abe" [label="detects"];
+}

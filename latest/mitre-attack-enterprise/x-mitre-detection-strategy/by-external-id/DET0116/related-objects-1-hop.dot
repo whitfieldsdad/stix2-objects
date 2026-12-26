@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8c92a33f-ac2f-4ae9-9258-7a6a67922ad4" [label="DET0116: Detection Strategy for Safe Mode Boot Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="T1688: Safe Mode Boot"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d7a82fc6-047b-47a8-8b3c-d6dcab00d56b" [label="AN0323: Analytic 0323"];
+    }
+    "x-mitre-analytic--d7a82fc6-047b-47a8-8b3c-d6dcab00d56b" -> "x-mitre-detection-strategy--8c92a33f-ac2f-4ae9-9258-7a6a67922ad4" [label="related-to"];
+    "x-mitre-detection-strategy--8c92a33f-ac2f-4ae9-9258-7a6a67922ad4" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="detects"];
+}

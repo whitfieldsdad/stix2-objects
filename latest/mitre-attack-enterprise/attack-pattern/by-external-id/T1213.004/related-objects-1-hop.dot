@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="T1213.004: Customer Relationship Management Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--34fb7d2b-f5be-45a2-9cdc-811ae843e379" [label="DET0550: Detecting Suspicious Access to CRM Data in SaaS Environments"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="uses"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="mitigates"];
+    "x-mitre-detection-strategy--34fb7d2b-f5be-45a2-9cdc-811ae843e379" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="detects"];
+}

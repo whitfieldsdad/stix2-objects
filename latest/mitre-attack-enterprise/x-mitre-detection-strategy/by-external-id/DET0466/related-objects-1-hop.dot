@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8ac2b0d0-a589-4c72-9287-a7d9e47065a9" [label="DET0466: Detection of Script-Based Proxy Execution via Signed Microsoft Utilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="T1216: System Script Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--84e969fd-a0ee-425f-a7dd-ae10e170d45a" [label="AN1288: Analytic 1288"];
+    }
+    "x-mitre-analytic--84e969fd-a0ee-425f-a7dd-ae10e170d45a" -> "x-mitre-detection-strategy--8ac2b0d0-a589-4c72-9287-a7d9e47065a9" [label="related-to"];
+    "x-mitre-detection-strategy--8ac2b0d0-a589-4c72-9287-a7d9e47065a9" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="detects"];
+}

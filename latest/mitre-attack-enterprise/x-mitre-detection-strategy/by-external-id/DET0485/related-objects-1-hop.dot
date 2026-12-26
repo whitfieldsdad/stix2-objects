@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="DET0485: Detection Strategy for Dynamic Resolution using Fast Flux DNS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="T1568.001: Fast Flux DNS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7e6e9c0e-737e-43ac-8cdd-5edbff4d6424" [label="AN1331: Analytic 1331"];
+        "x-mitre-analytic--8a226737-e2a7-4b70-8964-98c47444a638" [label="AN1332: Analytic 1332"];
+        "x-mitre-analytic--22d28e80-ecae-4fa4-8901-ef9125c99e9f" [label="AN1333: Analytic 1333"];
+        "x-mitre-analytic--f9534b4a-57ef-40a0-801a-d56a217304f0" [label="AN1334: Analytic 1334"];
+    }
+    "x-mitre-analytic--7e6e9c0e-737e-43ac-8cdd-5edbff4d6424" -> "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="related-to"];
+    "x-mitre-analytic--8a226737-e2a7-4b70-8964-98c47444a638" -> "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="related-to"];
+    "x-mitre-analytic--22d28e80-ecae-4fa4-8901-ef9125c99e9f" -> "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="related-to"];
+    "x-mitre-analytic--f9534b4a-57ef-40a0-801a-d56a217304f0" -> "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="related-to"];
+    "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="detects"];
+}

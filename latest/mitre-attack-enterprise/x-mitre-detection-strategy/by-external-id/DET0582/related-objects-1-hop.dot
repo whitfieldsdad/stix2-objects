@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8f6ddd50-aeb8-48ae-8f4a-83b314829ca3" [label="DET0582: Detection Strategy for T1542.005 Pre-OS Boot: TFTP Boot", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="T1542.005: TFTP Boot"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--92004715-82f0-409d-a520-fc49720e4f3d" [label="AN1603: Analytic 1603"];
+    }
+    "x-mitre-analytic--92004715-82f0-409d-a520-fc49720e4f3d" -> "x-mitre-detection-strategy--8f6ddd50-aeb8-48ae-8f4a-83b314829ca3" [label="related-to"];
+    "x-mitre-detection-strategy--8f6ddd50-aeb8-48ae-8f4a-83b314829ca3" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="detects"];
+}

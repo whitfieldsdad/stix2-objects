@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="DET0524: Traffic Signaling (Port-knock / magic-packet → firewall or service activation) – T1205", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--451a9977-d255-43c9-b431-66de80130c8c" [label="T1205: Traffic Signaling"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0848a778-7bcf-48d9-a14a-d29d1e71e656" [label="AN1448: Analytic 1448"];
+        "x-mitre-analytic--2e7a9609-3e4b-477b-828f-f486561d7fa7" [label="AN1449: Analytic 1449"];
+        "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" [label="AN1450: Analytic 1450"];
+        "x-mitre-analytic--ac933d77-bdb6-45ed-8fb5-87bae6f225cb" [label="AN1451: Analytic 1451"];
+    }
+    "x-mitre-analytic--0848a778-7bcf-48d9-a14a-d29d1e71e656" -> "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="related-to"];
+    "x-mitre-analytic--2e7a9609-3e4b-477b-828f-f486561d7fa7" -> "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="related-to"];
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" -> "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="related-to"];
+    "x-mitre-analytic--ac933d77-bdb6-45ed-8fb5-87bae6f225cb" -> "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="related-to"];
+    "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" -> "attack-pattern--451a9977-d255-43c9-b431-66de80130c8c" [label="detects"];
+}

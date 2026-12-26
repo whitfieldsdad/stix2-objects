@@ -1,0 +1,59 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="T1574.006: Dynamic Linker Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" [label="G0106: Rocke"];
+        "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11" [label="G0143: Aquatic Panda"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" [label="S0377: Ebury"];
+        "malware--fc774af4-533b-4724-96d2-ac1026316794" [label="S0394: HiddenWasp"];
+        "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" [label="S0601: Hildegard"];
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+        "malware--0c242cc5-58d3-4fe3-a866-b00a4b6fb817" [label="S1105: COATHANGER"];
+        "malware--0a615414-1dad-4131-802d-38f5d72ef852" [label="S1220: MEDUSA"];
+        "malware--d1974f35-0e06-478e-bc74-7530545d814b" [label="S9024: SPAWNCHIMERA"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--da2107bd-4733-4d0b-a35c-33f7883e9ae9" [label="DET0435: Detection Strategy for Hijack Execution Flow: Dynamic Linker Hijacking"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="mitigates"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--fc774af4-533b-4724-96d2-ac1026316794" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--0c242cc5-58d3-4fe3-a866-b00a4b6fb817" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--0a615414-1dad-4131-802d-38f5d72ef852" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "malware--d1974f35-0e06-478e-bc74-7530545d814b" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="uses"];
+    "x-mitre-detection-strategy--da2107bd-4733-4d0b-a35c-33f7883e9ae9" -> "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" [label="DET0537: Behavioral detection for Supply Chain Compromise (package/update tamper → install → first-run)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a6b1e74e-6c05-4d9f-928c-63ddf558798b" [label="AN1480: Analytic 1480"];
+        "x-mitre-analytic--86f2dfd5-7073-4178-8c83-8628ecf087d4" [label="AN1481: Analytic 1481"];
+        "x-mitre-analytic--779b2e27-9318-46a3-aeec-765f5fb09de3" [label="AN1482: Analytic 1482"];
+    }
+    "x-mitre-analytic--a6b1e74e-6c05-4d9f-928c-63ddf558798b" -> "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" [label="related-to"];
+    "x-mitre-analytic--86f2dfd5-7073-4178-8c83-8628ecf087d4" -> "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" [label="related-to"];
+    "x-mitre-analytic--779b2e27-9318-46a3-aeec-765f5fb09de3" -> "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" [label="related-to"];
+    "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="detects"];
+}

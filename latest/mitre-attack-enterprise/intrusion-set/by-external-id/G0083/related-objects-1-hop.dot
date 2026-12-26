@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" [label="G0083: SilverTerrier", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="T1071.002: File Transfer Protocols"];
+        "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="T1071.003: Mail Protocols"];
+        "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="T1657: Financial Theft"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--2a70812b-f1ef-44db-8578-a496a227aef2" [label="S0198: NETWIRE"];
+        "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" [label="S0331: Agent Tesla"];
+        "malware--53ab35c2-d00e-491a-8753-41d35ae7e547" [label="S0334: DarkComet"];
+        "malware--b4d80f8b-d2b9-4448-8844-4bef777ed676" [label="S0336: NanoCore"];
+        "malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae" [label="S0447: Lokibot"];
+    }
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "malware--2a70812b-f1ef-44db-8578-a496a227aef2" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "malware--53ab35c2-d00e-491a-8753-41d35ae7e547" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "malware--b4d80f8b-d2b9-4448-8844-4bef777ed676" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae" [label="uses"];
+}

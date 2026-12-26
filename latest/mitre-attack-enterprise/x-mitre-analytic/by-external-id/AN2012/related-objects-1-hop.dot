@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--40c8a3ac-4fe9-49c3-a9bd-f8f684d42003" [label="AN2012: Analytic 2012", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" [label="DET0880: Detection of Purchase Technical Data"];
+    }
+    "x-mitre-analytic--40c8a3ac-4fe9-49c3-a9bd-f8f684d42003" -> "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" [label="related-to"];
+}

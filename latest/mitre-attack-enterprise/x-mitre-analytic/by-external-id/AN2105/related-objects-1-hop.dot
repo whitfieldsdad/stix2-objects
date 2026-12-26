@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6db98b8e-a274-4ee2-8e10-cae17a4c855f" [label="AN2105: Analytic 2105", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--211b4197-345a-4776-8391-0c368eb534e2" [label="DET0938: Detection of Avoid CAPTCHA"];
+    }
+    "x-mitre-analytic--6db98b8e-a274-4ee2-8e10-cae17a4c855f" -> "x-mitre-detection-strategy--211b4197-345a-4776-8391-0c368eb534e2" [label="related-to"];
+}

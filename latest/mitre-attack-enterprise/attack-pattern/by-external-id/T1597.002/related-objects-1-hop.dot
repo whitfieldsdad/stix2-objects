@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="T1597.002: Purchase Technical Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4" [label="T1597: Search Closed Sources"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" [label="DET0880: Detection of Purchase Technical Data"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" -> "attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4" [label="subtechnique-of"];
+    "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="uses"];
+    "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" -> "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="detects"];
+}

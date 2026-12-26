@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3058b630-ede1-4bbb-b8ce-985d802e1e8d" [label="DET0843: Detection of DNS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0ff59227-8aa8-4c09-bf1f-925605bd07ea" [label="T1590.002: DNS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e9808ca9-3019-4395-b2d8-717f5d4863fe" [label="AN1975: Analytic 1975"];
+    }
+    "x-mitre-analytic--e9808ca9-3019-4395-b2d8-717f5d4863fe" -> "x-mitre-detection-strategy--3058b630-ede1-4bbb-b8ce-985d802e1e8d" [label="related-to"];
+    "x-mitre-detection-strategy--3058b630-ede1-4bbb-b8ce-985d802e1e8d" -> "attack-pattern--0ff59227-8aa8-4c09-bf1f-925605bd07ea" [label="detects"];
+}

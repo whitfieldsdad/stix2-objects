@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--e8242a33-481c-4891-af63-4cf3e4cf6aff" [label="M1044: Restrict Library Loading", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="T1547.008: LSASS Driver"];
+        "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="T1574.001: DLL"];
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    "course-of-action--e8242a33-481c-4891-af63-4cf3e4cf6aff" -> "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="mitigates"];
+    "course-of-action--e8242a33-481c-4891-af63-4cf3e4cf6aff" -> "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="mitigates"];
+    "course-of-action--e8242a33-481c-4891-af63-4cf3e4cf6aff" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="mitigates"];
+}

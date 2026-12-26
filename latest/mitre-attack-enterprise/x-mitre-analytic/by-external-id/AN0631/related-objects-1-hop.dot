@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" [label="AN0631: Analytic 0631", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="DET0226: Detection Strategy for Masquerading via File Type Modification"];
+    }
+    "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" -> "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="related-to"];
+}

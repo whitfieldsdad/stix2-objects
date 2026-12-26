@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--47dd679b-1bd4-4bb7-a946-5d77fd49a939" [label="DET0295: Behavioral Detection of Thread Execution Hijacking via Thread Suspension and Context Switching", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--41d9846c-f6af-4302-a654-24bba2729bc6" [label="T1055.003: Thread Execution Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" [label="AN0822: Analytic 0822"];
+    }
+    "x-mitre-analytic--26ef9aef-33eb-4df2-ba82-6ace95173c80" -> "x-mitre-detection-strategy--47dd679b-1bd4-4bb7-a946-5d77fd49a939" [label="related-to"];
+    "x-mitre-detection-strategy--47dd679b-1bd4-4bb7-a946-5d77fd49a939" -> "attack-pattern--41d9846c-f6af-4302-a654-24bba2729bc6" [label="detects"];
+}

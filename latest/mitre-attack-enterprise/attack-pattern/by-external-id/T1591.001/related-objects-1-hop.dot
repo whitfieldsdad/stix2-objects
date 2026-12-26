@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="T1591.001: Determine Physical Locations", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="T1591: Gather Victim Org Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--59dd7be2-7f37-4b8c-a1a7-3ed71d37cac8" [label="DET0806: Detection of Determine Physical Locations"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="mitigates"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="uses"];
+    "x-mitre-detection-strategy--59dd7be2-7f37-4b8c-a1a7-3ed71d37cac8" -> "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="detects"];
+}

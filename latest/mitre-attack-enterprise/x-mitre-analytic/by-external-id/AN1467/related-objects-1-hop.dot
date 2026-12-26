@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" [label="AN1467: Analytic 1467", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="DET0529: Behavioral Detection of Native API Invocation via Unusual DLL Loads and Direct Syscalls"];
+    }
+    "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" -> "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="related-to"];
+}

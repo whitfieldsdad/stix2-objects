@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="DET0215: Detection of Multi-Platform File Encryption for Impact", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0" [label="T1486: Data Encrypted for Impact"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1155df11-eee4-4fdf-a354-15eda0e90d4c" [label="AN0602: Analytic 0602"];
+        "x-mitre-analytic--b2f444b1-e434-40e1-9501-6b66a05a0201" [label="AN0603: Analytic 0603"];
+        "x-mitre-analytic--3b18d20b-94c7-41e7-8f82-99148945a74f" [label="AN0604: Analytic 0604"];
+        "x-mitre-analytic--203586e5-e178-4d41-bbae-93a86f04977b" [label="AN0605: Analytic 0605"];
+        "x-mitre-analytic--57d8fd27-9af5-4d01-9d1a-fdde8ec0c902" [label="AN0606: Analytic 0606"];
+    }
+    "x-mitre-analytic--1155df11-eee4-4fdf-a354-15eda0e90d4c" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+    "x-mitre-analytic--b2f444b1-e434-40e1-9501-6b66a05a0201" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+    "x-mitre-analytic--3b18d20b-94c7-41e7-8f82-99148945a74f" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+    "x-mitre-analytic--203586e5-e178-4d41-bbae-93a86f04977b" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+    "x-mitre-analytic--57d8fd27-9af5-4d01-9d1a-fdde8ec0c902" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+    "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" -> "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0" [label="detects"];
+}

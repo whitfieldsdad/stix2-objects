@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" [label="G0051: FIN10", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+        "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="T1033: System Owner/User Discovery"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="T1070.004: File Deletion"];
+        "attack-pattern--fdc47f44-dd32-4b99-af5f-209f556f63c2" [label="T1078.003: Local Accounts"];
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="T1547.001: Registry Run Keys / Startup Folder"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--fdc47f44-dd32-4b99-af5f-209f556f63c2" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b" -> "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="uses"];
+}

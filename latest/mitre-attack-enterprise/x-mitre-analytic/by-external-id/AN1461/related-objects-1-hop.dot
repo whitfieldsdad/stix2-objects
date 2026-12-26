@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" [label="AN1461: Analytic 1461", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="DET0527: Right-to-Left Override Masquerading Detection via Filename and Execution Context"];
+    }
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" -> "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="related-to"];
+}

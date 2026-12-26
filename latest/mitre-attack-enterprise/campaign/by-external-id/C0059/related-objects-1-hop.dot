@@ -1,0 +1,53 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--774a3188-6ba9-4dc4-879d-d54ee48a5ce9" [label="T1020: Automated Exfiltration"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--cc3502b5-30cc-4473-ad48-42d51a6ef6d1" [label="T1059.006: Python"];
+        "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f" [label="T1078.002: Domain Accounts"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="T1090.003: Multi-hop Proxy"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+        "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="T1213.004: Customer Relationship Management Software"];
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+        "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" [label="T1585.002: Email Accounts"];
+        "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="T1585: Establish Accounts"];
+        "attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b" [label="T1586.002: Email Accounts"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+        "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="T1598.004: Spearphishing Voice"];
+        "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="T1608.005: Link Target"];
+        "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="T1671: Cloud Application Integration"];
+        "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="T1684.001: Impersonation"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="S0183: Tor"];
+    }
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--774a3188-6ba9-4dc4-879d-d54ee48a5ce9" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--cc3502b5-30cc-4473-ad48-42d51a6ef6d1" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--c31aebd6-c9b5-420f-ba2a-5853bbf897fa" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" [label="AN1367: Analytic 1367", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="DET0496: Behavior-Chain Detection for Remote Access Tools (Tool-Agnostic)"];
+    }
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" -> "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="related-to"];
+}

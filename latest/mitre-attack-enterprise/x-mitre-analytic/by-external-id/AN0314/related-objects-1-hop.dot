@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" [label="AN0314: Analytic 0314", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="DET0112: Boot or Logon Initialization Scripts Detection Strategy"];
+    }
+    "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+}

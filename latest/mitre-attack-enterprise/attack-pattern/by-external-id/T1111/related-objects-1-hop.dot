@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" [label="C0014: Operation Wocao"];
+        "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" [label="C0049: Leviathan Australian Intrusions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" [label="G1044: APT42"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--6a0ef5d4-fc7c-4dda-85d7-592e4dbdc5d9" [label="S0018: Sykipot"];
+        "malware--f8fc98ac-ad6d-44db-b6e2-f0c6eb4eace4" [label="S1104: SLOWPULSE"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" [label="S9003: evilginx2"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="DET0246: Detection Strategy for MFA Interception via Input Capture and Smart Card Proxying"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "malware--6a0ef5d4-fc7c-4dda-85d7-592e4dbdc5d9" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "malware--f8fc98ac-ad6d-44db-b6e2-f0c6eb4eace4" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="detects"];
+}

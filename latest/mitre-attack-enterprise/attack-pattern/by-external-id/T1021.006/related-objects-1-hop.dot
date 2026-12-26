@@ -1,0 +1,69 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="T1021.006: Windows Remote Management", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+        "attack-pattern--c3bce4f4-9795-46c6-976e-8676300bbc39" [label="attack-pattern--c3bce4f4-9795-46c6-976e-8676300bbc39"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--455b011a-2510-49ab-a96f-2f84d6a80189" [label="C0048: Operation MidnightEclipse"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4" [label="G1016: FIN13"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+        "tool--75d8b521-6b6a-42ff-8af3-d97e20ce12a5" [label="S1063: Brute Ratel C4"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7ff1f384-2373-4ea9-9311-1587b520a5c4" [label="DET0477: Behavioral Detection of WinRM-Based Remote Access"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" -> "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="subtechnique-of"];
+    "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--c3bce4f4-9795-46c6-976e-8676300bbc39" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="revoked-by"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "campaign--455b011a-2510-49ab-a96f-2f84d6a80189" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="mitigates"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "tool--75d8b521-6b6a-42ff-8af3-d97e20ce12a5" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="uses"];
+    "x-mitre-detection-strategy--7ff1f384-2373-4ea9-9311-1587b520a5c4" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="detects"];
+}

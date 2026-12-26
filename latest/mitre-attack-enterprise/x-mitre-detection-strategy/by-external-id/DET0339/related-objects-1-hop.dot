@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--de98fda3-10f9-4013-a163-fb9b6c117a9b" [label="DET0339: Detection Strategy for Weaken Encryption on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="T1600: Weaken Encryption"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b192336c-4a85-4322-9ae8-fd6eb6b7747b" [label="AN0961: Analytic 0961"];
+    }
+    "x-mitre-analytic--b192336c-4a85-4322-9ae8-fd6eb6b7747b" -> "x-mitre-detection-strategy--de98fda3-10f9-4013-a163-fb9b6c117a9b" [label="related-to"];
+    "x-mitre-detection-strategy--de98fda3-10f9-4013-a163-fb9b6c117a9b" -> "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="detects"];
+}

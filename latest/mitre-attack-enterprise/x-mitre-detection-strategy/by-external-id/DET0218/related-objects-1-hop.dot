@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--07669925-383b-455b-a3e2-3a79e18eed27" [label="DET0218: Detection Strategy for Hijack Execution Flow across OS platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--248be939-35f5-4c8a-9e21-b6de514da577" [label="AN0609: Analytic 0609"];
+        "x-mitre-analytic--e21542c4-8df8-4c9e-8b1d-2c9bbe058386" [label="AN0610: Analytic 0610"];
+        "x-mitre-analytic--e8fc16bf-6654-4912-96c9-208e4c5bbaa6" [label="AN0611: Analytic 0611"];
+    }
+    "x-mitre-analytic--248be939-35f5-4c8a-9e21-b6de514da577" -> "x-mitre-detection-strategy--07669925-383b-455b-a3e2-3a79e18eed27" [label="related-to"];
+    "x-mitre-analytic--e21542c4-8df8-4c9e-8b1d-2c9bbe058386" -> "x-mitre-detection-strategy--07669925-383b-455b-a3e2-3a79e18eed27" [label="related-to"];
+    "x-mitre-analytic--e8fc16bf-6654-4912-96c9-208e4c5bbaa6" -> "x-mitre-detection-strategy--07669925-383b-455b-a3e2-3a79e18eed27" [label="related-to"];
+    "x-mitre-detection-strategy--07669925-383b-455b-a3e2-3a79e18eed27" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="detects"];
+}

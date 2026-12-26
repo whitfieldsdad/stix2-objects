@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--541f2335-1046-4621-9829-1a4a305069c5" [label="DET0442: Detection Strategy for Subvert Trust Controls using SIP and Trust Provider Hijacking.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="T1553.003: SIP and Trust Provider Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5b6f6588-3434-4199-b16f-af44ae546c3d" [label="AN1222: Analytic 1222"];
+    }
+    "x-mitre-analytic--5b6f6588-3434-4199-b16f-af44ae546c3d" -> "x-mitre-detection-strategy--541f2335-1046-4621-9829-1a4a305069c5" [label="related-to"];
+    "x-mitre-detection-strategy--541f2335-1046-4621-9829-1a4a305069c5" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="detects"];
+}

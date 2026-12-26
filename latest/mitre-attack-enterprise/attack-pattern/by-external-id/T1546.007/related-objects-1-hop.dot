@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="T1546.007: Netsh Helper DLL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--bb0e0cb5-f3e4-4118-a4cb-6bf13bfbc9f2" [label="attack-pattern--bb0e0cb5-f3e4-4118-a4cb-6bf13bfbc9f2"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" [label="S0108: netsh"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8d407bff-f721-4b74-a593-1e55c14c5263" [label="DET0575: Detection Strategy for Netsh Helper DLL Persistence via Registry and Child Process Monitoring (Windows)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--bb0e0cb5-f3e4-4118-a4cb-6bf13bfbc9f2" -> "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="revoked-by"];
+    "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" -> "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="uses"];
+    "x-mitre-detection-strategy--8d407bff-f721-4b74-a593-1e55c14c5263" -> "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="detects"];
+}

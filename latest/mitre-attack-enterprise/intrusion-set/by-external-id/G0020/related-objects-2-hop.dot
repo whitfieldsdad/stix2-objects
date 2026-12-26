@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" [label="G0020: Equation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="T1120: Peripheral Device Discovery"];
+        "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="T1480.001: Environmental Keying"];
+        "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="T1480: Execution Guardrails"];
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+        "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="T1564.005: Hidden File System"];
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" -> "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="subtechnique-of"];
+    "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="uses"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="uses"];
+}

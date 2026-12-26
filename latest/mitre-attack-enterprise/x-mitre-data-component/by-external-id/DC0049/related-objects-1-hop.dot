@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--16e07530-764b-4d83-bae0-cdbfc31bf21d" [label="DC0049: Snapshot Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c9be9fb3-460f-42bc-9b56-3bb88839aeab" [label="AN0861: Analytic 0861"];
+        "x-mitre-analytic--e2fb4be5-bd70-45d6-89ad-e687bc475285" [label="AN0935: Analytic 0935"];
+        "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" [label="AN0937: Analytic 0937"];
+    }
+    "x-mitre-analytic--c9be9fb3-460f-42bc-9b56-3bb88839aeab" -> "x-mitre-data-component--16e07530-764b-4d83-bae0-cdbfc31bf21d" [label="related-to"];
+    "x-mitre-analytic--e2fb4be5-bd70-45d6-89ad-e687bc475285" -> "x-mitre-data-component--16e07530-764b-4d83-bae0-cdbfc31bf21d" [label="related-to"];
+    "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" -> "x-mitre-data-component--16e07530-764b-4d83-bae0-cdbfc31bf21d" [label="related-to"];
+}

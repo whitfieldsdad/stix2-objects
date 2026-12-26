@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5c5afe0d-b967-49ac-8c3e-eeb9cc01667d" [label="AN1942: Analytic 1942", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" [label="DET0810: Detection of Search Victim-Owned Websites"];
+    }
+    "x-mitre-analytic--5c5afe0d-b967-49ac-8c3e-eeb9cc01667d" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--5c5afe0d-b967-49ac-8c3e-eeb9cc01667d" -> "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" [label="related-to"];
+}

@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="T1546.008: Accessibility Features", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--9b99b83a-1aac-4e29-b975-b374950551a3" [label="attack-pattern--9b99b83a-1aac-4e29-b975-b374950551a3"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" [label="G0001: Axiom"];
+        "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064" [label="G0009: Deep Panda"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" [label="G0022: APT3"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" [label="G0117: Fox Kitten"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--05cb564b-df98-44d8-8982-176136eef26d" [label="DET0033: Detection Strategy for Accessibility Feature Hijacking via Binary Replacement or Registry Modification"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--9b99b83a-1aac-4e29-b975-b374950551a3" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="revoked-by"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="mitigates"];
+    "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="uses"];
+    "x-mitre-detection-strategy--05cb564b-df98-44d8-8982-176136eef26d" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="detects"];
+}

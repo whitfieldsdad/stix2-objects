@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" [label="DET0520: Behavioral Detection of Log File Clearing on Linux and macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="T1685.006: Clear Linux or Mac System Logs"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6ffa0db8-a088-4e7a-b8e5-50a204762cca" [label="AN1438: Analytic 1438"];
+        "x-mitre-analytic--b4e2440e-8956-4ae6-94cb-da859f407f27" [label="AN1439: Analytic 1439"];
+    }
+    "x-mitre-analytic--6ffa0db8-a088-4e7a-b8e5-50a204762cca" -> "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" [label="related-to"];
+    "x-mitre-analytic--b4e2440e-8956-4ae6-94cb-da859f407f27" -> "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" [label="related-to"];
+    "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5307b508-28e8-44c6-9487-212ccd3ab86c" [label="DET0558: Detection Strategy for ESXi Hypervisor CLI Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="T1059.012: Hypervisor CLI"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2fa4d134-8583-4cbe-bc84-bfc799205116" [label="AN1537: Analytic 1537"];
+    }
+    "x-mitre-analytic--2fa4d134-8583-4cbe-bc84-bfc799205116" -> "x-mitre-detection-strategy--5307b508-28e8-44c6-9487-212ccd3ab86c" [label="related-to"];
+    "x-mitre-detection-strategy--5307b508-28e8-44c6-9487-212ccd3ab86c" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="detects"];
+}

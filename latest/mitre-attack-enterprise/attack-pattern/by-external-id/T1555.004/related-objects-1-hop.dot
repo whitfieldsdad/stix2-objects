@@ -1,0 +1,69 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="T1555.004: Windows Credential Manager", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" [label="C0044: Juicy Mix"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" [label="G0038: Stealth Falcon"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" [label="S0240: ROKRAT"];
+        "malware--ade37ada-14af-4b44-b36c-210eec255d53" [label="S0476: Valak"];
+        "malware--8bdfe255-e658-4ddd-a11c-b854762e451d" [label="S0526: KGH_SPY"];
+        "malware--29231689-5837-4a7a-aafc-1b65b3f50cc7" [label="S0629: RainyDay"];
+        "malware--f74a5069-015d-4404-83ad-5ca01056c0dc" [label="S0681: Lizar"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="S0194: PowerSploit"];
+        "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" [label="S0349: LaZagne"];
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--119f2b00-82ac-41fb-96ac-728bf56a8a29" [label="DET0134: Detect Suspicious Access to Windows Credential Manager"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="subtechnique-of"];
+    "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="mitigates"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "malware--ade37ada-14af-4b44-b36c-210eec255d53" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "malware--8bdfe255-e658-4ddd-a11c-b854762e451d" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "malware--29231689-5837-4a7a-aafc-1b65b3f50cc7" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "malware--f74a5069-015d-4404-83ad-5ca01056c0dc" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "x-mitre-detection-strategy--119f2b00-82ac-41fb-96ac-728bf56a8a29" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="detects"];
+}

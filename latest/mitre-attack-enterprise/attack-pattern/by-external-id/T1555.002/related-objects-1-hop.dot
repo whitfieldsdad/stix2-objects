@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="T1555.002: Securityd Memory", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+        "attack-pattern--2715c335-1bf2-4efe-9f18-0691317ff83b" [label="attack-pattern--2715c335-1bf2-4efe-9f18-0691317ff83b"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--4b072c90-bc7a-432b-940e-016fc1c01761" [label="S0276: Keydnap"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="DET0057: Detect Suspicious Access to securityd Memory for Credential Extraction"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="subtechnique-of"];
+    "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--2715c335-1bf2-4efe-9f18-0691317ff83b" -> "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="revoked-by"];
+    "malware--4b072c90-bc7a-432b-940e-016fc1c01761" -> "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="uses"];
+    "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" -> "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" [label="AN1611: Analytic 1611", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--dad75cc7-5bae-4175-adb4-ca1962d8650e" [label="DC0097: Volume Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a97fe87f-e9be-4f71-8530-af5d70eaddf3" [label="DET0586: Detection of NTDS.dit Credential Dumping from Domain Controllers"];
+    }
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-data-component--dad75cc7-5bae-4175-adb4-ca1962d8650e" [label="related-to"];
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-detection-strategy--a97fe87f-e9be-4f71-8530-af5d70eaddf3" [label="related-to"];
+}

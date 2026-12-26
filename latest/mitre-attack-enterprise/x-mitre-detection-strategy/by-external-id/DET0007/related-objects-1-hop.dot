@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3414f3b8-17a2-438c-8bbc-a261a04da8bc" [label="DET0007: Detection of Domain Trust Discovery via API, Script, and CLI Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="T1482: Domain Trust Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c3be6c4a-3b3d-4a37-a1d8-2c4df915a7aa" [label="AN0016: Analytic 0016"];
+    }
+    "x-mitre-analytic--c3be6c4a-3b3d-4a37-a1d8-2c4df915a7aa" -> "x-mitre-detection-strategy--3414f3b8-17a2-438c-8bbc-a261a04da8bc" [label="related-to"];
+    "x-mitre-detection-strategy--3414f3b8-17a2-438c-8bbc-a261a04da8bc" -> "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="detects"];
+}

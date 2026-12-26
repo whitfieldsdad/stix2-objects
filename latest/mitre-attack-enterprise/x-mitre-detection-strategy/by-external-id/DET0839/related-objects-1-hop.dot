@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5a1ada5b-5729-45d5-8b3d-f6fa7d2a3352" [label="DET0839: Detection of Stage Capabilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="T1608: Stage Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1fec971d-c822-4819-9489-8c27857e3481" [label="AN1971: Analytic 1971"];
+    }
+    "x-mitre-analytic--1fec971d-c822-4819-9489-8c27857e3481" -> "x-mitre-detection-strategy--5a1ada5b-5729-45d5-8b3d-f6fa7d2a3352" [label="related-to"];
+    "x-mitre-detection-strategy--5a1ada5b-5729-45d5-8b3d-f6fa7d2a3352" -> "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="detects"];
+}

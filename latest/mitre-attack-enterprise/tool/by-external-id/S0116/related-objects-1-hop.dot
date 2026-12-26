@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--102c3898-85e0-43ee-ae28-62a0a3ed9507" [label="S0116: UACMe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="T1548.002: Bypass User Account Control"];
+    }
+    "tool--102c3898-85e0-43ee-ae28-62a0a3ed9507" -> "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="uses"];
+}

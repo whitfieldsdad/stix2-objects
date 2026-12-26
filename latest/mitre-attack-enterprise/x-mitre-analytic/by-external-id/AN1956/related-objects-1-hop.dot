@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4ef6c517-011e-4155-897f-e86cea5824b4" [label="AN1956: Analytic 1956", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--faa650c9-a469-45f1-870a-6acc448df9eb" [label="DET0824: Detection of Upload Malware"];
+    }
+    "x-mitre-analytic--4ef6c517-011e-4155-897f-e86cea5824b4" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--4ef6c517-011e-4155-897f-e86cea5824b4" -> "x-mitre-detection-strategy--faa650c9-a469-45f1-870a-6acc448df9eb" [label="related-to"];
+}

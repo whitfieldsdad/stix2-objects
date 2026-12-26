@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" [label="DET0093: Behavioral Detection of User Discovery via Local and Remote Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="T1033: System Owner/User Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5d024a50-97d8-4b81-8cc6-3db4fff2712c" [label="AN0254: Analytic 0254"];
+        "x-mitre-analytic--73b31f73-bc47-45c1-9c02-fd8eaacb2f9b" [label="AN0255: Analytic 0255"];
+        "x-mitre-analytic--0979e7f1-9d0a-4549-be8f-88979df5c8d7" [label="AN0256: Analytic 0256"];
+        "x-mitre-analytic--a5cc0eac-af18-4fe2-ac06-88a5cfddf014" [label="AN0257: Analytic 0257"];
+    }
+    "x-mitre-analytic--5d024a50-97d8-4b81-8cc6-3db4fff2712c" -> "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" [label="related-to"];
+    "x-mitre-analytic--73b31f73-bc47-45c1-9c02-fd8eaacb2f9b" -> "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" [label="related-to"];
+    "x-mitre-analytic--0979e7f1-9d0a-4549-be8f-88979df5c8d7" -> "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" [label="related-to"];
+    "x-mitre-analytic--a5cc0eac-af18-4fe2-ac06-88a5cfddf014" -> "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" [label="related-to"];
+    "x-mitre-detection-strategy--050d236f-745a-4801-add6-50cb58248615" -> "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="detects"];
+}

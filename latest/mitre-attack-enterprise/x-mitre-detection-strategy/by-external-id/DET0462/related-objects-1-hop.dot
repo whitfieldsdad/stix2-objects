@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" [label="DET0462: Detect LLMNR/NBT-NS Poisoning and SMB Relay on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="T1557.001: Name Resolution Poisoning and SMB Relay"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" [label="AN1274: Analytic 1274"];
+    }
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" [label="related-to"];
+    "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="detects"];
+}

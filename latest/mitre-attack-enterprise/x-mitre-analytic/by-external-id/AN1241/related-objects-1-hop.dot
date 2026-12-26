@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" [label="AN1241: Analytic 1241", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" [label="DET0448: Detection Strategy for VDSO Hijacking on Linux"];
+    }
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" [label="related-to"];
+}

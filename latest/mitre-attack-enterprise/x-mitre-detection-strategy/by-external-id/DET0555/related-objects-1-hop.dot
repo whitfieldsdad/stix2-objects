@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f0ef3932-5f60-4dfc-9725-8639d67349cc" [label="DET0555: Detection Strategy for Event Triggered Execution via emond on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="T1546.014: Emond"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5e4aea30-f04b-4f1e-b68a-f2f3a95e5066" [label="AN1534: Analytic 1534"];
+    }
+    "x-mitre-analytic--5e4aea30-f04b-4f1e-b68a-f2f3a95e5066" -> "x-mitre-detection-strategy--f0ef3932-5f60-4dfc-9725-8639d67349cc" [label="related-to"];
+    "x-mitre-detection-strategy--f0ef3932-5f60-4dfc-9725-8639d67349cc" -> "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="detects"];
+}

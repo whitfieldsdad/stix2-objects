@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" [label="DET0323: Detection Strategy for T1542.002 Pre-OS Boot: Component Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6f2fdf37-f603-4264-aed1-24fe2d1aa094" [label="AN0916: Analytic 0916"];
+        "x-mitre-analytic--062580eb-eb79-4b31-b3fd-e500ebcfc128" [label="AN0917: Analytic 0917"];
+        "x-mitre-analytic--c89e4f72-a563-4665-9934-14b9efe88a06" [label="AN0918: Analytic 0918"];
+    }
+    "x-mitre-analytic--6f2fdf37-f603-4264-aed1-24fe2d1aa094" -> "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" [label="related-to"];
+    "x-mitre-analytic--062580eb-eb79-4b31-b3fd-e500ebcfc128" -> "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" [label="related-to"];
+    "x-mitre-analytic--c89e4f72-a563-4665-9934-14b9efe88a06" -> "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" [label="related-to"];
+    "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" [label="DET0052: Behavioral Detection Strategy for Abuse of Sudo and Sudo Caching", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1365fe3b-0f50-455d-b4da-266ce31c23b0" [label="T1548.003: Sudo and Sudo Caching"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0994985d-1d45-478e-9f1c-f407eb297007" [label="AN0142: Analytic 0142"];
+        "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" [label="AN0143: Analytic 0143"];
+    }
+    "x-mitre-analytic--0994985d-1d45-478e-9f1c-f407eb297007" -> "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" [label="related-to"];
+    "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" -> "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" [label="related-to"];
+    "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" -> "attack-pattern--1365fe3b-0f50-455d-b4da-266ce31c23b0" [label="detects"];
+}

@@ -1,0 +1,59 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="T1557.001: Name Resolution Poisoning and SMB Relay", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+        "attack-pattern--0dbf5f1b-a560-4d51-ac1b-d70caab3e1f0" [label="attack-pattern--0dbf5f1b-a560-4d51-ac1b-d70caab3e1f0"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="S0174: Responder"];
+        "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" [label="S0192: Pupy"];
+        "tool--26c87906-d750-42c5-946c-d4162c73fc7b" [label="S0357: Impacket"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+        "tool--4b57c098-f043-4da2-83ef-7588a6d426bc" [label="S0378: PoshC2"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" [label="DET0462: Detect LLMNR/NBT-NS Poisoning and SMB Relay on Windows"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="subtechnique-of"];
+    "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "attack-pattern--0dbf5f1b-a560-4d51-ac1b-d70caab3e1f0" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="revoked-by"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="mitigates"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "tool--26c87906-d750-42c5-946c-d4162c73fc7b" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "tool--4b57c098-f043-4da2-83ef-7588a6d426bc" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+    "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="detects"];
+}

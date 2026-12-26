@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" [label="AN1518: Analytic 1518", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="DET0549: Detect Suspicious Access to Private Key Files and Export Attempts Across Platforms"];
+    }
+    "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" -> "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="related-to"];
+}

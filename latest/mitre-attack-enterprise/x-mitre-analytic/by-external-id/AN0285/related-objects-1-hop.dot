@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" [label="AN0285: Analytic 0285", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="DET0102: Behavioral Detection of Input Capture Across Platforms"];
+    }
+    "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" -> "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="related-to"];
+}

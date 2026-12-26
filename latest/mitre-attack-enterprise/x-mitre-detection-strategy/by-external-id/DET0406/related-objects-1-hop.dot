@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" [label="DET0406: Detection Strategy for Extended Attributes Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="T1564.014: Extended Attributes"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f398e8ff-8c61-4672-8ace-118b11a38515" [label="AN1135: Analytic 1135"];
+        "x-mitre-analytic--f5a0dc9d-3dda-4e31-ad4d-0560b918b6b1" [label="AN1136: Analytic 1136"];
+    }
+    "x-mitre-analytic--f398e8ff-8c61-4672-8ace-118b11a38515" -> "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" [label="related-to"];
+    "x-mitre-analytic--f5a0dc9d-3dda-4e31-ad4d-0560b918b6b1" -> "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" [label="related-to"];
+    "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" -> "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="detects"];
+}

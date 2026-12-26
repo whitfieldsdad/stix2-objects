@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" [label="AN0879: Analytic 0879", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="DET0314: Detection Strategy for Network Sniffing Across Platforms"];
+    }
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+}

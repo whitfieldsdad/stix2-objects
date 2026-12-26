@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dcbcea6d-e822-4fe3-b9df-86d4d9cd5667" [label="DET0401: Detection Strategy for Launch Daemon Creation or Modification (macOS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--573ad264-1371-4ae0-8482-d2673b719dba" [label="T1543.004: Launch Daemon"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4bb5b68e-1a01-498e-ae39-94f951e01cd9" [label="AN1126: Analytic 1126"];
+    }
+    "x-mitre-analytic--4bb5b68e-1a01-498e-ae39-94f951e01cd9" -> "x-mitre-detection-strategy--dcbcea6d-e822-4fe3-b9df-86d4d9cd5667" [label="related-to"];
+    "x-mitre-detection-strategy--dcbcea6d-e822-4fe3-b9df-86d4d9cd5667" -> "attack-pattern--573ad264-1371-4ae0-8482-d2673b719dba" [label="detects"];
+}

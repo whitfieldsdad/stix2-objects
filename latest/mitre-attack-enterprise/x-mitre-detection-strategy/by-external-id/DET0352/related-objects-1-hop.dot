@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5f53739d-3a41-4f7e-a83d-219a0c64e7a1" [label="DET0352: Detection Strategy for T1550.003 - Pass the Ticket (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="T1550.003: Pass the Ticket"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--54ffc701-eb6c-4e3e-8615-0c6f8b327a34" [label="AN1000: Analytic 1000"];
+    }
+    "x-mitre-analytic--54ffc701-eb6c-4e3e-8615-0c6f8b327a34" -> "x-mitre-detection-strategy--5f53739d-3a41-4f7e-a83d-219a0c64e7a1" [label="related-to"];
+    "x-mitre-detection-strategy--5f53739d-3a41-4f7e-a83d-219a0c64e7a1" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="detects"];
+}

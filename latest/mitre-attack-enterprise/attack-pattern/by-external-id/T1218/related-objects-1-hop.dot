@@ -1,0 +1,72 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d" [label="T1218.001: Compiled HTML File"];
+        "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f" [label="T1218.002: Control Panel"];
+        "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49" [label="T1218.003: CMSTP"];
+        "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="T1218.004: InstallUtil"];
+        "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" [label="T1218.005: Mshta"];
+        "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336" [label="T1218.007: Msiexec"];
+        "attack-pattern--6e3bd510-6b33-41a4-af80-2d80f3ee0071" [label="T1218.008: Odbcconf"];
+        "attack-pattern--c48a67ee-b657-45c1-91bf-6cdbe27205f8" [label="T1218.009: Regsvcs/Regasm"];
+        "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" [label="T1218.010: Regsvr32"];
+        "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" [label="T1218.011: Rundll32"];
+        "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="T1218.012: Verclsid"];
+        "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" [label="T1218.013: Mavinject"];
+        "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="T1218.014: MMC"];
+        "attack-pattern--561ae9aa-c28a-4144-9eec-e7027a14c8c3" [label="T1218.015: Electron Applications"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--d2a24649-9694-4c97-9c62-ce7b270bf6a3" [label="M1050: Exploit Protection"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" [label="DET0081: Detection of Proxy Execution via Trusted Signed Binaries Across Platforms"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--6e3bd510-6b33-41a4-af80-2d80f3ee0071" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--c48a67ee-b657-45c1-91bf-6cdbe27205f8" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--1bae753e-8e52-4055-a66d-2ead90303ca9" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--561ae9aa-c28a-4144-9eec-e7027a14c8c3" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "course-of-action--d2a24649-9694-4c97-9c62-ce7b270bf6a3" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="mitigates"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="uses"];
+    "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="detects"];
+}

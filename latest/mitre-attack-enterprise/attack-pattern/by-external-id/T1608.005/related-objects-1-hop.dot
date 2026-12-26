@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="T1608.005: Link Target", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="T1608: Stage Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian"];
+        "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" [label="G1014: LuminousMoth"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--020447ec-f030-4b95-a187-255177b69d9f" [label="DET0893: Detection of Link Target"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" -> "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="subtechnique-of"];
+    "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="mitigates"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+    "x-mitre-detection-strategy--020447ec-f030-4b95-a187-255177b69d9f" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" [label="AN0036: Analytic 0036", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="DET0012: Detection Strategy for VBA Stomping"];
+    }
+    "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" -> "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="related-to"];
+}

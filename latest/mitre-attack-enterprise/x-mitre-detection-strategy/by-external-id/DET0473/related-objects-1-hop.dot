@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--81ac26e4-c4f6-4368-842f-50033ca8522b" [label="DET0473: Detect persistent or elevated container services via container runtime or cluster manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="T1543.005: Container Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--de64bfbd-a6ed-4674-b0c5-dd485cba943b" [label="AN1304: Analytic 1304"];
+    }
+    "x-mitre-analytic--de64bfbd-a6ed-4674-b0c5-dd485cba943b" -> "x-mitre-detection-strategy--81ac26e4-c4f6-4368-842f-50033ca8522b" [label="related-to"];
+    "x-mitre-detection-strategy--81ac26e4-c4f6-4368-842f-50033ca8522b" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="detects"];
+}

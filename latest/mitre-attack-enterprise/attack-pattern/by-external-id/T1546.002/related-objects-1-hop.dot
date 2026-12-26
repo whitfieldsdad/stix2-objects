@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="T1546.002: Screensaver", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--2892b9ee-ca9f-4723-b332-0dc6e843a8ae" [label="attack-pattern--2892b9ee-ca9f-4723-b332-0dc6e843a8ae"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--76abb3ef-dafd-4762-97cb-a35379429db4" [label="S0168: Gazer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d3a3919f-2f04-49f4-808e-1f88538ee02b" [label="DET0154: Detect Screensaver-Based Persistence via Registry and Execution Chains"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--2892b9ee-ca9f-4723-b332-0dc6e843a8ae" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="mitigates"];
+    "malware--76abb3ef-dafd-4762-97cb-a35379429db4" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="uses"];
+    "x-mitre-detection-strategy--d3a3919f-2f04-49f4-808e-1f88538ee02b" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" [label="AN1459: Analytic 1459", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="DET0526: Detect Archiving and Encryption of Collected Data (T1560)"];
+    }
+    "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" -> "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="related-to"];
+}

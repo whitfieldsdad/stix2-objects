@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" [label="AN0998: Analytic 0998", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" [label="DET0351: Unix-like File Permission Manipulation Behavioral Chain Detection Strategy"];
+    }
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" -> "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" [label="related-to"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--003dd2ae-b156-4ebd-8a59-76f993056552" [label="AN0887: Analytic 0887", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+        "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="DC0051: Firewall Rule Modification"];
+    }
+    "x-mitre-analytic--003dd2ae-b156-4ebd-8a59-76f993056552" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--003dd2ae-b156-4ebd-8a59-76f993056552" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--003dd2ae-b156-4ebd-8a59-76f993056552" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+}

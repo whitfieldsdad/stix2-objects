@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" [label="AN1184: Analytic 1184", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="DET0420: Detect User Activity Based Sandbox Evasion via Input & Artifact Probing"];
+    }
+    "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" -> "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="related-to"];
+}

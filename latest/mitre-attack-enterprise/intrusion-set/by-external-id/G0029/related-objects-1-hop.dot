@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" [label="G0029: Scarlet Mimic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="T1036.002: Right-to-Left Override"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--bb3c1098-d654-4620-bf40-694386d28921" [label="S0076: FakeM"];
+        "malware--cb7bcf6f-085f-41db-81ee-4b68481661b5" [label="S0077: CallMe"];
+        "malware--dfb5fa9b-3051-4b97-8035-08f80aef945b" [label="S0078: Psylo"];
+        "malware--463f68f1-5cde-4dc2-a831-68b73488f8f4" [label="S0079: MobileOrder"];
+    }
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "malware--bb3c1098-d654-4620-bf40-694386d28921" [label="uses"];
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "malware--cb7bcf6f-085f-41db-81ee-4b68481661b5" [label="uses"];
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "malware--dfb5fa9b-3051-4b97-8035-08f80aef945b" [label="uses"];
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "malware--463f68f1-5cde-4dc2-a831-68b73488f8f4" [label="uses"];
+}

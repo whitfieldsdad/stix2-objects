@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="T1059.011: Lua", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="S0125: Remsec"];
+        "malware--a8a778f5-0035-4870-bb25-53dc05029586" [label="S0396: EvilBunny"];
+        "malware--cc5497f7-a9e8-436f-94da-b2b4a9b9ad3c" [label="S0428: PoetRAT"];
+        "malware--5f8c69a5-7acd-4a36-a929-de558d9c8223" [label="S1188: Line Runner"];
+        "malware--8c8e8b01-b4b1-479b-a7a9-78c40a12b916" [label="S1240: RedLine Stealer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="DET0101: Detection Strategy for Lua Scripting Abuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="mitigates"];
+    "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="uses"];
+    "malware--a8a778f5-0035-4870-bb25-53dc05029586" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="uses"];
+    "malware--cc5497f7-a9e8-436f-94da-b2b4a9b9ad3c" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="uses"];
+    "malware--5f8c69a5-7acd-4a36-a929-de558d9c8223" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="uses"];
+    "malware--8c8e8b01-b4b1-479b-a7a9-78c40a12b916" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="uses"];
+    "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="detects"];
+}

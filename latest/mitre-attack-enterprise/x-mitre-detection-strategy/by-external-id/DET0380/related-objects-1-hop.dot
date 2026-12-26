@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="DET0380: Detection of Local Data Collection Prior to Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--79ecfad5-3439-4a04-919a-236d47652ba0" [label="AN1070: Analytic 1070"];
+        "x-mitre-analytic--4f5f64b3-bc1b-4573-b790-42b8adfdd609" [label="AN1071: Analytic 1071"];
+        "x-mitre-analytic--a48f36c7-e946-4270-ae23-1a2e52ae2e24" [label="AN1072: Analytic 1072"];
+        "x-mitre-analytic--dfe1b67a-a1c1-43f4-a043-5784a315d018" [label="AN1073: Analytic 1073"];
+        "x-mitre-analytic--0abb4122-0795-46ef-b162-7570db42596a" [label="AN1074: Analytic 1074"];
+    }
+    "x-mitre-analytic--79ecfad5-3439-4a04-919a-236d47652ba0" -> "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="related-to"];
+    "x-mitre-analytic--4f5f64b3-bc1b-4573-b790-42b8adfdd609" -> "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="related-to"];
+    "x-mitre-analytic--a48f36c7-e946-4270-ae23-1a2e52ae2e24" -> "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="related-to"];
+    "x-mitre-analytic--dfe1b67a-a1c1-43f4-a043-5784a315d018" -> "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="related-to"];
+    "x-mitre-analytic--0abb4122-0795-46ef-b162-7570db42596a" -> "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" [label="related-to"];
+    "x-mitre-detection-strategy--36bb5edf-e7b6-4d36-8ccc-1a18ddc573da" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="detects"];
+}

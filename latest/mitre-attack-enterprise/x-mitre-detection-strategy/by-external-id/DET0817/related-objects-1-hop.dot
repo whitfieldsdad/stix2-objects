@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ca916010-7f72-4132-ad7c-44967d479dcc" [label="DET0817: Detection of Scanning IP Blocks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--db8f5003-3b20-48f0-9b76-123e44208120" [label="T1595.001: Scanning IP Blocks"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4ba33f5f-5f75-40c5-96ab-b014e772f9a8" [label="AN1949: Analytic 1949"];
+    }
+    "x-mitre-analytic--4ba33f5f-5f75-40c5-96ab-b014e772f9a8" -> "x-mitre-detection-strategy--ca916010-7f72-4132-ad7c-44967d479dcc" [label="related-to"];
+    "x-mitre-detection-strategy--ca916010-7f72-4132-ad7c-44967d479dcc" -> "attack-pattern--db8f5003-3b20-48f0-9b76-123e44208120" [label="detects"];
+}

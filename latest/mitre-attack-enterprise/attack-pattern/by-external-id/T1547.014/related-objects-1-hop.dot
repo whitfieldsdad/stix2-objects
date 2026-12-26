@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="T1547.014: Active Setup", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--b42378e0-f147-496f-992a-26a49705395b" [label="S0012: PoisonIvy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ba8d3a5d-9ddc-4301-b021-84ca2c6854de" [label="DET0312: Detect Active Setup Persistence via StubPath Execution"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "malware--b42378e0-f147-496f-992a-26a49705395b" -> "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="uses"];
+    "x-mitre-detection-strategy--ba8d3a5d-9ddc-4301-b021-84ca2c6854de" -> "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="detects"];
+}

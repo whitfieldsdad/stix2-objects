@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" [label="AN1494: Analytic 1494", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--452c12a6-e74d-4244-a298-e9adaaf23794" [label="DET0541: Detection Strategy for /proc Memory Injection on Linux"];
+    }
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" -> "x-mitre-detection-strategy--452c12a6-e74d-4244-a298-e9adaaf23794" [label="related-to"];
+}

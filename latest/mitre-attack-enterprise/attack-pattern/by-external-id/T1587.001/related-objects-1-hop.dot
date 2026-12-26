@@ -1,0 +1,123 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="T1587: Develop Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" [label="C0004: CostaRicto"];
+        "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" [label="C0010: C0010"];
+        "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0" [label="C0013: Operation Sharpshooter"];
+        "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" [label="C0014: Operation Wocao"];
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05" [label="C0023: Operation Ghost"];
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack"];
+        "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" [label="C0039: Versa Director Zero Day Exploitation"];
+        "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f" [label="C0042: Outer Space"];
+        "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" [label="C0044: Juicy Mix"];
+        "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" [label="C0046: ArcaneDoor"];
+        "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" [label="C0056: RedPenguin"];
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" [label="G0003: Cleaver"];
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+        "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" [label="G0119: Indrik Spider"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+        "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" [label="G1007: Aoqin Dragon"];
+        "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c" [label="G1009: Moses Staff"];
+        "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" [label="G1014: LuminousMoth"];
+        "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4" [label="G1016: FIN13"];
+        "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" [label="G1036: Moonstone Sleet"];
+        "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" [label="G1039: RedCurl"];
+        "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d" [label="G1040: Play"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+        "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" [label="G1054: MirrorFace"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+        "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" [label="G1056: TeamPCP"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+        "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" [label="G1060: VAPOR PANDA"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--04f78d17-4599-4ecd-9a8f-f221ab2759cc" [label="DET0872: Detection of Malware"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--7854c1a0-f06c-4876-98a4-4bbd34751b05" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--7ab2f1a1-26af-4204-ad84-d640fde391da" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="mitigates"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "x-mitre-detection-strategy--04f78d17-4599-4ecd-9a8f-f221ab2759cc" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="detects"];
+}

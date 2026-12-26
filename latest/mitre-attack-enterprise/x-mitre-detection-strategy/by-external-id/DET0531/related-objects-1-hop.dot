@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cd0c92f4-2345-40ae-aa73-ccc1eb78eb14" [label="DET0531: Detection Strategy for Additional Cloud Credentials in IaaS/IdP/SaaS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8a2f40cf-8325-47f9-96e4-b1ca4c7389bd" [label="T1098.001: Additional Cloud Credentials"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e95d8309-8435-4c32-9ac3-38e350c170c5" [label="AN1469: Analytic 1469"];
+        "x-mitre-analytic--b31afcb5-1690-43f1-acbb-3e2936e48616" [label="AN1470: Analytic 1470"];
+        "x-mitre-analytic--7a9088cb-cfe8-4a4a-979c-1ef7678179f2" [label="AN1471: Analytic 1471"];
+    }
+    "x-mitre-analytic--e95d8309-8435-4c32-9ac3-38e350c170c5" -> "x-mitre-detection-strategy--cd0c92f4-2345-40ae-aa73-ccc1eb78eb14" [label="related-to"];
+    "x-mitre-analytic--b31afcb5-1690-43f1-acbb-3e2936e48616" -> "x-mitre-detection-strategy--cd0c92f4-2345-40ae-aa73-ccc1eb78eb14" [label="related-to"];
+    "x-mitre-analytic--7a9088cb-cfe8-4a4a-979c-1ef7678179f2" -> "x-mitre-detection-strategy--cd0c92f4-2345-40ae-aa73-ccc1eb78eb14" [label="related-to"];
+    "x-mitre-detection-strategy--cd0c92f4-2345-40ae-aa73-ccc1eb78eb14" -> "attack-pattern--8a2f40cf-8325-47f9-96e4-b1ca4c7389bd" [label="detects"];
+}

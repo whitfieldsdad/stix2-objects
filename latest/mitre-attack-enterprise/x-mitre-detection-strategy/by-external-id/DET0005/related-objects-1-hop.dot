@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="DET0005: Renamed Legitimate Utility Execution with Metadata Mismatch and Suspicious Path", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b" [label="T1036.003: Rename Legitimate Utilities"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" [label="AN0012: Analytic 0012"];
+        "x-mitre-analytic--3349af7c-3cea-4424-b2a4-056fedb63831" [label="AN0013: Analytic 0013"];
+        "x-mitre-analytic--bd8beea8-48c8-41dc-8991-f8c739d10c70" [label="AN0014: Analytic 0014"];
+    }
+    "x-mitre-analytic--ec036273-4e90-465e-b115-a69bbb68dde4" -> "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="related-to"];
+    "x-mitre-analytic--3349af7c-3cea-4424-b2a4-056fedb63831" -> "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="related-to"];
+    "x-mitre-analytic--bd8beea8-48c8-41dc-8991-f8c739d10c70" -> "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" [label="related-to"];
+    "x-mitre-detection-strategy--c2648552-806d-40ec-8ea7-59f4e44983eb" -> "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b" [label="detects"];
+}

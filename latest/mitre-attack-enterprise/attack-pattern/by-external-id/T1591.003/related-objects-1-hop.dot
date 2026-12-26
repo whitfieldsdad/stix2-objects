@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="T1591.003: Identify Business Tempo", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="T1591: Gather Victim Org Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f5ac003f-2fdc-4ac5-9f2b-3fb2ab00fe95" [label="DET0849: Detection of Identify Business Tempo"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="mitigates"];
+    "x-mitre-detection-strategy--f5ac003f-2fdc-4ac5-9f2b-3fb2ab00fe95" -> "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="detects"];
+}

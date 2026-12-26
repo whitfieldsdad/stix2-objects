@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8276f61b-0147-4e72-94fb-7cdd47dc60ec" [label="DET0479: Detection Strategy for Hijack Execution Flow using the Windows COR_PROFILER.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335" [label="T1574.012: COR_PROFILER"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--39d115fc-5e7b-423f-94da-a3b4242e07b8" [label="AN1319: Analytic 1319"];
+    }
+    "x-mitre-analytic--39d115fc-5e7b-423f-94da-a3b4242e07b8" -> "x-mitre-detection-strategy--8276f61b-0147-4e72-94fb-7cdd47dc60ec" [label="related-to"];
+    "x-mitre-detection-strategy--8276f61b-0147-4e72-94fb-7cdd47dc60ec" -> "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335" [label="detects"];
+}

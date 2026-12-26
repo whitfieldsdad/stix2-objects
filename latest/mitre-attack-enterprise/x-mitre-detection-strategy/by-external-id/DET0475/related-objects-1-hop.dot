@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a51d4d34-78fc-49b7-9071-348905dd33c2" [label="DET0475: Detection Strategy for T1218.011 Rundll32 Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" [label="T1218.011: Rundll32"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2cb33f68-48f8-4ffe-86e1-bc857a300398" [label="AN1308: Analytic 1308"];
+    }
+    "x-mitre-analytic--2cb33f68-48f8-4ffe-86e1-bc857a300398" -> "x-mitre-detection-strategy--a51d4d34-78fc-49b7-9071-348905dd33c2" [label="related-to"];
+    "x-mitre-detection-strategy--a51d4d34-78fc-49b7-9071-348905dd33c2" -> "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" [label="detects"];
+}

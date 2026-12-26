@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" [label="AN1201: Analytic 1201", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--8c826308-2760-492f-9e36-4f0f7e23bcac" [label="DC0083: Cloud Service Enumeration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="DET0430: Detect Credentials Access from Password Stores"];
+    }
+    "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" -> "x-mitre-data-component--8c826308-2760-492f-9e36-4f0f7e23bcac" [label="related-to"];
+    "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" -> "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="related-to"];
+}

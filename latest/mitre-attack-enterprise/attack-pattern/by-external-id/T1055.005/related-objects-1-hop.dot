@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="T1055.005: Thread Local Storage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--1492d0f8-7e14-4af3-9239-bc3fe10d3407" [label="S0386: Ursnif"];
+        "malware--3d1f234e-6c60-43c1-b1f1-6bbc9e5b8e44" [label="S1237: CANONSTAGER"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a14db1ea-e57e-4bc4-83bb-94a6e7da87b0" [label="DET0467: Detection Strategy for TLS Callback Injection via PE Memory Modification and Hollowing"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="subtechnique-of"];
+    "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="mitigates"];
+    "malware--1492d0f8-7e14-4af3-9239-bc3fe10d3407" -> "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="uses"];
+    "malware--3d1f234e-6c60-43c1-b1f1-6bbc9e5b8e44" -> "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="uses"];
+    "x-mitre-detection-strategy--a14db1ea-e57e-4bc4-83bb-94a6e7da87b0" -> "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="detects"];
+}

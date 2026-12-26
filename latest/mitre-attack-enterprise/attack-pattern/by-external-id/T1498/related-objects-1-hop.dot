@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="T1498: Network Denial of Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="T1498.001: Direct Network Flood"];
+        "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="T1498.002: Reflection Amplification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--54a73038-1937-4d71-a253-316e76d5413c" [label="S0532: Lucifer"];
+        "malware--bd2ebee8-7c38-408a-871d-221012104222" [label="S1107: NKAbuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" [label="DET0518: Behavioral Detection of T1498 – Network Denial of Service Across Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="subtechnique-of"];
+    "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="subtechnique-of"];
+    "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="uses"];
+    "malware--54a73038-1937-4d71-a253-316e76d5413c" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="uses"];
+    "malware--bd2ebee8-7c38-408a-871d-221012104222" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="uses"];
+    "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="detects"];
+}

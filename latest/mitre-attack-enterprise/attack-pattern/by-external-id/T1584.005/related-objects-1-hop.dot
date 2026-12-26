@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="T1584.005: Botnet", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9" [label="C0055: Quad7 Activity"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" [label="G0001: Axiom"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--02aecf08-08b1-4f08-9272-c1fc98b5f72e" [label="DET0883: Detection of Botnet"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="mitigates"];
+    "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="uses"];
+    "x-mitre-detection-strategy--02aecf08-08b1-4f08-9272-c1fc98b5f72e" -> "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="detects"];
+}

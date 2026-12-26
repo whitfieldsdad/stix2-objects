@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="T1069.003: Cloud Groups", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="T1069: Permission Groups Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" [label="C0027: C0027"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+        "tool--6dbdc657-d8e0-4f2f-909b-7251b3e72c6d" [label="S0684: ROADTools"];
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--55e10a13-d18d-4ce5-a773-c4ec6bd68d52" [label="DET0251: Behavioral Detection of Cloud Group Enumeration via API and CLI Access"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" -> "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="subtechnique-of"];
+    "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "tool--6dbdc657-d8e0-4f2f-909b-7251b3e72c6d" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "x-mitre-detection-strategy--55e10a13-d18d-4ce5-a773-c4ec6bd68d52" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="detects"];
+}

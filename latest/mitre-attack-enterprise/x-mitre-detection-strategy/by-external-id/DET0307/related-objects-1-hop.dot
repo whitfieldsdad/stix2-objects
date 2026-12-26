@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="DET0307: Detect Access to Unsecured Credential Files Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="T1552.001: Credentials In Files"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0277e29a-af6d-4242-a187-32673328664a" [label="AN0856: Analytic 0856"];
+        "x-mitre-analytic--7ff5d08a-5d4d-4260-85ee-fdb6a244f258" [label="AN0857: Analytic 0857"];
+        "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" [label="AN0858: Analytic 0858"];
+        "x-mitre-analytic--9c5d279c-eb09-4592-91a4-8cf6436522b6" [label="AN0859: Analytic 0859"];
+        "x-mitre-analytic--01d19202-019e-43c9-a5e9-e1e2a38eb738" [label="AN0860: Analytic 0860"];
+    }
+    "x-mitre-analytic--0277e29a-af6d-4242-a187-32673328664a" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+    "x-mitre-analytic--7ff5d08a-5d4d-4260-85ee-fdb6a244f258" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+    "x-mitre-analytic--df289d0f-0f31-487e-b213-9a492d903f2c" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+    "x-mitre-analytic--9c5d279c-eb09-4592-91a4-8cf6436522b6" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+    "x-mitre-analytic--01d19202-019e-43c9-a5e9-e1e2a38eb738" -> "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" [label="related-to"];
+    "x-mitre-detection-strategy--b34a9911-8261-45b4-af09-3885f9b82cc6" -> "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="detects"];
+}

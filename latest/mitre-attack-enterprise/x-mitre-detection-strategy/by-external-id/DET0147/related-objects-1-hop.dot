@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e769419e-39f6-478d-97b8-cf0672fa635b" [label="DET0147: Detection Strategy for Cloud Service Hijacking via SaaS Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--924d273c-be0d-4d8d-af58-2dddb15ef1e2" [label="T1496.004: Cloud Service Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--01967eb2-5169-4113-aff0-ac2180fd14d9" [label="AN0417: Analytic 0417"];
+    }
+    "x-mitre-analytic--01967eb2-5169-4113-aff0-ac2180fd14d9" -> "x-mitre-detection-strategy--e769419e-39f6-478d-97b8-cf0672fa635b" [label="related-to"];
+    "x-mitre-detection-strategy--e769419e-39f6-478d-97b8-cf0672fa635b" -> "attack-pattern--924d273c-be0d-4d8d-af58-2dddb15ef1e2" [label="detects"];
+}

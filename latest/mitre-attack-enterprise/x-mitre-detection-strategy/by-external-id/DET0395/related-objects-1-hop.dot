@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2dd0f2ef-2c31-4b11-a507-91067bb61787" [label="DET0395: macOS AuthorizationExecuteWithPrivileges Elevation Prompt Detection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="T1548.004: Elevated Execution with Prompt"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--aae53d47-1f26-426b-9e50-848f186fed99" [label="AN1111: Analytic 1111"];
+    }
+    "x-mitre-analytic--aae53d47-1f26-426b-9e50-848f186fed99" -> "x-mitre-detection-strategy--2dd0f2ef-2c31-4b11-a507-91067bb61787" [label="related-to"];
+    "x-mitre-detection-strategy--2dd0f2ef-2c31-4b11-a507-91067bb61787" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="detects"];
+}

@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="T1595.003: Wordlist Scanning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="T1595: Active Scanning"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3" [label="G0123: Volatile Cedar"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--95d3b171-2fc3-4e58-a5c9-4d98c3691c88" [label="DET0868: Detection of Wordlist Scanning"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" -> "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="subtechnique-of"];
+    "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="mitigates"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="mitigates"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="uses"];
+    "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="uses"];
+    "x-mitre-detection-strategy--95d3b171-2fc3-4e58-a5c9-4d98c3691c88" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="detects"];
+}

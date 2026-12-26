@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="DET0496: Behavior-Chain Detection for Remote Access Tools (Tool-Agnostic)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ba2056ee-77d7-49d4-a993-5806506964df" [label="AN1366: Analytic 1366"];
+        "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" [label="AN1367: Analytic 1367"];
+        "x-mitre-analytic--97f27df6-5041-437b-9aeb-58a9bc33a376" [label="AN1368: Analytic 1368"];
+    }
+    "x-mitre-analytic--ba2056ee-77d7-49d4-a993-5806506964df" -> "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="related-to"];
+    "x-mitre-analytic--d90a4f16-b5e1-4daa-bf65-91112fe02761" -> "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="related-to"];
+    "x-mitre-analytic--97f27df6-5041-437b-9aeb-58a9bc33a376" -> "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" [label="related-to"];
+    "x-mitre-detection-strategy--ec412019-109f-4f84-aa2f-d623f40254e0" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="detects"];
+}

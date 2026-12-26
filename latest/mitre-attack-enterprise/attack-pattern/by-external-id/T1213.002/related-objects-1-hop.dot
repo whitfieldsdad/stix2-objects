@@ -1,0 +1,64 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="T1213.002: Sharepoint", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" [label="C0027: C0027"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--33b9e38f-103c-412d-bdcf-904a91fff1e4" [label="S0227: spwebmember"];
+        "tool--76f8a686-3157-481f-9af6-e8558883a8d6" [label="S9009: TruffleHog"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--960d6663-6a7f-4f95-affe-a28d71afc7d9" [label="DET0500: Detecting Abnormal SharePoint Data Mining by Privileged or Rare Users"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="mitigates"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "tool--33b9e38f-103c-412d-bdcf-904a91fff1e4" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "x-mitre-detection-strategy--960d6663-6a7f-4f95-affe-a28d71afc7d9" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="detects"];
+}

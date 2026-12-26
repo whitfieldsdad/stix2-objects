@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" [label="AN0854: Analytic 0854", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" [label="DET0305: Detection of Group Policy Modifications via AD Object Changes and File Activity"];
+    }
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" [label="related-to"];
+}

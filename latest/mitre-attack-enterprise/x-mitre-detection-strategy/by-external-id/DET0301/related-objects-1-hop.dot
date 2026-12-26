@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8225c396-cbf9-499a-b94d-bdc7a1f07458" [label="DET0301: Removable Media Execution Chain Detection via File and Process Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="T1091: Replication Through Removable Media"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--12c748a0-3ce9-4fd2-8a65-f4362b69cafd" [label="AN0841: Analytic 0841"];
+    }
+    "x-mitre-analytic--12c748a0-3ce9-4fd2-8a65-f4362b69cafd" -> "x-mitre-detection-strategy--8225c396-cbf9-499a-b94d-bdc7a1f07458" [label="related-to"];
+    "x-mitre-detection-strategy--8225c396-cbf9-499a-b94d-bdc7a1f07458" -> "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="detects"];
+}

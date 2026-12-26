@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fb23f9ee-cdc8-46be-8f40-3631afbaff5a" [label="AN0020: Analytic 0020", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="DET0008: Behavioral Detection of Remote Cloud Logins via Valid Accounts"];
+    }
+    "x-mitre-analytic--fb23f9ee-cdc8-46be-8f40-3631afbaff5a" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--fb23f9ee-cdc8-46be-8f40-3631afbaff5a" -> "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="related-to"];
+}

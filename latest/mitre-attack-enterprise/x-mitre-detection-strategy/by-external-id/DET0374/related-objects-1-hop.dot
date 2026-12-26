@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" [label="DET0374: Detection Strategy for Serverless Execution (T1648)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="T1648: Serverless Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ecf190d1-5311-466f-a361-a33820b3c7b7" [label="AN1053: Analytic 1053"];
+        "x-mitre-analytic--f8787a86-552b-4e03-8d68-7177001a215d" [label="AN1054: Analytic 1054"];
+        "x-mitre-analytic--8708dc0b-8eeb-4a3d-8770-2fab30f46682" [label="AN1055: Analytic 1055"];
+    }
+    "x-mitre-analytic--ecf190d1-5311-466f-a361-a33820b3c7b7" -> "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" [label="related-to"];
+    "x-mitre-analytic--f8787a86-552b-4e03-8d68-7177001a215d" -> "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" [label="related-to"];
+    "x-mitre-analytic--8708dc0b-8eeb-4a3d-8770-2fab30f46682" -> "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" [label="related-to"];
+    "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="detects"];
+}

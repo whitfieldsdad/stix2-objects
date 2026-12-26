@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" [label="DET0068: Detection Strategy for T1505.004 - Malicious IIS Components", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="T1505.004: IIS Components"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" [label="AN0184: Analytic 0184"];
+    }
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" [label="related-to"];
+    "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="detects"];
+}

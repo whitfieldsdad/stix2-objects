@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" [label="M1060: Out-of-Band Communications Channel", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1e9eb839-294b-48cc-b0d3-c45555a2a004" [label="T1114.001: Local Email Collection"];
+        "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="T1114.002: Remote Email Collection"];
+        "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="T1114.003: Email Forwarding Rule"];
+        "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="T1114: Email Collection"];
+        "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="T1213.005: Messaging Applications"];
+        "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories"];
+        "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="T1489: Service Stop"];
+    }
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--1e9eb839-294b-48cc-b0d3-c45555a2a004" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="mitigates"];
+}

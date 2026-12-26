@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--33b7f7b2-b79c-4893-bd5c-2d5638bf5786" [label="AN0544: Analytic 0544", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eccad822-4f5b-4337-8c8b-825cf617f853" [label="DET0190: Detect MFA Modification or Disabling Across Platforms"];
+    }
+    "x-mitre-analytic--33b7f7b2-b79c-4893-bd5c-2d5638bf5786" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--33b7f7b2-b79c-4893-bd5c-2d5638bf5786" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--33b7f7b2-b79c-4893-bd5c-2d5638bf5786" -> "x-mitre-detection-strategy--eccad822-4f5b-4337-8c8b-825cf617f853" [label="related-to"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" [label="AN1621: Analytic 1621", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" [label="DET0589: Detect Modification of Authentication Process via Reversible Encryption"];
+    }
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" -> "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" [label="related-to"];
+}

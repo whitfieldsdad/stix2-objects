@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--f5a9a1dd-82f9-41a3-85b8-13e5b9cd6c79" [label="DC0074: Driver Metadata", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9df50fd3-bbad-43ce-b511-1bf995f1b583" [label="AN2040: Analytic 2040"];
+    }
+    "x-mitre-analytic--9df50fd3-bbad-43ce-b511-1bf995f1b583" -> "x-mitre-data-component--f5a9a1dd-82f9-41a3-85b8-13e5b9cd6c79" [label="related-to"];
+}

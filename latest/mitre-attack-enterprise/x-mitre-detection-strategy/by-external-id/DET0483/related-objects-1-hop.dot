@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d8e8768e-34c1-45f4-95d2-fa7ba317b63a" [label="DET0483: Detection of System Service Discovery Commands Across OS Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="T1007: System Service Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--475313b7-c26f-44f6-a8f3-09b57f03fcd8" [label="AN1325: Analytic 1325"];
+        "x-mitre-analytic--20879a60-f16c-4a90-bd71-2c8865c99481" [label="AN1326: Analytic 1326"];
+        "x-mitre-analytic--8f654b08-222f-4fc0-83cc-ab871e290d1e" [label="AN1327: Analytic 1327"];
+    }
+    "x-mitre-analytic--475313b7-c26f-44f6-a8f3-09b57f03fcd8" -> "x-mitre-detection-strategy--d8e8768e-34c1-45f4-95d2-fa7ba317b63a" [label="related-to"];
+    "x-mitre-analytic--20879a60-f16c-4a90-bd71-2c8865c99481" -> "x-mitre-detection-strategy--d8e8768e-34c1-45f4-95d2-fa7ba317b63a" [label="related-to"];
+    "x-mitre-analytic--8f654b08-222f-4fc0-83cc-ab871e290d1e" -> "x-mitre-detection-strategy--d8e8768e-34c1-45f4-95d2-fa7ba317b63a" [label="related-to"];
+    "x-mitre-detection-strategy--d8e8768e-34c1-45f4-95d2-fa7ba317b63a" -> "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="detects"];
+}

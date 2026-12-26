@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--61585647-dcc0-4c46-9333-c59796997826" [label="DET0061: Detect Default File Association Hijack via Registry & Execution Correlation on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="T1546.001: Change Default File Association"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3ac58f14-32d6-4ce2-8aa7-e7c429dd6405" [label="AN0170: Analytic 0170"];
+    }
+    "x-mitre-analytic--3ac58f14-32d6-4ce2-8aa7-e7c429dd6405" -> "x-mitre-detection-strategy--61585647-dcc0-4c46-9333-c59796997826" [label="related-to"];
+    "x-mitre-detection-strategy--61585647-dcc0-4c46-9333-c59796997826" -> "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="detects"];
+}

@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" [label="G0107: Whitefly", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="T1068: Exploitation for Privilege Escalation"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="T1574.001: DLL"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+    }
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+}

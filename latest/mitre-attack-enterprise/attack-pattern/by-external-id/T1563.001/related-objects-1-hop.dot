@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="T1563.001: SSH Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" [label="T1563: Remote Service Session Hijacking"];
+        "attack-pattern--c1b11bf7-c68e-4fbf-a95b-28efbe7953bb" [label="attack-pattern--c1b11bf7-c68e-4fbf-a95b-28efbe7953bb"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--0a615414-1dad-4131-802d-38f5d72ef852" [label="S1220: MEDUSA"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" [label="DET0256: Detection Strategy for SSH Session Hijacking"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" -> "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" [label="subtechnique-of"];
+    "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--c1b11bf7-c68e-4fbf-a95b-28efbe7953bb" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="mitigates"];
+    "malware--0a615414-1dad-4131-802d-38f5d72ef852" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="uses"];
+    "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="detects"];
+}

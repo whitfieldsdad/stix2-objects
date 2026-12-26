@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="DET0354: Behavior-chain detection for T1133 External Remote Services across Windows, Linux, macOS, Containers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="T1133: External Remote Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" [label="AN1004: Analytic 1004"];
+        "x-mitre-analytic--a3bca3ec-fd25-4b9d-bbce-9575ba96b8ef" [label="AN1005: Analytic 1005"];
+        "x-mitre-analytic--14f4930e-a2a5-45ae-9552-837c0a35e06b" [label="AN1006: Analytic 1006"];
+        "x-mitre-analytic--04fcf3d4-4547-4e64-bbb7-9faa46dda1f6" [label="AN1007: Analytic 1007"];
+    }
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" -> "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="related-to"];
+    "x-mitre-analytic--a3bca3ec-fd25-4b9d-bbce-9575ba96b8ef" -> "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="related-to"];
+    "x-mitre-analytic--14f4930e-a2a5-45ae-9552-837c0a35e06b" -> "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="related-to"];
+    "x-mitre-analytic--04fcf3d4-4547-4e64-bbb7-9faa46dda1f6" -> "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="related-to"];
+    "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" -> "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="detects"];
+}

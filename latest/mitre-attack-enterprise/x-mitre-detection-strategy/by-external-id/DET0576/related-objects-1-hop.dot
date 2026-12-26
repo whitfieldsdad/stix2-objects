@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="DET0576: Email Forwarding Rule Abuse Detection Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="T1114.003: Email Forwarding Rule"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fe489775-b01e-4da2-a0e2-962d1572ba09" [label="AN1589: Analytic 1589"];
+        "x-mitre-analytic--c93edcb2-385a-4472-a9db-ace5371250eb" [label="AN1590: Analytic 1590"];
+        "x-mitre-analytic--710aa303-3e9f-4170-95a4-b2caf5f827fd" [label="AN1591: Analytic 1591"];
+        "x-mitre-analytic--22e6f5f4-e4cc-449c-9dba-280788935ce5" [label="AN1592: Analytic 1592"];
+    }
+    "x-mitre-analytic--fe489775-b01e-4da2-a0e2-962d1572ba09" -> "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="related-to"];
+    "x-mitre-analytic--c93edcb2-385a-4472-a9db-ace5371250eb" -> "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="related-to"];
+    "x-mitre-analytic--710aa303-3e9f-4170-95a4-b2caf5f827fd" -> "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="related-to"];
+    "x-mitre-analytic--22e6f5f4-e4cc-449c-9dba-280788935ce5" -> "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="related-to"];
+    "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="detects"];
+}

@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" [label="T1584.007: Serverless", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--427d7e41-293a-4616-aec7-d5eea56431d0" [label="DET0864: Detection of Serverless"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" [label="mitigates"];
+    "x-mitre-detection-strategy--427d7e41-293a-4616-aec7-d5eea56431d0" -> "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" [label="detects"];
+}

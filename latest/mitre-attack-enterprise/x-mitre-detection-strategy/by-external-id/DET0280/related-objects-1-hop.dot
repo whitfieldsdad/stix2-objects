@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cf6a38ec-4c16-4c7f-8730-6e04f6dd6e67" [label="DET0280: Behavior-Based Registry Modification Detection on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="T1112: Modify Registry"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--de8d67d4-9d2a-4379-be8b-3ae3f3b3ac75" [label="AN0781: Analytic 0781"];
+    }
+    "x-mitre-analytic--de8d67d4-9d2a-4379-be8b-3ae3f3b3ac75" -> "x-mitre-detection-strategy--cf6a38ec-4c16-4c7f-8730-6e04f6dd6e67" [label="related-to"];
+    "x-mitre-detection-strategy--cf6a38ec-4c16-4c7f-8730-6e04f6dd6e67" -> "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="detects"];
+}

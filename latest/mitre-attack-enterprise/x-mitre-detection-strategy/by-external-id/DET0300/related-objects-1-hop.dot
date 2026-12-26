@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="DET0300: Detection Strategy for Reflective Code Loading", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4933e63b-9b77-476e-ab29-761bc5b7d15a" [label="T1620: Reflective Code Loading"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" [label="AN0838: Analytic 0838"];
+        "x-mitre-analytic--cfdd2422-7e68-417a-9298-062bac59df0c" [label="AN0839: Analytic 0839"];
+        "x-mitre-analytic--da7cf744-fc04-4b17-8a96-3140a4b349d6" [label="AN0840: Analytic 0840"];
+    }
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="related-to"];
+    "x-mitre-analytic--cfdd2422-7e68-417a-9298-062bac59df0c" -> "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="related-to"];
+    "x-mitre-analytic--da7cf744-fc04-4b17-8a96-3140a4b349d6" -> "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="related-to"];
+    "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" -> "attack-pattern--4933e63b-9b77-476e-ab29-761bc5b7d15a" [label="detects"];
+}

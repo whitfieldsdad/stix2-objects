@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="T1114.003: Email Forwarding Rule", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="T1114: Email Collection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" [label="M1060: Out-of-Band Communications Channel"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian"];
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" [label="G1033: Star Blizzard"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" [label="DET0576: Email Forwarding Rule Abuse Detection Across Platforms"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" -> "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="subtechnique-of"];
+    "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "x-mitre-detection-strategy--f66a9e86-49fb-4de6-963d-0e357a77f679" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="detects"];
+}

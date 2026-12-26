@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" [label="G0011: PittyTiger", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--251fbae2-78f6-4de7-84f6-194c727a64ad" [label="S0010: Lurid"];
+        "malware--b42378e0-f147-496f-992a-26a49705395b" [label="S0012: PoisonIvy"];
+        "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" [label="S0032: gh0st RAT"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--b07c2c47-fefb-4d7c-a69e-6a3296171f54" [label="S0008: gsecdump"];
+    }
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "malware--251fbae2-78f6-4de7-84f6-194c727a64ad" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "malware--b42378e0-f147-496f-992a-26a49705395b" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+    "intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647" -> "tool--b07c2c47-fefb-4d7c-a69e-6a3296171f54" [label="uses"];
+}

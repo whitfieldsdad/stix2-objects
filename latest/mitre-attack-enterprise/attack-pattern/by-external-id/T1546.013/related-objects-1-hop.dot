@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="T1546.013: PowerShell Profile", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--723e3a2b-ca0d-4daa-ada8-82ea35d3733a" [label="attack-pattern--723e3a2b-ca0d-4daa-ada8-82ea35d3733a"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f31ad178-1f54-41a6-b286-8040e7eb7158" [label="DET0451: Detection Strategy for PowerShell Profile Persistence via profile.ps1 Modification"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--723e3a2b-ca0d-4daa-ada8-82ea35d3733a" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="mitigates"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="uses"];
+    "x-mitre-detection-strategy--f31ad178-1f54-41a6-b286-8040e7eb7158" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="detects"];
+}

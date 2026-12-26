@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="T1556.004: Network Device Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--84c1ecc6-e5a2-4e8a-bf4b-651a618e0053" [label="S0519: SYNful Knock"];
+        "malware--f8fc98ac-ad6d-44db-b6e2-f0c6eb4eace4" [label="S1104: SLOWPULSE"];
+        "malware--e9c72c02-b55a-4852-b2eb-c7031d215414" [label="S9013: DRYHOOK"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8a9ce0df-e256-4739-8db5-3e850e102e48" [label="DET0272: Detect Modification of Network Device Authentication via Patched System Images"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="subtechnique-of"];
+    "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="mitigates"];
+    "malware--84c1ecc6-e5a2-4e8a-bf4b-651a618e0053" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="uses"];
+    "malware--f8fc98ac-ad6d-44db-b6e2-f0c6eb4eace4" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="uses"];
+    "malware--e9c72c02-b55a-4852-b2eb-c7031d215414" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="uses"];
+    "x-mitre-detection-strategy--8a9ce0df-e256-4739-8db5-3e850e102e48" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3f4c871c-9ddb-41da-accd-ff5bcbfe37d4" [label="DET0822: Detection of Search Closed Sources", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4" [label="T1597: Search Closed Sources"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9d36e6e7-9c6c-495c-9431-464fb525c4e8" [label="AN1954: Analytic 1954"];
+    }
+    "x-mitre-analytic--9d36e6e7-9c6c-495c-9431-464fb525c4e8" -> "x-mitre-detection-strategy--3f4c871c-9ddb-41da-accd-ff5bcbfe37d4" [label="related-to"];
+    "x-mitre-detection-strategy--3f4c871c-9ddb-41da-accd-ff5bcbfe37d4" -> "attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" [label="DET0546: Detection of Abused or Compromised Cloud Accounts for Access and Persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="T1078.004: Cloud Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--02571f27-8fa6-47cb-9097-0b84016a1dda" [label="AN1503: Analytic 1503"];
+        "x-mitre-analytic--fc507123-4267-4cf8-9e30-a90a89043b20" [label="AN1504: Analytic 1504"];
+        "x-mitre-analytic--ac36f883-9a5b-4796-9f2e-18f1cce8fc0b" [label="AN1505: Analytic 1505"];
+        "x-mitre-analytic--5f1ffd26-01f7-47fc-b544-130fc14c0bd2" [label="AN1506: Analytic 1506"];
+    }
+    "x-mitre-analytic--02571f27-8fa6-47cb-9097-0b84016a1dda" -> "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" [label="related-to"];
+    "x-mitre-analytic--fc507123-4267-4cf8-9e30-a90a89043b20" -> "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" [label="related-to"];
+    "x-mitre-analytic--ac36f883-9a5b-4796-9f2e-18f1cce8fc0b" -> "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" [label="related-to"];
+    "x-mitre-analytic--5f1ffd26-01f7-47fc-b544-130fc14c0bd2" -> "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" [label="related-to"];
+    "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d" -> "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="detects"];
+}

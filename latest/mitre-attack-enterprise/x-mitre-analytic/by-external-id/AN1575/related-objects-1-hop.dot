@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" [label="AN1575: Analytic 1575", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="DC0060: Service Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="DET0571: Detection of System Process Creation or Modification Across Platforms"];
+    }
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" -> "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="related-to"];
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+}

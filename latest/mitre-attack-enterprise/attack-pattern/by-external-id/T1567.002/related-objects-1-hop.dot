@@ -1,0 +1,131 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="T1567.002: Exfiltration to Cloud Storage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" [label="C0015: C0015"];
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" [label="G0119: Indrik Spider"];
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b" [label="G0128: ZIRCONIUM"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f" [label="G0142: Confucius"];
+        "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3" [label="G1001: HEXANE"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+        "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c" [label="G1005: POLONIUM"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+        "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" [label="G1014: LuminousMoth"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" [label="G1021: Cinnamon Tempest"];
+        "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3" [label="G1022: ToddyCat"];
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--2daa14d6-cbf3-4308-bb8e-213c324a08e4" [label="S0037: HAMMERTOSS"];
+        "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" [label="S0240: ROKRAT"];
+        "malware--e2031fd5-02c2-43d4-85e2-b64f474530c2" [label="S0340: Octopus"];
+        "malware--925a6c52-5cf0-4fec-99de-b0d6917d8593" [label="S0538: Crutch"];
+        "malware--29231689-5837-4a7a-aafc-1b65b3f50cc7" [label="S0629: RainyDay"];
+        "malware--c26f1c05-b861-4970-94dc-2f7f921a3074" [label="S0635: BoomBox"];
+        "malware--919a056e-5104-43b9-ad55-2ac929108b71" [label="S0651: BoxCaon"];
+        "malware--6e95feb1-78ee-48d3-b421-4d76663b5c49" [label="S0660: Clambling"];
+        "malware--750eb92a-7fdf-451e-9592-1d42357018f1" [label="S1023: CreepyDrive"];
+        "malware--e4feffc2-53d1-45c9-904e-adb9faca0d15" [label="S1102: Pcexter"];
+        "malware--42bf4ce8-415f-40e3-98b3-e3811875b406" [label="S1170: ODAgent"];
+        "malware--b0381480-d5ba-4dd8-a39e-fb8f1afea3a0" [label="S1172: OilBooster"];
+        "malware--d0270367-37fc-471e-9206-483582c5f47d" [label="S1222: RIFLESPINE"];
+        "malware--18f5f8c6-bba5-4aba-93e7-3539fe565883" [label="S9034: Tsundere Botnet"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+        "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="S1040: Rclone"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="DET0570: Detection Strategy for Exfiltration to Cloud Storage"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="subtechnique-of"];
+    "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="mitigates"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--2daa14d6-cbf3-4308-bb8e-213c324a08e4" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--e2031fd5-02c2-43d4-85e2-b64f474530c2" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--925a6c52-5cf0-4fec-99de-b0d6917d8593" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--29231689-5837-4a7a-aafc-1b65b3f50cc7" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--c26f1c05-b861-4970-94dc-2f7f921a3074" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--919a056e-5104-43b9-ad55-2ac929108b71" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--6e95feb1-78ee-48d3-b421-4d76663b5c49" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--750eb92a-7fdf-451e-9592-1d42357018f1" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--e4feffc2-53d1-45c9-904e-adb9faca0d15" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--42bf4ce8-415f-40e3-98b3-e3811875b406" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--b0381480-d5ba-4dd8-a39e-fb8f1afea3a0" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--d0270367-37fc-471e-9206-483582c5f47d" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "malware--18f5f8c6-bba5-4aba-93e7-3539fe565883" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+    "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="detects"];
+}

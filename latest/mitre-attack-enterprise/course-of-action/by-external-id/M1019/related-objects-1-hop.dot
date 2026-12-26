@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" [label="M1019: Threat Intelligence Program", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="T1068: Exploitation for Privilege Escalation"];
+        "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="T1210: Exploitation of Remote Services"];
+        "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="T1211: Exploitation for Stealth"];
+        "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="T1212: Exploitation for Credential Access"];
+        "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="T1684.001: Impersonation"];
+    }
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" -> "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="mitigates"];
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" -> "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="mitigates"];
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" -> "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="mitigates"];
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" -> "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="mitigates"];
+    "course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8" -> "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="mitigates"];
+}

@@ -1,0 +1,53 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="T1594: Search Victim-Owned Websites", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" [label="C0029: Cutting Edge"];
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+        "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" [label="C0049: Leviathan Australian Intrusions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian"];
+        "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af" [label="G1011: EXOTIC LILY"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" [label="G1038: TA578"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" [label="DET0810: Detection of Search Victim-Owned Websites"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "campaign--b66bc597-399c-4e4d-828a-1ed4a7f1fb15" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "x-mitre-detection-strategy--52cee5e7-a92e-433e-9b56-38c8f7b16264" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="detects"];
+}

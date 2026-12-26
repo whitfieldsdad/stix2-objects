@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" [label="AN1250: Analytic 1250", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" [label="DET0454: Detect Malicious Modification of Pluggable Authentication Modules (PAM)"];
+    }
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" -> "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" [label="related-to"];
+}

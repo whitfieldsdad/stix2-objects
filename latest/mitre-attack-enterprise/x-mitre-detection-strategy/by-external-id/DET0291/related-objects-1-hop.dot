@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="DET0291: Detection of Cloud Service Dashboard Usage via GUI-Based Cloud Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="T1538: Cloud Service Dashboard"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c8a50f3f-105a-4107-9781-a3d75479e93d" [label="AN0808: Analytic 0808"];
+        "x-mitre-analytic--041c0b93-fda4-478f-b847-d10619db729c" [label="AN0809: Analytic 0809"];
+        "x-mitre-analytic--a0bfcae2-1936-466d-91b4-f72fcae730b6" [label="AN0810: Analytic 0810"];
+        "x-mitre-analytic--d3e3ed48-7402-40df-a6cc-db9b560bcfd1" [label="AN0811: Analytic 0811"];
+    }
+    "x-mitre-analytic--c8a50f3f-105a-4107-9781-a3d75479e93d" -> "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="related-to"];
+    "x-mitre-analytic--041c0b93-fda4-478f-b847-d10619db729c" -> "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="related-to"];
+    "x-mitre-analytic--a0bfcae2-1936-466d-91b4-f72fcae730b6" -> "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="related-to"];
+    "x-mitre-analytic--d3e3ed48-7402-40df-a6cc-db9b560bcfd1" -> "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="related-to"];
+    "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" -> "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="detects"];
+}

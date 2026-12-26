@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--65abf5f4-ddb9-4eac-a926-1bef5d6b5c63" [label="AN1553: Analytic 1553", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--99bdd6d6-ebef-40e2-83d2-2f39408c82e3" [label="DET0562: Multi-Platform Execution Guardrails Environmental Validation Detection Strategy"];
+    }
+    "x-mitre-analytic--65abf5f4-ddb9-4eac-a926-1bef5d6b5c63" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--65abf5f4-ddb9-4eac-a926-1bef5d6b5c63" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--65abf5f4-ddb9-4eac-a926-1bef5d6b5c63" -> "x-mitre-detection-strategy--99bdd6d6-ebef-40e2-83d2-2f39408c82e3" [label="related-to"];
+}

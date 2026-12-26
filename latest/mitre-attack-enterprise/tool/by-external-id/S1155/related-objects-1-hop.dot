@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" [label="S1155: Covenant", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="T1047: Windows Management Instrumentation"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="T1218.004: InstallUtil"];
+        "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" [label="T1218.005: Mshta"];
+        "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" [label="T1218.010: Regsvr32"];
+        "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="T1571: Non-Standard Port"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+    }
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+}

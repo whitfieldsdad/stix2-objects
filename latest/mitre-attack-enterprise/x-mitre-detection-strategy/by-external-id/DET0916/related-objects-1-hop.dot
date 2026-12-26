@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--732ae9e0-1ff8-40bf-bc13-ea3a0bb6fee0" [label="DET0916: Detection of Generate Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="T1683: Generate Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--360eb601-28db-4418-8474-ad2a432ce534" [label="AN2059: Analytic 2059"];
+    }
+    "x-mitre-analytic--360eb601-28db-4418-8474-ad2a432ce534" -> "x-mitre-detection-strategy--732ae9e0-1ff8-40bf-bc13-ea3a0bb6fee0" [label="related-to"];
+    "x-mitre-detection-strategy--732ae9e0-1ff8-40bf-bc13-ea3a0bb6fee0" -> "attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3" [label="detects"];
+}

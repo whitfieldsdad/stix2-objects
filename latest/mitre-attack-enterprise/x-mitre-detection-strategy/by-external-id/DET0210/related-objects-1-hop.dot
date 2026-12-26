@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="DET0210: Abuse of Domain Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f" [label="T1078.002: Domain Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" [label="AN0590: Analytic 0590"];
+        "x-mitre-analytic--74aade7b-b61a-46d0-a68b-33fba4f09f6e" [label="AN0591: Analytic 0591"];
+        "x-mitre-analytic--96050801-dc36-462f-982e-df2806eaa3ea" [label="AN0592: Analytic 0592"];
+        "x-mitre-analytic--f931e587-28f8-4923-b054-98d6348dcafe" [label="AN0593: Analytic 0593"];
+    }
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" -> "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="related-to"];
+    "x-mitre-analytic--74aade7b-b61a-46d0-a68b-33fba4f09f6e" -> "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="related-to"];
+    "x-mitre-analytic--96050801-dc36-462f-982e-df2806eaa3ea" -> "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="related-to"];
+    "x-mitre-analytic--f931e587-28f8-4923-b054-98d6348dcafe" -> "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="related-to"];
+    "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" -> "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f" [label="detects"];
+}

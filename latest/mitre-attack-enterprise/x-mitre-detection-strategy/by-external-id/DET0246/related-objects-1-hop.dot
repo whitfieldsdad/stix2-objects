@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="DET0246: Detection Strategy for MFA Interception via Input Capture and Smart Card Proxying", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8180320e-ab62-44e5-afae-eba6ba23d769" [label="AN0687: Analytic 0687"];
+        "x-mitre-analytic--1a13d795-7c26-44b6-ad1b-2ad732dc33c3" [label="AN0688: Analytic 0688"];
+        "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" [label="AN0689: Analytic 0689"];
+    }
+    "x-mitre-analytic--8180320e-ab62-44e5-afae-eba6ba23d769" -> "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="related-to"];
+    "x-mitre-analytic--1a13d795-7c26-44b6-ad1b-2ad732dc33c3" -> "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="related-to"];
+    "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" -> "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="related-to"];
+    "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="detects"];
+}

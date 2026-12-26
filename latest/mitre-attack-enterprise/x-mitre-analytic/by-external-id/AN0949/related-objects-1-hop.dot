@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e2ebd04e-074d-4b90-b94c-a43048b1c3ac" [label="AN0949: Analytic 0949", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--110a934e-881a-4e42-9619-b6de30f4a39e" [label="DET0336: Detect Compromise of Host Software Binaries"];
+    }
+    "x-mitre-analytic--e2ebd04e-074d-4b90-b94c-a43048b1c3ac" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e2ebd04e-074d-4b90-b94c-a43048b1c3ac" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--e2ebd04e-074d-4b90-b94c-a43048b1c3ac" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--e2ebd04e-074d-4b90-b94c-a43048b1c3ac" -> "x-mitre-detection-strategy--110a934e-881a-4e42-9619-b6de30f4a39e" [label="related-to"];
+}

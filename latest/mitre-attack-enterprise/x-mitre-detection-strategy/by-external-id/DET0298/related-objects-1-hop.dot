@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e8528ab8-3467-423b-92b6-115f8ecc266d" [label="DET0298: Detect Archiving via Utility (T1560.001)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ebfa3aa8-dc7c-4d56-868e-169c873b5e78" [label="AN0831: Analytic 0831"];
+        "x-mitre-analytic--89cfa3ac-22c9-462f-a6a5-b142124e22a5" [label="AN0832: Analytic 0832"];
+        "x-mitre-analytic--18cf5cf7-f46b-4258-a0aa-503881c9c88e" [label="AN0833: Analytic 0833"];
+    }
+    "x-mitre-analytic--ebfa3aa8-dc7c-4d56-868e-169c873b5e78" -> "x-mitre-detection-strategy--e8528ab8-3467-423b-92b6-115f8ecc266d" [label="related-to"];
+    "x-mitre-analytic--89cfa3ac-22c9-462f-a6a5-b142124e22a5" -> "x-mitre-detection-strategy--e8528ab8-3467-423b-92b6-115f8ecc266d" [label="related-to"];
+    "x-mitre-analytic--18cf5cf7-f46b-4258-a0aa-503881c9c88e" -> "x-mitre-detection-strategy--e8528ab8-3467-423b-92b6-115f8ecc266d" [label="related-to"];
+    "x-mitre-detection-strategy--e8528ab8-3467-423b-92b6-115f8ecc266d" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="detects"];
+}

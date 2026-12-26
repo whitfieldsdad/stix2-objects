@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" [label="DET0340: User Execution – Malicious Copy & Paste (browser/email → shell with obfuscated one-liner) – T1204.004", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="T1204.004: Malicious Copy and Paste"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8cb0a7da-942b-4771-b9d5-cf558755677a" [label="AN0962: Analytic 0962"];
+        "x-mitre-analytic--1895e723-dcfb-45d4-80fc-aaa0c3963cc9" [label="AN0963: Analytic 0963"];
+        "x-mitre-analytic--acf0fdbb-6fbf-42c0-acc4-75a545c24f90" [label="AN0964: Analytic 0964"];
+    }
+    "x-mitre-analytic--8cb0a7da-942b-4771-b9d5-cf558755677a" -> "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" [label="related-to"];
+    "x-mitre-analytic--1895e723-dcfb-45d4-80fc-aaa0c3963cc9" -> "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" [label="related-to"];
+    "x-mitre-analytic--acf0fdbb-6fbf-42c0-acc4-75a545c24f90" -> "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" [label="related-to"];
+    "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="detects"];
+}

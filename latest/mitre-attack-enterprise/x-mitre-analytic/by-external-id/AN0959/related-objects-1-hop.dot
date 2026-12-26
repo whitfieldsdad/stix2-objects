@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1313533a-06c7-44ea-8d75-9a23d3ea23cc" [label="AN0959: Analytic 0959", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="DC0007: Web Credential Usage"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2b666abc-e642-4f40-abec-36bd48f1f15c" [label="DET0338: Behavioral Detection Strategy for Use Alternate Authentication Material (T1550)"];
+    }
+    "x-mitre-analytic--1313533a-06c7-44ea-8d75-9a23d3ea23cc" -> "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="related-to"];
+    "x-mitre-analytic--1313533a-06c7-44ea-8d75-9a23d3ea23cc" -> "x-mitre-detection-strategy--2b666abc-e642-4f40-abec-36bd48f1f15c" [label="related-to"];
+}

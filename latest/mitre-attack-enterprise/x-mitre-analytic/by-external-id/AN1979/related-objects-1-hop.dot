@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4ba44323-b5b0-46c9-be94-f2c5d0fdbec5" [label="AN1979: Analytic 1979", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bcc3656b-82bf-44d7-a4e8-c5da5ce2e7ab" [label="DET0847: Detection of Domain Properties"];
+    }
+    "x-mitre-analytic--4ba44323-b5b0-46c9-be94-f2c5d0fdbec5" -> "x-mitre-detection-strategy--bcc3656b-82bf-44d7-a4e8-c5da5ce2e7ab" [label="related-to"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="DET0266: Behavioral Detection of Mailbox Data and Log Deletion for Anti-Forensics", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="T1070.008: Clear Mailbox Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ddbf61e2-7dad-40ef-90ef-7bec707b50fd" [label="AN0737: Analytic 0737"];
+        "x-mitre-analytic--9933242a-f96e-4b3e-896f-e7335f410a4f" [label="AN0738: Analytic 0738"];
+        "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" [label="AN0739: Analytic 0739"];
+        "x-mitre-analytic--dff59103-f6d4-4580-8316-a0528768b4b3" [label="AN0740: Analytic 0740"];
+    }
+    "x-mitre-analytic--ddbf61e2-7dad-40ef-90ef-7bec707b50fd" -> "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="related-to"];
+    "x-mitre-analytic--9933242a-f96e-4b3e-896f-e7335f410a4f" -> "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="related-to"];
+    "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" -> "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="related-to"];
+    "x-mitre-analytic--dff59103-f6d4-4580-8316-a0528768b4b3" -> "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="related-to"];
+    "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" [label="AN2044: Analytic 2044", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222" [label="DC0065: Service Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="DET0497: Detection of Defense Impairment through Disabled or Modified Tools across OS Platforms."];
+    }
+    "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" -> "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222" [label="related-to"];
+    "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+}

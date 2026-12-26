@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" [label="G0115: GOLD SOUTHFIELD", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="T1027.010: Command Obfuscation"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+        "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="T1133: External Remote Services"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+        "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="T1199: Trusted Relationship"];
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="T1566: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="S0591: ConnectWise"];
+    }
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "tool--842976c7-f9c8-41b2-8371-41dc64fbe261" [label="uses"];
+}

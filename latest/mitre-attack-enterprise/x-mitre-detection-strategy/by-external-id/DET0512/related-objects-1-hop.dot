@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" [label="DET0512: Detection of Exfiltration Over Asymmetric Encrypted Non-C2 Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="T1048.002: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6869578d-d3e8-4a3c-9717-0a188dc0bafe" [label="AN1413: Analytic 1413"];
+        "x-mitre-analytic--a2309590-988e-4116-85e6-59bfc5357726" [label="AN1414: Analytic 1414"];
+        "x-mitre-analytic--46585379-5be9-4ce0-9178-c3492f539e11" [label="AN1415: Analytic 1415"];
+        "x-mitre-analytic--20ecf7be-864a-4ae0-be66-cf26ffa9a217" [label="AN1416: Analytic 1416"];
+    }
+    "x-mitre-analytic--6869578d-d3e8-4a3c-9717-0a188dc0bafe" -> "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" [label="related-to"];
+    "x-mitre-analytic--a2309590-988e-4116-85e6-59bfc5357726" -> "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" [label="related-to"];
+    "x-mitre-analytic--46585379-5be9-4ce0-9178-c3492f539e11" -> "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" [label="related-to"];
+    "x-mitre-analytic--20ecf7be-864a-4ae0-be66-cf26ffa9a217" -> "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" [label="related-to"];
+    "x-mitre-detection-strategy--d187b646-5fb3-4d65-a190-e25e2131f802" -> "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="detects"];
+}

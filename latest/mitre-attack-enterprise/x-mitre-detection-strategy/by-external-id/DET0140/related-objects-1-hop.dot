@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" [label="DET0140: Behavioral Detection of Malicious File Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="T1070.004: File Deletion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b1ee9791-91f8-4788-9e08-c40eedbcf08b" [label="AN0392: Analytic 0392"];
+        "x-mitre-analytic--874f0437-1aab-4cfe-a30a-7586c0602b6f" [label="AN0393: Analytic 0393"];
+        "x-mitre-analytic--175bf607-fca6-4555-a30b-3d6cd4cfe876" [label="AN0394: Analytic 0394"];
+        "x-mitre-analytic--3f53ca22-5efe-43b3-8225-5fdd4b8a8194" [label="AN0395: Analytic 0395"];
+    }
+    "x-mitre-analytic--b1ee9791-91f8-4788-9e08-c40eedbcf08b" -> "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" [label="related-to"];
+    "x-mitre-analytic--874f0437-1aab-4cfe-a30a-7586c0602b6f" -> "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" [label="related-to"];
+    "x-mitre-analytic--175bf607-fca6-4555-a30b-3d6cd4cfe876" -> "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" [label="related-to"];
+    "x-mitre-analytic--3f53ca22-5efe-43b3-8225-5fdd4b8a8194" -> "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" [label="related-to"];
+    "x-mitre-detection-strategy--b96fce76-6b29-4e1c-b8b1-741f45a89fdc" -> "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="detects"];
+}

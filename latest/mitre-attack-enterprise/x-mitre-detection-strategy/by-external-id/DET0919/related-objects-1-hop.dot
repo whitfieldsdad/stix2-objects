@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2c3189b-34cf-4160-bc9f-2dcf4df451c6" [label="DET0919: Detection of Query Public AI Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--143122a8-fcda-4dd7-aded-5b9387d9c2d6" [label="T1682: Query Public AI Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--255379f1-e115-4f3c-835a-23c8d279847e" [label="AN2062: Analytic 2062"];
+    }
+    "x-mitre-analytic--255379f1-e115-4f3c-835a-23c8d279847e" -> "x-mitre-detection-strategy--e2c3189b-34cf-4160-bc9f-2dcf4df451c6" [label="related-to"];
+    "x-mitre-detection-strategy--e2c3189b-34cf-4160-bc9f-2dcf4df451c6" -> "attack-pattern--143122a8-fcda-4dd7-aded-5b9387d9c2d6" [label="detects"];
+}

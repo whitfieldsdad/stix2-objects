@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--81233639-a08b-4a56-a5d4-ac2f9ae94a2b" [label="AN0759: Analytic 0759", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--08861418-398c-4972-8850-5e11f2d32944" [label="DET0273: Detection Strategy for Encrypted Channel across OS Platforms"];
+    }
+    "x-mitre-analytic--81233639-a08b-4a56-a5d4-ac2f9ae94a2b" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--81233639-a08b-4a56-a5d4-ac2f9ae94a2b" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--81233639-a08b-4a56-a5d4-ac2f9ae94a2b" -> "x-mitre-detection-strategy--08861418-398c-4972-8850-5e11f2d32944" [label="related-to"];
+}

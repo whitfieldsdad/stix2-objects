@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" [label="AN1475: Analytic 1475", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--000d7b6f-0bb5-4144-a3eb-1aa822433da1" [label="DET0535: Detect Abuse of vSphere Installation Bundles (VIBs) for Persistent Access"];
+    }
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--9696a221-35b9-4576-ae75-714c902c2889" -> "x-mitre-detection-strategy--000d7b6f-0bb5-4144-a3eb-1aa822433da1" [label="related-to"];
+}

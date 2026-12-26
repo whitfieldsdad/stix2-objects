@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="T1547.013: XDG Autostart Entries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2a70812b-f1ef-44db-8578-a496a227aef2" [label="S0198: NETWIRE"];
+        "malware--a5e91d50-24fa-44ec-9894-39a88f658cea" [label="S0235: CrossRAT"];
+        "malware--50d6688b-0985-4f3d-8cbe-0c796b30703b" [label="S0410: Fysbis"];
+        "malware--08e844a8-371f-4fe3-9d1f-e056e64a7fde" [label="S1078: RotaJakiro"];
+        "malware--1dac60f2-7d53-4a3e-95d1-cb2e875d5491" [label="S1245: InvisibleFerret"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" [label="S0192: Pupy"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c265ea42-9c5a-41f0-9627-d7ac0063ec98" [label="DET0390: Linux Detection Strategy for T1547.013 - XDG Autostart Entries"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="mitigates"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="mitigates"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="mitigates"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "malware--2a70812b-f1ef-44db-8578-a496a227aef2" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "malware--a5e91d50-24fa-44ec-9894-39a88f658cea" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "malware--50d6688b-0985-4f3d-8cbe-0c796b30703b" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "malware--08e844a8-371f-4fe3-9d1f-e056e64a7fde" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "malware--1dac60f2-7d53-4a3e-95d1-cb2e875d5491" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="uses"];
+    "x-mitre-detection-strategy--c265ea42-9c5a-41f0-9627-d7ac0063ec98" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a1d413d7-0a28-45ce-9e4d-d250b4b6a492" [label="DET0876: Detection of Compromise Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="T1586: Compromise Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" [label="AN2008: Analytic 2008"];
+    }
+    "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" -> "x-mitre-detection-strategy--a1d413d7-0a28-45ce-9e4d-d250b4b6a492" [label="related-to"];
+    "x-mitre-detection-strategy--a1d413d7-0a28-45ce-9e4d-d250b4b6a492" -> "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="detects"];
+}

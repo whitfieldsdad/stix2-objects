@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f31ad178-1f54-41a6-b286-8040e7eb7158" [label="DET0451: Detection Strategy for PowerShell Profile Persistence via profile.ps1 Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="T1546.013: PowerShell Profile"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--298d1a46-ec12-4cd2-acce-7e0f849c384d" [label="AN1245: Analytic 1245"];
+    }
+    "x-mitre-analytic--298d1a46-ec12-4cd2-acce-7e0f849c384d" -> "x-mitre-detection-strategy--f31ad178-1f54-41a6-b286-8040e7eb7158" [label="related-to"];
+    "x-mitre-detection-strategy--f31ad178-1f54-41a6-b286-8040e7eb7158" -> "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="detects"];
+}

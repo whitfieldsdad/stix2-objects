@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d1eafedb-ac64-46b0-972d-8f8759fc11b3" [label="AN0718: Analytic 0718", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--5f7c9def-0ddf-423b-b1f8-fb2ddeed0ce3" [label="DC0006: Web Credential Creation"];
+        "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="DC0007: Web Credential Usage"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--44f32d03-50ce-480f-b531-481bcc6dc0a8" [label="DET0260: Detection Strategy for Forged Web Credentials"];
+    }
+    "x-mitre-analytic--d1eafedb-ac64-46b0-972d-8f8759fc11b3" -> "x-mitre-data-component--5f7c9def-0ddf-423b-b1f8-fb2ddeed0ce3" [label="related-to"];
+    "x-mitre-analytic--d1eafedb-ac64-46b0-972d-8f8759fc11b3" -> "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="related-to"];
+    "x-mitre-analytic--d1eafedb-ac64-46b0-972d-8f8759fc11b3" -> "x-mitre-detection-strategy--44f32d03-50ce-480f-b531-481bcc6dc0a8" [label="related-to"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="DET0899: Detect Social Engineering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--41e4d77a-6275-4976-9e35-785985598519" [label="T1684: Social Engineering"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f238e0f3-7354-4304-9101-69cefd8446fc" [label="AN2033: Analytic 2033"];
+        "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" [label="AN2034: Analytic 2034"];
+        "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" [label="AN2035: Analytic 2035"];
+        "x-mitre-analytic--fc19b602-2811-418f-aa98-1b49f1355743" [label="AN2036: Analytic 2036"];
+        "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" [label="AN2037: Analytic 2037"];
+    }
+    "x-mitre-analytic--f238e0f3-7354-4304-9101-69cefd8446fc" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+    "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+    "x-mitre-analytic--983e1849-6af7-491e-9605-46b9bf54bbd1" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+    "x-mitre-analytic--fc19b602-2811-418f-aa98-1b49f1355743" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+    "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" -> "attack-pattern--41e4d77a-6275-4976-9e35-785985598519" [label="detects"];
+}

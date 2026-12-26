@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" [label="AN0689: Analytic 0689", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="DET0246: Detection Strategy for MFA Interception via Input Capture and Smart Card Proxying"];
+    }
+    "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--7d5eb9bd-5e53-4cf8-b86d-7136bbf8f673" -> "x-mitre-detection-strategy--6df13a5a-7d2b-4c9d-8c6e-d57ca850fe15" [label="related-to"];
+}

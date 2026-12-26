@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d6619253-10cd-4b90-84b5-364c418d2484" [label="DET0388: Detection Strategy for T1548.002 – Bypass User Account Control (UAC)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="T1548.002: Bypass User Account Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--13a875c4-87d2-448e-a46e-970e1f9ad5da" [label="AN1094: Analytic 1094"];
+    }
+    "x-mitre-analytic--13a875c4-87d2-448e-a46e-970e1f9ad5da" -> "x-mitre-detection-strategy--d6619253-10cd-4b90-84b5-364c418d2484" [label="related-to"];
+    "x-mitre-detection-strategy--d6619253-10cd-4b90-84b5-364c418d2484" -> "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="detects"];
+}

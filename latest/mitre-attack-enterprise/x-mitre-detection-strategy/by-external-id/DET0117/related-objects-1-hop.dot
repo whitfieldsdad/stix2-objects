@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--45665335-5bf0-4553-9398-ea40d550cbff" [label="DET0117: Detection of Masqueraded Tasks or Services with Suspicious Naming and Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="T1036.004: Masquerade Task or Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--51a23f35-4a11-4119-935a-1ffebcda2839" [label="AN0324: Analytic 0324"];
+        "x-mitre-analytic--5a9c1860-23ae-455e-bcab-0e0f91af5548" [label="AN0325: Analytic 0325"];
+        "x-mitre-analytic--7e3c05c9-5e49-416c-a0c9-eb7631ea5e7e" [label="AN0326: Analytic 0326"];
+    }
+    "x-mitre-analytic--51a23f35-4a11-4119-935a-1ffebcda2839" -> "x-mitre-detection-strategy--45665335-5bf0-4553-9398-ea40d550cbff" [label="related-to"];
+    "x-mitre-analytic--5a9c1860-23ae-455e-bcab-0e0f91af5548" -> "x-mitre-detection-strategy--45665335-5bf0-4553-9398-ea40d550cbff" [label="related-to"];
+    "x-mitre-analytic--7e3c05c9-5e49-416c-a0c9-eb7631ea5e7e" -> "x-mitre-detection-strategy--45665335-5bf0-4553-9398-ea40d550cbff" [label="related-to"];
+    "x-mitre-detection-strategy--45665335-5bf0-4553-9398-ea40d550cbff" -> "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="detects"];
+}

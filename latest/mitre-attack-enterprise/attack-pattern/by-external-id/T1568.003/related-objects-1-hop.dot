@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--83a766f8-1501-4b3a-a2de-2e2849e8dfc1" [label="T1568.003: DNS Calculation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="T1568: Dynamic Resolution"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb" [label="G0005: APT12"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--510a02c8-4341-40ab-8b57-bd678c411ac0" [label="DET0262: Detection Strategy for Dynamic Resolution through DNS Calculation"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--83a766f8-1501-4b3a-a2de-2e2849e8dfc1" -> "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="subtechnique-of"];
+    "attack-pattern--83a766f8-1501-4b3a-a2de-2e2849e8dfc1" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb" -> "attack-pattern--83a766f8-1501-4b3a-a2de-2e2849e8dfc1" [label="uses"];
+    "x-mitre-detection-strategy--510a02c8-4341-40ab-8b57-bd678c411ac0" -> "attack-pattern--83a766f8-1501-4b3a-a2de-2e2849e8dfc1" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d076faf3-c5bd-4e5c-93a5-8408c9e80fe1" [label="AN1541: Analytic 1541", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2a464ecb-46ef-41f0-8ab6-a97a99ad0559" [label="DET0559: Multi-Platform Shutdown or Reboot Detection via Execution and Host Status Events"];
+    }
+    "x-mitre-analytic--d076faf3-c5bd-4e5c-93a5-8408c9e80fe1" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--d076faf3-c5bd-4e5c-93a5-8408c9e80fe1" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--d076faf3-c5bd-4e5c-93a5-8408c9e80fe1" -> "x-mitre-detection-strategy--2a464ecb-46ef-41f0-8ab6-a97a99ad0559" [label="related-to"];
+}

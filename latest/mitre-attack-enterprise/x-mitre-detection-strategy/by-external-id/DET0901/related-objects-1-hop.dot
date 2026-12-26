@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--488ef272-b2fa-4501-ab6e-97e3ac01816c" [label="DET0901: Detect Windows Firewall", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="T1686.003: Windows Host Firewall"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--702db8b6-641f-4526-a0d0-a5a62c499508" [label="AN2043: Analytic 2043"];
+    }
+    "x-mitre-analytic--702db8b6-641f-4526-a0d0-a5a62c499508" -> "x-mitre-detection-strategy--488ef272-b2fa-4501-ab6e-97e3ac01816c" [label="related-to"];
+    "x-mitre-detection-strategy--488ef272-b2fa-4501-ab6e-97e3ac01816c" -> "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="detects"];
+}

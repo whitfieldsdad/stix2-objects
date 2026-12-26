@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="DET0108: Detection Strategy for Data Encoding in C2 Channels", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="T1132: Data Encoding"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f979bacd-580c-4948-b501-c42dd4a8cb92" [label="AN0302: Analytic 0302"];
+        "x-mitre-analytic--d32cc2a4-60ed-4761-809e-a59cde2a1881" [label="AN0303: Analytic 0303"];
+        "x-mitre-analytic--2bf1ce64-970b-4d0d-bf5f-a854fc6d7235" [label="AN0304: Analytic 0304"];
+        "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" [label="AN0305: Analytic 0305"];
+    }
+    "x-mitre-analytic--f979bacd-580c-4948-b501-c42dd4a8cb92" -> "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="related-to"];
+    "x-mitre-analytic--d32cc2a4-60ed-4761-809e-a59cde2a1881" -> "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="related-to"];
+    "x-mitre-analytic--2bf1ce64-970b-4d0d-bf5f-a854fc6d7235" -> "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="related-to"];
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" -> "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="related-to"];
+    "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" -> "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="detects"];
+}

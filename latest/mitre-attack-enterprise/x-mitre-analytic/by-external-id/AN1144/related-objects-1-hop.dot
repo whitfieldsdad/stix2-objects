@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" [label="AN1144: Analytic 1144", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="DC0084: Active Directory Credential Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5692084b-878d-44f7-8b38-a3d125894845" [label="DET0409: Detection Strategy for T1550.002 - Pass the Hash (Windows)"];
+    }
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="related-to"];
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-detection-strategy--5692084b-878d-44f7-8b38-a3d125894845" [label="related-to"];
+}

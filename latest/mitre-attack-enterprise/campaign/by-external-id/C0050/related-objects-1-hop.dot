@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" [label="C0050: J-magic Campaign", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="T1583.003: Virtual Private Server"];
+        "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="T1587.003: Digital Certificates"];
+        "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970" [label="T1588.001: Malware"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--2ade64da-5114-42e4-9d56-335379cca561" [label="S1203: J-magic"];
+    }
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="uses"];
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="uses"];
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970" [label="uses"];
+    "campaign--58c4fd17-88f5-433a-8242-e9cac31f3c45" -> "malware--2ade64da-5114-42e4-9d56-335379cca561" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5367273a-2f30-413e-a961-1dbd323be5b0" [label="DET0596: Behavioral Detection of Remote SSH Logins Followed by Post-Login Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="T1021.004: SSH"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bcc6bec5-63c7-4084-9d2f-da8b58d0f621" [label="AN1638: Analytic 1638"];
+        "x-mitre-analytic--9c8ba5cd-40db-4214-8db1-b03b2d7b1690" [label="AN1639: Analytic 1639"];
+        "x-mitre-analytic--1b6eaec8-141f-44f8-ae1f-387c44635c38" [label="AN1640: Analytic 1640"];
+    }
+    "x-mitre-analytic--bcc6bec5-63c7-4084-9d2f-da8b58d0f621" -> "x-mitre-detection-strategy--5367273a-2f30-413e-a961-1dbd323be5b0" [label="related-to"];
+    "x-mitre-analytic--9c8ba5cd-40db-4214-8db1-b03b2d7b1690" -> "x-mitre-detection-strategy--5367273a-2f30-413e-a961-1dbd323be5b0" [label="related-to"];
+    "x-mitre-analytic--1b6eaec8-141f-44f8-ae1f-387c44635c38" -> "x-mitre-detection-strategy--5367273a-2f30-413e-a961-1dbd323be5b0" [label="related-to"];
+    "x-mitre-detection-strategy--5367273a-2f30-413e-a961-1dbd323be5b0" -> "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="detects"];
+}

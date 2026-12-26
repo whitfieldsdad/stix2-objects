@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--de9fde27-426b-4cb1-afcd-dbe1f7d4273f" [label="DET0098: Detect abuse of Windows BITS Jobs for download, execution and persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c8e87b83-edbb-48d4-9295-4974897525b7" [label="T1197: BITS Jobs"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6fba9520-c6ce-4a8f-8005-d33546a10406" [label="AN0274: Analytic 0274"];
+    }
+    "x-mitre-analytic--6fba9520-c6ce-4a8f-8005-d33546a10406" -> "x-mitre-detection-strategy--de9fde27-426b-4cb1-afcd-dbe1f7d4273f" [label="related-to"];
+    "x-mitre-detection-strategy--de9fde27-426b-4cb1-afcd-dbe1f7d4273f" -> "attack-pattern--c8e87b83-edbb-48d4-9295-4974897525b7" [label="detects"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="T1548.004: Elevated Execution with Prompt", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+        "attack-pattern--101c3a64-9ba5-46c9-b573-5c501053cbca" [label="attack-pattern--101c3a64-9ba5-46c9-b573-5c501053cbca"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" [label="S0402: OSX/Shlayer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2dd0f2ef-2c31-4b11-a507-91067bb61787" [label="DET0395: macOS AuthorizationExecuteWithPrivileges Elevation Prompt Detection"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--101c3a64-9ba5-46c9-b573-5c501053cbca" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="mitigates"];
+    "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="uses"];
+    "x-mitre-detection-strategy--2dd0f2ef-2c31-4b11-a507-91067bb61787" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="detects"];
+}

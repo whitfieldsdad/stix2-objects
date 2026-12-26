@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" [label="DET0302: Port-knock → rule/daemon change → first successful connect (T1205.001)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8868cb5b-d575-4a60-acb2-07d37389a2fd" [label="T1205.001: Port Knocking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--22ff1717-6ba8-4908-b795-edf0c41a997e" [label="AN0842: Analytic 0842"];
+        "x-mitre-analytic--7bf8954f-5028-419d-b93f-9c6bfe6e5086" [label="AN0843: Analytic 0843"];
+        "x-mitre-analytic--39da0718-fa22-4f77-8bd2-ea8300087658" [label="AN0844: Analytic 0844"];
+        "x-mitre-analytic--fe82e2a6-a928-4fe0-a899-fead90eabb29" [label="AN0845: Analytic 0845"];
+    }
+    "x-mitre-analytic--22ff1717-6ba8-4908-b795-edf0c41a997e" -> "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" [label="related-to"];
+    "x-mitre-analytic--7bf8954f-5028-419d-b93f-9c6bfe6e5086" -> "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" [label="related-to"];
+    "x-mitre-analytic--39da0718-fa22-4f77-8bd2-ea8300087658" -> "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" [label="related-to"];
+    "x-mitre-analytic--fe82e2a6-a928-4fe0-a899-fead90eabb29" -> "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" [label="related-to"];
+    "x-mitre-detection-strategy--68b7c978-74e4-4f87-a953-2a4e752f56c2" -> "attack-pattern--8868cb5b-d575-4a60-acb2-07d37389a2fd" [label="detects"];
+}

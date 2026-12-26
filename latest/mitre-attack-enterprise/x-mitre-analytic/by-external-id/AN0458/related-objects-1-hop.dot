@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--12f9a28b-126d-48b1-bc93-5bc3c1635905" [label="AN0458: Analytic 0458", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="DET0161: Password Policy Discovery – cross-platform behavior-chain analytics"];
+    }
+    "x-mitre-analytic--12f9a28b-126d-48b1-bc93-5bc3c1635905" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--12f9a28b-126d-48b1-bc93-5bc3c1635905" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+}

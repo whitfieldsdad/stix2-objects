@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="T1547.012: Print Processors", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--8393dac0-0583-456a-9372-fd81691bca20" [label="S0501: PipeMon"];
+        "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b" [label="S0666: Gelsemium"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b661f959-953f-4329-a43a-f1b060e7626b" [label="DET0026: Windows Detection Strategy for T1547.012 - Print Processor DLL Persistence"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="mitigates"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="uses"];
+    "malware--8393dac0-0583-456a-9372-fd81691bca20" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="uses"];
+    "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="uses"];
+    "x-mitre-detection-strategy--b661f959-953f-4329-a43a-f1b060e7626b" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="detects"];
+}

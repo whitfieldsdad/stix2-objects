@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="DET0171: Detection Strategy for Forged Web Cookies", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="T1606.001: Web Cookies"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9a6089cc-92a7-48ea-b4a4-4d4d2b6489e3" [label="AN0483: Analytic 0483"];
+        "x-mitre-analytic--305c684a-2b36-4209-9d00-778ed16de763" [label="AN0484: Analytic 0484"];
+        "x-mitre-analytic--7b981ab1-eb5f-4ad0-a819-90db819a4431" [label="AN0485: Analytic 0485"];
+        "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" [label="AN0486: Analytic 0486"];
+        "x-mitre-analytic--f8c255ac-8ba5-4971-9e11-420a10e688ad" [label="AN0487: Analytic 0487"];
+    }
+    "x-mitre-analytic--9a6089cc-92a7-48ea-b4a4-4d4d2b6489e3" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+    "x-mitre-analytic--305c684a-2b36-4209-9d00-778ed16de763" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+    "x-mitre-analytic--7b981ab1-eb5f-4ad0-a819-90db819a4431" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+    "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+    "x-mitre-analytic--f8c255ac-8ba5-4971-9e11-420a10e688ad" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+    "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="detects"];
+}

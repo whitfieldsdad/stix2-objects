@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--38364d2d-7b25-4f75-9679-eca4dd18b213" [label="DET0279: Detection Strategy for System Services across OS platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d157f9d2-d09a-4efa-bb2a-64963f94e253" [label="T1569: System Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--667c21d2-2f92-42d6-aaea-b46974f63c8d" [label="AN0778: Analytic 0778"];
+        "x-mitre-analytic--65691cb3-a2b3-4c48-91d2-7088a047ebef" [label="AN0779: Analytic 0779"];
+        "x-mitre-analytic--63d21290-b858-4c4e-9447-31d623048048" [label="AN0780: Analytic 0780"];
+    }
+    "x-mitre-analytic--667c21d2-2f92-42d6-aaea-b46974f63c8d" -> "x-mitre-detection-strategy--38364d2d-7b25-4f75-9679-eca4dd18b213" [label="related-to"];
+    "x-mitre-analytic--65691cb3-a2b3-4c48-91d2-7088a047ebef" -> "x-mitre-detection-strategy--38364d2d-7b25-4f75-9679-eca4dd18b213" [label="related-to"];
+    "x-mitre-analytic--63d21290-b858-4c4e-9447-31d623048048" -> "x-mitre-detection-strategy--38364d2d-7b25-4f75-9679-eca4dd18b213" [label="related-to"];
+    "x-mitre-detection-strategy--38364d2d-7b25-4f75-9679-eca4dd18b213" -> "attack-pattern--d157f9d2-d09a-4efa-bb2a-64963f94e253" [label="detects"];
+}

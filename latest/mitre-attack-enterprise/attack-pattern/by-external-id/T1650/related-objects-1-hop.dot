@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="T1650: Acquire Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4b5df4bb-4903-4c66-9900-30bc046447be" [label="DET0884: Detection of Acquire Access"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="mitigates"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="uses"];
+    "x-mitre-detection-strategy--4b5df4bb-4903-4c66-9900-30bc046447be" -> "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="detects"];
+}

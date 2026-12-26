@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ca16d7e8-77f3-4d0c-88a3-31696224ed67" [label="DET0469: Detection Strategy for Patch System Image on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="T1601.001: Patch System Image"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" [label="AN1293: Analytic 1293"];
+    }
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" -> "x-mitre-detection-strategy--ca16d7e8-77f3-4d0c-88a3-31696224ed67" [label="related-to"];
+    "x-mitre-detection-strategy--ca16d7e8-77f3-4d0c-88a3-31696224ed67" -> "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="detects"];
+}

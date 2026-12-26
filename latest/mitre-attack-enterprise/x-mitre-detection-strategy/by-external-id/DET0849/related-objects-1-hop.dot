@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f5ac003f-2fdc-4ac5-9f2b-3fb2ab00fe95" [label="DET0849: Detection of Identify Business Tempo", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="T1591.003: Identify Business Tempo"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--65390827-81d9-43d0-9c9d-16d8c6509b90" [label="AN1981: Analytic 1981"];
+    }
+    "x-mitre-analytic--65390827-81d9-43d0-9c9d-16d8c6509b90" -> "x-mitre-detection-strategy--f5ac003f-2fdc-4ac5-9f2b-3fb2ab00fe95" [label="related-to"];
+    "x-mitre-detection-strategy--f5ac003f-2fdc-4ac5-9f2b-3fb2ab00fe95" -> "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="detects"];
+}

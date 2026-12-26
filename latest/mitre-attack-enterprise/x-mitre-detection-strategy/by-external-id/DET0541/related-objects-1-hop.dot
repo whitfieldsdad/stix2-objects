@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--452c12a6-e74d-4244-a298-e9adaaf23794" [label="DET0541: Detection Strategy for /proc Memory Injection on Linux", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d201d4cc-214d-4a74-a1ba-b3fa09fd4591" [label="T1055.009: Proc Memory"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" [label="AN1494: Analytic 1494"];
+    }
+    "x-mitre-analytic--3a57e109-235d-497a-9c90-952ab8b749b6" -> "x-mitre-detection-strategy--452c12a6-e74d-4244-a298-e9adaaf23794" [label="related-to"];
+    "x-mitre-detection-strategy--452c12a6-e74d-4244-a298-e9adaaf23794" -> "attack-pattern--d201d4cc-214d-4a74-a1ba-b3fa09fd4591" [label="detects"];
+}

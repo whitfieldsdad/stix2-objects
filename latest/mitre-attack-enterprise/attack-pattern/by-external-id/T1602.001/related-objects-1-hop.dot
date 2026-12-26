@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="T1602.001: SNMP (MIB Dump)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="T1602: Data from Configuration Repository"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2dc6a789-2dd7-4d64-be82-73db6fc3fb70" [label="DET0453: Detection Strategy for SNMP (MIB Dump) on Network Devices"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" -> "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="subtechnique-of"];
+    "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="mitigates"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="uses"];
+    "x-mitre-detection-strategy--2dc6a789-2dd7-4d64-be82-73db6fc3fb70" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="DET0089: Behavioral Detection of Keylogging Activity Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7924d1b1-a512-425f-b397-9e9b9887b21b" [label="AN0243: Analytic 0243"];
+        "x-mitre-analytic--0c122a8e-bcb0-4756-8a63-193c52d61d90" [label="AN0244: Analytic 0244"];
+        "x-mitre-analytic--da140e65-e30c-4cf2-8961-82fb200a7f0b" [label="AN0245: Analytic 0245"];
+        "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" [label="AN0246: Analytic 0246"];
+    }
+    "x-mitre-analytic--7924d1b1-a512-425f-b397-9e9b9887b21b" -> "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="related-to"];
+    "x-mitre-analytic--0c122a8e-bcb0-4756-8a63-193c52d61d90" -> "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="related-to"];
+    "x-mitre-analytic--da140e65-e30c-4cf2-8961-82fb200a7f0b" -> "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="related-to"];
+    "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" -> "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="related-to"];
+    "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="detects"];
+}

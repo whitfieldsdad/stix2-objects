@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="T1036.009: Break Process Trees", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" [label="S1161: BPFDoor"];
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" [label="DET0443: Detection Strategy for Masquerading via Breaking Process Trees"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" -> "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="uses"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="uses"];
+    "x-mitre-detection-strategy--eccdd5b4-e19e-4254-909e-4a9c2e3ac27e" -> "attack-pattern--34a80bc4-80f2-46e6-94ff-f3265a4b657c" [label="detects"];
+}

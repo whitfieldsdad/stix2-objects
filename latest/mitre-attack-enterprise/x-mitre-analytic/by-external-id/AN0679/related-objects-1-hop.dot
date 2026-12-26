@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--041812fa-5446-47cc-8ca0-1106f4874c10" [label="AN0679: Analytic 0679", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--58ef998c-f3bf-4985-b487-b1005f5c05d1" [label="DC0025: Cloud Storage Access"];
+        "x-mitre-data-component--b33d36e3-d7ea-4895-8eed-19a08a8f7c4f" [label="DC0070: Cloud Service Metadata"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--18fe3660-c079-4522-b1d7-7ce7f65f9686" [label="DET0242: Suspicious Database Access and Dump Activity Across Environments (T1213.006)"];
+    }
+    "x-mitre-analytic--041812fa-5446-47cc-8ca0-1106f4874c10" -> "x-mitre-data-component--58ef998c-f3bf-4985-b487-b1005f5c05d1" [label="related-to"];
+    "x-mitre-analytic--041812fa-5446-47cc-8ca0-1106f4874c10" -> "x-mitre-data-component--b33d36e3-d7ea-4895-8eed-19a08a8f7c4f" [label="related-to"];
+    "x-mitre-analytic--041812fa-5446-47cc-8ca0-1106f4874c10" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--041812fa-5446-47cc-8ca0-1106f4874c10" -> "x-mitre-detection-strategy--18fe3660-c079-4522-b1d7-7ce7f65f9686" [label="related-to"];
+}

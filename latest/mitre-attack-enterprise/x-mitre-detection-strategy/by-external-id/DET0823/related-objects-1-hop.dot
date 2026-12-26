@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--29fad4dd-d6d7-4a99-8ae8-060e6d0544ec" [label="DET0823: Detection of Phishing for Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="T1598: Phishing for Information"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--663bba48-7043-4407-875f-59691655d13c" [label="AN1955: Analytic 1955"];
+    }
+    "x-mitre-analytic--663bba48-7043-4407-875f-59691655d13c" -> "x-mitre-detection-strategy--29fad4dd-d6d7-4a99-8ae8-060e6d0544ec" [label="related-to"];
+    "x-mitre-detection-strategy--29fad4dd-d6d7-4a99-8ae8-060e6d0544ec" -> "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="detects"];
+}

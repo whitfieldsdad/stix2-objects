@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="T1546.018: Python Startup Hooks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6034b1c9-84df-4349-b34f-957ad8ec34d3" [label="DET0258: Linux Python Startup Hook Persistence via .pth and Customize Files (T1546.018)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="uses"];
+    "x-mitre-detection-strategy--6034b1c9-84df-4349-b34f-957ad8ec34d3" -> "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="detects"];
+}

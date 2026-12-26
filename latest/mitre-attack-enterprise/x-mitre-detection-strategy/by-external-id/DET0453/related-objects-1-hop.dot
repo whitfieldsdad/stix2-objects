@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2dc6a789-2dd7-4d64-be82-73db6fc3fb70" [label="DET0453: Detection Strategy for SNMP (MIB Dump) on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="T1602.001: SNMP (MIB Dump)"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--282d9231-942a-4b97-875c-659aa2c41971" [label="AN1249: Analytic 1249"];
+    }
+    "x-mitre-analytic--282d9231-942a-4b97-875c-659aa2c41971" -> "x-mitre-detection-strategy--2dc6a789-2dd7-4d64-be82-73db6fc3fb70" [label="related-to"];
+    "x-mitre-detection-strategy--2dc6a789-2dd7-4d64-be82-73db6fc3fb70" -> "attack-pattern--ee7ff928-801c-4f34-8a99-3df965e581a5" [label="detects"];
+}

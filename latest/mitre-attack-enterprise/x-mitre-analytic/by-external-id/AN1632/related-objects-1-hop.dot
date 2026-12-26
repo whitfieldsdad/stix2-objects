@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" [label="AN1632: Analytic 1632", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9085a576-636a-455b-91d2-c2921bbe6d1d" [label="DC0068: Active Directory Object Deletion"];
+        "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="DC0071: Active Directory Object Access"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3796aa06-65fe-4b9d-9d31-e6491b722632" [label="DET0594: Detection of Unauthorized DCSync Operations via Replication API Abuse"];
+    }
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-data-component--9085a576-636a-455b-91d2-c2921bbe6d1d" [label="related-to"];
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="related-to"];
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-detection-strategy--3796aa06-65fe-4b9d-9d31-e6491b722632" [label="related-to"];
+}

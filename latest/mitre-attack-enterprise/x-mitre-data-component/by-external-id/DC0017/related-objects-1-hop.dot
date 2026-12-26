@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="DC0017: Cloud Storage Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" [label="AN0481: Analytic 0481"];
+        "x-mitre-analytic--be55aa59-62b5-40cd-bab2-dbc4de80da0e" [label="AN1594: Analytic 1594"];
+        "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" [label="AN1625: Analytic 1625"];
+    }
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="related-to"];
+    "x-mitre-analytic--be55aa59-62b5-40cd-bab2-dbc4de80da0e" -> "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="related-to"];
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="related-to"];
+}

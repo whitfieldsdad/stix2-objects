@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" [label="DET0513: Detection of Cached Domain Credential Dumping via Local Hash Cache Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="T1003.005: Cached Domain Credentials"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--18ba26d6-08e0-4370-8ef0-b2dd73bfe0b3" [label="AN1417: Analytic 1417"];
+        "x-mitre-analytic--26940057-e464-49f9-8f76-ceaca4b9d982" [label="AN1418: Analytic 1418"];
+    }
+    "x-mitre-analytic--18ba26d6-08e0-4370-8ef0-b2dd73bfe0b3" -> "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" [label="related-to"];
+    "x-mitre-analytic--26940057-e464-49f9-8f76-ceaca4b9d982" -> "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" [label="related-to"];
+    "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="detects"];
+}

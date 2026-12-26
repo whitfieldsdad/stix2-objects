@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="T1556.007: Hybrid Identity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6b681059-99f7-46ff-bd36-96fd414074d4" [label="DET0293: Detect Hybrid Identity Authentication Process Modification"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="subtechnique-of"];
+    "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="uses"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="uses"];
+    "x-mitre-detection-strategy--6b681059-99f7-46ff-bd36-96fd414074d4" -> "attack-pattern--54ca26f3-c172-4231-93e5-ccebcac2161f" [label="detects"];
+}

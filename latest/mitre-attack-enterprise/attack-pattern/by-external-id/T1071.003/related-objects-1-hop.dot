@@ -1,0 +1,89 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="T1071.003: Mail Protocols", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="T1071: Application Layer Protocol"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" [label="G0050: APT32"];
+        "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" [label="G0083: SilverTerrier"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--80a014ba-3fef-4768-990b-37d8bd10d7f4" [label="S0022: Uroburos"];
+        "malware--ccd61dfc-b03f-4689-8c18-7c97eab08472" [label="S0023: CHOPSTICK"];
+        "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="S0125: Remsec"];
+        "malware--da5880b4-f7da-4869-85f2-e0aba84b8565" [label="S0126: ComRAT"];
+        "malware--60c18d06-7b91-4742-bae3-647845cd9d81" [label="S0137: CORESHELL"];
+        "malware--2dd34b01-6110-4aac-835d-b5e7b936b0be" [label="S0138: OLDBAIT"];
+        "malware--de6cb631-52f6-4169-a73b-7965390b0c30" [label="S0201: JPIN"];
+        "malware--53a42597-1974-4b8e-84fd-3675e8992053" [label="S0247: NavRAT"];
+        "malware--a4f57468-fbd5-49e4-8476-52088220b92d" [label="S0251: Zebrocy"];
+        "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" [label="S0331: Agent Tesla"];
+        "malware--9af05de0-bc09-4511-a350-5eb8b06185c1" [label="S0337: BadPatch"];
+        "malware--d20b397a-ea47-48a9-b503-2e2a3551e11d" [label="S0351: Cannon"];
+        "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" [label="S0395: LightNeuron"];
+        "malware--eac3d77f-2b7b-4599-ba74-948dc16633ad" [label="S0477: Goopy"];
+        "malware--4b346d12-7f91-48d2-8f06-b26ffa0d825b" [label="S0495: RDAT"];
+        "malware--9c10cede-c0bb-4c5c-91c0-8baec30abaf6" [label="S1042: SUGARDUMP"];
+        "malware--91c57ed3-7c32-4c68-b388-7db00cb8dac6" [label="S1090: NightClub"];
+        "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" [label="S1142: LunarMail"];
+        "malware--3058b264-fe6b-46be-8948-2d1fadaf8adf" [label="S1152: IMAPLoader"];
+        "malware--2c9d23e7-bfd6-4e23-a512-aee3bc1474f4" [label="S1173: PowerExchange"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bcb3772f-25d7-4e41-8e37-ec0dc759f44d" [label="DET0135: Detection of Mail Protocol-Based C2 Activity (SMTP, IMAP, POP3)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="subtechnique-of"];
+    "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--80a014ba-3fef-4768-990b-37d8bd10d7f4" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--ccd61dfc-b03f-4689-8c18-7c97eab08472" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--da5880b4-f7da-4869-85f2-e0aba84b8565" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--60c18d06-7b91-4742-bae3-647845cd9d81" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--2dd34b01-6110-4aac-835d-b5e7b936b0be" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--de6cb631-52f6-4169-a73b-7965390b0c30" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--53a42597-1974-4b8e-84fd-3675e8992053" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--a4f57468-fbd5-49e4-8476-52088220b92d" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--9af05de0-bc09-4511-a350-5eb8b06185c1" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--d20b397a-ea47-48a9-b503-2e2a3551e11d" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--eac3d77f-2b7b-4599-ba74-948dc16633ad" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--4b346d12-7f91-48d2-8f06-b26ffa0d825b" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--9c10cede-c0bb-4c5c-91c0-8baec30abaf6" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--91c57ed3-7c32-4c68-b388-7db00cb8dac6" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--3058b264-fe6b-46be-8948-2d1fadaf8adf" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "malware--2c9d23e7-bfd6-4e23-a512-aee3bc1474f4" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="uses"];
+    "x-mitre-detection-strategy--bcb3772f-25d7-4e41-8e37-ec0dc759f44d" -> "attack-pattern--54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b" [label="detects"];
+}

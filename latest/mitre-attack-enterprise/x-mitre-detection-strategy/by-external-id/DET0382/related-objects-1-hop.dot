@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8e003575-5a6f-458d-be35-a8606c9b7dea" [label="DET0382: Detection Strategy for Process Hollowing on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b200542e-e877-4395-875b-cf1a44537ca4" [label="T1055.012: Process Hollowing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bcb01d01-66f6-47bb-9ca1-46b4ce686ad4" [label="AN1076: Analytic 1076"];
+    }
+    "x-mitre-analytic--bcb01d01-66f6-47bb-9ca1-46b4ce686ad4" -> "x-mitre-detection-strategy--8e003575-5a6f-458d-be35-a8606c9b7dea" [label="related-to"];
+    "x-mitre-detection-strategy--8e003575-5a6f-458d-be35-a8606c9b7dea" -> "attack-pattern--b200542e-e877-4395-875b-cf1a44537ca4" [label="detects"];
+}

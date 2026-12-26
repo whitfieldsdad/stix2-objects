@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4e469a08-db8b-49c1-8bf6-f76ffa21860f" [label="AN1994: Analytic 1994", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a1757dd9-9abb-4fd1-a06d-6cbfd80d77e9" [label="DET0862: Detection of DNS Server"];
+    }
+    "x-mitre-analytic--4e469a08-db8b-49c1-8bf6-f76ffa21860f" -> "x-mitre-detection-strategy--a1757dd9-9abb-4fd1-a06d-6cbfd80d77e9" [label="related-to"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="T1608.006: SEO Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="T1608: Stage Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030" [label="G1020: Mustard Tempest"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3d06c5c3-ace1-4eff-98cd-2ddc95474f66" [label="DET0881: Detection of SEO Poisoning"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" -> "attack-pattern--84771bc3-f6a0-403e-b144-01af70e5fda0" [label="subtechnique-of"];
+    "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="mitigates"];
+    "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030" -> "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="uses"];
+    "x-mitre-detection-strategy--3d06c5c3-ace1-4eff-98cd-2ddc95474f66" -> "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="detects"];
+}

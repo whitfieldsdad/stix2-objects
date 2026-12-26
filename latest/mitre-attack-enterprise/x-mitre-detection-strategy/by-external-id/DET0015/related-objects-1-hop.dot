@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="DET0015: Detection Strategy for Exclusive Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dff263cc-328e-42b4-afbc-1fee8b6a8913" [label="T1668: Exclusive Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" [label="AN0045: Analytic 0045"];
+        "x-mitre-analytic--0a1f9686-4fd6-4719-84ef-7a590d02d1fb" [label="AN0046: Analytic 0046"];
+        "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" [label="AN0047: Analytic 0047"];
+    }
+    "x-mitre-analytic--16e57a41-f305-4aa7-9125-15272052419e" -> "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="related-to"];
+    "x-mitre-analytic--0a1f9686-4fd6-4719-84ef-7a590d02d1fb" -> "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="related-to"];
+    "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" -> "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="related-to"];
+    "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" -> "attack-pattern--dff263cc-328e-42b4-afbc-1fee8b6a8913" [label="detects"];
+}

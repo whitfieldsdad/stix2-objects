@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="DET0450: Detection Strategy for Kernel Modules and Extensions Autostart Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="T1547.006: Kernel Modules and Extensions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c221d379-1dcb-4ca7-908e-59f6ed7afaed" [label="AN1243: Analytic 1243"];
+        "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" [label="AN1244: Analytic 1244"];
+    }
+    "x-mitre-analytic--c221d379-1dcb-4ca7-908e-59f6ed7afaed" -> "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="related-to"];
+    "x-mitre-analytic--092689c7-be8a-4d11-99d8-7dd96afa938d" -> "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="related-to"];
+    "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="detects"];
+}

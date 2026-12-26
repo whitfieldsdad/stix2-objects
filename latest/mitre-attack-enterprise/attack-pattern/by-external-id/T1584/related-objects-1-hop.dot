@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="T1584.001: Domains"];
+        "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="T1584.002: DNS Server"];
+        "attack-pattern--39cc9f64-cf74-4a48-a4d8-fe98c54a02e0" [label="T1584.003: Virtual Private Server"];
+        "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" [label="T1584.004: Server"];
+        "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" [label="T1584.005: Botnet"];
+        "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="T1584.006: Web Services"];
+        "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" [label="T1584.007: Serverless"];
+        "attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869" [label="T1584.008: Network Devices"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" [label="C0043: Indian Critical Infrastructure Intrusions"];
+        "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" [label="C0051: APT28 Nearest Neighbor Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7f3e2c35-7394-4cc6-baef-73a830930953" [label="DET0885: Detection of Compromise Infrastructure"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--39cc9f64-cf74-4a48-a4d8-fe98c54a02e0" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--df1bc34d-1634-4c93-b89e-8120994fce77" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="mitigates"];
+    "x-mitre-detection-strategy--7f3e2c35-7394-4cc6-baef-73a830930953" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--99294309-83fd-46f3-9925-7443c03e5b79" [label="DET0214: Detection Strategy for Embedded Payloads", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="T1027.009: Embedded Payloads"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8f84fc52-ab74-443b-b618-aa1c0941377a" [label="AN0599: Analytic 0599"];
+        "x-mitre-analytic--db9b55b0-7e54-4625-92d5-fbe9ed8ac868" [label="AN0600: Analytic 0600"];
+        "x-mitre-analytic--8cd6ae3d-7f14-42bf-9aff-870209fc333f" [label="AN0601: Analytic 0601"];
+    }
+    "x-mitre-analytic--8f84fc52-ab74-443b-b618-aa1c0941377a" -> "x-mitre-detection-strategy--99294309-83fd-46f3-9925-7443c03e5b79" [label="related-to"];
+    "x-mitre-analytic--db9b55b0-7e54-4625-92d5-fbe9ed8ac868" -> "x-mitre-detection-strategy--99294309-83fd-46f3-9925-7443c03e5b79" [label="related-to"];
+    "x-mitre-analytic--8cd6ae3d-7f14-42bf-9aff-870209fc333f" -> "x-mitre-detection-strategy--99294309-83fd-46f3-9925-7443c03e5b79" [label="related-to"];
+    "x-mitre-detection-strategy--99294309-83fd-46f3-9925-7443c03e5b79" -> "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="detects"];
+}

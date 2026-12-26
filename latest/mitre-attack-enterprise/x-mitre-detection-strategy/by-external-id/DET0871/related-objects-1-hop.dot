@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c377533f-702a-4e82-a254-9855b9362c22" [label="DET0871: Detection of Server", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--60c4b628-4807-4b0b-bbf5-fdac8643c337" [label="T1583.004: Server"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8ad0cc97-4f6e-4ea0-a930-3fdb6b0df819" [label="AN2003: Analytic 2003"];
+    }
+    "x-mitre-analytic--8ad0cc97-4f6e-4ea0-a930-3fdb6b0df819" -> "x-mitre-detection-strategy--c377533f-702a-4e82-a254-9855b9362c22" [label="related-to"];
+    "x-mitre-detection-strategy--c377533f-702a-4e82-a254-9855b9362c22" -> "attack-pattern--60c4b628-4807-4b0b-bbf5-fdac8643c337" [label="detects"];
+}

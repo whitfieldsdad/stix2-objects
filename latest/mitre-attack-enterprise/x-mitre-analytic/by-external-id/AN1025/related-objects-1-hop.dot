@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" [label="AN1025: Analytic 1025", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="DET0360: Behavioral Detection of Domain Group Discovery"];
+    }
+    "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" -> "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="related-to"];
+}

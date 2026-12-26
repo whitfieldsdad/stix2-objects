@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" [label="AN0261: Analytic 0261", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="DET0094: Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse"];
+    }
+    "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--d20d7cf8-ecac-4011-96e0-3ec862223c11" -> "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="related-to"];
+}

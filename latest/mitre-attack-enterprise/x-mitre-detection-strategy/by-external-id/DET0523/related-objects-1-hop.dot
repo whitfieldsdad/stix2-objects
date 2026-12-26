@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" [label="DET0523: Detect Code Signing Policy Modification (Windows & macOS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="T1553.006: Code Signing Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--83067587-4426-44cb-89de-f2b948c91104" [label="AN1446: Analytic 1446"];
+        "x-mitre-analytic--7853421f-8eb4-49c3-9943-077430b97037" [label="AN1447: Analytic 1447"];
+    }
+    "x-mitre-analytic--83067587-4426-44cb-89de-f2b948c91104" -> "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" [label="related-to"];
+    "x-mitre-analytic--7853421f-8eb4-49c3-9943-077430b97037" -> "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" [label="related-to"];
+    "x-mitre-detection-strategy--eec6a137-c506-4654-8780-8e3028f3fd28" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="detects"];
+}

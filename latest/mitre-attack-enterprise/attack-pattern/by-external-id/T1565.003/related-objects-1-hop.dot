@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="T1565.003: Runtime Data Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="T1565: Data Manipulation"];
+        "attack-pattern--ca205a36-c1ad-488b-aa6c-ab34bdd3a36b" [label="attack-pattern--ca205a36-c1ad-488b-aa6c-ab34bdd3a36b"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--41107d12-dd2e-439f-af29-1a10dcfcb6ce" [label="DET0391: Detection Strategy for Runtime Data Manipulation."];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" -> "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="subtechnique-of"];
+    "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "attack-pattern--ca205a36-c1ad-488b-aa6c-ab34bdd3a36b" -> "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="uses"];
+    "x-mitre-detection-strategy--41107d12-dd2e-439f-af29-1a10dcfcb6ce" -> "attack-pattern--32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490" [label="detects"];
+}

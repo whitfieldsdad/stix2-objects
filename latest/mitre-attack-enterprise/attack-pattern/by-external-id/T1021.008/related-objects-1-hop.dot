@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="T1021.008: Direct Cloud VM Connections", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f40c0c98-76fe-4e2a-970a-0491f52a9a47" [label="DET0211: Detection of Direct VM Console Access via Cloud-Native Methods"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" -> "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="subtechnique-of"];
+    "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="mitigates"];
+    "x-mitre-detection-strategy--f40c0c98-76fe-4e2a-970a-0491f52a9a47" -> "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="detects"];
+}

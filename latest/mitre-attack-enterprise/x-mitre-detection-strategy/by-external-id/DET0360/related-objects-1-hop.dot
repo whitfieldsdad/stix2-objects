@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="DET0360: Behavioral Detection of Domain Group Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2aed01ad-3df3-4410-a8cb-11ea4ded587c" [label="T1069.002: Domain Groups"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" [label="AN1025: Analytic 1025"];
+        "x-mitre-analytic--3415a6fa-a447-42f3-8155-68cf5d7cbcb3" [label="AN1026: Analytic 1026"];
+        "x-mitre-analytic--23fa40ac-79d0-400a-a017-8e06cfc67e6c" [label="AN1027: Analytic 1027"];
+    }
+    "x-mitre-analytic--2385f397-5d17-4b37-ba07-bb52a52ff66c" -> "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="related-to"];
+    "x-mitre-analytic--3415a6fa-a447-42f3-8155-68cf5d7cbcb3" -> "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="related-to"];
+    "x-mitre-analytic--23fa40ac-79d0-400a-a017-8e06cfc67e6c" -> "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" [label="related-to"];
+    "x-mitre-detection-strategy--69f22425-2ebb-4f3c-ab4d-fb9c6645f2f7" -> "attack-pattern--2aed01ad-3df3-4410-a8cb-11ea4ded587c" [label="detects"];
+}

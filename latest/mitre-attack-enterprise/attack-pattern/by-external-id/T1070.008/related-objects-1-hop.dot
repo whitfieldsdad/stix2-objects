@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="T1070.008: Clear Mailbox Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="T1070: Indicator Removal"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" [label="M1029: Remote Data Storage"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" [label="G1044: APT42"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--eac3d77f-2b7b-4599-ba74-948dc16633ad" [label="S0477: Goopy"];
+        "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" [label="S1142: LunarMail"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="DET0266: Behavioral Detection of Mailbox Data and Log Deletion for Anti-Forensics"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" -> "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="subtechnique-of"];
+    "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="uses"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="mitigates"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="uses"];
+    "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="uses"];
+    "malware--eac3d77f-2b7b-4599-ba74-948dc16633ad" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="uses"];
+    "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="uses"];
+    "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="detects"];
+}

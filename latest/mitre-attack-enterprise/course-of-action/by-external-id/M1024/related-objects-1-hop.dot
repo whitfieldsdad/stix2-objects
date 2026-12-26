@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="T1037.001: Logon Script (Windows)"];
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+        "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="T1070.007: Clear Network Connection History and Configurations"];
+        "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="T1112: Modify Registry"];
+        "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="T1489: Service Stop"];
+        "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="T1505.005: Terminal Services DLL"];
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+        "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="T1547.003: Time Providers"];
+        "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="T1553.003: SIP and Trust Provider Hijacking"];
+        "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="T1553.006: Code Signing Policy Modification"];
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+        "attack-pattern--90c4a591-d02d-490b-92aa-619d9701ac04" [label="T1556.008: Network Provider DLL"];
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+        "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="T1574.011: Services Registry Permissions Weakness"];
+        "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335" [label="T1574.012: COR_PROFILER"];
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+        "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="T1685.001: Disable or Modify Windows Event Log"];
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+        "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="T1686.003: Windows Host Firewall"];
+        "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="T1686: Disable or Modify System Firewall"];
+    }
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--90c4a591-d02d-490b-92aa-619d9701ac04" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--ffeb0780-356e-4261-b036-cfb6bd234335" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="mitigates"];
+}

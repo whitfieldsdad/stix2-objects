@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--5a33468d-844d-4b1f-98c9-0e786c556b27" [label="S0179: MimiPenguin", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="T1003.007: Proc Filesystem"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+    }
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "tool--5a33468d-844d-4b1f-98c9-0e786c556b27" [label="uses"];
+    "tool--5a33468d-844d-4b1f-98c9-0e786c556b27" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+}

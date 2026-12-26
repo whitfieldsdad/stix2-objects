@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d5c81e57-37c4-4393-a202-0955af560983" [label="AN1196: Analytic 1196", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b79f47ca-4c42-4658-ba71-a6374778eb98" [label="DET0428: Detection Strategy for Bind Mounts on Linux"];
+    }
+    "x-mitre-analytic--d5c81e57-37c4-4393-a202-0955af560983" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--d5c81e57-37c4-4393-a202-0955af560983" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--d5c81e57-37c4-4393-a202-0955af560983" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--d5c81e57-37c4-4393-a202-0955af560983" -> "x-mitre-detection-strategy--b79f47ca-4c42-4658-ba71-a6374778eb98" [label="related-to"];
+}

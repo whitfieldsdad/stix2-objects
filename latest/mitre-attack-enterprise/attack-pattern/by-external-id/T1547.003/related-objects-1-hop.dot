@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="T1547.003: Time Providers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+        "attack-pattern--dce31a00-1e90-4655-b0f9-e2e71a748a87" [label="attack-pattern--dce31a00-1e90-4655-b0f9-e2e71a748a87"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9c4b0b07-df7f-4697-8cd1-0b95ff6a6361" [label="DET0122: Detect Abuse of Windows Time Providers for Persistence"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--dce31a00-1e90-4655-b0f9-e2e71a748a87" -> "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="mitigates"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="mitigates"];
+    "x-mitre-detection-strategy--9c4b0b07-df7f-4697-8cd1-0b95ff6a6361" -> "attack-pattern--61afc315-860c-4364-825d-0d62b2e91edc" [label="detects"];
+}

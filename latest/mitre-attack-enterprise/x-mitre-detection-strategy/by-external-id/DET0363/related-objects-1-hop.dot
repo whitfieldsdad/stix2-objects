@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--793c70fb-bc7a-4a77-95aa-7b0c583f10b4" [label="DET0363: Detection of Credential Dumping from LSASS Memory via Access and Dump Sequence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" [label="AN1030: Analytic 1030"];
+    }
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-detection-strategy--793c70fb-bc7a-4a77-95aa-7b0c583f10b4" [label="related-to"];
+    "x-mitre-detection-strategy--793c70fb-bc7a-4a77-95aa-7b0c583f10b4" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="detects"];
+}

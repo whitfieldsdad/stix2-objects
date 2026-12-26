@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e5eff2eb-4a41-44d1-9c79-4977fb73f569" [label="DET0055: Detection strategy for Group Policy Discovery on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1b20efbf-8063-4fc3-a07d-b575318a301b" [label="T1615: Group Policy Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bf5772b8-86b4-4d73-bbff-6abb5da9edac" [label="AN0152: Analytic 0152"];
+    }
+    "x-mitre-analytic--bf5772b8-86b4-4d73-bbff-6abb5da9edac" -> "x-mitre-detection-strategy--e5eff2eb-4a41-44d1-9c79-4977fb73f569" [label="related-to"];
+    "x-mitre-detection-strategy--e5eff2eb-4a41-44d1-9c79-4977fb73f569" -> "attack-pattern--1b20efbf-8063-4fc3-a07d-b575318a301b" [label="detects"];
+}

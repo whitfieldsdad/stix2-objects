@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" [label="DET0229: Enumeration of Global Address Lists via Email Account Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="T1087.003: Email Account"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cd91348f-296f-4007-a853-6d06d8175210" [label="AN0641: Analytic 0641"];
+        "x-mitre-analytic--e0ad2e3d-c109-4af0-ac44-0d4cd45407c2" [label="AN0642: Analytic 0642"];
+    }
+    "x-mitre-analytic--cd91348f-296f-4007-a853-6d06d8175210" -> "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" [label="related-to"];
+    "x-mitre-analytic--e0ad2e3d-c109-4af0-ac44-0d4cd45407c2" -> "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" [label="related-to"];
+    "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--031ed94b-50d9-451e-a853-29ee8d845773" [label="AN1115: Analytic 1115", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="DC0001: Scheduled Job Creation"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--da5ff985-fd0d-438f-8498-c8dc195f741a" [label="DET0397: Automated Exfiltration Detection Strategy"];
+    }
+    "x-mitre-analytic--031ed94b-50d9-451e-a853-29ee8d845773" -> "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="related-to"];
+    "x-mitre-analytic--031ed94b-50d9-451e-a853-29ee8d845773" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--031ed94b-50d9-451e-a853-29ee8d845773" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--031ed94b-50d9-451e-a853-29ee8d845773" -> "x-mitre-detection-strategy--da5ff985-fd0d-438f-8498-c8dc195f741a" [label="related-to"];
+}

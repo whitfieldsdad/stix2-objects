@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" [label="AN0055: Analytic 0055", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="DET0019: Detection Strategy for Stripped Payloads Across Platforms"];
+    }
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--e7b2c8da-d54d-446a-a7f6-062fe234a8cc" -> "x-mitre-detection-strategy--e4040d30-1f5a-4f80-9f06-f1c1d2a8c238" [label="related-to"];
+}

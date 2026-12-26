@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="T1546.014: Emond", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--d376668f-b208-42de-b1f5-fdfe0ad4b753" [label="attack-pattern--d376668f-b208-42de-b1f5-fdfe0ad4b753"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f0ef3932-5f60-4dfc-9725-8639d67349cc" [label="DET0555: Detection Strategy for Event Triggered Execution via emond on macOS"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--d376668f-b208-42de-b1f5-fdfe0ad4b753" -> "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="revoked-by"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="mitigates"];
+    "x-mitre-detection-strategy--f0ef3932-5f60-4dfc-9725-8639d67349cc" -> "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="detects"];
+}

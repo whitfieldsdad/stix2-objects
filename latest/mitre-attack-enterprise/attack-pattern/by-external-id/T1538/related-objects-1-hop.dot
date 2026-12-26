@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="T1538: Cloud Service Dashboard", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" [label="DET0291: Detection of Cloud Service Dashboard Usage via GUI-Based Cloud Access"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="mitigates"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="uses"];
+    "x-mitre-detection-strategy--e2bf0a76-b5e4-4a23-adbb-024454f5dbdc" -> "attack-pattern--e49920b0-6c54-40c1-9571-73723653205f" [label="detects"];
+}

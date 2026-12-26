@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="T1027.005: Indicator Removal from Tools"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="T1056.003: Web Portal Capture"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="T1573: Encrypted Channel"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+        "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="T1595: Active Scanning"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="G0088: TEMP.Veles"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+    }
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+}

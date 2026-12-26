@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" [label="T1496.002: Bandwidth Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="T1496: Resource Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c0a23061-c4f3-4003-9e81-e81d50b6d1e2" [label="DET0028: Detect Excessive or Unauthorized Bandwidth Usage for Botnet, Proxyjacking, or Scanning Purposes"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "x-mitre-detection-strategy--c0a23061-c4f3-4003-9e81-e81d50b6d1e2" -> "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" [label="detects"];
+}

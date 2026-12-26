@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="DET0193: Detection Strategy for Stored Data Manipulation across OS Platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1cfcb312-b8d7-47a4-b560-4b16cc677292" [label="T1565.001: Stored Data Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e08eb9fa-4a45-434b-9776-277bd545f1f7" [label="AN0555: Analytic 0555"];
+        "x-mitre-analytic--425a3e89-ac22-4ff3-bc1e-ca1672113075" [label="AN0556: Analytic 0556"];
+        "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" [label="AN0557: Analytic 0557"];
+    }
+    "x-mitre-analytic--e08eb9fa-4a45-434b-9776-277bd545f1f7" -> "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="related-to"];
+    "x-mitre-analytic--425a3e89-ac22-4ff3-bc1e-ca1672113075" -> "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="related-to"];
+    "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" -> "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="related-to"];
+    "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" -> "attack-pattern--1cfcb312-b8d7-47a4-b560-4b16cc677292" [label="detects"];
+}

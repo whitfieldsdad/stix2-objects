@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ca20fecb-6b8e-49ae-9ecf-19f4edd812ad" [label="DET0333: Cross-Platform Detection of Scheduled Task/Job Abuse via `at` Utility", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" [label="T1053.002: At"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b9f79a81-9fee-47f2-bef8-a9f64fde935e" [label="AN0943: Analytic 0943"];
+        "x-mitre-analytic--70e28077-c8a6-425f-94c7-a74a7140c7ce" [label="AN0944: Analytic 0944"];
+        "x-mitre-analytic--98ce32fb-1b91-4487-9e5a-951375f2380e" [label="AN0945: Analytic 0945"];
+    }
+    "x-mitre-analytic--b9f79a81-9fee-47f2-bef8-a9f64fde935e" -> "x-mitre-detection-strategy--ca20fecb-6b8e-49ae-9ecf-19f4edd812ad" [label="related-to"];
+    "x-mitre-analytic--70e28077-c8a6-425f-94c7-a74a7140c7ce" -> "x-mitre-detection-strategy--ca20fecb-6b8e-49ae-9ecf-19f4edd812ad" [label="related-to"];
+    "x-mitre-analytic--98ce32fb-1b91-4487-9e5a-951375f2380e" -> "x-mitre-detection-strategy--ca20fecb-6b8e-49ae-9ecf-19f4edd812ad" [label="related-to"];
+    "x-mitre-detection-strategy--ca20fecb-6b8e-49ae-9ecf-19f4edd812ad" -> "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" [label="detects"];
+}

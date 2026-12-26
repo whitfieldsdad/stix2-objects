@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="T1685.004: Disable or Modify Linux Audit System Log", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+        "attack-pattern--562e9b64-7239-493d-80f4-2bff900d9054" [label="attack-pattern--562e9b64-7239-493d-80f4-2bff900d9054"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" [label="S0377: Ebury"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" [label="DET0062: Detection Strategy for Disable or Modify Linux Audit System Log"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="subtechnique-of"];
+    "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--562e9b64-7239-493d-80f4-2bff900d9054" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="revoked-by"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="mitigates"];
+    "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="uses"];
+    "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="detects"];
+}

@@ -1,0 +1,63 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="T1136: Create Account", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--635cbe30-392d-4e27-978e-66774357c762" [label="T1136.001: Local Account"];
+        "attack-pattern--7610cada-1499-41a4-b3dd-46467b68d177" [label="T1136.002: Domain Account"];
+        "attack-pattern--a009cb25-4801-4116-9105-80a91cf15c1b" [label="T1136.003: Cloud Account"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" [label="C0025: 2016 Ukraine Electric Power Attack"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" [label="G0119: Indrik Spider"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--a4578560-42cf-4075-9fa2-056f0058c881" [label="S1199: LockBit 2.0"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--552bacaa-9df5-4c95-83de-a7d1948003b5" [label="DET0583: Detection Strategy for T1136 - Create Account across platforms"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--635cbe30-392d-4e27-978e-66774357c762" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="subtechnique-of"];
+    "attack-pattern--7610cada-1499-41a4-b3dd-46467b68d177" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="subtechnique-of"];
+    "attack-pattern--a009cb25-4801-4116-9105-80a91cf15c1b" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="subtechnique-of"];
+    "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="mitigates"];
+    "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "malware--a4578560-42cf-4075-9fa2-056f0058c881" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="uses"];
+    "x-mitre-detection-strategy--552bacaa-9df5-4c95-83de-a7d1948003b5" -> "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67" [label="detects"];
+}

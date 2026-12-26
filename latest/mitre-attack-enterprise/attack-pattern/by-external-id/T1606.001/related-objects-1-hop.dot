@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="T1606.001: Web Cookies", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="T1606: Forge Web Credentials"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="DET0171: Detection Strategy for Forged Web Cookies"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="subtechnique-of"];
+    "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="uses"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="mitigates"];
+    "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="detects"];
+}

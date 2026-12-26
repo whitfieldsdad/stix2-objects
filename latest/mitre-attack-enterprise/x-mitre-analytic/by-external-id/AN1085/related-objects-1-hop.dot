@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" [label="AN1085: Analytic 1085", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="DET0385: Detect Access and Parsing of .bash_history Files for Credential Harvesting"];
+    }
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" -> "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="related-to"];
+}

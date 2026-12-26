@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" [label="DET0454: Detect Malicious Modification of Pluggable Authentication Modules (PAM)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771" [label="T1556.003: Pluggable Authentication Modules"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" [label="AN1250: Analytic 1250"];
+        "x-mitre-analytic--04cd1c76-d01d-482c-83e2-4bb5109e9764" [label="AN1251: Analytic 1251"];
+    }
+    "x-mitre-analytic--d9c7e50d-4b13-4634-80f9-e8032a043414" -> "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" [label="related-to"];
+    "x-mitre-analytic--04cd1c76-d01d-482c-83e2-4bb5109e9764" -> "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" [label="related-to"];
+    "x-mitre-detection-strategy--9af47d08-fbb3-4122-8af4-74105cc23b62" -> "attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771" [label="detects"];
+}

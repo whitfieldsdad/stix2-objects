@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--af66dc57-77fc-42a7-9e84-7a588c3ab516" [label="DET0414: Detection of AppleScript-Based Execution on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--37b11151-1776-4f8f-b328-30939fbf2ceb" [label="T1059.002: AppleScript"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a67ac8ec-2748-4fe6-8dd7-bd570af1e104" [label="AN1164: Analytic 1164"];
+    }
+    "x-mitre-analytic--a67ac8ec-2748-4fe6-8dd7-bd570af1e104" -> "x-mitre-detection-strategy--af66dc57-77fc-42a7-9e84-7a588c3ab516" [label="related-to"];
+    "x-mitre-detection-strategy--af66dc57-77fc-42a7-9e84-7a588c3ab516" -> "attack-pattern--37b11151-1776-4f8f-b328-30939fbf2ceb" [label="detects"];
+}

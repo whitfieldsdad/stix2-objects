@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" [label="G0048: RTM", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f7827069-0bf2-4764-af4f-23fae0d181b7" [label="T1102.001: Dead Drop Resolver"];
+        "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="T1189: Drive-by Compromise"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--d4287702-e2f7-4946-bdfa-2c7f5aaa5032" [label="T1219.002: Remote Desktop Software"];
+        "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="T1547.001: Registry Run Keys / Startup Folder"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="T1574.001: DLL"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841" [label="S0148: RTM"];
+    }
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--f7827069-0bf2-4764-af4f-23fae0d181b7" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--d4287702-e2f7-4946-bdfa-2c7f5aaa5032" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="uses"];
+    "intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f" -> "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841" [label="uses"];
+}

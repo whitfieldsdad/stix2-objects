@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="T1546.006: LC_LOAD_DYLIB Addition", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--04ef4356-8926-45e2-9441-634b6f3dcecb" [label="attack-pattern--04ef4356-8926-45e2-9441-634b6f3dcecb"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4f95fef5-3b5e-435a-ad00-33d2d9765640" [label="DET0216: Detection Strategy for LC_LOAD_DYLIB Modification in Mach-O Binaries on macOS"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--04ef4356-8926-45e2-9441-634b6f3dcecb" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="mitigates"];
+    "x-mitre-detection-strategy--4f95fef5-3b5e-435a-ad00-33d2d9765640" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="detects"];
+}

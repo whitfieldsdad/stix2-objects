@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2a93100f-6332-4c91-bad9-fd371d638309" [label="AN1422: Analytic 1422", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--91b3ed33-d1b5-4c4b-a896-76c55eb3cfd8" [label="DC0091: Container Enumeration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--64fc24f5-0428-4956-a328-2e76e0af984e" [label="DET0514: Detection Strategy for Exploitation for Privilege Escalation"];
+    }
+    "x-mitre-analytic--2a93100f-6332-4c91-bad9-fd371d638309" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--2a93100f-6332-4c91-bad9-fd371d638309" -> "x-mitre-data-component--91b3ed33-d1b5-4c4b-a896-76c55eb3cfd8" [label="related-to"];
+    "x-mitre-analytic--2a93100f-6332-4c91-bad9-fd371d638309" -> "x-mitre-detection-strategy--64fc24f5-0428-4956-a328-2e76e0af984e" [label="related-to"];
+}

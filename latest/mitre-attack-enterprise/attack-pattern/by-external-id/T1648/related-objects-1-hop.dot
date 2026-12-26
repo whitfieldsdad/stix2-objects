@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="T1648: Serverless Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" [label="M1036: Account Use Policies"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" [label="DET0374: Detection Strategy for Serverless Execution (T1648)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="mitigates"];
+    "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="mitigates"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="uses"];
+    "x-mitre-detection-strategy--7a848f8f-4bdc-426c-989e-bc1abfaeb7fa" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="detects"];
+}

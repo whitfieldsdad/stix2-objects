@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" [label="DET0522: Detect Kerberos Ticket Theft or Forgery (T1558)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--685b05a6-92a3-417d-a917-8e7689e43237" [label="AN1443: Analytic 1443"];
+        "x-mitre-analytic--c101374a-ce7a-46d7-b7d4-c64fbdf1f685" [label="AN1444: Analytic 1444"];
+        "x-mitre-analytic--c08ad617-cc0d-4435-9168-08c762048503" [label="AN1445: Analytic 1445"];
+    }
+    "x-mitre-analytic--685b05a6-92a3-417d-a917-8e7689e43237" -> "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" [label="related-to"];
+    "x-mitre-analytic--c101374a-ce7a-46d7-b7d4-c64fbdf1f685" -> "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" [label="related-to"];
+    "x-mitre-analytic--c08ad617-cc0d-4435-9168-08c762048503" -> "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" [label="related-to"];
+    "x-mitre-detection-strategy--3638f523-dc38-4ff0-8682-d2027af5bd77" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="detects"];
+}

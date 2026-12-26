@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b9e42cd6-da26-4e57-b628-aca0fb1bb3f3" [label="AN0681: Analytic 0681", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bcddd949-40be-40dd-949e-8f69f893360b" [label="DET0243: Detection Strategy for Weaken Encryption: Reduce Key Space on Network Devices"];
+    }
+    "x-mitre-analytic--b9e42cd6-da26-4e57-b628-aca0fb1bb3f3" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--b9e42cd6-da26-4e57-b628-aca0fb1bb3f3" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--b9e42cd6-da26-4e57-b628-aca0fb1bb3f3" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--b9e42cd6-da26-4e57-b628-aca0fb1bb3f3" -> "x-mitre-detection-strategy--bcddd949-40be-40dd-949e-8f69f893360b" [label="related-to"];
+}

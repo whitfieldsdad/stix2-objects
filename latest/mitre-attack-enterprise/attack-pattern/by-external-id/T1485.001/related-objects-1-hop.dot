@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="T1485.001: Lifecycle-Triggered Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="T1485: Data Destruction"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" [label="M1053: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cfdf2a13-7059-4532-9d1c-f9129b0e3f7b" [label="DET0041: Detection of Lifecycle Policy Modifications for Triggered Deletion in IaaS Cloud Storage"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" -> "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="subtechnique-of"];
+    "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="mitigates"];
+    "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" -> "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="mitigates"];
+    "x-mitre-detection-strategy--cfdf2a13-7059-4532-9d1c-f9129b0e3f7b" -> "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="detects"];
+}

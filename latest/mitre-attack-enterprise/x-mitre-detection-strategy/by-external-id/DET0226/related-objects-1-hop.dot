@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="DET0226: Detection Strategy for Masquerading via File Type Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--208884f1-7b83-4473-ac22-4e1cf6c41471" [label="T1036.008: Masquerade File Type"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--557e1f6e-5eeb-46ea-bcd2-5d858eea314c" [label="AN0630: Analytic 0630"];
+        "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" [label="AN0631: Analytic 0631"];
+        "x-mitre-analytic--2bce7f8d-90c1-4835-9ce9-832e5e3a37d6" [label="AN0632: Analytic 0632"];
+    }
+    "x-mitre-analytic--557e1f6e-5eeb-46ea-bcd2-5d858eea314c" -> "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="related-to"];
+    "x-mitre-analytic--e9ba7101-369f-48c6-8e6d-075ddd5744ba" -> "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="related-to"];
+    "x-mitre-analytic--2bce7f8d-90c1-4835-9ce9-832e5e3a37d6" -> "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" [label="related-to"];
+    "x-mitre-detection-strategy--e2d84c66-3647-4aab-962b-c1ad89455a18" -> "attack-pattern--208884f1-7b83-4473-ac22-4e1cf6c41471" [label="detects"];
+}

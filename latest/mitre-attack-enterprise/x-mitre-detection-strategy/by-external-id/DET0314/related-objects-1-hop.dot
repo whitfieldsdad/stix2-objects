@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="DET0314: Detection Strategy for Network Sniffing Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b3579b0f-7daf-40bd-af1c-f5cd020942e6" [label="AN0875: Analytic 0875"];
+        "x-mitre-analytic--01ef3337-0585-4eaa-acb2-df363f7d5463" [label="AN0876: Analytic 0876"];
+        "x-mitre-analytic--31098e90-e2a0-477f-80ca-e969430d54c2" [label="AN0877: Analytic 0877"];
+        "x-mitre-analytic--4c4941eb-b087-4710-8c88-ff537c2309ff" [label="AN0878: Analytic 0878"];
+        "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" [label="AN0879: Analytic 0879"];
+    }
+    "x-mitre-analytic--b3579b0f-7daf-40bd-af1c-f5cd020942e6" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+    "x-mitre-analytic--01ef3337-0585-4eaa-acb2-df363f7d5463" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+    "x-mitre-analytic--31098e90-e2a0-477f-80ca-e969430d54c2" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+    "x-mitre-analytic--4c4941eb-b087-4710-8c88-ff537c2309ff" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+    "x-mitre-analytic--25403649-ce66-4fb0-9957-8c319b10e9d7" -> "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" [label="related-to"];
+    "x-mitre-detection-strategy--49505f6d-b778-4a84-a072-9236b700e7b5" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="detects"];
+}

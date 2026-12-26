@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="DET0430: Detect Credentials Access from Password Stores", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--de4fe01d-96d7-4258-a1d6-6958fe50a4ed" [label="AN1198: Analytic 1198"];
+        "x-mitre-analytic--571b10ce-fb7d-492e-b05a-23649ae14148" [label="AN1199: Analytic 1199"];
+        "x-mitre-analytic--2bec56a7-957c-44b4-b730-00dd55ff99f8" [label="AN1200: Analytic 1200"];
+        "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" [label="AN1201: Analytic 1201"];
+    }
+    "x-mitre-analytic--de4fe01d-96d7-4258-a1d6-6958fe50a4ed" -> "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="related-to"];
+    "x-mitre-analytic--571b10ce-fb7d-492e-b05a-23649ae14148" -> "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="related-to"];
+    "x-mitre-analytic--2bec56a7-957c-44b4-b730-00dd55ff99f8" -> "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="related-to"];
+    "x-mitre-analytic--2c8326bd-dd59-4715-87ef-dc3bdef919fb" -> "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" [label="related-to"];
+    "x-mitre-detection-strategy--1a273fde-f4fc-4ca0-94d4-7df285167b5e" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="detects"];
+}

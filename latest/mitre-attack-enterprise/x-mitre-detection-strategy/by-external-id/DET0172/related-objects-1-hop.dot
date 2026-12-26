@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f47cb8dc-2120-4541-9306-95053218ba8a" [label="DET0172: Behavior-chain, platform-aware detection strategy for T1127 Trusted Developer Utilities Proxy Execution (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ff25900d-76d5-449b-a351-8824e62fc81b" [label="T1127: Trusted Developer Utilities Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d69c9d97-17d6-4dad-a4d4-ec41e7fb34fb" [label="AN0488: Analytic 0488"];
+    }
+    "x-mitre-analytic--d69c9d97-17d6-4dad-a4d4-ec41e7fb34fb" -> "x-mitre-detection-strategy--f47cb8dc-2120-4541-9306-95053218ba8a" [label="related-to"];
+    "x-mitre-detection-strategy--f47cb8dc-2120-4541-9306-95053218ba8a" -> "attack-pattern--ff25900d-76d5-449b-a351-8824e62fc81b" [label="detects"];
+}

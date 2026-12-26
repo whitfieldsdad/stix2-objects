@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" [label="G1050: Water Galura", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0" [label="T1486: Data Encrypted for Impact"];
+        "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" [label="T1585.001: Social Media Accounts"];
+        "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="T1657: Financial Theft"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="S1242: Qilin"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="S0183: Tor"];
+    }
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0" [label="uses"];
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" [label="uses"];
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="uses"];
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="uses"];
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" [label="AN1004: Analytic 1004", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="DET0354: Behavior-chain detection for T1133 External Remote Services across Windows, Linux, macOS, Containers"];
+    }
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--63583dcb-dbdc-4b9d-a261-3129de12327e" -> "x-mitre-detection-strategy--e9833c3c-b5ec-421b-bab4-91f74c2b6bd1" [label="related-to"];
+}

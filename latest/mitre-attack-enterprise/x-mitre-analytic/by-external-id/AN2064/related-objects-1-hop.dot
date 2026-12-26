@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" [label="AN2064: Analytic 2064", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="DET0920: Detection Strategy for Invisible Unicode"];
+    }
+    "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" -> "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="related-to"];
+}

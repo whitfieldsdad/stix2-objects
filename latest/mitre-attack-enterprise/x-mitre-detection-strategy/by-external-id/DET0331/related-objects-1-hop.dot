@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--175b97d9-287e-4ab6-ae95-8652c224f02a" [label="DET0331: Detection Strategy for ListPlanting Injection on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb2cb5cb-ae87-4de0-8c35-da2a17aafb99" [label="T1055.015: ListPlanting"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--217128c5-144d-492b-ab72-bd0704348221" [label="AN0941: Analytic 0941"];
+    }
+    "x-mitre-analytic--217128c5-144d-492b-ab72-bd0704348221" -> "x-mitre-detection-strategy--175b97d9-287e-4ab6-ae95-8652c224f02a" [label="related-to"];
+    "x-mitre-detection-strategy--175b97d9-287e-4ab6-ae95-8652c224f02a" -> "attack-pattern--eb2cb5cb-ae87-4de0-8c35-da2a17aafb99" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" [label="S0413: MailSniper", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="T1087.003: Email Account"];
+        "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="T1110.003: Password Spraying"];
+        "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="T1114.002: Remote Email Collection"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" [label="G0077: Leafminer"];
+    }
+    "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" -> "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" [label="uses"];
+    "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" -> "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="uses"];
+    "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" -> "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="uses"];
+}

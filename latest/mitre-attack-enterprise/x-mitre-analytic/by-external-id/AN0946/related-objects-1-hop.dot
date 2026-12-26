@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--de0a1136-1476-4c28-bf49-004ac3ef97f7" [label="AN0946: Analytic 0946", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b008766d-f34f-4ded-b712-659f59aaed6e" [label="DC0015: Image Creation"];
+        "x-mitre-data-component--071a09b1-8945-46fd-8bb7-6bcc89400963" [label="DC0036: Image Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c08df366-fa5a-4f34-a27e-b28e756f09f0" [label="DET0334: Detection Strategy for T1525 – Implant Internal Image"];
+    }
+    "x-mitre-analytic--de0a1136-1476-4c28-bf49-004ac3ef97f7" -> "x-mitre-data-component--b008766d-f34f-4ded-b712-659f59aaed6e" [label="related-to"];
+    "x-mitre-analytic--de0a1136-1476-4c28-bf49-004ac3ef97f7" -> "x-mitre-data-component--071a09b1-8945-46fd-8bb7-6bcc89400963" [label="related-to"];
+    "x-mitre-analytic--de0a1136-1476-4c28-bf49-004ac3ef97f7" -> "x-mitre-detection-strategy--c08df366-fa5a-4f34-a27e-b28e756f09f0" [label="related-to"];
+}

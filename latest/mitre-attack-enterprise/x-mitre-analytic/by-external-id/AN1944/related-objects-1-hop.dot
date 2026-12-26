@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--240a8cec-0e3a-44ed-a485-4d212a21b127" [label="AN1944: Analytic 1944", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d16b47ab-e157-4538-8264-3fa9870a0e02" [label="DET0812: Detection of Social Media"];
+    }
+    "x-mitre-analytic--240a8cec-0e3a-44ed-a485-4d212a21b127" -> "x-mitre-detection-strategy--d16b47ab-e157-4538-8264-3fa9870a0e02" [label="related-to"];
+}

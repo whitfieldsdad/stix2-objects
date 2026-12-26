@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="DET0407: Detection of Local Account Abuse for Initial Access and Persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fdc47f44-dd32-4b99-af5f-209f556f63c2" [label="T1078.003: Local Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9c53e92a-3659-4137-881a-f4002af9c688" [label="AN1137: Analytic 1137"];
+        "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" [label="AN1138: Analytic 1138"];
+        "x-mitre-analytic--d6288db6-ff55-4720-b0ee-7aca3e65cc72" [label="AN1139: Analytic 1139"];
+    }
+    "x-mitre-analytic--9c53e92a-3659-4137-881a-f4002af9c688" -> "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="related-to"];
+    "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" -> "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="related-to"];
+    "x-mitre-analytic--d6288db6-ff55-4720-b0ee-7aca3e65cc72" -> "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="related-to"];
+    "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" -> "attack-pattern--fdc47f44-dd32-4b99-af5f-209f556f63c2" [label="detects"];
+}

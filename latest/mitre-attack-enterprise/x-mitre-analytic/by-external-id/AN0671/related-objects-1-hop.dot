@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c448cbb5-1256-4a00-8582-1759fb5a6e56" [label="AN0671: Analytic 0671", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ed0dd8aa-1677-4551-bb7d-8da767617e1b" [label="DC0050: Windows Registry Key Access"];
+        "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="DC0084: Active Directory Credential Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7b0ea292-22f5-4963-b1c2-0d396fb17619" [label="DET0240: Detection Strategy for Steal or Forge Authentication Certificates"];
+    }
+    "x-mitre-analytic--c448cbb5-1256-4a00-8582-1759fb5a6e56" -> "x-mitre-data-component--ed0dd8aa-1677-4551-bb7d-8da767617e1b" [label="related-to"];
+    "x-mitre-analytic--c448cbb5-1256-4a00-8582-1759fb5a6e56" -> "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="related-to"];
+    "x-mitre-analytic--c448cbb5-1256-4a00-8582-1759fb5a6e56" -> "x-mitre-detection-strategy--7b0ea292-22f5-4963-b1c2-0d396fb17619" [label="related-to"];
+}

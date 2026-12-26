@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="DET0021: Behavioral Detection for Service Stop across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="T1489: Service Stop"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--00449d4c-48c7-4977-bf38-86fbc4e79285" [label="AN0061: Analytic 0061"];
+        "x-mitre-analytic--ea793457-89e6-47d2-8ae1-7fd2bd814f82" [label="AN0062: Analytic 0062"];
+        "x-mitre-analytic--86ea7b9c-c017-463d-b5d5-377f6dbfae1e" [label="AN0063: Analytic 0063"];
+        "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" [label="AN0064: Analytic 0064"];
+    }
+    "x-mitre-analytic--00449d4c-48c7-4977-bf38-86fbc4e79285" -> "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="related-to"];
+    "x-mitre-analytic--ea793457-89e6-47d2-8ae1-7fd2bd814f82" -> "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="related-to"];
+    "x-mitre-analytic--86ea7b9c-c017-463d-b5d5-377f6dbfae1e" -> "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="related-to"];
+    "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" -> "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="related-to"];
+    "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" -> "attack-pattern--20fb2507-d71c-455d-9b6d-6104461cf26b" [label="detects"];
+}

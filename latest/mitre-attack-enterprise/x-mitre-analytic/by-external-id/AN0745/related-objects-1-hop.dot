@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--791ea4ff-7a49-4aa7-a41c-51288031e0f0" [label="AN0745: Analytic 0745", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="DET0267: Resource Hijacking Detection Strategy"];
+    }
+    "x-mitre-analytic--791ea4ff-7a49-4aa7-a41c-51288031e0f0" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--791ea4ff-7a49-4aa7-a41c-51288031e0f0" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--791ea4ff-7a49-4aa7-a41c-51288031e0f0" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--791ea4ff-7a49-4aa7-a41c-51288031e0f0" -> "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="related-to"];
+}

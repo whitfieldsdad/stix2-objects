@@ -1,0 +1,62 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="T1584.001: Domains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" [label="C0010: C0010"];
+        "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6" [label="C0021: C0021"];
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" [label="G0006: APT1"];
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3" [label="G0134: Transparent Tribe"];
+        "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710" [label="G1008: SideCopy"];
+        "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030" [label="G1020: Mustard Tempest"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--396c18b9-26fb-4435-8589-fb856502e4c4" [label="S1138: Gootloader"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dce8edf3-894f-4857-8f85-04db84bcebd9" [label="DET0863: Detection of Domains"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="mitigates"];
+    "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "malware--396c18b9-26fb-4435-8589-fb856502e4c4" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "x-mitre-detection-strategy--dce8edf3-894f-4857-8f85-04db84bcebd9" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="detects"];
+}

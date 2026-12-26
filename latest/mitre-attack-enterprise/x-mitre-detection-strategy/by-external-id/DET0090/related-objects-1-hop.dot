@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="DET0090: Cross-host C2 via Removable Media Relay", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="T1092: Communication Through Removable Media"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b355ae5d-3cd6-4594-8bd9-8fed59e02326" [label="AN0247: Analytic 0247"];
+        "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" [label="AN0248: Analytic 0248"];
+        "x-mitre-analytic--bb687663-4b26-46ef-a176-e188f538d399" [label="AN0249: Analytic 0249"];
+    }
+    "x-mitre-analytic--b355ae5d-3cd6-4594-8bd9-8fed59e02326" -> "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="related-to"];
+    "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" -> "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="related-to"];
+    "x-mitre-analytic--bb687663-4b26-46ef-a176-e188f538d399" -> "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="related-to"];
+    "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="detects"];
+}

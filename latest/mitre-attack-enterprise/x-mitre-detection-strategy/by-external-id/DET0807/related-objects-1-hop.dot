@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5b64c4fd-981e-4f34-97a4-9cd22d6f40e4" [label="DET0807: Detection of Identify Roles", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc723aff-ec88-40e3-a224-5af9fd983cc4" [label="T1591.004: Identify Roles"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a9a66c41-1b05-41fc-a866-272848b051ff" [label="AN1939: Analytic 1939"];
+    }
+    "x-mitre-analytic--a9a66c41-1b05-41fc-a866-272848b051ff" -> "x-mitre-detection-strategy--5b64c4fd-981e-4f34-97a4-9cd22d6f40e4" [label="related-to"];
+    "x-mitre-detection-strategy--5b64c4fd-981e-4f34-97a4-9cd22d6f40e4" -> "attack-pattern--cc723aff-ec88-40e3-a224-5af9fd983cc4" [label="detects"];
+}

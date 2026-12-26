@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="S0095: ftp", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="T1048.003: Exfiltration Over Unencrypted Non-C2 Protocol"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+        "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9" [label="C0055: Quad7 Activity"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" [label="G0019: Naikon"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" [label="G0064: APT33"];
+        "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" [label="G0087: APT39"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+    }
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "campaign--e7511089-1076-4a3b-984d-1a0a8afe31e9" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" [label="uses"];
+    "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" -> "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="uses"];
+    "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "tool--cf23bf4a-e003-4116-bbae-1ea6c558d565" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="uses"];
+}

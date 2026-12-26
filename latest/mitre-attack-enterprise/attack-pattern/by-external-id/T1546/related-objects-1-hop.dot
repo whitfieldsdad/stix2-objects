@@ -1,0 +1,86 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="T1546.001: Change Default File Association"];
+        "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="T1546.002: Screensaver"];
+        "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" [label="T1546.003: Windows Management Instrumentation Event Subscription"];
+        "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="T1546.004: Unix Shell Configuration Modification"];
+        "attack-pattern--63220765-d418-44de-8fae-694b3912317d" [label="T1546.005: Trap"];
+        "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="T1546.006: LC_LOAD_DYLIB Addition"];
+        "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="T1546.007: Netsh Helper DLL"];
+        "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="T1546.008: Accessibility Features"];
+        "attack-pattern--7d57b371-10c2-45e5-b3cc-83a8fb380e4c" [label="T1546.009: AppCert DLLs"];
+        "attack-pattern--cc89ecbd-3d33-4a41-bcca-001e702d18fd" [label="T1546.010: AppInit DLLs"];
+        "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="T1546.011: Application Shimming"];
+        "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="T1546.012: Image File Execution Options Injection"];
+        "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" [label="T1546.013: PowerShell Profile"];
+        "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" [label="T1546.014: Emond"];
+        "attack-pattern--bc0f5e80-91c0-4e04-9fbb-e4e332c85dae" [label="T1546.015: Component Object Model Hijacking"];
+        "attack-pattern--da051493-ae9c-4b1b-9760-c009c46c9b56" [label="T1546.016: Installer Packages"];
+        "attack-pattern--f4c3f644-ab33-433d-8648-75cc03a95792" [label="T1546.017: Udev Rules"];
+        "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="T1546.018: Python Startup Hooks"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b" [label="C0035: KV Botnet Activity"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+        "malware--2692bdd0-da52-44ff-88a3-9db28b948ea2" [label="S1164: UPSTYLE"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" [label="DET0010: Behavioral Detection of Event Triggered Execution Across Platforms"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--63220765-d418-44de-8fae-694b3912317d" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--7d57b371-10c2-45e5-b3cc-83a8fb380e4c" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--cc89ecbd-3d33-4a41-bcca-001e702d18fd" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--9c45eaa3-8604-4780-8988-b5074dbb9ecd" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--bc0f5e80-91c0-4e04-9fbb-e4e332c85dae" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--da051493-ae9c-4b1b-9760-c009c46c9b56" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--f4c3f644-ab33-433d-8648-75cc03a95792" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="mitigates"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "malware--2692bdd0-da52-44ff-88a3-9db28b948ea2" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="detects"];
+}

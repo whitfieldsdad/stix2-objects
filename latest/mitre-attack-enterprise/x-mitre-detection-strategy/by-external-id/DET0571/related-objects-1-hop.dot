@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="DET0571: Detection of System Process Creation or Modification Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="T1543: Create or Modify System Process"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" [label="AN1575: Analytic 1575"];
+        "x-mitre-analytic--9a73d14c-ce3c-47c5-a6c2-3d6b49c4d009" [label="AN1576: Analytic 1576"];
+        "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" [label="AN1577: Analytic 1577"];
+        "x-mitre-analytic--52ee5593-7db2-4ad0-b5f4-630ebcf2ce0f" [label="AN1578: Analytic 1578"];
+    }
+    "x-mitre-analytic--9a65f8bc-1b81-4e05-8e8b-bfdb0d581213" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+    "x-mitre-analytic--9a73d14c-ce3c-47c5-a6c2-3d6b49c4d009" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+    "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+    "x-mitre-analytic--52ee5593-7db2-4ad0-b5f4-630ebcf2ce0f" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+    "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" -> "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="detects"];
+}

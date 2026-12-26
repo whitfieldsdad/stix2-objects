@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f3d5d1d5-3d80-46b2-be05-f0c438625230" [label="DET0281: Detection Strategy for Compressed Payload Creation and Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="T1027.015: Compression"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--18253101-bce9-453e-ab03-603bbd174552" [label="AN0782: Analytic 0782"];
+        "x-mitre-analytic--55083ce8-b00e-4501-97db-829082bdbb48" [label="AN0783: Analytic 0783"];
+        "x-mitre-analytic--62afd8a1-550d-43a6-a56a-7d5ae5abbcf6" [label="AN0784: Analytic 0784"];
+    }
+    "x-mitre-analytic--18253101-bce9-453e-ab03-603bbd174552" -> "x-mitre-detection-strategy--f3d5d1d5-3d80-46b2-be05-f0c438625230" [label="related-to"];
+    "x-mitre-analytic--55083ce8-b00e-4501-97db-829082bdbb48" -> "x-mitre-detection-strategy--f3d5d1d5-3d80-46b2-be05-f0c438625230" [label="related-to"];
+    "x-mitre-analytic--62afd8a1-550d-43a6-a56a-7d5ae5abbcf6" -> "x-mitre-detection-strategy--f3d5d1d5-3d80-46b2-be05-f0c438625230" [label="related-to"];
+    "x-mitre-detection-strategy--f3d5d1d5-3d80-46b2-be05-f0c438625230" -> "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3" [label="detects"];
+}

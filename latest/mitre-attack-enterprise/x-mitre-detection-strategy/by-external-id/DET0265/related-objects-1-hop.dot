@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--77078baf-96f1-413a-bf5b-96b42486e26c" [label="DET0265: Detection Strategy for System Services: Launchctl", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--810aa4ad-61c9-49cb-993f-daa06199421d" [label="T1569.001: Launchctl"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0297fd45-97bc-4913-8d38-218eae431544" [label="AN0736: Analytic 0736"];
+    }
+    "x-mitre-analytic--0297fd45-97bc-4913-8d38-218eae431544" -> "x-mitre-detection-strategy--77078baf-96f1-413a-bf5b-96b42486e26c" [label="related-to"];
+    "x-mitre-detection-strategy--77078baf-96f1-413a-bf5b-96b42486e26c" -> "attack-pattern--810aa4ad-61c9-49cb-993f-daa06199421d" [label="detects"];
+}

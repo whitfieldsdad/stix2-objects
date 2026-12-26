@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" [label="DET0174: Detection Strategy for Exploitation for Credential Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="T1212: Exploitation for Credential Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2d4a40e4-359f-49ac-9e3f-58e29497aa41" [label="AN0493: Analytic 0493"];
+        "x-mitre-analytic--3f3ae0da-3005-42d7-afa3-8eaa8da3f700" [label="AN0494: Analytic 0494"];
+        "x-mitre-analytic--bb339113-e807-45fe-99c4-ed8348e51b36" [label="AN0495: Analytic 0495"];
+        "x-mitre-analytic--0b8b8557-0393-4c63-963f-e5a3b5cc6ad8" [label="AN0496: Analytic 0496"];
+    }
+    "x-mitre-analytic--2d4a40e4-359f-49ac-9e3f-58e29497aa41" -> "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" [label="related-to"];
+    "x-mitre-analytic--3f3ae0da-3005-42d7-afa3-8eaa8da3f700" -> "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" [label="related-to"];
+    "x-mitre-analytic--bb339113-e807-45fe-99c4-ed8348e51b36" -> "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" [label="related-to"];
+    "x-mitre-analytic--0b8b8557-0393-4c63-963f-e5a3b5cc6ad8" -> "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" [label="related-to"];
+    "x-mitre-detection-strategy--13a856f3-66b2-4ab7-b73f-2a26e712e77f" -> "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="detects"];
+}

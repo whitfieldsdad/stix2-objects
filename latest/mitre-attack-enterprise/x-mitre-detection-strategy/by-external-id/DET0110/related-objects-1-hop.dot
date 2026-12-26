@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" [label="DET0110: Setuid/Setgid Privilege Abuse Detection (Linux/macOS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="T1548.001: Setuid and Setgid"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c7d513f4-5113-4031-8125-7f145128c2e1" [label="AN0307: Analytic 0307"];
+        "x-mitre-analytic--08314a8b-becd-4853-8a6c-dd5a947b36c0" [label="AN0308: Analytic 0308"];
+    }
+    "x-mitre-analytic--c7d513f4-5113-4031-8125-7f145128c2e1" -> "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" [label="related-to"];
+    "x-mitre-analytic--08314a8b-becd-4853-8a6c-dd5a947b36c0" -> "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" [label="related-to"];
+    "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="detects"];
+}

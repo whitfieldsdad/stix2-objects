@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="T1036.002: Right-to-Left Override", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" [label="G0029: Scarlet Mimic"];
+        "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" [label="G0060: BRONZE BUTLER"];
+        "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" [label="G0098: BlackTech"];
+        "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" [label="G0137: Ferocious Kitten"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="DET0527: Right-to-Left Override Masquerading Detection via Filename and Execution Context"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="uses"];
+    "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="detects"];
+}

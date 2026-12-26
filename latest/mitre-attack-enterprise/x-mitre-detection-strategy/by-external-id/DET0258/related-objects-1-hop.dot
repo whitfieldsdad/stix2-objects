@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6034b1c9-84df-4349-b34f-957ad8ec34d3" [label="DET0258: Linux Python Startup Hook Persistence via .pth and Customize Files (T1546.018)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="T1546.018: Python Startup Hooks"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e32ce63a-7c82-4115-8c50-e43113562132" [label="AN0713: Analytic 0713"];
+    }
+    "x-mitre-analytic--e32ce63a-7c82-4115-8c50-e43113562132" -> "x-mitre-detection-strategy--6034b1c9-84df-4349-b34f-957ad8ec34d3" [label="related-to"];
+    "x-mitre-detection-strategy--6034b1c9-84df-4349-b34f-957ad8ec34d3" -> "attack-pattern--c5087385-9b7c-4488-9923-d9e370bf08df" [label="detects"];
+}

@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="S0174: Responder", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+        "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="T1557.001: Name Resolution Poisoning and SMB Relay"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+    }
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="uses"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="uses"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" [label="uses"];
+    "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="uses"];
+    "tool--a1dd2dbd-1550-44bf-abcc-1a4c52e97719" -> "attack-pattern--650c784b-7504-4df7-ab2c-4ea882384d1e" [label="uses"];
+}

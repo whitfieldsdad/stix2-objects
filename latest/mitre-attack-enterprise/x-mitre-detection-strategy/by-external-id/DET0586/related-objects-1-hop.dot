@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a97fe87f-e9be-4f71-8530-af5d70eaddf3" [label="DET0586: Detection of NTDS.dit Credential Dumping from Domain Controllers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="T1003.003: NTDS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" [label="AN1611: Analytic 1611"];
+    }
+    "x-mitre-analytic--1c715030-9564-482d-98b7-22072bf28c97" -> "x-mitre-detection-strategy--a97fe87f-e9be-4f71-8530-af5d70eaddf3" [label="related-to"];
+    "x-mitre-detection-strategy--a97fe87f-e9be-4f71-8530-af5d70eaddf3" -> "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="detects"];
+}

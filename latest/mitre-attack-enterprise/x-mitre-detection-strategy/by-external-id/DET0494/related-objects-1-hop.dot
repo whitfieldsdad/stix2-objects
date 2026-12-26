@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2fed2eb7-2b3e-494f-9154-b996090b5a1e" [label="DET0494: Detection Strategy for Weaken Encryption: Disable Crypto Hardware on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7efba77e-3bc4-4ca5-8292-d8201dcd64b5" [label="T1600.002: Disable Crypto Hardware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1dd7c76f-ff71-4597-8785-f7a730101a00" [label="AN1360: Analytic 1360"];
+    }
+    "x-mitre-analytic--1dd7c76f-ff71-4597-8785-f7a730101a00" -> "x-mitre-detection-strategy--2fed2eb7-2b3e-494f-9154-b996090b5a1e" [label="related-to"];
+    "x-mitre-detection-strategy--2fed2eb7-2b3e-494f-9154-b996090b5a1e" -> "attack-pattern--7efba77e-3bc4-4ca5-8292-d8201dcd64b5" [label="detects"];
+}

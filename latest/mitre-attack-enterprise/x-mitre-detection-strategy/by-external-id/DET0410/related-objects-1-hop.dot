@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--79eb1874-4762-461b-a748-df85e61f3216" [label="DET0410: Detection Strategy for Data from Network Shared Drive", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ae676644-d2d2-41b7-af7e-9bed1b55898c" [label="T1039: Data from Network Shared Drive"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--72ba4979-f786-4205-a5da-90874e12813f" [label="AN1145: Analytic 1145"];
+        "x-mitre-analytic--2d1d5482-b82b-45ff-9563-959766d373ff" [label="AN1146: Analytic 1146"];
+        "x-mitre-analytic--67ca77c9-074f-4c93-9592-cabe9ba8a831" [label="AN1147: Analytic 1147"];
+    }
+    "x-mitre-analytic--72ba4979-f786-4205-a5da-90874e12813f" -> "x-mitre-detection-strategy--79eb1874-4762-461b-a748-df85e61f3216" [label="related-to"];
+    "x-mitre-analytic--2d1d5482-b82b-45ff-9563-959766d373ff" -> "x-mitre-detection-strategy--79eb1874-4762-461b-a748-df85e61f3216" [label="related-to"];
+    "x-mitre-analytic--67ca77c9-074f-4c93-9592-cabe9ba8a831" -> "x-mitre-detection-strategy--79eb1874-4762-461b-a748-df85e61f3216" [label="related-to"];
+    "x-mitre-detection-strategy--79eb1874-4762-461b-a748-df85e61f3216" -> "attack-pattern--ae676644-d2d2-41b7-af7e-9bed1b55898c" [label="detects"];
+}

@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="S0195: SDelete", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="T1070.004: File Deletion"];
+        "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="T1485: Data Destruction"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022" [label="G0053: FIN5"];
+        "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" [label="G0080: Cobalt Group"];
+        "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321" [label="G0091: Silence"];
+    }
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="uses"];
+    "intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022" -> "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="uses"];
+    "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" -> "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="uses"];
+    "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321" -> "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" [label="uses"];
+    "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" -> "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="uses"];
+    "tool--d8d19e33-94fd-4aa3-b94a-08ee801a2153" -> "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="uses"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" [label="T1552.008: Chat Messages", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a9b4dd72-07f2-4fd5-b46b-2fe9f6945f14" [label="DET0111: Detect Unsecured Credentials Shared in Chat Messages"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="subtechnique-of"];
+    "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" [label="uses"];
+    "x-mitre-detection-strategy--a9b4dd72-07f2-4fd5-b46b-2fe9f6945f14" -> "attack-pattern--9664ad0e-789e-40ac-82e2-d7b17fbe8fb3" [label="detects"];
+}

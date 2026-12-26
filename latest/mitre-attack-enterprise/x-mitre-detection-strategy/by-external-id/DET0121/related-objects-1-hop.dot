@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f3cd8bda-d509-4452-a119-3feebb8f05b6" [label="DET0121: Detection Strategy for T1547.015 – Login Items on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84601337-6a55-4ad7-9c35-79e0d1ea2ab3" [label="T1547.015: Login Items"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--89e3509c-d732-4826-ac78-baea8fbf0834" [label="AN0340: Analytic 0340"];
+    }
+    "x-mitre-analytic--89e3509c-d732-4826-ac78-baea8fbf0834" -> "x-mitre-detection-strategy--f3cd8bda-d509-4452-a119-3feebb8f05b6" [label="related-to"];
+    "x-mitre-detection-strategy--f3cd8bda-d509-4452-a119-3feebb8f05b6" -> "attack-pattern--84601337-6a55-4ad7-9c35-79e0d1ea2ab3" [label="detects"];
+}

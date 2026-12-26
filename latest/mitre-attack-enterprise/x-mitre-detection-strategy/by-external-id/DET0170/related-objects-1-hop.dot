@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--536eed5d-a4b6-4377-a936-90283bb1b25c" [label="DET0170: Detection Strategy for Modify System Image on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="T1601: Modify System Image"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--868abb22-3d6c-4172-bf38-9e3c1aba4dae" [label="AN0482: Analytic 0482"];
+    }
+    "x-mitre-analytic--868abb22-3d6c-4172-bf38-9e3c1aba4dae" -> "x-mitre-detection-strategy--536eed5d-a4b6-4377-a936-90283bb1b25c" [label="related-to"];
+    "x-mitre-detection-strategy--536eed5d-a4b6-4377-a936-90283bb1b25c" -> "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="detects"];
+}

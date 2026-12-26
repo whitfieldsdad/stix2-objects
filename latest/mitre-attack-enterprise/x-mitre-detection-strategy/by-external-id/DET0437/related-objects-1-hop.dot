@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c29886a9-676a-441a-adcd-6f239f8eb6b0" [label="DET0437: Detection of LSA Secrets Dumping via Registry and Memory Extraction", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecfdab8-7d59-4c98-95d4-dc41970f57fc" [label="T1003.004: LSA Secrets"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a29288f5-c5d8-4e2d-8370-c4e21a64fc95" [label="AN1212: Analytic 1212"];
+    }
+    "x-mitre-analytic--a29288f5-c5d8-4e2d-8370-c4e21a64fc95" -> "x-mitre-detection-strategy--c29886a9-676a-441a-adcd-6f239f8eb6b0" [label="related-to"];
+    "x-mitre-detection-strategy--c29886a9-676a-441a-adcd-6f239f8eb6b0" -> "attack-pattern--1ecfdab8-7d59-4c98-95d4-dc41970f57fc" [label="detects"];
+}

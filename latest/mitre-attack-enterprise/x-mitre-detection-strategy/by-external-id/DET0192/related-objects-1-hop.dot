@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="DET0192: Detection Strategy for Email Hiding Rules", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="T1564.008: Email Hiding Rules"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a09ed72b-be04-475f-8c0a-11ed47b40bd1" [label="AN0551: Analytic 0551"];
+        "x-mitre-analytic--863a9028-6b2a-46c6-b696-dd310937fbf9" [label="AN0552: Analytic 0552"];
+        "x-mitre-analytic--487d9ddf-a790-4adc-9be4-ec5651e790f1" [label="AN0553: Analytic 0553"];
+        "x-mitre-analytic--747a2974-0c77-4c47-9c02-2775025327c6" [label="AN0554: Analytic 0554"];
+    }
+    "x-mitre-analytic--a09ed72b-be04-475f-8c0a-11ed47b40bd1" -> "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="related-to"];
+    "x-mitre-analytic--863a9028-6b2a-46c6-b696-dd310937fbf9" -> "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="related-to"];
+    "x-mitre-analytic--487d9ddf-a790-4adc-9be4-ec5651e790f1" -> "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="related-to"];
+    "x-mitre-analytic--747a2974-0c77-4c47-9c02-2775025327c6" -> "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="related-to"];
+    "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="detects"];
+}

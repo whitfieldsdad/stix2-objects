@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="T1653: Power Settings", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" [label="C0046: ArcaneDoor"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" [label="S1186: Line Dancer"];
+        "malware--5f8c69a5-7acd-4a36-a929-de558d9c8223" [label="S1188: Line Runner"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--40701244-5af5-477f-a9a7-ba661907f318" [label="DET0417: Detection Strategy for Power Settings Abuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" -> "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="uses"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="mitigates"];
+    "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" -> "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="uses"];
+    "malware--5f8c69a5-7acd-4a36-a929-de558d9c8223" -> "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="uses"];
+    "x-mitre-detection-strategy--40701244-5af5-477f-a9a7-ba661907f318" -> "attack-pattern--ea071aa0-8f17-416f-ab0d-2bab7e79003d" [label="detects"];
+}

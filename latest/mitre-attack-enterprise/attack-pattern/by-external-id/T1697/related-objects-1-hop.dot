@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="T1697: Steal Application Specific Passwords", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" [label="M1036: Account Use Policies"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" [label="G1044: APT42"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cbb2c861-8f0c-45ac-9005-4346e2ff6617" [label="DET0926: Suspicious Acquisition and Use of Application-Specific Passwords"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="mitigates"];
+    "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="mitigates"];
+    "intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="uses"];
+    "x-mitre-detection-strategy--cbb2c861-8f0c-45ac-9005-4346e2ff6617" -> "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47" [label="detects"];
+}

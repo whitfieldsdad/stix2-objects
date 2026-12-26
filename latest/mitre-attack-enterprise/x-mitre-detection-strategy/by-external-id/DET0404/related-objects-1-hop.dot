@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--63135c50-7c7a-4a44-a053-28abd2388f21" [label="DET0404: Detect Winlogon Helper DLL Abuse via Registry and Process Artifacts on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6836813e-8ec8-4375-b459-abb388cb1a35" [label="T1547.004: Winlogon Helper DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e8569cdc-a018-4eee-95d9-5979cebae519" [label="AN1133: Analytic 1133"];
+    }
+    "x-mitre-analytic--e8569cdc-a018-4eee-95d9-5979cebae519" -> "x-mitre-detection-strategy--63135c50-7c7a-4a44-a053-28abd2388f21" [label="related-to"];
+    "x-mitre-detection-strategy--63135c50-7c7a-4a44-a053-28abd2388f21" -> "attack-pattern--6836813e-8ec8-4375-b459-abb388cb1a35" [label="detects"];
+}

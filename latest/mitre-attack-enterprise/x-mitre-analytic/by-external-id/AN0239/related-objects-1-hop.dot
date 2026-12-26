@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" [label="AN0239: Analytic 0239", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="DET0087: Encrypted or Encoded File Payload Detection Strategy"];
+    }
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" -> "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="related-to"];
+}

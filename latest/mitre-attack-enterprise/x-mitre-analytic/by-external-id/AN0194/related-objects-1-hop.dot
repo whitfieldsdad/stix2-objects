@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" [label="AN0194: Analytic 0194", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="DC0102: Network Share Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="DET0071: Detection of Remote Data Staging Prior to Exfiltration"];
+    }
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" -> "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="related-to"];
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+}

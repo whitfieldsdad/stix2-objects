@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--206790b2-16bc-46db-a605-8bcff576c161" [label="DET0322: Detection Strategy for Junk Code Obfuscation with Suspicious Execution Patterns", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--671cd17f-a765-48fd-adc4-dad1941b1ae3" [label="T1027.016: Junk Code Insertion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2ae1dd34-c666-488f-8ad6-752b8a6acae1" [label="AN0913: Analytic 0913"];
+        "x-mitre-analytic--f606ec01-15d2-4432-b91b-669411205015" [label="AN0914: Analytic 0914"];
+        "x-mitre-analytic--fcc2b0dc-93c4-49de-abfe-6273c24d1d89" [label="AN0915: Analytic 0915"];
+    }
+    "x-mitre-analytic--2ae1dd34-c666-488f-8ad6-752b8a6acae1" -> "x-mitre-detection-strategy--206790b2-16bc-46db-a605-8bcff576c161" [label="related-to"];
+    "x-mitre-analytic--f606ec01-15d2-4432-b91b-669411205015" -> "x-mitre-detection-strategy--206790b2-16bc-46db-a605-8bcff576c161" [label="related-to"];
+    "x-mitre-analytic--fcc2b0dc-93c4-49de-abfe-6273c24d1d89" -> "x-mitre-detection-strategy--206790b2-16bc-46db-a605-8bcff576c161" [label="related-to"];
+    "x-mitre-detection-strategy--206790b2-16bc-46db-a605-8bcff576c161" -> "attack-pattern--671cd17f-a765-48fd-adc4-dad1941b1ae3" [label="detects"];
+}

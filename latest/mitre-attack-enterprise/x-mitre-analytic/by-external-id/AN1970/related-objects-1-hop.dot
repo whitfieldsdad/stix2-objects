@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" [label="AN1970: Analytic 1970", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+        "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="DC0106: Response Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6e53a352-9654-41fe-bf43-50e6b23a4ac1" [label="DET0838: Detection of Virtual Private Server"];
+    }
+    "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" -> "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="related-to"];
+    "x-mitre-analytic--4884ba77-1420-4093-9dba-65e881f6dca5" -> "x-mitre-detection-strategy--6e53a352-9654-41fe-bf43-50e6b23a4ac1" [label="related-to"];
+}

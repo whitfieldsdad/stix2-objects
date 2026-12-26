@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" [label="DET0081: Detection of Proxy Execution via Trusted Signed Binaries Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--865c00d7-fc01-4ce6-8fc8-d7a84f2ded36" [label="AN0226: Analytic 0226"];
+        "x-mitre-analytic--273d7b27-6b7d-4017-a7f6-0cd02fd3a128" [label="AN0227: Analytic 0227"];
+        "x-mitre-analytic--3e461dab-922c-48cc-aafc-51f20025bf27" [label="AN0228: Analytic 0228"];
+    }
+    "x-mitre-analytic--865c00d7-fc01-4ce6-8fc8-d7a84f2ded36" -> "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" [label="related-to"];
+    "x-mitre-analytic--273d7b27-6b7d-4017-a7f6-0cd02fd3a128" -> "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" [label="related-to"];
+    "x-mitre-analytic--3e461dab-922c-48cc-aafc-51f20025bf27" -> "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" [label="related-to"];
+    "x-mitre-detection-strategy--ce0b969a-1411-4b6f-a6aa-c31ef6fe6727" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="detects"];
+}

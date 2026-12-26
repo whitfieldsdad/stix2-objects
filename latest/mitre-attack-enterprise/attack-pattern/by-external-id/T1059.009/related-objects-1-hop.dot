@@ -1,0 +1,61 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="T1059.009: Cloud API", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--ab183324-4634-45bc-98af-9458bb94bcef" [label="S9045: BACKUPOSINT v9.0 APEX PREDATOR"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+        "tool--76f8a686-3157-481f-9af6-e8558883a8d6" [label="S9009: TruffleHog"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e7bd0f37-f2cf-4e3c-a9c1-c41f63b67e1c" [label="DET0078: Behavioral Detection of Malicious Cloud API Scripting"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "malware--ab183324-4634-45bc-98af-9458bb94bcef" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "x-mitre-detection-strategy--e7bd0f37-f2cf-4e3c-a9c1-c41f63b67e1c" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="detects"];
+}

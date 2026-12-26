@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--92ce4302-72cb-4b7b-9184-1fc14900d0e1" [label="DET0366: Detection Strategy for Double File Extension Masquerading", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e" [label="T1036.007: Double File Extension"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6eab694d-ea06-4487-99c4-0e21279530e8" [label="AN1033: Analytic 1033"];
+    }
+    "x-mitre-analytic--6eab694d-ea06-4487-99c4-0e21279530e8" -> "x-mitre-detection-strategy--92ce4302-72cb-4b7b-9184-1fc14900d0e1" [label="related-to"];
+    "x-mitre-detection-strategy--92ce4302-72cb-4b7b-9184-1fc14900d0e1" -> "attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e" [label="detects"];
+}

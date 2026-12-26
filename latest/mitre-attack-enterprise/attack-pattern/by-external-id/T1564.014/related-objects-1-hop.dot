@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="T1564.014: Extended Attributes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" [label="DET0406: Detection Strategy for Extended Attributes Abuse"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="mitigates"];
+    "x-mitre-detection-strategy--e32dbff1-9d06-4495-b815-48463481581b" -> "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="detects"];
+}

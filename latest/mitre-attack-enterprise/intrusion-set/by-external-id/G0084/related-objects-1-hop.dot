@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" [label="G0084: Gallmaker", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="T1559.002: Dynamic Data Exchange"];
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+    }
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="uses"];
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="uses"];
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="uses"];
+    "intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+}

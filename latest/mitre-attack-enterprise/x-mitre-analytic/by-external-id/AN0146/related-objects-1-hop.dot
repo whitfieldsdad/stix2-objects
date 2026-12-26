@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" [label="AN0146: Analytic 0146", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="DET0053: Detect Obfuscated C2 via Network Traffic Analysis"];
+    }
+    "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" -> "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="related-to"];
+}

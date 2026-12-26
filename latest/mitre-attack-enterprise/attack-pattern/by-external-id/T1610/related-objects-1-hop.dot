@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="T1610: Deploy Container", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+        "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" [label="G1056: TeamPCP"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--d6e55656-e43f-411f-a7af-45df650471c5" [label="S0599: Kinsing"];
+        "malware--4f1c389e-a80e-4a3e-9b0e-9be8c91df64f" [label="S0600: Doki"];
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--79dd477a-8226-4b3d-ad15-28623675f221" [label="S0683: Peirates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--994c7fc6-ad85-47e6-9079-fb872ec7e541" [label="DET0249: Behavior-chain detection for T1610 Deploy Container across Docker & Kubernetes control/node planes"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="mitigates"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "malware--d6e55656-e43f-411f-a7af-45df650471c5" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "malware--4f1c389e-a80e-4a3e-9b0e-9be8c91df64f" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "x-mitre-detection-strategy--994c7fc6-ad85-47e6-9079-fb872ec7e541" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="detects"];
+}

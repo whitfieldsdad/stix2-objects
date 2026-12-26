@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" [label="AN1312: Analytic 1312", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="DET0476: Email Collection via Local Email Access and Auto-Forwarding Behavior"];
+    }
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" -> "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="related-to"];
+}

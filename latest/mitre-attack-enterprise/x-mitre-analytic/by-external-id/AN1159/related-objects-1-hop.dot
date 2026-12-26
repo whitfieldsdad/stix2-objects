@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--badcc199-683b-41f5-9522-9710969cff15" [label="AN1159: Analytic 1159", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d1912fbc-aaac-4bb1-82f1-0713280ca9a1" [label="DET0412: Detect Access or Search for Unsecured Credentials Across Platforms"];
+    }
+    "x-mitre-analytic--badcc199-683b-41f5-9522-9710969cff15" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--badcc199-683b-41f5-9522-9710969cff15" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--badcc199-683b-41f5-9522-9710969cff15" -> "x-mitre-detection-strategy--d1912fbc-aaac-4bb1-82f1-0713280ca9a1" [label="related-to"];
+}

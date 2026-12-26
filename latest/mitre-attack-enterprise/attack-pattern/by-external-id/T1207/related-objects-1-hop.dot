@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" [label="T1207: Rogue Domain Controller", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" [label="DET0276: Detection Strategy for Rogue Domain Controller (DCShadow) Registration and Replication Abuse"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" -> "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" [label="uses"];
+    "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" -> "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" [label="detects"];
+}

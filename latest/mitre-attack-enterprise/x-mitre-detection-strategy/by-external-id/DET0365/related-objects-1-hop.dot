@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8febbfe8-91ae-4625-8fc7-656639b90a11" [label="DET0365: Detect Registry and Startup Folder Persistence (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="T1547.001: Registry Run Keys / Startup Folder"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e863e865-8ecc-47ce-b736-eec54b6399d6" [label="AN1032: Analytic 1032"];
+    }
+    "x-mitre-analytic--e863e865-8ecc-47ce-b736-eec54b6399d6" -> "x-mitre-detection-strategy--8febbfe8-91ae-4625-8fc7-656639b90a11" [label="related-to"];
+    "x-mitre-detection-strategy--8febbfe8-91ae-4625-8fc7-656639b90a11" -> "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" [label="AN0089: Analytic 0089", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="DET0031: Invalid Code Signature Execution Detection via Metadata and Behavioral Context"];
+    }
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--bf6b3f42-a7a5-4e6d-840a-e892aa74916c" -> "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="related-to"];
+}

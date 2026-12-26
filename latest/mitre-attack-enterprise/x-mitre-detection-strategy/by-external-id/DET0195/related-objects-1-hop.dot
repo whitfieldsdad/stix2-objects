@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="DET0195: Behavioral Detection of System Network Configuration Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--edfec58e-e591-4057-a906-1baf3674d80b" [label="AN0559: Analytic 0559"];
+        "x-mitre-analytic--6a57daad-9d2c-4851-a46e-b6ebac607a4c" [label="AN0560: Analytic 0560"];
+        "x-mitre-analytic--79c196d7-abb8-4766-a875-4acafc6f059d" [label="AN0561: Analytic 0561"];
+        "x-mitre-analytic--cb70ad2f-7c96-4669-baed-3007246b0630" [label="AN0562: Analytic 0562"];
+        "x-mitre-analytic--e7debe02-4326-48ae-aa22-59c2a847d3e7" [label="AN0563: Analytic 0563"];
+    }
+    "x-mitre-analytic--edfec58e-e591-4057-a906-1baf3674d80b" -> "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="related-to"];
+    "x-mitre-analytic--6a57daad-9d2c-4851-a46e-b6ebac607a4c" -> "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="related-to"];
+    "x-mitre-analytic--79c196d7-abb8-4766-a875-4acafc6f059d" -> "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="related-to"];
+    "x-mitre-analytic--cb70ad2f-7c96-4669-baed-3007246b0630" -> "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="related-to"];
+    "x-mitre-analytic--e7debe02-4326-48ae-aa22-59c2a847d3e7" -> "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" [label="related-to"];
+    "x-mitre-detection-strategy--172cff54-a89b-4207-abc2-8d0c9601025e" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="detects"];
+}

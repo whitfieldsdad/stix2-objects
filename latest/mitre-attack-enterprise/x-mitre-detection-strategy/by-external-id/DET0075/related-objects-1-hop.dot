@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="DET0075: Internal Proxy Behavior via Lateral Host-to-Host C2 Relay", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="T1090.001: Internal Proxy"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ca56c2df-0338-4325-964a-0f775d986277" [label="AN0204: Analytic 0204"];
+        "x-mitre-analytic--7f269271-6800-4d20-b9f7-6c38cecac6f0" [label="AN0205: Analytic 0205"];
+        "x-mitre-analytic--c62026a7-3332-489f-bb86-30626c1b3cc8" [label="AN0206: Analytic 0206"];
+        "x-mitre-analytic--c1fd84b0-953d-463b-a293-3d6aa81e4589" [label="AN0207: Analytic 0207"];
+        "x-mitre-analytic--42ba4dcf-0354-4d70-8c29-d0c3a8c90c23" [label="AN0208: Analytic 0208"];
+    }
+    "x-mitre-analytic--ca56c2df-0338-4325-964a-0f775d986277" -> "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="related-to"];
+    "x-mitre-analytic--7f269271-6800-4d20-b9f7-6c38cecac6f0" -> "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="related-to"];
+    "x-mitre-analytic--c62026a7-3332-489f-bb86-30626c1b3cc8" -> "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="related-to"];
+    "x-mitre-analytic--c1fd84b0-953d-463b-a293-3d6aa81e4589" -> "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="related-to"];
+    "x-mitre-analytic--42ba4dcf-0354-4d70-8c29-d0c3a8c90c23" -> "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" [label="related-to"];
+    "x-mitre-detection-strategy--28630b41-d28f-4414-afc8-23cc9ce8696c" -> "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="detects"];
+}

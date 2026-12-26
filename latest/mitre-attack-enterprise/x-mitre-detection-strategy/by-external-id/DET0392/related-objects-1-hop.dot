@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="DET0392: Multi-Platform Software Discovery Behavior Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="T1518: Software Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c0bbe0a5-680f-487b-8f5f-27703efb52b7" [label="AN1100: Analytic 1100"];
+        "x-mitre-analytic--c14042f6-5ebd-42a2-b293-b2367b300fb6" [label="AN1101: Analytic 1101"];
+        "x-mitre-analytic--a1619e8f-10aa-46ab-8776-898e8c3d5b43" [label="AN1102: Analytic 1102"];
+        "x-mitre-analytic--3ccd6662-c579-494f-bbfa-ffc3530e3db2" [label="AN1103: Analytic 1103"];
+        "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" [label="AN1104: Analytic 1104"];
+    }
+    "x-mitre-analytic--c0bbe0a5-680f-487b-8f5f-27703efb52b7" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+    "x-mitre-analytic--c14042f6-5ebd-42a2-b293-b2367b300fb6" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+    "x-mitre-analytic--a1619e8f-10aa-46ab-8776-898e8c3d5b43" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+    "x-mitre-analytic--3ccd6662-c579-494f-bbfa-ffc3530e3db2" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+    "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+    "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" -> "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="detects"];
+}

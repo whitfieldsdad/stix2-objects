@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="T1484.002: Trust Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="T1484: Domain or Tenant Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" [label="DET0458: Detection of Trust Relationship Modifications in Domain or Tenant Policies"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" -> "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="subtechnique-of"];
+    "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="mitigates"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="uses"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="uses"];
+    "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="detects"];
+}

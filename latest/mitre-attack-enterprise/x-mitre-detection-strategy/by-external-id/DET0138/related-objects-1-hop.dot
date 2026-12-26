@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7f7679d8-c2eb-4fcc-be46-27055ef491a6" [label="DET0138: Detection of Malicious Code Execution via InstallUtil.exe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="T1218.004: InstallUtil"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f3478623-5b5c-482e-96f1-6b225ff8fa70" [label="AN0388: Analytic 0388"];
+    }
+    "x-mitre-analytic--f3478623-5b5c-482e-96f1-6b225ff8fa70" -> "x-mitre-detection-strategy--7f7679d8-c2eb-4fcc-be46-27055ef491a6" [label="related-to"];
+    "x-mitre-detection-strategy--7f7679d8-c2eb-4fcc-be46-27055ef491a6" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="detects"];
+}

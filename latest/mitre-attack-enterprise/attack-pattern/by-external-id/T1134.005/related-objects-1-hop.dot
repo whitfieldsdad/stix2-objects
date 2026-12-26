@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="T1134.005: SID-History Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="T1134: Access Token Manipulation"];
+        "attack-pattern--1df0326d-2fbc-4d08-a16b-48365f1e742d" [label="attack-pattern--1df0326d-2fbc-4d08-a16b-48365f1e742d"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d32792e2-f927-492b-91bf-ac478cf64868" [label="DET0136: Behavior-chain detection for T1134.005 Access Token Manipulation: SID-History Injection (Windows)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" -> "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="subtechnique-of"];
+    "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--1df0326d-2fbc-4d08-a16b-48365f1e742d" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="revoked-by"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="mitigates"];
+    "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="uses"];
+    "x-mitre-detection-strategy--d32792e2-f927-492b-91bf-ac478cf64868" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="detects"];
+}

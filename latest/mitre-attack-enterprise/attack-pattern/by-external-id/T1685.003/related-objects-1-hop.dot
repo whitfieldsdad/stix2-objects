@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="T1685.003: Modify or Spoof Tool UI", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+        "attack-pattern--bef8aaee-961d-4359-a308-4c2182bcedff" [label="attack-pattern--bef8aaee-961d-4359-a308-4c2182bcedff"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" [label="S9014: PHASEJAM"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fecfb9f9-645e-4e09-ba21-05bc60722688" [label="DET0311: Detection for Spoofing Tool UI across OS Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="subtechnique-of"];
+    "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--bef8aaee-961d-4359-a308-4c2182bcedff" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="uses"];
+    "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="uses"];
+    "x-mitre-detection-strategy--fecfb9f9-645e-4e09-ba21-05bc60722688" -> "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4" [label="detects"];
+}

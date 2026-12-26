@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" [label="AN0097: Analytic 0097", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="DET0034: Detection of Adversarial Process Discovery Behavior"];
+    }
+    "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+}

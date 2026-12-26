@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" [label="AN0171: Analytic 0171", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" [label="DET0062: Detection Strategy for Disable or Modify Linux Audit System Log"];
+    }
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" [label="related-to"];
+}

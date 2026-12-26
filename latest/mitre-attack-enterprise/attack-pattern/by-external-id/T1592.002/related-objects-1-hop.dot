@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="T1592.002: Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="T1592: Gather Victim Host Information"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" [label="C0062: Anthropic AI-orchestrated Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8" [label="G0138: Andariel"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--967d05e3-0d40-40d9-a94e-f32e17397404" [label="DET0888: Detection of Software"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="uses"];
+    "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="uses"];
+    "x-mitre-detection-strategy--967d05e3-0d40-40d9-a94e-f32e17397404" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="DET0402: Detection Strategy for Cloud Service Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="T1526: Cloud Service Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fe8c1ef5-59ed-40c3-b7f6-eb560555ee22" [label="AN1127: Analytic 1127"];
+        "x-mitre-analytic--e2dd9fee-91b7-4e32-8031-69ed4d7b927c" [label="AN1128: Analytic 1128"];
+        "x-mitre-analytic--19b6de3a-032f-4dc8-aa72-7cd952dfed59" [label="AN1129: Analytic 1129"];
+        "x-mitre-analytic--a0730d9f-0a05-4153-8c6a-6f04f9f7346c" [label="AN1130: Analytic 1130"];
+    }
+    "x-mitre-analytic--fe8c1ef5-59ed-40c3-b7f6-eb560555ee22" -> "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="related-to"];
+    "x-mitre-analytic--e2dd9fee-91b7-4e32-8031-69ed4d7b927c" -> "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="related-to"];
+    "x-mitre-analytic--19b6de3a-032f-4dc8-aa72-7cd952dfed59" -> "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="related-to"];
+    "x-mitre-analytic--a0730d9f-0a05-4153-8c6a-6f04f9f7346c" -> "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" [label="related-to"];
+    "x-mitre-detection-strategy--a9351ea0-8379-47cd-a5c5-c5cf424249ef" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bd33de0c-1ed7-42ea-b77d-1fd5d33acd3b" [label="DET0201: Detection Strategy for Hijack Execution Flow for DLLs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="T1574.001: DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--448ecbfb-2b38-4ecc-9c63-f7dd87339271" [label="AN0577: Analytic 0577"];
+    }
+    "x-mitre-analytic--448ecbfb-2b38-4ecc-9c63-f7dd87339271" -> "x-mitre-detection-strategy--bd33de0c-1ed7-42ea-b77d-1fd5d33acd3b" [label="related-to"];
+    "x-mitre-detection-strategy--bd33de0c-1ed7-42ea-b77d-1fd5d33acd3b" -> "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="detects"];
+}

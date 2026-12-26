@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="DET0408: Detection Strategy for Reflection Amplification DoS (T1498.002)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="T1498.002: Reflection Amplification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" [label="AN1140: Analytic 1140"];
+        "x-mitre-analytic--eb7692b0-5592-4d23-ba06-fdded48a2a0d" [label="AN1141: Analytic 1141"];
+        "x-mitre-analytic--44c2e32e-bd34-4ba9-8105-28c14309207c" [label="AN1142: Analytic 1142"];
+        "x-mitre-analytic--08c69003-044c-46a5-b17a-7cb5b25f2d50" [label="AN1143: Analytic 1143"];
+    }
+    "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" -> "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="related-to"];
+    "x-mitre-analytic--eb7692b0-5592-4d23-ba06-fdded48a2a0d" -> "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="related-to"];
+    "x-mitre-analytic--44c2e32e-bd34-4ba9-8105-28c14309207c" -> "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="related-to"];
+    "x-mitre-analytic--08c69003-044c-46a5-b17a-7cb5b25f2d50" -> "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="related-to"];
+    "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" -> "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="detects"];
+}

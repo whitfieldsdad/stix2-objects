@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" [label="AN0199: Analytic 0199", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" [label="DET0072: Detect Logon Script Modifications and Execution"];
+    }
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" [label="related-to"];
+}

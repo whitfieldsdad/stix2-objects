@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" [label="T1037.002: Login Hook", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6aa65bd1-4c0c-4bf7-ba74-ba0d8edd9cb9" [label="DET0244: Detection Strategy for Login Hook Persistence on macOS"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="subtechnique-of"];
+    "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" [label="mitigates"];
+    "x-mitre-detection-strategy--6aa65bd1-4c0c-4bf7-ba74-ba0d8edd9cb9" -> "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" [label="detects"];
+}

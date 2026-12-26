@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eca47fcc-6bee-43b1-9569-631a22be5fe0" [label="DET0152: Detection Strategy for Hijack Execution Flow: Dylib Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="T1574.004: Dylib Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a1e502e2-d940-4c71-9eac-893e7a3025e3" [label="AN0435: Analytic 0435"];
+    }
+    "x-mitre-analytic--a1e502e2-d940-4c71-9eac-893e7a3025e3" -> "x-mitre-detection-strategy--eca47fcc-6bee-43b1-9569-631a22be5fe0" [label="related-to"];
+    "x-mitre-detection-strategy--eca47fcc-6bee-43b1-9569-631a22be5fe0" -> "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="detects"];
+}

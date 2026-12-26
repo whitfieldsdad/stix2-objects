@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8d407bff-f721-4b74-a593-1e55c14c5263" [label="DET0575: Detection Strategy for Netsh Helper DLL Persistence via Registry and Child Process Monitoring (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="T1546.007: Netsh Helper DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5ca1b37f-31c9-414b-9a31-9f80f553c44a" [label="AN1588: Analytic 1588"];
+    }
+    "x-mitre-analytic--5ca1b37f-31c9-414b-9a31-9f80f553c44a" -> "x-mitre-detection-strategy--8d407bff-f721-4b74-a593-1e55c14c5263" [label="related-to"];
+    "x-mitre-detection-strategy--8d407bff-f721-4b74-a593-1e55c14c5263" -> "attack-pattern--f63fe421-b1d1-45c0-b8a7-02cd16ff2bed" [label="detects"];
+}

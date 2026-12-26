@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eda2c394-d2de-4555-be9d-b4de826441ee" [label="DET0809: Detection of CDNs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="T1596.004: CDNs"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--888e8587-e490-4509-9226-e72b32466618" [label="AN1941: Analytic 1941"];
+    }
+    "x-mitre-analytic--888e8587-e490-4509-9226-e72b32466618" -> "x-mitre-detection-strategy--eda2c394-d2de-4555-be9d-b4de826441ee" [label="related-to"];
+    "x-mitre-detection-strategy--eda2c394-d2de-4555-be9d-b4de826441ee" -> "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="detects"];
+}

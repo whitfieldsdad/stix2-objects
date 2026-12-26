@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4e2e06c5-a7bd-40d9-af9b-99fdfe725360" [label="DET0528: Detecting Remote Script Proxy Execution via PubPrn.vbs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="T1216.001: PubPrn"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e7444be7-3c0a-4ff2-927d-f623af05936d" [label="AN1464: Analytic 1464"];
+    }
+    "x-mitre-analytic--e7444be7-3c0a-4ff2-927d-f623af05936d" -> "x-mitre-detection-strategy--4e2e06c5-a7bd-40d9-af9b-99fdfe725360" [label="related-to"];
+    "x-mitre-detection-strategy--4e2e06c5-a7bd-40d9-af9b-99fdfe725360" -> "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="detects"];
+}

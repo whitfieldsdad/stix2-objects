@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="T1059.008: Network Device CLI", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" [label="C0056: RedPenguin"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" [label="S1186: Line Dancer"];
+        "malware--e9c72c02-b55a-4852-b2eb-c7031d215414" [label="S9013: DRYHOOK"];
+        "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" [label="S9014: PHASEJAM"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ca871237-8615-47b7-9981-92d1d920d346" [label="DET0142: Behavioral Detection of CLI Abuse on Network Devices"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="mitigates"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "malware--e9c72c02-b55a-4852-b2eb-c7031d215414" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="uses"];
+    "x-mitre-detection-strategy--ca871237-8615-47b7-9981-92d1d920d346" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="detects"];
+}

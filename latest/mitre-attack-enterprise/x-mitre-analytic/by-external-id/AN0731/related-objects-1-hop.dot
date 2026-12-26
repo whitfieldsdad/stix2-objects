@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--18c20664-b820-4a14-a7bf-5a75ac2fae92" [label="AN0731: Analytic 0731", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--510a02c8-4341-40ab-8b57-bd678c411ac0" [label="DET0262: Detection Strategy for Dynamic Resolution through DNS Calculation"];
+    }
+    "x-mitre-analytic--18c20664-b820-4a14-a7bf-5a75ac2fae92" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--18c20664-b820-4a14-a7bf-5a75ac2fae92" -> "x-mitre-detection-strategy--510a02c8-4341-40ab-8b57-bd678c411ac0" [label="related-to"];
+}

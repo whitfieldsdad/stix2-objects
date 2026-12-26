@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="T1574.005: Executable Installer File Permissions Weakness", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" [label="M1052: User Account Control"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--07b1eb42-4f7b-4420-972e-2f28f17c0fa0" [label="DET0038: Detection Strategy for Hijack Execution Flow using Executable Installer File Permissions Weakness"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="mitigates"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="uses"];
+    "x-mitre-detection-strategy--07b1eb42-4f7b-4420-972e-2f28f17c0fa0" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="detects"];
+}

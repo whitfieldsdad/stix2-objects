@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f33df6a5-7f05-415c-9971-18918c8ed4fa" [label="DET0882: Detection of Web Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="T1584.006: Web Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--da084995-0644-4152-a72d-44034845173a" [label="AN2014: Analytic 2014"];
+    }
+    "x-mitre-analytic--da084995-0644-4152-a72d-44034845173a" -> "x-mitre-detection-strategy--f33df6a5-7f05-415c-9971-18918c8ed4fa" [label="related-to"];
+    "x-mitre-detection-strategy--f33df6a5-7f05-415c-9971-18918c8ed4fa" -> "attack-pattern--ae797531-3219-49a4-bccf-324ad7a4c7b2" [label="detects"];
+}

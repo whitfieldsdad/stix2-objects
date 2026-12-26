@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="T1037.005: Startup Items", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+        "attack-pattern--2ba5aa71-9d15-4b22-b726-56af06d9ad2f" [label="attack-pattern--2ba5aa71-9d15-4b22-b726-56af06d9ad2f"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--efece7e8-e40b-49c2-9f84-c55c5c93d05c" [label="S0283: jRAT"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7eb6ccf9-8fb5-4c7d-8a2c-33081c3ddf81" [label="DET0429: Detect Modification of macOS Startup Items"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="subtechnique-of"];
+    "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--2ba5aa71-9d15-4b22-b726-56af06d9ad2f" -> "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="mitigates"];
+    "malware--efece7e8-e40b-49c2-9f84-c55c5c93d05c" -> "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="uses"];
+    "x-mitre-detection-strategy--7eb6ccf9-8fb5-4c7d-8a2c-33081c3ddf81" -> "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="detects"];
+}

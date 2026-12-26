@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" [label="DET0036: Suspicious Device Registration via Entra ID or MFA Platform", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="T1098.005: Device Registration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--108a10d2-4a9e-4c11-8a6f-42c8b60f0f52" [label="AN0103: Analytic 0103"];
+        "x-mitre-analytic--d5dc64ab-bb69-4893-a155-84d403040e1a" [label="AN0104: Analytic 0104"];
+    }
+    "x-mitre-analytic--108a10d2-4a9e-4c11-8a6f-42c8b60f0f52" -> "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" [label="related-to"];
+    "x-mitre-analytic--d5dc64ab-bb69-4893-a155-84d403040e1a" -> "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" [label="related-to"];
+    "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="detects"];
+}

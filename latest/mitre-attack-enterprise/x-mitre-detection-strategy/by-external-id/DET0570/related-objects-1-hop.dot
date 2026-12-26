@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="DET0570: Detection Strategy for Exfiltration to Cloud Storage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="T1567.002: Exfiltration to Cloud Storage"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a74c34c2-f4bf-4bd0-9f23-7c04c45b93ca" [label="AN1571: Analytic 1571"];
+        "x-mitre-analytic--5012d2b2-bd36-431c-91d3-4c10b7d3a9d6" [label="AN1572: Analytic 1572"];
+        "x-mitre-analytic--535e9bc8-b033-4aee-88e1-bd48699b7856" [label="AN1573: Analytic 1573"];
+        "x-mitre-analytic--682f84f1-5571-4d41-b071-53c8f72a88f1" [label="AN1574: Analytic 1574"];
+    }
+    "x-mitre-analytic--a74c34c2-f4bf-4bd0-9f23-7c04c45b93ca" -> "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="related-to"];
+    "x-mitre-analytic--5012d2b2-bd36-431c-91d3-4c10b7d3a9d6" -> "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="related-to"];
+    "x-mitre-analytic--535e9bc8-b033-4aee-88e1-bd48699b7856" -> "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="related-to"];
+    "x-mitre-analytic--682f84f1-5571-4d41-b071-53c8f72a88f1" -> "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" [label="related-to"];
+    "x-mitre-detection-strategy--c8895822-a3d1-41eb-952f-c67b4673eee2" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="detects"];
+}

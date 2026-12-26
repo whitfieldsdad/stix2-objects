@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="T1557.003: DHCP Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" [label="DET0468: Detect DHCP Spoofing Across Linux, Windows, and macOS"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="subtechnique-of"];
+    "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="mitigates"];
+    "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" -> "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="detects"];
+}

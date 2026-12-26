@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2556841e-474a-45c0-b827-4f5db6dcca31" [label="DET0257: Detect Mark-of-the-Web (MOTW) Bypass via Container and Disk Image Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="T1553.005: Mark-of-the-Web Bypass"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c7172412-6e48-45a0-a1c5-2eae892c1fc7" [label="AN0712: Analytic 0712"];
+    }
+    "x-mitre-analytic--c7172412-6e48-45a0-a1c5-2eae892c1fc7" -> "x-mitre-detection-strategy--2556841e-474a-45c0-b827-4f5db6dcca31" [label="related-to"];
+    "x-mitre-detection-strategy--2556841e-474a-45c0-b827-4f5db6dcca31" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="detects"];
+}

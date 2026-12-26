@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" [label="M1057: Data Loss Prevention", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" [label="T1020.001: Traffic Duplication"];
+        "attack-pattern--1b7ba276-eedc-4951-a762-0ceea2c030ec" [label="T1025: Data from Removable Media"];
+        "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="T1041: Exfiltration Over C2 Channel"];
+        "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="T1048.002: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol"];
+        "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="T1048.003: Exfiltration Over Unencrypted Non-C2 Protocol"];
+        "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="T1048: Exfiltration Over Alternative Protocol"];
+        "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="T1052.001: Exfiltration over USB"];
+        "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="T1052: Exfiltration Over Physical Medium"];
+        "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="T1537: Transfer Data to Cloud Account"];
+        "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="T1567.004: Exfiltration Over Webhook"];
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+    }
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--1b7ba276-eedc-4951-a762-0ceea2c030ec" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="mitigates"];
+}

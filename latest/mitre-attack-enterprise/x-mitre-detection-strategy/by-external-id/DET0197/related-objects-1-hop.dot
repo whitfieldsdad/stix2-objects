@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="DET0197: Behavior-chain, platform-aware detection strategy for T1125 Video Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="T1125: Video Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--171803bb-8aa7-42df-861a-18d6d694f909" [label="AN0568: Analytic 0568"];
+        "x-mitre-analytic--f3c5c71a-da1b-4d09-bda7-ec07b0b7c05d" [label="AN0569: Analytic 0569"];
+        "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" [label="AN0570: Analytic 0570"];
+    }
+    "x-mitre-analytic--171803bb-8aa7-42df-861a-18d6d694f909" -> "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="related-to"];
+    "x-mitre-analytic--f3c5c71a-da1b-4d09-bda7-ec07b0b7c05d" -> "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="related-to"];
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="related-to"];
+    "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" -> "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="detects"];
+}

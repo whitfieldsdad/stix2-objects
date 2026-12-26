@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" [label="G1038: TA578", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="T1059.007: JavaScript"];
+        "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="T1204.001: Malicious Link"];
+        "attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54" [label="T1583.006: Web Services"];
+        "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="T1594: Search Victim-Owned Websites"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5147ef15-1cae-4707-8ea1-bee8d98b7f1d" [label="S0483: IcedID"];
+        "malware--04378e79-4387-468a-a8f7-f974b8254e44" [label="S1039: Bumblebee"];
+        "malware--76fde8df-3495-47c9-82eb-125c4f7fb621" [label="S1160: Latrodectus"];
+    }
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "malware--5147ef15-1cae-4707-8ea1-bee8d98b7f1d" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "malware--04378e79-4387-468a-a8f7-f974b8254e44" [label="uses"];
+    "intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8" -> "malware--76fde8df-3495-47c9-82eb-125c4f7fb621" [label="uses"];
+}

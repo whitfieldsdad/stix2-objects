@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--62b445ed-7d9d-4c1a-8d4e-6c742ec1b0e2" [label="DET0459: Detection Strategy for Build Image on Host", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--800f9819-7007-4540-a520-40e655876800" [label="T1612: Build Image on Host"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f568a973-fb34-41aa-950f-f46457544564" [label="AN1261: Analytic 1261"];
+    }
+    "x-mitre-analytic--f568a973-fb34-41aa-950f-f46457544564" -> "x-mitre-detection-strategy--62b445ed-7d9d-4c1a-8d4e-6c742ec1b0e2" [label="related-to"];
+    "x-mitre-detection-strategy--62b445ed-7d9d-4c1a-8d4e-6c742ec1b0e2" -> "attack-pattern--800f9819-7007-4540-a520-40e655876800" [label="detects"];
+}

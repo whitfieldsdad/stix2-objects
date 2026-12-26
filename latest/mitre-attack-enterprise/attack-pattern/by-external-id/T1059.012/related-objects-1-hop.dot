@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="T1059.012: Hypervisor CLI", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--802a874d-7463-4f2a-99e3-6a1f5a919a21" [label="S1073: Royal"];
+        "malware--5d3fa1db-5041-4560-b87b-8f61cc225c52" [label="S1096: Cheerscrypt"];
+        "malware--7cc63f0f-f24f-4cda-9e9f-61bde1d52297" [label="S1218: VIRTUALPIE"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5307b508-28e8-44c6-9487-212ccd3ab86c" [label="DET0558: Detection Strategy for ESXi Hypervisor CLI Abuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="uses"];
+    "malware--802a874d-7463-4f2a-99e3-6a1f5a919a21" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="uses"];
+    "malware--5d3fa1db-5041-4560-b87b-8f61cc225c52" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="uses"];
+    "malware--7cc63f0f-f24f-4cda-9e9f-61bde1d52297" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="uses"];
+    "x-mitre-detection-strategy--5307b508-28e8-44c6-9487-212ccd3ab86c" -> "attack-pattern--d2d642da-61ff-4211-b4df-7923c9ca220c" [label="detects"];
+}

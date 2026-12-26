@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" [label="DET0072: Detect Logon Script Modifications and Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="T1037.001: Logon Script (Windows)"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" [label="AN0199: Analytic 0199"];
+    }
+    "x-mitre-analytic--6dae9309-90a7-4b4e-b764-9486a7ba4390" -> "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" [label="related-to"];
+    "x-mitre-detection-strategy--3f27e858-2912-4b43-ac03-f668ef30c47e" -> "attack-pattern--eb125d40-0b2d-41ac-a71a-3229241c2cd3" [label="detects"];
+}

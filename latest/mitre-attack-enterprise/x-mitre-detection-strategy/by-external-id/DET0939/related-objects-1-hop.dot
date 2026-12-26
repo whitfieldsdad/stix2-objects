@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--832681d0-1369-4915-a7b4-6627d7205a67" [label="DET0939: Detection of Anti-Automation Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f" [label="T1696: Anti-Automation Evasion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dde1f5e7-6aea-454c-9521-231257bb53c3" [label="AN2106: Analytic 2106"];
+    }
+    "x-mitre-analytic--dde1f5e7-6aea-454c-9521-231257bb53c3" -> "x-mitre-detection-strategy--832681d0-1369-4915-a7b4-6627d7205a67" [label="related-to"];
+    "x-mitre-detection-strategy--832681d0-1369-4915-a7b4-6627d7205a67" -> "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f" [label="detects"];
+}

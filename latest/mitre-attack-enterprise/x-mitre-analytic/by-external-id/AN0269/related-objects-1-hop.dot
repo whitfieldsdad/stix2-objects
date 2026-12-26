@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--74565d24-df58-49b6-86e0-01a03d6dc2a7" [label="AN0269: Analytic 0269", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="DET0096: Account Manipulation Behavior Chain Detection"];
+    }
+    "x-mitre-analytic--74565d24-df58-49b6-86e0-01a03d6dc2a7" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--74565d24-df58-49b6-86e0-01a03d6dc2a7" -> "x-mitre-detection-strategy--d6c4cc3b-6875-4288-8193-bf4c864560ab" [label="related-to"];
+}

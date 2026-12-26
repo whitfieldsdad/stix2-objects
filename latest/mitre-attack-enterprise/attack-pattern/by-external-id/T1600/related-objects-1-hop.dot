@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="T1600: Weaken Encryption", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3a40f208-a9c1-4efa-a598-4003c3681fb8" [label="T1600.001: Reduce Key Space"];
+        "attack-pattern--7efba77e-3bc4-4ca5-8292-d8201dcd64b5" [label="T1600.002: Disable Crypto Hardware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--de98fda3-10f9-4013-a163-fb9b6c117a9b" [label="DET0339: Detection Strategy for Weaken Encryption on Network Devices"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--3a40f208-a9c1-4efa-a598-4003c3681fb8" -> "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="subtechnique-of"];
+    "attack-pattern--7efba77e-3bc4-4ca5-8292-d8201dcd64b5" -> "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="subtechnique-of"];
+    "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "x-mitre-detection-strategy--de98fda3-10f9-4013-a163-fb9b6c117a9b" -> "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" [label="AN0732: Analytic 0732", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--b33d36e3-d7ea-4895-8eed-19a08a8f7c4f" [label="DC0070: Cloud Service Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--574968c5-ca49-4005-958f-c3ea5a78cfbc" [label="DET0263: Detecting Bulk or Anomalous Access to Private Code Repositories via SaaS Platforms"];
+    }
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" -> "x-mitre-data-component--b33d36e3-d7ea-4895-8eed-19a08a8f7c4f" [label="related-to"];
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" -> "x-mitre-detection-strategy--574968c5-ca49-4005-958f-c3ea5a78cfbc" [label="related-to"];
+}

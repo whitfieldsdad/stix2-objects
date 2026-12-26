@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="T1548.006: TCC Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f1fdcaa2-7040-4cea-a934-7397566a312b" [label="DET0534: TCC Database Manipulation via Launchctl and Unprotected SIP"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="uses"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="uses"];
+    "x-mitre-detection-strategy--f1fdcaa2-7040-4cea-a934-7397566a312b" -> "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="detects"];
+}

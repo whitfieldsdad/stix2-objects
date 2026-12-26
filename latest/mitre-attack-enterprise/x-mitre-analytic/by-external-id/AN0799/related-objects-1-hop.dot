@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" [label="AN0799: Analytic 0799", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="DET0287: Exploitation for Client Execution – cross-platform behavior chain (browser/Office/3rd-party apps)"];
+    }
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="related-to"];
+}

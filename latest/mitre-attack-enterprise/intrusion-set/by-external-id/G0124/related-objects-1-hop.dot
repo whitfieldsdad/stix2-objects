@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" [label="G0124: Windigo", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+        "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="T1189: Drive-by Compromise"];
+        "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="T1518: Software Discovery"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" [label="S0377: Ebury"];
+    }
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="uses"];
+    "intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a" -> "malware--d6b3fcd0-1c86-4350-96f0-965ed02fcc51" [label="uses"];
+}

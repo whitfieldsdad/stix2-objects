@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="T1491: Defacement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="T1491.001: Internal Defacement"];
+        "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="T1491.002: External Defacement"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" [label="M1053: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="G1027: CyberAv3ngers"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2d5f2445-a395-4012-b378-c953f2df7353" [label="DET0238: Defacement via File and Web Content Modification Across Platforms"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="subtechnique-of"];
+    "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="subtechnique-of"];
+    "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="mitigates"];
+    "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="uses"];
+    "x-mitre-detection-strategy--2d5f2445-a395-4012-b378-c953f2df7353" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="detects"];
+}

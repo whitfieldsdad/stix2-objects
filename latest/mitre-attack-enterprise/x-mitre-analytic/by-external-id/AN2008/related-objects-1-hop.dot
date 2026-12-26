@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" [label="AN2008: Analytic 2008", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--8fb2f315-1aca-4cef-ae0d-8105e1f95985" [label="DC0052: Social Media"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a1d413d7-0a28-45ce-9e4d-d250b4b6a492" [label="DET0876: Detection of Compromise Accounts"];
+    }
+    "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" -> "x-mitre-data-component--8fb2f315-1aca-4cef-ae0d-8105e1f95985" [label="related-to"];
+    "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--44001c2d-9832-4b2d-b3ac-a25cea93e03f" -> "x-mitre-detection-strategy--a1d413d7-0a28-45ce-9e4d-d250b4b6a492" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--440ba398-6224-4273-b63c-d0efd0fe612a" [label="DET0818: Detection of Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b85f6ce5-81e8-4f36-aff2-3df9d02a9c9d" [label="T1592.003: Firmware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8722b13a-1b20-4f2e-991b-153a26bba2a8" [label="AN1950: Analytic 1950"];
+    }
+    "x-mitre-analytic--8722b13a-1b20-4f2e-991b-153a26bba2a8" -> "x-mitre-detection-strategy--440ba398-6224-4273-b63c-d0efd0fe612a" [label="related-to"];
+    "x-mitre-detection-strategy--440ba398-6224-4273-b63c-d0efd0fe612a" -> "attack-pattern--b85f6ce5-81e8-4f36-aff2-3df9d02a9c9d" [label="detects"];
+}

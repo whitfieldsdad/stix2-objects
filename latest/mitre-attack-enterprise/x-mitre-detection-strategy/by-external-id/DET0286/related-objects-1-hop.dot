@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="DET0286: Detection Strategy for Impersonation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="T1684.001: Impersonation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e4246c20-fbe4-4750-a29e-44e3fe179bf2" [label="AN0792: Analytic 0792"];
+        "x-mitre-analytic--5c7a8194-f0cb-498a-98c6-5928859bf79f" [label="AN0793: Analytic 0793"];
+        "x-mitre-analytic--1305f37f-8333-4d86-9714-340b66c65771" [label="AN0794: Analytic 0794"];
+        "x-mitre-analytic--2266c86a-a47e-46ac-aa6d-c1eb6d49a1e5" [label="AN0795: Analytic 0795"];
+        "x-mitre-analytic--250d2977-7b94-4041-a299-0f2f1532eb95" [label="AN0796: Analytic 0796"];
+    }
+    "x-mitre-analytic--e4246c20-fbe4-4750-a29e-44e3fe179bf2" -> "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="related-to"];
+    "x-mitre-analytic--5c7a8194-f0cb-498a-98c6-5928859bf79f" -> "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="related-to"];
+    "x-mitre-analytic--1305f37f-8333-4d86-9714-340b66c65771" -> "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="related-to"];
+    "x-mitre-analytic--2266c86a-a47e-46ac-aa6d-c1eb6d49a1e5" -> "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="related-to"];
+    "x-mitre-analytic--250d2977-7b94-4041-a299-0f2f1532eb95" -> "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" [label="related-to"];
+    "x-mitre-detection-strategy--1e08be7e-451c-4b10-9e65-b6dbf8d54b38" -> "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="detects"];
+}

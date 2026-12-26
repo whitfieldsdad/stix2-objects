@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" [label="T1027.017: SVG Smuggling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6c59d987-c339-4743-bdb0-0eb21285deb7" [label="DET0510: Detection Strategy for SVG Smuggling with Script Execution and Delivery Behavior"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="subtechnique-of"];
+    "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" [label="mitigates"];
+    "x-mitre-detection-strategy--6c59d987-c339-4743-bdb0-0eb21285deb7" -> "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" [label="detects"];
+}

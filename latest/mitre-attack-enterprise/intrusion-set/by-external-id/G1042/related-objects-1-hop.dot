@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" [label="G1042: RedEcho", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="T1568: Dynamic Resolution"];
+        "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="T1571: Non-Standard Port"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--ec9e00dd-0313-4d5b-8105-c20aa47abffc" [label="S0596: ShadowPad"];
+    }
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="uses"];
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="uses"];
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae" -> "malware--ec9e00dd-0313-4d5b-8105-c20aa47abffc" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--774bbba8-45c2-403d-a445-3a64b3679faf" [label="DET0283: Behavior-chain detection for T1134 Access Token Manipulation on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="T1134: Access Token Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c4cabd45-86a2-4842-9171-dff93f6ac737" [label="AN0786: Analytic 0786"];
+    }
+    "x-mitre-analytic--c4cabd45-86a2-4842-9171-dff93f6ac737" -> "x-mitre-detection-strategy--774bbba8-45c2-403d-a445-3a64b3679faf" [label="related-to"];
+    "x-mitre-detection-strategy--774bbba8-45c2-403d-a445-3a64b3679faf" -> "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="detects"];
+}

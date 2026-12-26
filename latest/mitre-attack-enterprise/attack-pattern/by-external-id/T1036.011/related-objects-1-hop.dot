@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--514dc7b3-0b80-4382-80a9-2e2d294f5019" [label="T1036.011: Overwrite Process Arguments", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" [label="S1161: BPFDoor"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8f268381-938f-454e-8d19-f266b69958ea" [label="DET0164: Detection Strategy for Overwritten Process Arguments Masquerading"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--514dc7b3-0b80-4382-80a9-2e2d294f5019" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--514dc7b3-0b80-4382-80a9-2e2d294f5019" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" -> "attack-pattern--514dc7b3-0b80-4382-80a9-2e2d294f5019" [label="uses"];
+    "x-mitre-detection-strategy--8f268381-938f-454e-8d19-f266b69958ea" -> "attack-pattern--514dc7b3-0b80-4382-80a9-2e2d294f5019" [label="detects"];
+}

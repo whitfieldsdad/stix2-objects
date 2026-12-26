@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="T1542.005: TFTP Boot", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8f6ddd50-aeb8-48ae-8f4a-83b314829ca3" [label="DET0582: Detection Strategy for T1542.005 Pre-OS Boot: TFTP Boot"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "x-mitre-detection-strategy--8f6ddd50-aeb8-48ae-8f4a-83b314829ca3" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="detects"];
+}

@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="T1496: Resource Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" [label="T1496.001: Compute Hijacking"];
+        "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" [label="T1496.002: Bandwidth Hijacking"];
+        "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="T1496.003: SMS Pumping"];
+        "attack-pattern--924d273c-be0d-4d8d-af58-2dddb15ef1e2" [label="T1496.004: Cloud Service Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="DET0267: Resource Hijacking Detection Strategy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--a718a0c8-5768-41a1-9958-a1cc3f995e99" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--924d273c-be0d-4d8d-af58-2dddb15ef1e2" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="detects"];
+}

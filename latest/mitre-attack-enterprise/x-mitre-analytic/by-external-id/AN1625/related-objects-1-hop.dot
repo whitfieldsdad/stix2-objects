@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" [label="AN1625: Analytic 1625", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="DC0017: Cloud Storage Enumeration"];
+        "x-mitre-data-component--58ef998c-f3bf-4985-b487-b1005f5c05d1" [label="DC0025: Cloud Storage Access"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="DET0590: Behavioral Detection of External Website Defacement across Platforms"];
+    }
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="related-to"];
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-data-component--58ef998c-f3bf-4985-b487-b1005f5c05d1" [label="related-to"];
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="related-to"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" [label="AN0130: Analytic 0130", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8fb1967e-478f-4a83-9fb9-3da1015b8a26" [label="DET0047: Detect Local Email Collection via Outlook Data File Access and Command Line Tooling"];
+    }
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-detection-strategy--8fb1967e-478f-4a83-9fb9-3da1015b8a26" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" [label="DET0315: Detect Persistence via Office Test Registry DLL Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="T1137.002: Office Test"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--80be1bd7-b4e8-4d1b-b294-56b1c073bbe0" [label="AN0880: Analytic 0880"];
+        "x-mitre-analytic--a677cebe-06e8-4993-bd4c-6a6884862444" [label="AN0881: Analytic 0881"];
+    }
+    "x-mitre-analytic--80be1bd7-b4e8-4d1b-b294-56b1c073bbe0" -> "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" [label="related-to"];
+    "x-mitre-analytic--a677cebe-06e8-4993-bd4c-6a6884862444" -> "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" [label="related-to"];
+    "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" -> "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="detects"];
+}

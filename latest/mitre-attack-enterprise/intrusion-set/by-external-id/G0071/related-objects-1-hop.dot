@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" [label="G0071: Orangeworm", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--c2417bab-3189-4d4d-9d60-96de2cdaf0ab" [label="S0236: Kwampirs"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--03342581-f790-4f03-ba41-e82e67392e23" [label="S0039: Net"];
+        "tool--7fcbc4e8-1989-441f-9ac5-e7b6ff5806f1" [label="S0096: Systeminfo"];
+        "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="S0099: Arp"];
+        "tool--294e2560-bd48-44b2-9da2-833b5588ad11" [label="S0100: ipconfig"];
+        "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" [label="S0103: route"];
+        "tool--4664b683-f578-434f-919b-1c1aad2a1111" [label="S0104: netstat"];
+        "tool--bba595da-b73a-4354-aa6c-224d4de7cb4e" [label="S0106: cmd"];
+    }
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "malware--c2417bab-3189-4d4d-9d60-96de2cdaf0ab" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--03342581-f790-4f03-ba41-e82e67392e23" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--7fcbc4e8-1989-441f-9ac5-e7b6ff5806f1" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--294e2560-bd48-44b2-9da2-833b5588ad11" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--c11ac61d-50f4-444f-85d8-6f006067f0de" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--4664b683-f578-434f-919b-1c1aad2a1111" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--bba595da-b73a-4354-aa6c-224d4de7cb4e" [label="uses"];
+}

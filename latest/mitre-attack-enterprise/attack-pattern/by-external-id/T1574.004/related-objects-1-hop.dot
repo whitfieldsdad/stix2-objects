@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="T1574.004: Dylib Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+        "attack-pattern--aa8bfbc9-78dc-41a4-a03b-7453e0fdccda" [label="attack-pattern--aa8bfbc9-78dc-41a4-a03b-7453e0fdccda"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eca47fcc-6bee-43b1-9569-631a22be5fe0" [label="DET0152: Detection Strategy for Hijack Execution Flow: Dylib Hijacking"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--aa8bfbc9-78dc-41a4-a03b-7453e0fdccda" -> "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="mitigates"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="uses"];
+    "x-mitre-detection-strategy--eca47fcc-6bee-43b1-9569-631a22be5fe0" -> "attack-pattern--fc742192-19e3-466c-9eb5-964a97b29490" [label="detects"];
+}

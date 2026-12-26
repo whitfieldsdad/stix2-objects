@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="DET0329: Behavioral Detection for T1490 - Inhibit System Recovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a" [label="T1490: Inhibit System Recovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--decb2be7-1a0a-46dd-ab48-cf6258c0185e" [label="AN0933: Analytic 0933"];
+        "x-mitre-analytic--135452f6-c760-42a6-8a3f-d09c33f05369" [label="AN0934: Analytic 0934"];
+        "x-mitre-analytic--e2fb4be5-bd70-45d6-89ad-e687bc475285" [label="AN0935: Analytic 0935"];
+        "x-mitre-analytic--55a0743e-cdc1-44d1-94c7-cf3837e3ef2f" [label="AN0936: Analytic 0936"];
+        "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" [label="AN0937: Analytic 0937"];
+    }
+    "x-mitre-analytic--decb2be7-1a0a-46dd-ab48-cf6258c0185e" -> "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="related-to"];
+    "x-mitre-analytic--135452f6-c760-42a6-8a3f-d09c33f05369" -> "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="related-to"];
+    "x-mitre-analytic--e2fb4be5-bd70-45d6-89ad-e687bc475285" -> "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="related-to"];
+    "x-mitre-analytic--55a0743e-cdc1-44d1-94c7-cf3837e3ef2f" -> "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="related-to"];
+    "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" -> "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" [label="related-to"];
+    "x-mitre-detection-strategy--b13116ed-e9c0-4cd5-81f6-676074078477" -> "attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a" [label="detects"];
+}

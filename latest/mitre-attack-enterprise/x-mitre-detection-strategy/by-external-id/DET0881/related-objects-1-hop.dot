@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3d06c5c3-ace1-4eff-98cd-2ddc95474f66" [label="DET0881: Detection of SEO Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="T1608.006: SEO Poisoning"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--86a212ef-8e7b-4c51-9e7f-492da2283294" [label="AN2013: Analytic 2013"];
+    }
+    "x-mitre-analytic--86a212ef-8e7b-4c51-9e7f-492da2283294" -> "x-mitre-detection-strategy--3d06c5c3-ace1-4eff-98cd-2ddc95474f66" [label="related-to"];
+    "x-mitre-detection-strategy--3d06c5c3-ace1-4eff-98cd-2ddc95474f66" -> "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3" [label="detects"];
+}

@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="T1137.001: Office Template Macros", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="T1137: Office Application Startup"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+        "malware--c13d9621-aca7-436b-ab3d-3a95badb3d00" [label="S0475: BackConfig"];
+        "malware--251f1715-fc97-4487-b939-5c8823ef7a39" [label="S9026: ROAMINGHOUSE"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" [label="DET0519: Detect Persistence via Office Template Macro Injection or Registry Hijack"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" -> "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="subtechnique-of"];
+    "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="uses"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="mitigates"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="uses"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="uses"];
+    "malware--c13d9621-aca7-436b-ab3d-3a95badb3d00" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="uses"];
+    "malware--251f1715-fc97-4487-b939-5c8823ef7a39" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="uses"];
+    "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="detects"];
+}

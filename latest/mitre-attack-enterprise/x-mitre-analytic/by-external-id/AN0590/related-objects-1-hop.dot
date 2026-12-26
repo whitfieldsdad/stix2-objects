@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" [label="AN0590: Analytic 0590", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="DC0088: Logon Session Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="DET0210: Abuse of Domain Accounts"];
+    }
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" -> "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="related-to"];
+    "x-mitre-analytic--c7706ddb-cf88-41c7-981b-a5e1bf6cfcfc" -> "x-mitre-detection-strategy--ba7a75c6-fcf5-4f36-8908-1fe1c30f690f" [label="related-to"];
+}

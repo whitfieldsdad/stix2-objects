@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="T1584.002: DNS Server", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" [label="G1041: Sea Turtle"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6a5e5149-9118-44e1-8933-0d2a8839df3a" [label="DET0891: Detection of DNS Server"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="subtechnique-of"];
+    "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="uses"];
+    "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" -> "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="uses"];
+    "x-mitre-detection-strategy--6a5e5149-9118-44e1-8933-0d2a8839df3a" -> "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="detects"];
+}

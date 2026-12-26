@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="T1574.007: Path Interception by PATH Environment Variable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--6f6f67c9-556d-4459-95c2-78d272190e52" [label="S1111: DarkGate"];
+        "malware--0450ed20-e9a7-4799-b601-2f2710300796" [label="S9015: BRICKSTORM"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="S0194: PowerSploit"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4b2bc278-fc80-4ff8-87a3-a6843a9e683a" [label="DET0004: Detection Strategy for Hijack Execution Flow using Path Interception by PATH Environment Variable."];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="mitigates"];
+    "malware--6f6f67c9-556d-4459-95c2-78d272190e52" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="uses"];
+    "malware--0450ed20-e9a7-4799-b601-2f2710300796" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="uses"];
+    "x-mitre-detection-strategy--4b2bc278-fc80-4ff8-87a3-a6843a9e683a" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="detects"];
+}

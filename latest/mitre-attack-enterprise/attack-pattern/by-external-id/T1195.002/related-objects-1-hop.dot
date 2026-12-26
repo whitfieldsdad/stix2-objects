@@ -1,0 +1,68 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" [label="C0057: 3CX Supply Chain Attack"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" [label="M1016: Vulnerability Scanning"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" [label="G0080: Cobalt Group"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" [label="G0115: GOLD SOUTHFIELD"];
+        "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" [label="G1034: Daggerfly"];
+        "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" [label="G1036: Moonstone Sleet"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--b0f13390-cec7-4814-b37c-ccec01887faa" [label="S0222: CCBkdr"];
+        "malware--b9704a7d-feef-4af9-8898-5280f1686326" [label="S0493: GoldenSpy"];
+        "malware--bf48e7f8-752c-4ce8-bf8f-748edacd8fa6" [label="S0562: SUNSPOT"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--77d3b532-9c4f-4f9f-9581-3009b201435d" [label="DET0309: Compromised software/update chain (installer/write → first-run/child → egress/signature anomaly)"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+    }
+    "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="subtechnique-of"];
+    "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="mitigates"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "malware--b0f13390-cec7-4814-b37c-ccec01887faa" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "malware--b9704a7d-feef-4af9-8898-5280f1686326" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "malware--bf48e7f8-752c-4ce8-bf8f-748edacd8fa6" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="uses"];
+    "x-mitre-detection-strategy--77d3b532-9c4f-4f9f-9581-3009b201435d" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="detects"];
+}

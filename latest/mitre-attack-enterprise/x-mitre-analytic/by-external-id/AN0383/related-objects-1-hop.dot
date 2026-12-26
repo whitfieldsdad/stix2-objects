@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c061d938-cafa-4e9d-8729-29d63ba633ad" [label="AN0383: Analytic 0383", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d32792e2-f927-492b-91bf-ac478cf64868" [label="DET0136: Behavior-chain detection for T1134.005 Access Token Manipulation: SID-History Injection (Windows)"];
+    }
+    "x-mitre-analytic--c061d938-cafa-4e9d-8729-29d63ba633ad" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--c061d938-cafa-4e9d-8729-29d63ba633ad" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--c061d938-cafa-4e9d-8729-29d63ba633ad" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--c061d938-cafa-4e9d-8729-29d63ba633ad" -> "x-mitre-detection-strategy--d32792e2-f927-492b-91bf-ac478cf64868" [label="related-to"];
+}

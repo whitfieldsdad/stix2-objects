@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="T1055.011: Extra Window Memory Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+        "attack-pattern--52f3d5a6-8a0f-4f82-977e-750abf90d0b0" [label="attack-pattern--52f3d5a6-8a0f-4f82-977e-750abf90d0b0"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--6b62e336-176f-417b-856a-8552dd8c44e1" [label="S0091: Epic"];
+        "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3" [label="S0177: Power Loader"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1a8d87f1-48ca-4929-a5cc-2b2a03983f12" [label="DET0217: Detection Strategy for Extra Window Memory (EWM) Injection on Windows"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="subtechnique-of"];
+    "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--52f3d5a6-8a0f-4f82-977e-750abf90d0b0" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="revoked-by"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="mitigates"];
+    "malware--6b62e336-176f-417b-856a-8552dd8c44e1" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="uses"];
+    "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="uses"];
+    "x-mitre-detection-strategy--1a8d87f1-48ca-4929-a5cc-2b2a03983f12" -> "attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298" [label="detects"];
+}

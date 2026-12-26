@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ec3e5f66-a2b8-48ae-9adf-eb4f5014ba70" [label="DET0247: Detection of Adversary Use of Unused or Unsupported Cloud Regions (IaaS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" [label="T1535: Unused/Unsupported Cloud Regions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5d4419cc-6925-4f7d-a247-e0a4634fea90" [label="AN0690: Analytic 0690"];
+    }
+    "x-mitre-analytic--5d4419cc-6925-4f7d-a247-e0a4634fea90" -> "x-mitre-detection-strategy--ec3e5f66-a2b8-48ae-9adf-eb4f5014ba70" [label="related-to"];
+    "x-mitre-detection-strategy--ec3e5f66-a2b8-48ae-9adf-eb4f5014ba70" -> "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--59bfb473-611f-4443-9d11-f44e7ace93fb" [label="AN1117: Analytic 1117", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--71a8576b-c9ef-4485-b461-d706fd757a67" [label="DET0398: Detect Office Startup-Based Persistence via Macros, Forms, and Registry Hooks"];
+    }
+    "x-mitre-analytic--59bfb473-611f-4443-9d11-f44e7ace93fb" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--59bfb473-611f-4443-9d11-f44e7ace93fb" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--59bfb473-611f-4443-9d11-f44e7ace93fb" -> "x-mitre-detection-strategy--71a8576b-c9ef-4485-b461-d706fd757a67" [label="related-to"];
+}

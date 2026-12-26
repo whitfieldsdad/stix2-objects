@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="DET0416: Detection of File Transfer Protocol-Based C2 (FTP, FTPS, SMB, TFTP)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="T1071.002: File Transfer Protocols"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--befbbdad-a17b-41f2-bb24-5cb477c5cc50" [label="AN1169: Analytic 1169"];
+        "x-mitre-analytic--170e84e2-fa22-4e8c-b2f3-3cafc0d96d7e" [label="AN1170: Analytic 1170"];
+        "x-mitre-analytic--9e9efdc0-82d3-4046-a4db-e97454f708a6" [label="AN1171: Analytic 1171"];
+        "x-mitre-analytic--61e3802a-c95c-43c2-8749-139e0f750169" [label="AN1172: Analytic 1172"];
+        "x-mitre-analytic--9c5ef78d-2e02-4201-ba38-ec858e8b6a6f" [label="AN1173: Analytic 1173"];
+    }
+    "x-mitre-analytic--befbbdad-a17b-41f2-bb24-5cb477c5cc50" -> "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="related-to"];
+    "x-mitre-analytic--170e84e2-fa22-4e8c-b2f3-3cafc0d96d7e" -> "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="related-to"];
+    "x-mitre-analytic--9e9efdc0-82d3-4046-a4db-e97454f708a6" -> "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="related-to"];
+    "x-mitre-analytic--61e3802a-c95c-43c2-8749-139e0f750169" -> "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="related-to"];
+    "x-mitre-analytic--9c5ef78d-2e02-4201-ba38-ec858e8b6a6f" -> "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" [label="related-to"];
+    "x-mitre-detection-strategy--1fba9af9-8087-4958-90c0-ecdd8c887f6f" -> "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="detects"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653" [label="G0055: NEODYMIUM", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--a8d3d497-2da9-4797-8e0b-ed176be08654" [label="S0176: Wingbird"];
+    }
+    "intrusion-set--025bdaa9-897d-4bad-afa6-013ba5734653" -> "malware--a8d3d497-2da9-4797-8e0b-ed176be08654" [label="uses"];
+}

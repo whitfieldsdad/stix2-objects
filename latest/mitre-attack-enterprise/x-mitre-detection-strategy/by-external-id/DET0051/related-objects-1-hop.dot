@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f9175415-59ba-497c-b96f-639e01f4cf4e" [label="DET0051: Detection Strategy for File/Path Exclusions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" [label="T1564.012: File/Path Exclusions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--620cae28-1874-462d-a2e4-47ddd75098ea" [label="AN0139: Analytic 0139"];
+        "x-mitre-analytic--fd7bf05d-6f80-471c-99bf-7aa82ab25440" [label="AN0140: Analytic 0140"];
+        "x-mitre-analytic--3643a313-1aa7-44d1-b3e2-e97ad65c6837" [label="AN0141: Analytic 0141"];
+    }
+    "x-mitre-analytic--620cae28-1874-462d-a2e4-47ddd75098ea" -> "x-mitre-detection-strategy--f9175415-59ba-497c-b96f-639e01f4cf4e" [label="related-to"];
+    "x-mitre-analytic--fd7bf05d-6f80-471c-99bf-7aa82ab25440" -> "x-mitre-detection-strategy--f9175415-59ba-497c-b96f-639e01f4cf4e" [label="related-to"];
+    "x-mitre-analytic--3643a313-1aa7-44d1-b3e2-e97ad65c6837" -> "x-mitre-detection-strategy--f9175415-59ba-497c-b96f-639e01f4cf4e" [label="related-to"];
+    "x-mitre-detection-strategy--f9175415-59ba-497c-b96f-639e01f4cf4e" -> "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" [label="detects"];
+}

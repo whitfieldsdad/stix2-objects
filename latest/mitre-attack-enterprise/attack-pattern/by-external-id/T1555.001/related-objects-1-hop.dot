@@ -1,0 +1,66 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="T1555.001: Keychain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+        "attack-pattern--9e09ddb2-1746-4448-9cad-7f8b41777d6d" [label="attack-pattern--9e09ddb2-1746-4448-9cad-7f8b41777d6d"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--b8fdef82-d2cf-4948-8949-6466357b1be1" [label="S0274: Calisto"];
+        "malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513" [label="S0278: iKitten"];
+        "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" [label="S0279: Proton"];
+        "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" [label="S0690: Green Lambert"];
+        "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" [label="S1016: MacMa"];
+        "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" [label="S1153: Cuckoo Stealer"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+        "malware--6055aee2-d1c6-4877-94e9-a3bde9936470" [label="S1246: BeaverTail"];
+        "malware--809bc57b-4d4c-43de-b698-448334ed8185" [label="S9010: GlassWorm"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" [label="S0349: LaZagne"];
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cc6c18b5-1fa6-4e27-8c78-e479428bef44" [label="DET0396: Detect Access to macOS Keychain for Credential Theft"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="subtechnique-of"];
+    "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--9e09ddb2-1746-4448-9cad-7f8b41777d6d" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="revoked-by"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--b8fdef82-d2cf-4948-8949-6466357b1be1" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--6055aee2-d1c6-4877-94e9-a3bde9936470" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "malware--809bc57b-4d4c-43de-b698-448334ed8185" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="uses"];
+    "x-mitre-detection-strategy--cc6c18b5-1fa6-4e27-8c78-e479428bef44" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="detects"];
+}

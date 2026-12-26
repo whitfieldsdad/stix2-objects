@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="DET0114: Behavioral Detection of Local Group Enumeration Across OS Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a01bf75f-00b2-4568-a58f-565ff9bf202b" [label="T1069.001: Local Groups"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--78f4f0fe-55ef-4598-85ac-865cba1920d3" [label="AN0317: Analytic 0317"];
+        "x-mitre-analytic--a62a2b36-00e9-481c-9a3a-14c14cd42dae" [label="AN0318: Analytic 0318"];
+        "x-mitre-analytic--66923fbc-1d4d-4945-89dd-102a8e2c6122" [label="AN0319: Analytic 0319"];
+    }
+    "x-mitre-analytic--78f4f0fe-55ef-4598-85ac-865cba1920d3" -> "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="related-to"];
+    "x-mitre-analytic--a62a2b36-00e9-481c-9a3a-14c14cd42dae" -> "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="related-to"];
+    "x-mitre-analytic--66923fbc-1d4d-4945-89dd-102a8e2c6122" -> "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="related-to"];
+    "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" -> "attack-pattern--a01bf75f-00b2-4568-a58f-565ff9bf202b" [label="detects"];
+}

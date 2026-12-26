@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="T1052: Exfiltration Over Physical Medium", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="T1052.001: Exfiltration over USB"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" [label="M1034: Limit Hardware Installation"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" [label="M1057: Data Loss Prevention"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7ac4c58e-73de-4da1-8fc3-c2ccc511d884" [label="DET0123: Detection of Data Exfiltration via Removable Media"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="subtechnique-of"];
+    "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="mitigates"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="mitigates"];
+    "x-mitre-detection-strategy--7ac4c58e-73de-4da1-8fc3-c2ccc511d884" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="detects"];
+}

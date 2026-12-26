@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="DET0074: Detect Use of Stolen Web Session Cookies Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="T1550.004: Web Session Cookie"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8d43ac43-de80-4815-b992-6f49519ed340" [label="AN0201: Analytic 0201"];
+        "x-mitre-analytic--32ace35c-66c4-48d7-a8bc-d81c65f4451b" [label="AN0202: Analytic 0202"];
+        "x-mitre-analytic--126cff4b-4ba7-4464-bfc8-4daabed5e05b" [label="AN0203: Analytic 0203"];
+    }
+    "x-mitre-analytic--8d43ac43-de80-4815-b992-6f49519ed340" -> "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="related-to"];
+    "x-mitre-analytic--32ace35c-66c4-48d7-a8bc-d81c65f4451b" -> "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="related-to"];
+    "x-mitre-analytic--126cff4b-4ba7-4464-bfc8-4daabed5e05b" -> "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="related-to"];
+    "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="detects"];
+}

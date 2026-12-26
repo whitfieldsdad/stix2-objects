@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="T1553.004: Install Root Certificate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+        "attack-pattern--d519cfd5-f3a8-43a9-a846-ed0bb40672b1" [label="attack-pattern--d519cfd5-f3a8-43a9-a846-ed0bb40672b1"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--95047f03-4811-4300-922e-1ba937d53a61" [label="S0009: Hikit"];
+        "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841" [label="S0148: RTM"];
+        "malware--f36b2598-515f-4345-84e5-5ccde253edbe" [label="S0281: Dok"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc" [label="S0160: certutil"];
+        "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" [label="S9003: evilginx2"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" [label="DET0056: Detection Strategy for Subvert Trust Controls via Install Root Certificate."];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--d519cfd5-f3a8-43a9-a846-ed0bb40672b1" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="revoked-by"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="mitigates"];
+    "malware--95047f03-4811-4300-922e-1ba937d53a61" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "malware--f36b2598-515f-4345-84e5-5ccde253edbe" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="detects"];
+}

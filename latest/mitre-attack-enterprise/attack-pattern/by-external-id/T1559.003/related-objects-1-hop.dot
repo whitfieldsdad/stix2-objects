@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" [label="T1559.003: XPC Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="T1559: Inter-Process Communication"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a92f4b5f-9d0d-461f-8581-a50975f5e07a" [label="DET0335: Detect Abuse of XPC Services (T1559.003)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" -> "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="subtechnique-of"];
+    "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" [label="mitigates"];
+    "x-mitre-detection-strategy--a92f4b5f-9d0d-461f-8581-a50975f5e07a" -> "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" [label="detects"];
+}

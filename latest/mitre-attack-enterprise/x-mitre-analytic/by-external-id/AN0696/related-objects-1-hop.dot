@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--bb94692e-e73c-449c-a17e-0658bebbfd93" [label="AN0696: Analytic 0696", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--8d8c7cac-94cf-4726-8989-cab33851168c" [label="DC0105: Group Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--55e10a13-d18d-4ce5-a773-c4ec6bd68d52" [label="DET0251: Behavioral Detection of Cloud Group Enumeration via API and CLI Access"];
+    }
+    "x-mitre-analytic--bb94692e-e73c-449c-a17e-0658bebbfd93" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--bb94692e-e73c-449c-a17e-0658bebbfd93" -> "x-mitre-data-component--8d8c7cac-94cf-4726-8989-cab33851168c" [label="related-to"];
+    "x-mitre-analytic--bb94692e-e73c-449c-a17e-0658bebbfd93" -> "x-mitre-detection-strategy--55e10a13-d18d-4ce5-a773-c4ec6bd68d52" [label="related-to"];
+}

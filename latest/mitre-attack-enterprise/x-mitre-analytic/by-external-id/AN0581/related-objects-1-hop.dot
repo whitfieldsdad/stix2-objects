@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" [label="AN0581: Analytic 0581", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" [label="DET0205: Detect XSL Script Abuse via msxsl and wmic"];
+    }
+    "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" -> "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" [label="related-to"];
+}

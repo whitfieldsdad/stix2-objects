@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="DET0071: Detection of Remote Data Staging Prior to Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="T1074.002: Remote Data Staging"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" [label="AN0194: Analytic 0194"];
+        "x-mitre-analytic--14ac0f26-e5db-42da-b730-9e115027f8e9" [label="AN0195: Analytic 0195"];
+        "x-mitre-analytic--2891bd53-5a81-4330-bb05-ffd731868d06" [label="AN0196: Analytic 0196"];
+        "x-mitre-analytic--0e2094fe-6912-4bde-9e5a-9d95c640646a" [label="AN0197: Analytic 0197"];
+        "x-mitre-analytic--696b98e8-10fd-4c7a-bb80-302baca34e60" [label="AN0198: Analytic 0198"];
+    }
+    "x-mitre-analytic--7efd6a7b-d7c0-4922-a1df-c492c0a2d3f8" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+    "x-mitre-analytic--14ac0f26-e5db-42da-b730-9e115027f8e9" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+    "x-mitre-analytic--2891bd53-5a81-4330-bb05-ffd731868d06" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+    "x-mitre-analytic--0e2094fe-6912-4bde-9e5a-9d95c640646a" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+    "x-mitre-analytic--696b98e8-10fd-4c7a-bb80-302baca34e60" -> "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="related-to"];
+    "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="detects"];
+}

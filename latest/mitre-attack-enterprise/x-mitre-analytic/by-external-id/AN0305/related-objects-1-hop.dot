@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" [label="AN0305: Analytic 0305", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="DET0108: Detection Strategy for Data Encoding in C2 Channels"];
+    }
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--cb428c22-0a5a-44c9-ae63-6b1bedb34fee" -> "x-mitre-detection-strategy--d7106707-eee8-443f-b106-e7eff58a739e" [label="related-to"];
+}

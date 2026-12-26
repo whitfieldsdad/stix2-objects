@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--09caebdc-2ce4-4698-a40c-d91cb65f9720" [label="DET0252: User-Initiated Malicious Library Installation via Package Manager (T1204.005)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6" [label="T1204.005: Malicious Library"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--223a39c8-d194-456e-be99-2db9e97ab7da" [label="AN0698: Analytic 0698"];
+        "x-mitre-analytic--05985fc7-44cf-4b28-8d4f-14c1662bc5ea" [label="AN0699: Analytic 0699"];
+        "x-mitre-analytic--98f18ad5-0def-4ac3-8822-7538f0a8d64d" [label="AN0700: Analytic 0700"];
+    }
+    "x-mitre-analytic--223a39c8-d194-456e-be99-2db9e97ab7da" -> "x-mitre-detection-strategy--09caebdc-2ce4-4698-a40c-d91cb65f9720" [label="related-to"];
+    "x-mitre-analytic--05985fc7-44cf-4b28-8d4f-14c1662bc5ea" -> "x-mitre-detection-strategy--09caebdc-2ce4-4698-a40c-d91cb65f9720" [label="related-to"];
+    "x-mitre-analytic--98f18ad5-0def-4ac3-8822-7538f0a8d64d" -> "x-mitre-detection-strategy--09caebdc-2ce4-4698-a40c-d91cb65f9720" [label="related-to"];
+    "x-mitre-detection-strategy--09caebdc-2ce4-4698-a40c-d91cb65f9720" -> "attack-pattern--73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6" [label="detects"];
+}

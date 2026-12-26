@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3d515fbc-0ebf-4a99-b191-b6ee604acb1f" [label="DET0358: Programmatic and Excessive Access to Confluence Documentation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" [label="T1213.001: Confluence"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--62f43db8-4701-49b9-bb0e-a8fde37e5d07" [label="AN1019: Analytic 1019"];
+    }
+    "x-mitre-analytic--62f43db8-4701-49b9-bb0e-a8fde37e5d07" -> "x-mitre-detection-strategy--3d515fbc-0ebf-4a99-b191-b6ee604acb1f" [label="related-to"];
+    "x-mitre-detection-strategy--3d515fbc-0ebf-4a99-b191-b6ee604acb1f" -> "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" [label="detects"];
+}

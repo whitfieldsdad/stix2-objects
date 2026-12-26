@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" [label="AN1349: Analytic 1349", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="DC0088: Logon Session Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="DET0488: Detect abuse of Trusted Relationships (third-party and delegated admin access)"];
+    }
+    "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" -> "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="related-to"];
+    "x-mitre-analytic--4766bdc0-047a-4250-93c1-6d907178620e" -> "x-mitre-detection-strategy--2f7a5ebd-e025-4822-aed2-46fc3ec1a0a9" [label="related-to"];
+}

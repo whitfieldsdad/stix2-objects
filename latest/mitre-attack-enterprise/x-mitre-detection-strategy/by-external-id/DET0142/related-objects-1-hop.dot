@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ca871237-8615-47b7-9981-92d1d920d346" [label="DET0142: Behavioral Detection of CLI Abuse on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="T1059.008: Network Device CLI"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3dc28690-699a-4f6d-ad4b-278aa2dd8c59" [label="AN0399: Analytic 0399"];
+    }
+    "x-mitre-analytic--3dc28690-699a-4f6d-ad4b-278aa2dd8c59" -> "x-mitre-detection-strategy--ca871237-8615-47b7-9981-92d1d920d346" [label="related-to"];
+    "x-mitre-detection-strategy--ca871237-8615-47b7-9981-92d1d920d346" -> "attack-pattern--818302b2-d640-477b-bf88-873120ce85c4" [label="detects"];
+}

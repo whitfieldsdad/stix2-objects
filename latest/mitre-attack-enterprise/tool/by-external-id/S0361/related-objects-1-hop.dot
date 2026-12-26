@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--ca656c25-44f1-471b-9d9f-e2a3bbb84973" [label="S0361: Expand", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="T1140: Deobfuscate/Decode Files or Information"];
+        "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="T1564.004: NTFS File Attributes"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+    }
+    "tool--ca656c25-44f1-471b-9d9f-e2a3bbb84973" -> "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="uses"];
+    "tool--ca656c25-44f1-471b-9d9f-e2a3bbb84973" -> "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="uses"];
+    "tool--ca656c25-44f1-471b-9d9f-e2a3bbb84973" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" [label="DET0205: Detect XSL Script Abuse via msxsl and wmic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="T1220: XSL Script Processing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" [label="AN0581: Analytic 0581"];
+    }
+    "x-mitre-analytic--f313053f-5898-4f47-b263-a60098f5c963" -> "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" [label="related-to"];
+    "x-mitre-detection-strategy--4994627c-216b-4832-90cf-074d3e9013e4" -> "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3" [label="detects"];
+}

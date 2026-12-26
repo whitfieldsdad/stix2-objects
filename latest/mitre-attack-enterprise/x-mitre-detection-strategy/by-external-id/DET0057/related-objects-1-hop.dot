@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="DET0057: Detect Suspicious Access to securityd Memory for Credential Extraction", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="T1555.002: Securityd Memory"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--94628b16-2443-4e66-9f7b-a61a39012a9c" [label="AN0156: Analytic 0156"];
+        "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" [label="AN0157: Analytic 0157"];
+    }
+    "x-mitre-analytic--94628b16-2443-4e66-9f7b-a61a39012a9c" -> "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="related-to"];
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" -> "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="related-to"];
+    "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" -> "attack-pattern--1a80d097-54df-41d8-9d33-34e755ec5e72" [label="detects"];
+}

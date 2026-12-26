@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="T1611: Escape to Host", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--4f1c389e-a80e-4a3e-9b0e-9be8c91df64f" [label="S0600: Doki"];
+        "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" [label="S0601: Hildegard"];
+        "malware--4fbd565b-bf55-4ac7-80b4-b183a7b64b9c" [label="S0623: Siloscape"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--79dd477a-8226-4b3d-ad15-28623675f221" [label="S0683: Peirates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8796c5cc-7e5a-402f-8252-f083aafc5cc9" [label="DET0219: Detection Strategy for Escape to Host"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "malware--4f1c389e-a80e-4a3e-9b0e-9be8c91df64f" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "malware--40a1b8ec-7295-416c-a6b1-68181d86f120" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "malware--4fbd565b-bf55-4ac7-80b4-b183a7b64b9c" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "x-mitre-detection-strategy--8796c5cc-7e5a-402f-8252-f083aafc5cc9" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="detects"];
+}

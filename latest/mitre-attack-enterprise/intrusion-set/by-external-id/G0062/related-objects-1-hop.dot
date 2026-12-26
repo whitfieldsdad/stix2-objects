@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" [label="G0062: TA459", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="T1059.005: Visual Basic"];
+        "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="T1203: Exploitation for Client Execution"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="S0013: PlugX"];
+        "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" [label="S0032: gh0st RAT"];
+        "malware--cafd0bf8-2b9c-46c7-ae3c-3e0f42c5062e" [label="S0033: NetTraveler"];
+        "malware--4ab44516-ad75-4e43-a280-705dc0420e2f" [label="S0230: ZeroT"];
+    }
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "malware--cafd0bf8-2b9c-46c7-ae3c-3e0f42c5062e" [label="uses"];
+    "intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481" -> "malware--4ab44516-ad75-4e43-a280-705dc0420e2f" [label="uses"];
+}

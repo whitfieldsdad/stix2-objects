@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="S0590: NBTscan", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="T1018: Remote System Discovery"];
+        "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="T1033: System Owner/User Discovery"];
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7" [label="G0030: Lotus Blossom"];
+        "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" [label="G0087: APT39"];
+        "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" [label="G0093: GALLIUM"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960" [label="G0131: Tonto Team"];
+        "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93" [label="G0135: BackdoorDiplomacy"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+        "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba" [label="G1030: Agrius"];
+    }
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "intrusion-set--b8137919-38cb-4db0-90f3-437be885faba" -> "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" [label="uses"];
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" -> "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="uses"];
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" -> "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="uses"];
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="uses"];
+    "tool--b63970b7-ddfb-4aee-97b1-80d335e033a8" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="uses"];
+}

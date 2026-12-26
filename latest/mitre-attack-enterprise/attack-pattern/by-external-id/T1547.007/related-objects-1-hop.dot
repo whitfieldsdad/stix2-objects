@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="T1547.007: Re-opened Applications", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+        "attack-pattern--6a3be63a-64c5-4678-a036-03ff8fc35300" [label="attack-pattern--6a3be63a-64c5-4678-a036-03ff8fc35300"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5ac0e527-2ebd-44a1-8d87-4de8463b761c" [label="DET0125: Detect persistence via reopened application plist modification (macOS)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--6a3be63a-64c5-4678-a036-03ff8fc35300" -> "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="revoked-by"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="mitigates"];
+    "x-mitre-detection-strategy--5ac0e527-2ebd-44a1-8d87-4de8463b761c" -> "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="detects"];
+}

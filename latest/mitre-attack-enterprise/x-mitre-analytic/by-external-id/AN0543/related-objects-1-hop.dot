@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--97cb8df9-f100-4a64-802a-1aa2f45c26eb" [label="AN0543: Analytic 0543", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eccad822-4f5b-4337-8c8b-825cf617f853" [label="DET0190: Detect MFA Modification or Disabling Across Platforms"];
+    }
+    "x-mitre-analytic--97cb8df9-f100-4a64-802a-1aa2f45c26eb" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--97cb8df9-f100-4a64-802a-1aa2f45c26eb" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--97cb8df9-f100-4a64-802a-1aa2f45c26eb" -> "x-mitre-detection-strategy--eccad822-4f5b-4337-8c8b-825cf617f853" [label="related-to"];
+}

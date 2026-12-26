@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" [label="AN0407: Analytic 0407", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="DET0145: Detection of Disabled or Modified System Firewalls across OS Platforms."];
+    }
+    "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+}

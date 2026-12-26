@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" [label="DET0499: Behavioral Detection of Fallback or Alternate C2 Channels", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433" [label="T1008: Fallback Channels"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fcb2ed1a-2f39-47e8-9524-95ceac0ff383" [label="AN1376: Analytic 1376"];
+        "x-mitre-analytic--a50c90f1-51b1-4948-8945-4b89735d4750" [label="AN1377: Analytic 1377"];
+        "x-mitre-analytic--3e682b33-5064-4202-aad7-ca1900fde1a5" [label="AN1378: Analytic 1378"];
+        "x-mitre-analytic--5e7eea18-14f5-4d76-b5cc-bc63a0e5ce65" [label="AN1379: Analytic 1379"];
+    }
+    "x-mitre-analytic--fcb2ed1a-2f39-47e8-9524-95ceac0ff383" -> "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" [label="related-to"];
+    "x-mitre-analytic--a50c90f1-51b1-4948-8945-4b89735d4750" -> "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" [label="related-to"];
+    "x-mitre-analytic--3e682b33-5064-4202-aad7-ca1900fde1a5" -> "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" [label="related-to"];
+    "x-mitre-analytic--5e7eea18-14f5-4d76-b5cc-bc63a0e5ce65" -> "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" [label="related-to"];
+    "x-mitre-detection-strategy--ee1c44c9-c5aa-4a9c-9e68-49854ed4d602" -> "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433" [label="detects"];
+}

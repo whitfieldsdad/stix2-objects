@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7101cd68-f6a2-4b7e-b19d-5d27b4c3b44c" [label="AN1951: Analytic 1951", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1238c5f2-07ef-4a31-bc3a-e0cc0eb12516" [label="DET0819: Detection of Network Topology"];
+    }
+    "x-mitre-analytic--7101cd68-f6a2-4b7e-b19d-5d27b4c3b44c" -> "x-mitre-detection-strategy--1238c5f2-07ef-4a31-bc3a-e0cc0eb12516" [label="related-to"];
+}

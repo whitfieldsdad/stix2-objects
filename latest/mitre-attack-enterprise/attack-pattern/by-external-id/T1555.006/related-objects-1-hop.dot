@@ -1,0 +1,60 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="T1555.006: Cloud Secrets Management Stores", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+        "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" [label="G1056: TeamPCP"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e" [label="S9042: CanisterWorm"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+        "malware--ab183324-4634-45bc-98af-9458bb94bcef" [label="S9045: BACKUPOSINT v9.0 APEX PREDATOR"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu"];
+        "tool--76f8a686-3157-481f-9af6-e8558883a8d6" [label="S9009: TruffleHog"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f69d3378-a034-4709-9778-6efd2269e097" [label="DET0130: Detect Unauthorized Access to Cloud Secrets Management Stores"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="subtechnique-of"];
+    "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="mitigates"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "malware--ab183324-4634-45bc-98af-9458bb94bcef" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "x-mitre-detection-strategy--f69d3378-a034-4709-9778-6efd2269e097" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="detects"];
+}

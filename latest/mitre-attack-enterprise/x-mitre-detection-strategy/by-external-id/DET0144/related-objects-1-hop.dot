@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cbf5f016-0801-4861-93d8-d372645778d5" [label="DET0144: Detect Forged Kerberos Golden Tickets (T1558.001)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="T1558.001: Golden Ticket"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fd614a66-7e99-4a69-9070-3c11036f0335" [label="AN0405: Analytic 0405"];
+    }
+    "x-mitre-analytic--fd614a66-7e99-4a69-9070-3c11036f0335" -> "x-mitre-detection-strategy--cbf5f016-0801-4861-93d8-d372645778d5" [label="related-to"];
+    "x-mitre-detection-strategy--cbf5f016-0801-4861-93d8-d372645778d5" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="detects"];
+}

@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="T1578.003: Delete Cloud Instance", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="T1578: Modify Cloud Compute Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ceac3cb0-d9eb-4466-810f-4acbf793e980" [label="DET0084: Detection Strategy for Modify Cloud Compute Infrastructure: Delete Cloud Instance"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="uses"];
+    "x-mitre-detection-strategy--ceac3cb0-d9eb-4466-810f-4acbf793e980" -> "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="detects"];
+}

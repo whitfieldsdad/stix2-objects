@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4e288214-93b3-48a7-b51e-2b0136db8540" [label="AN0343: Analytic 0343", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="DC0042: Drive Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7ac4c58e-73de-4da1-8fc3-c2ccc511d884" [label="DET0123: Detection of Data Exfiltration via Removable Media"];
+    }
+    "x-mitre-analytic--4e288214-93b3-48a7-b51e-2b0136db8540" -> "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="related-to"];
+    "x-mitre-analytic--4e288214-93b3-48a7-b51e-2b0136db8540" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--4e288214-93b3-48a7-b51e-2b0136db8540" -> "x-mitre-detection-strategy--7ac4c58e-73de-4da1-8fc3-c2ccc511d884" [label="related-to"];
+}

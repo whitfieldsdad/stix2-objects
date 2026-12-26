@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--faa650c9-a469-45f1-870a-6acc448df9eb" [label="DET0824: Detection of Upload Malware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e" [label="T1608.001: Upload Malware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4ef6c517-011e-4155-897f-e86cea5824b4" [label="AN1956: Analytic 1956"];
+    }
+    "x-mitre-analytic--4ef6c517-011e-4155-897f-e86cea5824b4" -> "x-mitre-detection-strategy--faa650c9-a469-45f1-870a-6acc448df9eb" [label="related-to"];
+    "x-mitre-detection-strategy--faa650c9-a469-45f1-870a-6acc448df9eb" -> "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e" [label="detects"];
+}

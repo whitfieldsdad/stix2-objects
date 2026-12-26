@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="T1590.006: Network Security Appliances", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="T1590: Gather Victim Network Information"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fb15f9a5-8561-4c67-b50b-f72039ff9a44" [label="DET0889: Detection of Network Security Appliances"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" -> "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="subtechnique-of"];
+    "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="mitigates"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="uses"];
+    "x-mitre-detection-strategy--fb15f9a5-8561-4c67-b50b-f72039ff9a44" -> "attack-pattern--6c2957f9-502a-478c-b1dd-d626c0659413" [label="detects"];
+}

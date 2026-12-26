@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="T1700: AI-Enabled Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" [label="DET0927: Detect AI-Enabled Exfiltration"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="mitigates"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="mitigates"];
+    "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="detects"];
+}

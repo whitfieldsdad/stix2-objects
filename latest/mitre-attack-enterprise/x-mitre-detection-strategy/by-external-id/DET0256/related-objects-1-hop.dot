@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" [label="DET0256: Detection Strategy for SSH Session Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="T1563.001: SSH Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3517708a-f80e-4335-a122-65b9b3505e8d" [label="AN0710: Analytic 0710"];
+        "x-mitre-analytic--de71bbc0-66b2-41ae-a3f3-4911ac31b391" [label="AN0711: Analytic 0711"];
+    }
+    "x-mitre-analytic--3517708a-f80e-4335-a122-65b9b3505e8d" -> "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" [label="related-to"];
+    "x-mitre-analytic--de71bbc0-66b2-41ae-a3f3-4911ac31b391" -> "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" [label="related-to"];
+    "x-mitre-detection-strategy--bdbd724e-b3e2-44d7-a9d6-ba2a4915762c" -> "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="DET0321: Detection Strategy for Hidden Virtual Instance Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b5327dd1-6bf9-4785-a199-25bcbd1f4a9d" [label="T1564.006: Run Virtual Instance"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f94e2ae3-7c79-4796-96a1-e462828f9c13" [label="AN0909: Analytic 0909"];
+        "x-mitre-analytic--79ba9430-eeb0-4fce-9757-bb81fc2a43d5" [label="AN0910: Analytic 0910"];
+        "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" [label="AN0911: Analytic 0911"];
+        "x-mitre-analytic--d677a72d-db0e-4332-a467-95b19836ef16" [label="AN0912: Analytic 0912"];
+    }
+    "x-mitre-analytic--f94e2ae3-7c79-4796-96a1-e462828f9c13" -> "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="related-to"];
+    "x-mitre-analytic--79ba9430-eeb0-4fce-9757-bb81fc2a43d5" -> "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="related-to"];
+    "x-mitre-analytic--4d76bcf2-0935-4f61-8dd9-57ee3713b840" -> "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="related-to"];
+    "x-mitre-analytic--d677a72d-db0e-4332-a467-95b19836ef16" -> "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" [label="related-to"];
+    "x-mitre-detection-strategy--55321f9d-1646-45b9-b23e-e3c0fe105400" -> "attack-pattern--b5327dd1-6bf9-4785-a199-25bcbd1f4a9d" [label="detects"];
+}

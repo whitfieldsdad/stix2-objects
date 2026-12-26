@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--06e0501e-a87e-452d-9ab5-93ed9a5eade5" [label="AN1619: Analytic 1619", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fdda430c-e4f6-43ce-95d6-0f97253ff6a2" [label="DET0587: Enumeration of User or Account Information Across Platforms"];
+    }
+    "x-mitre-analytic--06e0501e-a87e-452d-9ab5-93ed9a5eade5" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--06e0501e-a87e-452d-9ab5-93ed9a5eade5" -> "x-mitre-detection-strategy--fdda430c-e4f6-43ce-95d6-0f97253ff6a2" [label="related-to"];
+}

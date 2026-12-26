@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8a9ce0df-e256-4739-8db5-3e850e102e48" [label="DET0272: Detect Modification of Network Device Authentication via Patched System Images", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="T1556.004: Network Device Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2f39584b-59bd-43ec-bd0a-5c2eba258ae2" [label="AN0758: Analytic 0758"];
+    }
+    "x-mitre-analytic--2f39584b-59bd-43ec-bd0a-5c2eba258ae2" -> "x-mitre-detection-strategy--8a9ce0df-e256-4739-8db5-3e850e102e48" [label="related-to"];
+    "x-mitre-detection-strategy--8a9ce0df-e256-4739-8db5-3e850e102e48" -> "attack-pattern--fa44a152-ac48-441e-a524-dd7b04b8adcd" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" [label="DET0188: Local Storage Discovery via Drive Enumeration and Filesystem Probing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f2514ae4-4e9b-4f26-a5ba-c4ae85fe93c3" [label="T1680: Local Storage Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9ffd3332-fcc0-440d-b717-ef98e140c543" [label="AN0536: Analytic 0536"];
+        "x-mitre-analytic--1a7052d7-84f1-4116-bdb1-49bbe8709e3d" [label="AN0537: Analytic 0537"];
+        "x-mitre-analytic--a98fc9c5-9c4c-47c5-a773-d68b523c7304" [label="AN0538: Analytic 0538"];
+        "x-mitre-analytic--478e6298-d012-4337-b2ed-0f8d4909ee05" [label="AN0539: Analytic 0539"];
+    }
+    "x-mitre-analytic--9ffd3332-fcc0-440d-b717-ef98e140c543" -> "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" [label="related-to"];
+    "x-mitre-analytic--1a7052d7-84f1-4116-bdb1-49bbe8709e3d" -> "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" [label="related-to"];
+    "x-mitre-analytic--a98fc9c5-9c4c-47c5-a773-d68b523c7304" -> "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" [label="related-to"];
+    "x-mitre-analytic--478e6298-d012-4337-b2ed-0f8d4909ee05" -> "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" [label="related-to"];
+    "x-mitre-detection-strategy--8c3d7757-f3ab-4c1d-95e1-f712cdecd5a3" -> "attack-pattern--f2514ae4-4e9b-4f26-a5ba-c4ae85fe93c3" [label="detects"];
+}

@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="T1574.014: AppDomainManager", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--3058b264-fe6b-46be-8948-2d1fadaf8adf" [label="S1152: IMAPLoader"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--387ae9f0-0b8b-49b9-ab85-8f325a583d24" [label="DET0517: Detection Strategy for Hijack Execution Flow through the AppDomainManager on Windows."];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="mitigates"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="uses"];
+    "malware--3058b264-fe6b-46be-8948-2d1fadaf8adf" -> "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="uses"];
+    "x-mitre-detection-strategy--387ae9f0-0b8b-49b9-ab85-8f325a583d24" -> "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="detects"];
+}

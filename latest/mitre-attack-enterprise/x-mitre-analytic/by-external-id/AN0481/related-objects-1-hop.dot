@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" [label="AN0481: Analytic 0481", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="DC0017: Cloud Storage Enumeration"];
+        "x-mitre-data-component--2a80d95f-08c4-48e3-833e-151ef19d90f5" [label="DC0075: Instance Enumeration"];
+        "x-mitre-data-component--45fd904d-6eb0-4b50-8478-a961f09f898b" [label="DC0086: Instance Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--22331b2d-e8a1-4820-ae6b-7d04f24f7df7" [label="DET0169: Detection Strategy for Cloud Infrastructure Discovery"];
+    }
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-data-component--fcc4811f-9cc8-4db5-8097-4d8242a380de" [label="related-to"];
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-data-component--2a80d95f-08c4-48e3-833e-151ef19d90f5" [label="related-to"];
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-data-component--45fd904d-6eb0-4b50-8478-a961f09f898b" [label="related-to"];
+    "x-mitre-analytic--a9372c6a-8d3b-420a-ad9d-8ef8d284205f" -> "x-mitre-detection-strategy--22331b2d-e8a1-4820-ae6b-7d04f24f7df7" [label="related-to"];
+}

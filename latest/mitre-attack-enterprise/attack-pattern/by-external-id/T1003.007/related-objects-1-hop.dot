@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="T1003.007: Proc Filesystem", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--647215dd-29a6-4528-b354-ca8b5e08fca1" [label="S1109: PACEMAKER"];
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--5a33468d-844d-4b1f-98c9-0e786c556b27" [label="S0179: MimiPenguin"];
+        "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" [label="S0349: LaZagne"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dc017318-98a3-450b-b903-fe1e7d988197" [label="DET0593: Detecting OS Credential Dumping via /proc Filesystem Access on Linux"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="subtechnique-of"];
+    "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="mitigates"];
+    "malware--647215dd-29a6-4528-b354-ca8b5e08fca1" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+    "tool--5a33468d-844d-4b1f-98c9-0e786c556b27" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+    "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="uses"];
+    "x-mitre-detection-strategy--dc017318-98a3-450b-b903-fe1e7d988197" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="detects"];
+}

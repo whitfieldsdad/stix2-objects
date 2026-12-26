@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a0554596-7100-4f8b-a4dd-165f528fe6a1" [label="AN1298: Analytic 1298", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="DC0102: Network Share Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cdfe6166-43e9-434a-a961-139edd58ca0c" [label="DET0471: Detection of Tainted Content Written to Shared Storage"];
+    }
+    "x-mitre-analytic--a0554596-7100-4f8b-a4dd-165f528fe6a1" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--a0554596-7100-4f8b-a4dd-165f528fe6a1" -> "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="related-to"];
+    "x-mitre-analytic--a0554596-7100-4f8b-a4dd-165f528fe6a1" -> "x-mitre-detection-strategy--cdfe6166-43e9-434a-a961-139edd58ca0c" [label="related-to"];
+}

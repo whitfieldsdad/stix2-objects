@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" [label="M1029: Remote Data Storage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a" [label="T1070.003: Clear Command History"];
+        "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="T1070.007: Clear Network Connection History and Configurations"];
+        "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="T1070.008: Clear Mailbox Data"];
+        "attack-pattern--d2c4e5ea-dbdf-4113-805a-b1e2a337fb33" [label="T1070.009: Clear Persistence"];
+        "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="T1070: Indicator Removal"];
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+        "attack-pattern--1cfcb312-b8d7-47a4-b560-4b16cc677292" [label="T1565.001: Stored Data Manipulation"];
+        "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="T1565: Data Manipulation"];
+        "attack-pattern--75b9a4d2-d4e2-4ca1-9aab-1badd9e05fd0" [label="T1685.005: Clear Windows Event Logs"];
+        "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="T1685.006: Clear Linux or Mac System Logs"];
+    }
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--438c967d-3996-4870-bfc2-3954752a1927" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--d2c4e5ea-dbdf-4113-805a-b1e2a337fb33" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--1cfcb312-b8d7-47a4-b560-4b16cc677292" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--75b9a4d2-d4e2-4ca1-9aab-1badd9e05fd0" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="mitigates"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" [label="DET0292: Masquerading via Space After Filename - Behavioral Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="T1036.006: Space after Filename"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--778e2c18-2b26-4dd4-b4b2-3f8310d57a07" [label="AN0812: Analytic 0812"];
+        "x-mitre-analytic--773188c7-6191-4ba4-ad39-b67ed8578dd9" [label="AN0813: Analytic 0813"];
+    }
+    "x-mitre-analytic--778e2c18-2b26-4dd4-b4b2-3f8310d57a07" -> "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" [label="related-to"];
+    "x-mitre-analytic--773188c7-6191-4ba4-ad39-b67ed8578dd9" -> "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" [label="related-to"];
+    "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="detects"];
+}

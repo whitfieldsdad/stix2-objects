@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1e2211b9-1730-4645-89f6-11259b35e0a4" [label="AN0150: Analytic 0150", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="DET0054: Internal Spearphishing via Trusted Accounts"];
+    }
+    "x-mitre-analytic--1e2211b9-1730-4645-89f6-11259b35e0a4" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--1e2211b9-1730-4645-89f6-11259b35e0a4" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+}

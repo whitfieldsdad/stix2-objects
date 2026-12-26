@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--9085a576-636a-455b-91d2-c2921bbe6d1d" [label="DC0068: Active Directory Object Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" [label="AN1632: Analytic 1632"];
+    }
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-data-component--9085a576-636a-455b-91d2-c2921bbe6d1d" [label="related-to"];
+}

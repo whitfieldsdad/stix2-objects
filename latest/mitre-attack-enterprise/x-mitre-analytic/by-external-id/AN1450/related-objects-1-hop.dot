@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" [label="AN1450: Analytic 1450", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="DET0524: Traffic Signaling (Port-knock / magic-packet → firewall or service activation) – T1205"];
+    }
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--48d2effa-7fc0-4790-9cc9-bbe573c29301" -> "x-mitre-detection-strategy--1e601759-c5d1-45cc-97a1-972967426794" [label="related-to"];
+}

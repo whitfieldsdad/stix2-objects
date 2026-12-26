@@ -1,0 +1,61 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="T1591: Gather Victim Org Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="T1591.001: Determine Physical Locations"];
+        "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="T1591.002: Business Relationships"];
+        "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" [label="T1591.003: Identify Business Tempo"];
+        "attack-pattern--cc723aff-ec88-40e3-a224-5af9fd983cc4" [label="T1591.004: Identify Roles"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" [label="C0061: Operation Digital Eye"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" [label="G1036: Moonstone Sleet"];
+        "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" [label="G1054: MirrorFace"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cd39aee1-03f0-489f-a800-ce00c6be617f" [label="DET0890: Detection of Gather Victim Org Information"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--2339cf19-8f1e-48f7-8a91-0262ba547b6f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--cc723aff-ec88-40e3-a224-5af9fd983cc4" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="uses"];
+    "x-mitre-detection-strategy--cd39aee1-03f0-489f-a800-ce00c6be617f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="detects"];
+}

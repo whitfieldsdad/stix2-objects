@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="T1543.005: Container Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="T1543: Create or Modify System Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--81ac26e4-c4f6-4368-842f-50033ca8522b" [label="DET0473: Detect persistent or elevated container services via container runtime or cluster manipulation"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" -> "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="subtechnique-of"];
+    "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="mitigates"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="uses"];
+    "x-mitre-detection-strategy--81ac26e4-c4f6-4368-842f-50033ca8522b" -> "attack-pattern--b0e54bf7-835e-4f44-bd8e-62f431b9b76a" [label="detects"];
+}

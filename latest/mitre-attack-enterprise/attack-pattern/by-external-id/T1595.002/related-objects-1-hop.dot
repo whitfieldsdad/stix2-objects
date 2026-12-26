@@ -1,0 +1,78 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="T1595.002: Vulnerability Scanning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="T1595: Active Scanning"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" [label="C0029: Cutting Edge"];
+        "campaign--1a0576df-df21-4775-843e-844d8a58a94b" [label="C0058: SharePoint ToolShell Exploitation"];
+        "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" [label="C0062: Anthropic AI-orchestrated Campaign"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3" [label="G0123: Volatile Cedar"];
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+        "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11" [label="G0143: Aquatic Panda"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+        "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" [label="G1035: Winter Vivern"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--574d055c-4501-4f4d-9b28-1109ad07a087" [label="DET0867: Detection of Vulnerability Scanning"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" -> "attack-pattern--67073dde-d720-45ae-83da-b12d5e73ca3b" [label="subtechnique-of"];
+    "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "campaign--1a0576df-df21-4775-843e-844d8a58a94b" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "campaign--590cd5b0-2421-4158-84a2-db13b5db02a3" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="uses"];
+    "x-mitre-detection-strategy--574d055c-4501-4f4d-9b28-1109ad07a087" -> "attack-pattern--5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4" [label="detects"];
+}

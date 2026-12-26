@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="T1218.014: MMC", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--276671b5-5425-48db-ad65-c8c2564a969b" [label="C0047: RedDelta Modified PlugX Infection Chain Operations"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f4560945-d62f-48b6-ae94-dcd93c471c45" [label="DET0222: Detecting MMC (.msc) Proxy Execution and Malicious COM Activation"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "campaign--276671b5-5425-48db-ad65-c8c2564a969b" -> "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="uses"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="mitigates"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="uses"];
+    "x-mitre-detection-strategy--f4560945-d62f-48b6-ae94-dcd93c471c45" -> "attack-pattern--ffbcfdb0-de22-4106-9ed3-fc23c8a01407" [label="detects"];
+}

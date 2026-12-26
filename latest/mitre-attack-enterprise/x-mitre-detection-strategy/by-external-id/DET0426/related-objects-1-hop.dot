@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" [label="DET0426: Detection of Direct Volume Access for File System Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="T1006: Direct Volume Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--126a43e3-7b39-4312-ba15-aab0f7ce78f9" [label="AN1193: Analytic 1193"];
+        "x-mitre-analytic--892f06ae-6a95-438b-8219-49b3384a4d24" [label="AN1194: Analytic 1194"];
+    }
+    "x-mitre-analytic--126a43e3-7b39-4312-ba15-aab0f7ce78f9" -> "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" [label="related-to"];
+    "x-mitre-analytic--892f06ae-6a95-438b-8219-49b3384a4d24" -> "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" [label="related-to"];
+    "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="detects"];
+}

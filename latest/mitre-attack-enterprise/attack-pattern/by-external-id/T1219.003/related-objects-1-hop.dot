@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" [label="T1219.003: Remote Access Hardware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" [label="M1034: Limit Hardware Installation"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4a11abbc-9637-4d2e-a8ac-39fef2c0256d" [label="DET0159: Detect Remote Access via USB Hardware (TinyPilot, PiKVM)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="subtechnique-of"];
+    "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" [label="mitigates"];
+    "x-mitre-detection-strategy--4a11abbc-9637-4d2e-a8ac-39fef2c0256d" -> "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" [label="AN1321: Analytic 1321", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="DET0480: Detection of Credential Harvesting via Web Portal Modification"];
+    }
+    "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" -> "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="related-to"];
+}

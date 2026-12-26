@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" [label="DET0056: Detection Strategy for Subvert Trust Controls via Install Root Certificate.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="T1553.004: Install Root Certificate"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a65545d7-fa1b-4d6f-b19c-fa03862c6210" [label="AN0153: Analytic 0153"];
+        "x-mitre-analytic--759c073c-2c40-484b-af47-8426ec5d5a3e" [label="AN0154: Analytic 0154"];
+        "x-mitre-analytic--477fb167-a388-4e85-856b-bdcb36e7fd95" [label="AN0155: Analytic 0155"];
+    }
+    "x-mitre-analytic--a65545d7-fa1b-4d6f-b19c-fa03862c6210" -> "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" [label="related-to"];
+    "x-mitre-analytic--759c073c-2c40-484b-af47-8426ec5d5a3e" -> "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" [label="related-to"];
+    "x-mitre-analytic--477fb167-a388-4e85-856b-bdcb36e7fd95" -> "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" [label="related-to"];
+    "x-mitre-detection-strategy--d9e95391-5ea4-49af-a525-31655a72e470" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="detects"];
+}

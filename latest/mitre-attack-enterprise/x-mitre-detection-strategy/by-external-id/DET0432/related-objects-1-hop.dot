@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--08f7fa2b-13f3-4348-83b8-023c2a68493f" [label="DET0432: Detection Strategy for NTFS File Attribute Abuse (ADS/EAs)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="T1564.004: NTFS File Attributes"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dba3fe8d-6080-4efe-9b93-6eda138ac771" [label="AN1206: Analytic 1206"];
+    }
+    "x-mitre-analytic--dba3fe8d-6080-4efe-9b93-6eda138ac771" -> "x-mitre-detection-strategy--08f7fa2b-13f3-4348-83b8-023c2a68493f" [label="related-to"];
+    "x-mitre-detection-strategy--08f7fa2b-13f3-4348-83b8-023c2a68493f" -> "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="detects"];
+}

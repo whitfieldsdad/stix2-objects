@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" [label="AN1384: Analytic 1384", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="DET0502: Detection Strategy for Hidden Artifacts Across Platforms"];
+    }
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+}

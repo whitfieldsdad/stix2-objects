@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="DET0107: Detection Strategy for Spearphishing Links", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="T1566.002: Spearphishing Link"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a39fccda-e5ea-49de-80f9-d67ae3b8c799" [label="AN0298: Analytic 0298"];
+        "x-mitre-analytic--e08e4dd6-cab5-41c0-b136-1bc8426c25ed" [label="AN0299: Analytic 0299"];
+        "x-mitre-analytic--b18b93d1-3f63-4788-8e26-68db032995e0" [label="AN0300: Analytic 0300"];
+        "x-mitre-analytic--cfc7b6bc-2ca3-4407-a835-b40bf6a98efc" [label="AN0301: Analytic 0301"];
+    }
+    "x-mitre-analytic--a39fccda-e5ea-49de-80f9-d67ae3b8c799" -> "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="related-to"];
+    "x-mitre-analytic--e08e4dd6-cab5-41c0-b136-1bc8426c25ed" -> "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="related-to"];
+    "x-mitre-analytic--b18b93d1-3f63-4788-8e26-68db032995e0" -> "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="related-to"];
+    "x-mitre-analytic--cfc7b6bc-2ca3-4407-a835-b40bf6a98efc" -> "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="related-to"];
+    "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" -> "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="detects"];
+}

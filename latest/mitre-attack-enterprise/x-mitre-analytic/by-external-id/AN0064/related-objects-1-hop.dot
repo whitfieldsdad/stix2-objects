@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" [label="AN0064: Analytic 0064", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="DET0021: Behavioral Detection for Service Stop across Platforms"];
+    }
+    "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--9e12e1f0-1547-4008-8755-2b3bc1c00279" -> "x-mitre-detection-strategy--ae37afa8-87d5-4091-ac33-010e78eefe97" [label="related-to"];
+}

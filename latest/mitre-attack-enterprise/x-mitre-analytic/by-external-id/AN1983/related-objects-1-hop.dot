@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9301fed2-1abe-4250-85b0-7794431e9034" [label="AN1983: Analytic 1983", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--8fb2f315-1aca-4cef-ae0d-8105e1f95985" [label="DC0052: Social Media"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5ff1a219-e2d2-4e4b-bb32-346fcaffa52b" [label="DET0851: Detection of Social Media Accounts"];
+    }
+    "x-mitre-analytic--9301fed2-1abe-4250-85b0-7794431e9034" -> "x-mitre-data-component--8fb2f315-1aca-4cef-ae0d-8105e1f95985" [label="related-to"];
+    "x-mitre-analytic--9301fed2-1abe-4250-85b0-7794431e9034" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--9301fed2-1abe-4250-85b0-7794431e9034" -> "x-mitre-detection-strategy--5ff1a219-e2d2-4e4b-bb32-346fcaffa52b" [label="related-to"];
+}

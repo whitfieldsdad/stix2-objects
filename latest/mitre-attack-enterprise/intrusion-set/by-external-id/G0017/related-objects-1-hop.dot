@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a" [label="G0017: DragonOK", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--b42378e0-f147-496f-992a-26a49705395b" [label="S0012: PoisonIvy"];
+        "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="S0013: PlugX"];
+    }
+    "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a" -> "malware--b42378e0-f147-496f-992a-26a49705395b" [label="uses"];
+    "intrusion-set--f3bdec95-3d62-42d9-a840-29630f6cdc1a" -> "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8ca072de-1c09-4e19-acd2-e4228681030c" [label="DET0198: Detect Abuse of Container APIs for Credential Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="T1552.007: Container API"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2d054232-8968-4d11-b742-536b70bbb1ba" [label="AN0571: Analytic 0571"];
+    }
+    "x-mitre-analytic--2d054232-8968-4d11-b742-536b70bbb1ba" -> "x-mitre-detection-strategy--8ca072de-1c09-4e19-acd2-e4228681030c" [label="related-to"];
+    "x-mitre-detection-strategy--8ca072de-1c09-4e19-acd2-e4228681030c" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="detects"];
+}

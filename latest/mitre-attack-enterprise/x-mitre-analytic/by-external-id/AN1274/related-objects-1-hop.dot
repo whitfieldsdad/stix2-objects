@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" [label="AN1274: Analytic 1274", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="DC0060: Service Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" [label="DET0462: Detect LLMNR/NBT-NS Poisoning and SMB Relay on Windows"];
+    }
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="related-to"];
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--eb031858-bf91-476e-8248-2c54ef0f0864" -> "x-mitre-detection-strategy--2db51eaa-3407-4ad0-a45e-86ebf5f2abac" [label="related-to"];
+}

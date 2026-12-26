@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6aa65bd1-4c0c-4bf7-ba74-ba0d8edd9cb9" [label="DET0244: Detection Strategy for Login Hook Persistence on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" [label="T1037.002: Login Hook"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7a424183-94ca-4dc1-a03b-610d174aa973" [label="AN0682: Analytic 0682"];
+    }
+    "x-mitre-analytic--7a424183-94ca-4dc1-a03b-610d174aa973" -> "x-mitre-detection-strategy--6aa65bd1-4c0c-4bf7-ba74-ba0d8edd9cb9" [label="related-to"];
+    "x-mitre-detection-strategy--6aa65bd1-4c0c-4bf7-ba74-ba0d8edd9cb9" -> "attack-pattern--43ba2b05-cf72-4b6c-8243-03a4aba41ee0" [label="detects"];
+}

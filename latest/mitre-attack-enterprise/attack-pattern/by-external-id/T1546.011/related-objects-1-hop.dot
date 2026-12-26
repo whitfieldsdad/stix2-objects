@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="T1546.011: Application Shimming", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--7c93aa74-4bc0-4a9e-90ea-f25f86301566" [label="attack-pattern--7c93aa74-4bc0-4a9e-90ea-f25f86301566"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+        "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" [label="M1052: User Account Control"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--5763217a-05b6-4edd-9bca-057e47b5e403" [label="S0444: ShimRat"];
+        "malware--92b03a94-7147-4952-9d5a-b4d24da7487c" [label="S0461: SDBbot"];
+        "malware--bd7a9e13-69fa-4243-a5e5-04326a63f9f2" [label="S0517: Pillowmint"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--22fe898e-3b53-468c-b2b2-dd59abc83297" [label="DET0017: Detection Strategy for Application Shimming via sdbinst.exe and Registry Artifacts (Windows)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--7c93aa74-4bc0-4a9e-90ea-f25f86301566" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="revoked-by"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="mitigates"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="uses"];
+    "malware--5763217a-05b6-4edd-9bca-057e47b5e403" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="uses"];
+    "malware--92b03a94-7147-4952-9d5a-b4d24da7487c" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="uses"];
+    "malware--bd7a9e13-69fa-4243-a5e5-04326a63f9f2" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="uses"];
+    "x-mitre-detection-strategy--22fe898e-3b53-468c-b2b2-dd59abc83297" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="detects"];
+}

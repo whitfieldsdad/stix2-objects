@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="T1647: Plist File Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6747daa2-3533-4e78-8fb8-446ebb86448a" [label="attack-pattern--6747daa2-3533-4e78-8fb8-446ebb86448a"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+        "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" [label="S1153: Cuckoo Stealer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0548423e-c893-4474-9e5d-7fdd7c2a0a71" [label="DET0109: Detection Strategy for Plist File Modification (T1647)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--6747daa2-3533-4e78-8fb8-446ebb86448a" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="revoked-by"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="mitigates"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="uses"];
+    "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="uses"];
+    "x-mitre-detection-strategy--0548423e-c893-4474-9e5d-7fdd7c2a0a71" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="detects"];
+}

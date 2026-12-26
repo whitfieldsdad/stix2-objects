@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" [label="DET0452: Detect Subversion of Trust Controls via Certificate, Registry, and Attribute Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--35b0b263-f85d-4e6a-8bcb-5e2c1a9da080" [label="AN1246: Analytic 1246"];
+        "x-mitre-analytic--06ec22c9-b32f-49bc-81cc-ed5cee622493" [label="AN1247: Analytic 1247"];
+        "x-mitre-analytic--94340be7-068e-446a-bca2-d414b66912fc" [label="AN1248: Analytic 1248"];
+    }
+    "x-mitre-analytic--35b0b263-f85d-4e6a-8bcb-5e2c1a9da080" -> "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" [label="related-to"];
+    "x-mitre-analytic--06ec22c9-b32f-49bc-81cc-ed5cee622493" -> "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" [label="related-to"];
+    "x-mitre-analytic--94340be7-068e-446a-bca2-d414b66912fc" -> "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" [label="related-to"];
+    "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="detects"];
+}

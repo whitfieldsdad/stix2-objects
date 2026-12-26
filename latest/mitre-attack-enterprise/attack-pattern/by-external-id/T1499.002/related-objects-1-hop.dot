@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="T1499.002: Service Exhaustion Flood", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="T1499: Endpoint Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1a45b10a-c410-4212-8018-7c00bb292dab" [label="DET0173: Detection Strategy for Endpoint DoS via Service Exhaustion Flood"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="subtechnique-of"];
+    "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="mitigates"];
+    "x-mitre-detection-strategy--1a45b10a-c410-4212-8018-7c00bb292dab" -> "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="detects"];
+}

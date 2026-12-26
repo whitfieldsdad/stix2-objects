@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--834e853c-479d-4ddd-a1a3-349b09466b8d" [label="DET0259: Remote Desktop Software Execution and Beaconing Detection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d4287702-e2f7-4946-bdfa-2c7f5aaa5032" [label="T1219.002: Remote Desktop Software"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fe1e10ae-ddd2-40f0-8e62-3db88c0c8c68" [label="AN0714: Analytic 0714"];
+        "x-mitre-analytic--77769a6d-f3f4-42f1-a9a7-0d1096563115" [label="AN0715: Analytic 0715"];
+        "x-mitre-analytic--1d46bf4d-a090-4865-9205-e271d223da42" [label="AN0716: Analytic 0716"];
+    }
+    "x-mitre-analytic--fe1e10ae-ddd2-40f0-8e62-3db88c0c8c68" -> "x-mitre-detection-strategy--834e853c-479d-4ddd-a1a3-349b09466b8d" [label="related-to"];
+    "x-mitre-analytic--77769a6d-f3f4-42f1-a9a7-0d1096563115" -> "x-mitre-detection-strategy--834e853c-479d-4ddd-a1a3-349b09466b8d" [label="related-to"];
+    "x-mitre-analytic--1d46bf4d-a090-4865-9205-e271d223da42" -> "x-mitre-detection-strategy--834e853c-479d-4ddd-a1a3-349b09466b8d" [label="related-to"];
+    "x-mitre-detection-strategy--834e853c-479d-4ddd-a1a3-349b09466b8d" -> "attack-pattern--d4287702-e2f7-4946-bdfa-2c7f5aaa5032" [label="detects"];
+}

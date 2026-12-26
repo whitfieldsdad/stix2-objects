@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="DET0149: Detection of Exfiltration Over Unencrypted Non-C2 Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="T1048.003: Exfiltration Over Unencrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d265376d-3cdc-4e95-a8ea-4c4278860218" [label="AN0423: Analytic 0423"];
+        "x-mitre-analytic--ad5fb8d4-7f1c-4442-a4e5-96592364c4cc" [label="AN0424: Analytic 0424"];
+        "x-mitre-analytic--b608c89f-ce2c-4993-8522-7b2731851606" [label="AN0425: Analytic 0425"];
+        "x-mitre-analytic--82f3feb5-f17e-4c1c-b67d-c8331d220905" [label="AN0426: Analytic 0426"];
+        "x-mitre-analytic--611778c2-9de4-4066-b7d1-78752891c32e" [label="AN0427: Analytic 0427"];
+    }
+    "x-mitre-analytic--d265376d-3cdc-4e95-a8ea-4c4278860218" -> "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="related-to"];
+    "x-mitre-analytic--ad5fb8d4-7f1c-4442-a4e5-96592364c4cc" -> "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="related-to"];
+    "x-mitre-analytic--b608c89f-ce2c-4993-8522-7b2731851606" -> "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="related-to"];
+    "x-mitre-analytic--82f3feb5-f17e-4c1c-b67d-c8331d220905" -> "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="related-to"];
+    "x-mitre-analytic--611778c2-9de4-4066-b7d1-78752891c32e" -> "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" [label="related-to"];
+    "x-mitre-detection-strategy--a772e6e0-017e-4ceb-b125-4620ac85a5bd" -> "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="detects"];
+}

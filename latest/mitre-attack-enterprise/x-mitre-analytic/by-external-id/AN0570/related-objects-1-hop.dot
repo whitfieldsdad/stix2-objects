@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" [label="AN0570: Analytic 0570", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="DET0197: Behavior-chain, platform-aware detection strategy for T1125 Video Capture"];
+    }
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--db3263c7-0abc-47be-a9f3-434d255b1e0e" -> "x-mitre-detection-strategy--e9ee6ab5-333b-4cea-8637-23360d904472" [label="related-to"];
+}

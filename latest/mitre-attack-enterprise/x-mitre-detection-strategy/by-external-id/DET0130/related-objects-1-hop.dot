@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f69d3378-a034-4709-9778-6efd2269e097" [label="DET0130: Detect Unauthorized Access to Cloud Secrets Management Stores", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="T1555.006: Cloud Secrets Management Stores"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--90eca5d7-c330-4b86-bde6-de04019cbba7" [label="AN0366: Analytic 0366"];
+    }
+    "x-mitre-analytic--90eca5d7-c330-4b86-bde6-de04019cbba7" -> "x-mitre-detection-strategy--f69d3378-a034-4709-9778-6efd2269e097" [label="related-to"];
+    "x-mitre-detection-strategy--f69d3378-a034-4709-9778-6efd2269e097" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="detects"];
+}

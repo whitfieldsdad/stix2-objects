@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" [label="C0032: C0032", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+        "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="T1021.004: SSH"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="T1070.004: File Deletion"];
+        "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611" [label="T1070.006: Timestomp"];
+        "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="T1074.001: Local Data Staging"];
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="T1133: External Remote Services"];
+        "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="T1505.003: Web Shell"];
+        "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="T1546.012: Image File Execution Options Injection"];
+        "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="T1571: Non-Standard Port"];
+        "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="T1572: Protocol Tunneling"];
+        "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="T1583.003: Virtual Private Server"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="G0088: TEMP.Veles"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+    }
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+}

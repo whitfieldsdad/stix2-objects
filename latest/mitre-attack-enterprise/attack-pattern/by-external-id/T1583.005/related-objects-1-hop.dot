@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="T1583.005: Botnet", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2" [label="T1583: Acquire Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" [label="G1023: APT5"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0f7bb8ed-f114-48f6-b57f-d2047d11ca17" [label="DET0837: Detection of Botnet"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" -> "attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2" [label="subtechnique-of"];
+    "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="mitigates"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="uses"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="uses"];
+    "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" -> "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="uses"];
+    "x-mitre-detection-strategy--0f7bb8ed-f114-48f6-b57f-d2047d11ca17" -> "attack-pattern--31225cd3-cd46-4575-b287-c2c14011c074" [label="detects"];
+}

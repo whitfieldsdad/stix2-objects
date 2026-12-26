@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5fb0bb0d-cc9c-47aa-86f2-567b4ee642ff" [label="DET0556: Behavior-chain detection strategy for T1127.001 Trusted Developer Utilities Proxy Execution: MSBuild (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c92e3d68-2349-49e4-a341-7edca2deff96" [label="T1127.001: MSBuild"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e24b6c08-4fd0-40c7-a71a-762cc08d6085" [label="AN1535: Analytic 1535"];
+    }
+    "x-mitre-analytic--e24b6c08-4fd0-40c7-a71a-762cc08d6085" -> "x-mitre-detection-strategy--5fb0bb0d-cc9c-47aa-86f2-567b4ee642ff" [label="related-to"];
+    "x-mitre-detection-strategy--5fb0bb0d-cc9c-47aa-86f2-567b4ee642ff" -> "attack-pattern--c92e3d68-2349-49e4-a341-7edca2deff96" [label="detects"];
+}

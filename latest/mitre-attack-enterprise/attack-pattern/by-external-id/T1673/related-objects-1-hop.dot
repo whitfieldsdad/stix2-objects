@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="T1673: Virtual Machine Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="intrusion-set";
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5d3fa1db-5041-4560-b87b-8f61cc225c52" [label="S1096: Cheerscrypt"];
+        "malware--df0b59fe-0193-49ea-84e1-9207139c716c" [label="S1217: VIRTUALPITA"];
+        "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="S1242: Qilin"];
+        "malware--6f22487c-dbbf-4a5b-85ca-a8c85e8f2f80" [label="S9019: PureCrypter"];
+        "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c" [label="S9060: MiniBus"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--85849149-b36f-4562-9478-65c4e8f97dec" [label="DET0199: Detection Strategy for Virtual Machine Discovery"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "malware--5d3fa1db-5041-4560-b87b-8f61cc225c52" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "malware--df0b59fe-0193-49ea-84e1-9207139c716c" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "malware--6f22487c-dbbf-4a5b-85ca-a8c85e8f2f80" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="uses"];
+    "x-mitre-detection-strategy--85849149-b36f-4562-9478-65c4e8f97dec" -> "attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb" [label="detects"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068" [label="AN1940: Analytic 1940", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--80741edd-b775-4c33-91a2-4a0d1ee4f6bc" [label="DET0808: Detection of Vulnerabilities"];
+    }
+    "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068" -> "x-mitre-detection-strategy--80741edd-b775-4c33-91a2-4a0d1ee4f6bc" [label="related-to"];
+}

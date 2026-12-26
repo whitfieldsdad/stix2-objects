@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="DET0139: Detection of Credential Harvesting via API Hooking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f5946b5e-9408-485f-a7f7-b5efc88909b6" [label="T1056.004: Credential API Hooking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--89e3c3a3-249e-4af3-8885-92c228d88b02" [label="AN0389: Analytic 0389"];
+        "x-mitre-analytic--c031c27b-4d05-406a-8538-04ce1df41d35" [label="AN0390: Analytic 0390"];
+        "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" [label="AN0391: Analytic 0391"];
+    }
+    "x-mitre-analytic--89e3c3a3-249e-4af3-8885-92c228d88b02" -> "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="related-to"];
+    "x-mitre-analytic--c031c27b-4d05-406a-8538-04ce1df41d35" -> "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="related-to"];
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" -> "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="related-to"];
+    "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" -> "attack-pattern--f5946b5e-9408-485f-a7f7-b5efc88909b6" [label="detects"];
+}

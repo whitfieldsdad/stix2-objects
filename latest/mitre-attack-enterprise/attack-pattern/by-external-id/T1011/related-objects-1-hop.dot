@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="T1011: Exfiltration Over Other Network Medium", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" [label="T1011.001: Exfiltration Over Bluetooth"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9280a84d-bf77-4a86-a052-ce6ea0d50e72" [label="DET0077: Detection of Exfiltration Over Alternate Network Interfaces"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" -> "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="subtechnique-of"];
+    "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="mitigates"];
+    "x-mitre-detection-strategy--9280a84d-bf77-4a86-a052-ce6ea0d50e72" -> "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="detects"];
+}

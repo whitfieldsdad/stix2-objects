@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8ea556b8-d6d3-430c-a438-847b00e607a5" [label="AN1479: Analytic 1479", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="DC0051: Firewall Rule Modification"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f9c29db2-8790-4255-957f-9a02f1d8d024" [label="DET0536: Detection Strategy for Wi-Fi Networks"];
+    }
+    "x-mitre-analytic--8ea556b8-d6d3-430c-a438-847b00e607a5" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+    "x-mitre-analytic--8ea556b8-d6d3-430c-a438-847b00e607a5" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--8ea556b8-d6d3-430c-a438-847b00e607a5" -> "x-mitre-detection-strategy--f9c29db2-8790-4255-957f-9a02f1d8d024" [label="related-to"];
+}

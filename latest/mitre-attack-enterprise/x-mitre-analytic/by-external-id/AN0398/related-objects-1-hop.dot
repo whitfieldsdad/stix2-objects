@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" [label="AN0398: Analytic 0398", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="DET0141: Detect Time-Based Evasion via Sleep, Timer Loops, and Delayed Execution"];
+    }
+    "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" -> "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="related-to"];
+}

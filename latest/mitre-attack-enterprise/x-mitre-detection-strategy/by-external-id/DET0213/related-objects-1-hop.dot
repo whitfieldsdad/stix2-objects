@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d96f78ad-21cd-45dc-940a-63b348894728" [label="DET0213: Detection Strategy for Data Transfer Size Limits and Chunked Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="T1030: Data Transfer Size Limits"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1e9fdc71-d073-403a-9ee9-bab091318454" [label="AN0596: Analytic 0596"];
+        "x-mitre-analytic--4baad14d-46b1-4e96-9e2a-138ae4e3ec75" [label="AN0597: Analytic 0597"];
+        "x-mitre-analytic--d0edef63-9a98-4435-9f4b-2c577c7de41d" [label="AN0598: Analytic 0598"];
+    }
+    "x-mitre-analytic--1e9fdc71-d073-403a-9ee9-bab091318454" -> "x-mitre-detection-strategy--d96f78ad-21cd-45dc-940a-63b348894728" [label="related-to"];
+    "x-mitre-analytic--4baad14d-46b1-4e96-9e2a-138ae4e3ec75" -> "x-mitre-detection-strategy--d96f78ad-21cd-45dc-940a-63b348894728" [label="related-to"];
+    "x-mitre-analytic--d0edef63-9a98-4435-9f4b-2c577c7de41d" -> "x-mitre-detection-strategy--d96f78ad-21cd-45dc-940a-63b348894728" [label="related-to"];
+    "x-mitre-detection-strategy--d96f78ad-21cd-45dc-940a-63b348894728" -> "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="detects"];
+}

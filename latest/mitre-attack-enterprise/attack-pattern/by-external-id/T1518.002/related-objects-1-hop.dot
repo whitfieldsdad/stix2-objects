@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4a6cfdae-1417-40c7-a84e-f59d21c58266" [label="T1518.002: Backup Software Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="T1518: Software Discovery"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a3bdd6e2-92d3-45db-a486-9f051c68672b" [label="DET0088: Backup Software Discovery via CLI, Registry, and Process Inspection (T1518.002)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--4a6cfdae-1417-40c7-a84e-f59d21c58266" -> "attack-pattern--e3b6daca-e963-4a69-aee6-ed4fd653ad58" [label="subtechnique-of"];
+    "attack-pattern--4a6cfdae-1417-40c7-a84e-f59d21c58266" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--4a6cfdae-1417-40c7-a84e-f59d21c58266" [label="uses"];
+    "x-mitre-detection-strategy--a3bdd6e2-92d3-45db-a486-9f051c68672b" -> "attack-pattern--4a6cfdae-1417-40c7-a84e-f59d21c58266" [label="detects"];
+}

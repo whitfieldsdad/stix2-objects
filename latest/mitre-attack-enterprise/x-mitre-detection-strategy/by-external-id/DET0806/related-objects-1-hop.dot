@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--59dd7be2-7f37-4b8c-a1a7-3ed71d37cac8" [label="DET0806: Detection of Determine Physical Locations", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="T1591.001: Determine Physical Locations"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cf5aa9ca-0f1b-4707-94af-484228fd6199" [label="AN1938: Analytic 1938"];
+    }
+    "x-mitre-analytic--cf5aa9ca-0f1b-4707-94af-484228fd6199" -> "x-mitre-detection-strategy--59dd7be2-7f37-4b8c-a1a7-3ed71d37cac8" [label="related-to"];
+    "x-mitre-detection-strategy--59dd7be2-7f37-4b8c-a1a7-3ed71d37cac8" -> "attack-pattern--ed730f20-0e44-48b9-85f8-0e2adeb76867" [label="detects"];
+}

@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="T1596.005: Scan Databases", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="T1596: Search Open Technical Databases"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fa1f7635-b4a2-4a2b-87ae-50cb4dbee328" [label="DET0858: Detection of Scan Databases"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="mitigates"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="uses"];
+    "x-mitre-detection-strategy--fa1f7635-b4a2-4a2b-87ae-50cb4dbee328" -> "attack-pattern--ec4be82f-940c-4dcb-87fe-2bbdd17c692f" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1e8c8a62-9546-4323-a561-83e9fad94fa0" [label="DET0875: Detection of Code Signing Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="T1588.003: Code Signing Certificates"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--23b9c988-be01-4092-b9c4-0ddec8d58891" [label="AN2007: Analytic 2007"];
+    }
+    "x-mitre-analytic--23b9c988-be01-4092-b9c4-0ddec8d58891" -> "x-mitre-detection-strategy--1e8c8a62-9546-4323-a561-83e9fad94fa0" [label="related-to"];
+    "x-mitre-detection-strategy--1e8c8a62-9546-4323-a561-83e9fad94fa0" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="detects"];
+}

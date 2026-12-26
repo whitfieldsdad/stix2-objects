@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--aea09aae-c0c3-4453-aa44-ea0153e5cb8c" [label="DET0344: Detection Strategy for Fileless Storage via Registry, WMI, and Shared Memory", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939" [label="T1027.011: Fileless Storage"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4f5f4b26-0bf0-4f3d-b8ac-1af660923bd2" [label="AN0973: Analytic 0973"];
+        "x-mitre-analytic--b521510b-83bc-46a2-8fc8-65a6975bcfca" [label="AN0974: Analytic 0974"];
+    }
+    "x-mitre-analytic--4f5f4b26-0bf0-4f3d-b8ac-1af660923bd2" -> "x-mitre-detection-strategy--aea09aae-c0c3-4453-aa44-ea0153e5cb8c" [label="related-to"];
+    "x-mitre-analytic--b521510b-83bc-46a2-8fc8-65a6975bcfca" -> "x-mitre-detection-strategy--aea09aae-c0c3-4453-aa44-ea0153e5cb8c" [label="related-to"];
+    "x-mitre-detection-strategy--aea09aae-c0c3-4453-aa44-ea0153e5cb8c" -> "attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939" [label="detects"];
+}

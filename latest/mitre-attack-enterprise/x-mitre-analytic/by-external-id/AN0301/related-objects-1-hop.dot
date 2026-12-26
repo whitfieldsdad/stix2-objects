@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--cfc7b6bc-2ca3-4407-a835-b40bf6a98efc" [label="AN0301: Analytic 0301", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="DET0107: Detection Strategy for Spearphishing Links"];
+    }
+    "x-mitre-analytic--cfc7b6bc-2ca3-4407-a835-b40bf6a98efc" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--cfc7b6bc-2ca3-4407-a835-b40bf6a98efc" -> "x-mitre-detection-strategy--ed58a144-2554-495c-9c60-18e6f817aa75" [label="related-to"];
+}

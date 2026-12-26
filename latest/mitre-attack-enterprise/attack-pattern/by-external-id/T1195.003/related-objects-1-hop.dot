@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" [label="DET0368: Hardware Supply Chain Compromise Detection via Host Status & Boot Integrity Checks"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+    }
+    "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="subtechnique-of"];
+    "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="mitigates"];
+    "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="detects"];
+}

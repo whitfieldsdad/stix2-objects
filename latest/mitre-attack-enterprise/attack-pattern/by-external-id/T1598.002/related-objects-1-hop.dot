@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="T1598.002: Spearphishing Attachment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="T1598: Phishing for Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e" [label="G0121: Sidewinder"];
+        "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710" [label="G1008: SideCopy"];
+        "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" [label="G1033: Star Blizzard"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e62ddd99-6357-4388-b3df-d7d7b6984630" [label="DET0865: Detection of Spearphishing Attachment"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" -> "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="subtechnique-of"];
+    "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="mitigates"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="uses"];
+    "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="uses"];
+    "intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="uses"];
+    "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="uses"];
+    "x-mitre-detection-strategy--e62ddd99-6357-4388-b3df-d7d7b6984630" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="detects"];
+}

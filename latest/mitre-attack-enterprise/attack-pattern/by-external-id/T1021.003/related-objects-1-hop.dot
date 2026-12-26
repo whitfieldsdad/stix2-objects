@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="T1021.003: Distributed Component Object Model", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" [label="DET0285: Multi-Event Behavioral Detection for DCOM-Based Remote Code Execution"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" -> "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="subtechnique-of"];
+    "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="mitigates"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="uses"];
+    "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="detects"];
+}

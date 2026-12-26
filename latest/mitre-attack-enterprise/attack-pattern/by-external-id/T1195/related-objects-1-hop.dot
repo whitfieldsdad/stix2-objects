@@ -1,0 +1,59 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+        "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" [label="M1016: Vulnerability Scanning"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--b5a8fb8b-4ff1-43e5-a1ad-75ae565f5175" [label="S1148: Raccoon Stealer"];
+        "malware--674c514f-e485-47a8-9d49-1aaa70de155b" [label="S1213: Lumma Stealer"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" [label="DET0537: Behavioral detection for Supply Chain Compromise (package/update tamper → install → first-run)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+    }
+    "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="subtechnique-of"];
+    "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="subtechnique-of"];
+    "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="subtechnique-of"];
+    "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="uses"];
+    "malware--b5a8fb8b-4ff1-43e5-a1ad-75ae565f5175" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="uses"];
+    "malware--674c514f-e485-47a8-9d49-1aaa70de155b" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="uses"];
+    "x-mitre-detection-strategy--18c9199f-d6b6-4efe-ac90-9a1b7b8c6f36" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="detects"];
+}

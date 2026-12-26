@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="T1491.002: External Defacement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="T1491: Defacement"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" [label="M1053: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="DET0590: Behavioral Detection of External Website Defacement across Platforms"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="subtechnique-of"];
+    "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" -> "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="uses"];
+    "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" -> "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="detects"];
+}

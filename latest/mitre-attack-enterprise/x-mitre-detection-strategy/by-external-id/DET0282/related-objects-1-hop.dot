@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0a931f22-4820-48aa-8051-056da15a6183" [label="DET0282: Detection Strategy for System Binary Proxy Execution: Regsvr32", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" [label="T1218.010: Regsvr32"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" [label="AN0785: Analytic 0785"];
+    }
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" -> "x-mitre-detection-strategy--0a931f22-4820-48aa-8051-056da15a6183" [label="related-to"];
+    "x-mitre-detection-strategy--0a931f22-4820-48aa-8051-056da15a6183" -> "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab" [label="detects"];
+}

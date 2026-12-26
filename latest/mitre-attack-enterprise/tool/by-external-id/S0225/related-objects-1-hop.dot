@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="S0225: sqlmap", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" [label="C0061: Operation Digital Eye"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" [label="G0130: Ajax Security Team"];
+    }
+    "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" -> "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="uses"];
+    "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+}

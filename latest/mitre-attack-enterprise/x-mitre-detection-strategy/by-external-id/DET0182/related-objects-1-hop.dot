@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e7870b55-7420-444a-9751-99fb5fbf4cd9" [label="DET0182: Behavior-chain detection for T1135 Network Share Discovery across Windows, Linux, and macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="T1135: Network Share Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8a2537c3-9e9a-482d-81e2-281f88cf8878" [label="AN0513: Analytic 0513"];
+        "x-mitre-analytic--2de35397-ef03-4ffe-b531-d7ad61a6f41d" [label="AN0514: Analytic 0514"];
+        "x-mitre-analytic--5a9238a9-acd0-44f0-bd41-f86ef433775b" [label="AN0515: Analytic 0515"];
+    }
+    "x-mitre-analytic--8a2537c3-9e9a-482d-81e2-281f88cf8878" -> "x-mitre-detection-strategy--e7870b55-7420-444a-9751-99fb5fbf4cd9" [label="related-to"];
+    "x-mitre-analytic--2de35397-ef03-4ffe-b531-d7ad61a6f41d" -> "x-mitre-detection-strategy--e7870b55-7420-444a-9751-99fb5fbf4cd9" [label="related-to"];
+    "x-mitre-analytic--5a9238a9-acd0-44f0-bd41-f86ef433775b" -> "x-mitre-detection-strategy--e7870b55-7420-444a-9751-99fb5fbf4cd9" [label="related-to"];
+    "x-mitre-detection-strategy--e7870b55-7420-444a-9751-99fb5fbf4cd9" -> "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="DET0076: Behavioral Detection of Visual Basic Execution (VBS/VBA/VBScript)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="T1059.005: Visual Basic"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" [label="AN0209: Analytic 0209"];
+        "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" [label="AN0210: Analytic 0210"];
+        "x-mitre-analytic--08318de4-1327-48ac-a686-403162d3891f" [label="AN0211: Analytic 0211"];
+    }
+    "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" -> "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="related-to"];
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" -> "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="related-to"];
+    "x-mitre-analytic--08318de4-1327-48ac-a686-403162d3891f" -> "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="related-to"];
+    "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" -> "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="detects"];
+}

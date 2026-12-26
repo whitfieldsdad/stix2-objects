@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" [label="DET0431: Detection Strategy for Email Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fcf5bccf-be7a-48ff-b7a7-8d6019279301" [label="T1684.002: Email Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c0055eb3-5579-48a8-b9d3-df6dd67bc388" [label="AN1202: Analytic 1202"];
+        "x-mitre-analytic--38300670-8c96-4f80-bc1b-d69242023a20" [label="AN1203: Analytic 1203"];
+        "x-mitre-analytic--0c4a2cfd-a064-4f45-9c07-eb5c1044dd61" [label="AN1204: Analytic 1204"];
+        "x-mitre-analytic--e7a0e155-e0bc-45b5-b0ef-98ec4f5eea63" [label="AN1205: Analytic 1205"];
+    }
+    "x-mitre-analytic--c0055eb3-5579-48a8-b9d3-df6dd67bc388" -> "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" [label="related-to"];
+    "x-mitre-analytic--38300670-8c96-4f80-bc1b-d69242023a20" -> "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" [label="related-to"];
+    "x-mitre-analytic--0c4a2cfd-a064-4f45-9c07-eb5c1044dd61" -> "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" [label="related-to"];
+    "x-mitre-analytic--e7a0e155-e0bc-45b5-b0ef-98ec4f5eea63" -> "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" [label="related-to"];
+    "x-mitre-detection-strategy--6dec9c28-6dcb-4470-ad69-6cdb520adb53" -> "attack-pattern--fcf5bccf-be7a-48ff-b7a7-8d6019279301" [label="detects"];
+}

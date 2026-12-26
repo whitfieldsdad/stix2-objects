@@ -1,0 +1,63 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="T1548.001: Setuid and Setgid"];
+        "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="T1548.002: Bypass User Account Control"];
+        "attack-pattern--1365fe3b-0f50-455d-b4da-266ce31c23b0" [label="T1548.003: Sudo and Sudo Caching"];
+        "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="T1548.004: Elevated Execution with Prompt"];
+        "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="T1548.005: Temporary Elevated Cloud Access"];
+        "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" [label="T1548.006: TCC Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+        "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" [label="M1052: User Account Control"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--4e385fa6-ebe0-43fc-9ccf-5b51b5dc4d79" [label="S1130: Raspberry Robin"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="DET0345: Detection Strategy for Abuse Elevation Control Mechanism (T1548)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--1365fe3b-0f50-455d-b4da-266ce31c23b0" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--e8a0a025-3601-4755-abfb-8d08283329fb" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="uses"];
+    "malware--4e385fa6-ebe0-43fc-9ccf-5b51b5dc4d79" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="uses"];
+    "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="detects"];
+}

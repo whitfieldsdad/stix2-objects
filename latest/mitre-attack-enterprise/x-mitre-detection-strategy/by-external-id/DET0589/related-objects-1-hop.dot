@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" [label="DET0589: Detect Modification of Authentication Process via Reversible Encryption", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="T1556.005: Reversible Encryption"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" [label="AN1621: Analytic 1621"];
+    }
+    "x-mitre-analytic--105ca36e-c3e0-48c4-ada3-7f8c4aa4430f" -> "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" [label="related-to"];
+    "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" -> "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="detects"];
+}

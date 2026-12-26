@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--095e0e71-498f-4403-a69f-5a6e4ff50503" [label="DET0873: Detection of Establish Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="T1585: Establish Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2eb3d192-6e04-4e42-af63-ed3f54f65285" [label="AN2005: Analytic 2005"];
+    }
+    "x-mitre-analytic--2eb3d192-6e04-4e42-af63-ed3f54f65285" -> "x-mitre-detection-strategy--095e0e71-498f-4403-a69f-5a6e4ff50503" [label="related-to"];
+    "x-mitre-detection-strategy--095e0e71-498f-4403-a69f-5a6e4ff50503" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="detects"];
+}

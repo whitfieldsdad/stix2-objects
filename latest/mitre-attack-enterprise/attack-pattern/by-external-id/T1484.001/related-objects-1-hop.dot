@@ -1,0 +1,79 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="T1484.001: Group Policy Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="T1484: Domain or Tenant Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--df8eb785-70f8-4300-b444-277ba849083d" [label="C0034: 2022 Ukraine Electric Power Attack"];
+        "campaign--1a0576df-df21-4775-843e-844d8a58a94b" [label="C0058: SharePoint ToolShell Exploitation"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" [label="G0119: Indrik Spider"];
+        "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" [label="G1021: Cinnamon Tempest"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--cc4c1287-9c86-4447-810c-744f3880ec37" [label="S0554: Egregor"];
+        "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" [label="S0688: Meteor"];
+        "malware--a0ab8a96-40c9-4483-8a54-3fafa6d6007a" [label="S0697: HermeticWiper"];
+        "malware--1da748a5-875d-4212-9222-b4c23ab861be" [label="S1058: Prestige"];
+        "malware--a4578560-42cf-4075-9fa2-056f0058c881" [label="S1199: LockBit 2.0"];
+        "malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52" [label="S1202: LockBit 3.0"];
+        "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="S1242: Qilin"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" [label="DET0305: Detection of Group Policy Modifications via AD Object Changes and File Activity"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" -> "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="subtechnique-of"];
+    "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "campaign--1a0576df-df21-4775-843e-844d8a58a94b" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="mitigates"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--cc4c1287-9c86-4447-810c-744f3880ec37" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--a0ab8a96-40c9-4483-8a54-3fafa6d6007a" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--1da748a5-875d-4212-9222-b4c23ab861be" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--a4578560-42cf-4075-9fa2-056f0058c881" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="uses"];
+    "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="detects"];
+}

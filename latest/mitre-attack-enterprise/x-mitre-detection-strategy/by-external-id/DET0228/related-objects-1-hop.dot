@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" [label="DET0228: Detect Multi-Stage Command and Control Channels", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84e02621-8fdf-470f-bd58-993bb6a89d91" [label="T1104: Multi-Stage Channels"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f13ff1ad-5c7b-4136-b5cb-7a5663c3c54f" [label="AN0637: Analytic 0637"];
+        "x-mitre-analytic--e5fcc815-0ab4-4da9-aade-659b87d079da" [label="AN0638: Analytic 0638"];
+        "x-mitre-analytic--53ba6028-13cd-449e-aab4-d2f9fea458a4" [label="AN0639: Analytic 0639"];
+        "x-mitre-analytic--e8c91885-736e-4348-ba09-2acfbdd8b176" [label="AN0640: Analytic 0640"];
+    }
+    "x-mitre-analytic--f13ff1ad-5c7b-4136-b5cb-7a5663c3c54f" -> "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" [label="related-to"];
+    "x-mitre-analytic--e5fcc815-0ab4-4da9-aade-659b87d079da" -> "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" [label="related-to"];
+    "x-mitre-analytic--53ba6028-13cd-449e-aab4-d2f9fea458a4" -> "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" [label="related-to"];
+    "x-mitre-analytic--e8c91885-736e-4348-ba09-2acfbdd8b176" -> "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" [label="related-to"];
+    "x-mitre-detection-strategy--6368178a-04c5-490b-96d5-f12dcccd0497" -> "attack-pattern--84e02621-8fdf-470f-bd58-993bb6a89d91" [label="detects"];
+}

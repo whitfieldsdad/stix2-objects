@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="T1071.005: Publish/Subscribe Protocols", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="T1071: Application Layer Protocol"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--f2e8c7a1-cae1-45c4-baf0-6f21bdcbb2c2" [label="S0026: GLOOXMAIL"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="DET0002: Behavioral Detection of Publish/Subscribe Protocol Misuse for C2"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="subtechnique-of"];
+    "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="mitigates"];
+    "malware--f2e8c7a1-cae1-45c4-baf0-6f21bdcbb2c2" -> "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="uses"];
+    "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" -> "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="detects"];
+}

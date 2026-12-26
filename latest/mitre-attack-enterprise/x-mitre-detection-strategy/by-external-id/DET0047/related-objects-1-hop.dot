@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8fb1967e-478f-4a83-9fb9-3da1015b8a26" [label="DET0047: Detect Local Email Collection via Outlook Data File Access and Command Line Tooling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1e9eb839-294b-48cc-b0d3-c45555a2a004" [label="T1114.001: Local Email Collection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" [label="AN0130: Analytic 0130"];
+    }
+    "x-mitre-analytic--11cd0577-97e6-4def-a86b-fe167ae4e33d" -> "x-mitre-detection-strategy--8fb1967e-478f-4a83-9fb9-3da1015b8a26" [label="related-to"];
+    "x-mitre-detection-strategy--8fb1967e-478f-4a83-9fb9-3da1015b8a26" -> "attack-pattern--1e9eb839-294b-48cc-b0d3-c45555a2a004" [label="detects"];
+}

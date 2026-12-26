@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b" [label="DET0066: User Execution – Malicious Link (click → suspicious egress → download/write → follow-on activity)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="T1204.001: Malicious Link"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--12849ba4-39da-48c9-bf3d-c51a6cc3f85b" [label="AN0178: Analytic 0178"];
+        "x-mitre-analytic--bbfa2ed1-f8d5-44cf-9da8-5e3fed544172" [label="AN0179: Analytic 0179"];
+        "x-mitre-analytic--3f615721-c62f-4229-9c6e-cb873b2591e5" [label="AN0180: Analytic 0180"];
+    }
+    "x-mitre-analytic--12849ba4-39da-48c9-bf3d-c51a6cc3f85b" -> "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b" [label="related-to"];
+    "x-mitre-analytic--bbfa2ed1-f8d5-44cf-9da8-5e3fed544172" -> "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b" [label="related-to"];
+    "x-mitre-analytic--3f615721-c62f-4229-9c6e-cb873b2591e5" -> "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b" [label="related-to"];
+    "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b" -> "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9" [label="detects"];
+}

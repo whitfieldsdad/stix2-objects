@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--7bb5fae9-53ad-4424-866b-f0ea2a8b731d" [label="M1020: SSL/TLS Inspection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="T1090.004: Domain Fronting"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="T1573: Encrypted Channel"];
+    }
+    "course-of-action--7bb5fae9-53ad-4424-866b-f0ea2a8b731d" -> "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="mitigates"];
+    "course-of-action--7bb5fae9-53ad-4424-866b-f0ea2a8b731d" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="mitigates"];
+    "course-of-action--7bb5fae9-53ad-4424-866b-f0ea2a8b731d" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="mitigates"];
+    "course-of-action--7bb5fae9-53ad-4424-866b-f0ea2a8b731d" -> "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="mitigates"];
+}

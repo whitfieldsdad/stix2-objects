@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fbac07bf-65d5-4222-88bb-0ef798417ebb" [label="DET0225: Detect unauthorized LSASS driver persistence via LSA plugin abuse (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="T1547.008: LSASS Driver"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5028303d-22d6-490c-b053-015e877d5829" [label="AN0629: Analytic 0629"];
+    }
+    "x-mitre-analytic--5028303d-22d6-490c-b053-015e877d5829" -> "x-mitre-detection-strategy--fbac07bf-65d5-4222-88bb-0ef798417ebb" [label="related-to"];
+    "x-mitre-detection-strategy--fbac07bf-65d5-4222-88bb-0ef798417ebb" -> "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="detects"];
+}

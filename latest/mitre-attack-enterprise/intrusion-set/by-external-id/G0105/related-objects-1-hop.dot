@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" [label="G0105: DarkVishnya", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="T1110: Brute Force"];
+        "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="T1135: Network Share Discovery"];
+        "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="T1200: Hardware Additions"];
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+        "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="T1571: Non-Standard Port"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="S0029: PsExec"];
+        "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="S0191: Winexe"];
+    }
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--b18eae87-b469-4e14-b454-b171b416bc18" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="uses"];
+}

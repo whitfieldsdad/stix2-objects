@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="DET0131: Behavioral Detection Strategy for Exfiltration Over Alternative Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="T1048: Exfiltration Over Alternative Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1543bc4a-7614-417a-85b9-d67e3da0350c" [label="AN0367: Analytic 0367"];
+        "x-mitre-analytic--7402eb3b-9349-478a-a8e9-7ee72c4b67c5" [label="AN0368: Analytic 0368"];
+        "x-mitre-analytic--c545f39e-d1a2-4b0e-bdf1-6a84226557e9" [label="AN0369: Analytic 0369"];
+        "x-mitre-analytic--8dbd751b-a2cf-418a-b409-daae78a250f8" [label="AN0370: Analytic 0370"];
+        "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" [label="AN0371: Analytic 0371"];
+    }
+    "x-mitre-analytic--1543bc4a-7614-417a-85b9-d67e3da0350c" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+    "x-mitre-analytic--7402eb3b-9349-478a-a8e9-7ee72c4b67c5" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+    "x-mitre-analytic--c545f39e-d1a2-4b0e-bdf1-6a84226557e9" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+    "x-mitre-analytic--8dbd751b-a2cf-418a-b409-daae78a250f8" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+    "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+    "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" -> "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" [label="DET0313: Detection Strategy for HTML Smuggling via JavaScript Blob + Dynamic File Drop", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="T1027.006: HTML Smuggling"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0cb02d2e-dcea-4195-80e7-81ec29b4d546" [label="AN0872: Analytic 0872"];
+        "x-mitre-analytic--30ae2215-5dd5-4ef2-82bd-965781ef1f42" [label="AN0873: Analytic 0873"];
+        "x-mitre-analytic--5f8b5ef5-8b4a-4713-a694-dc0746669a73" [label="AN0874: Analytic 0874"];
+    }
+    "x-mitre-analytic--0cb02d2e-dcea-4195-80e7-81ec29b4d546" -> "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" [label="related-to"];
+    "x-mitre-analytic--30ae2215-5dd5-4ef2-82bd-965781ef1f42" -> "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" [label="related-to"];
+    "x-mitre-analytic--5f8b5ef5-8b4a-4713-a694-dc0746669a73" -> "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" [label="related-to"];
+    "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="detects"];
+}

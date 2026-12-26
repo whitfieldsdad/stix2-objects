@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="DET0445: Detection of Proxy Infrastructure Setup and Traffic Bridging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0e9add05-93bd-47b2-acf5-1817f03e804a" [label="AN1229: Analytic 1229"];
+        "x-mitre-analytic--b95a3fbf-3d6c-4ead-8421-ff9c07ca4019" [label="AN1230: Analytic 1230"];
+        "x-mitre-analytic--aace8c0e-4534-432b-9a84-6e01c19570b7" [label="AN1231: Analytic 1231"];
+        "x-mitre-analytic--d8cc8663-020b-4fde-a8de-a92ecf97aea4" [label="AN1232: Analytic 1232"];
+        "x-mitre-analytic--a79ae1d1-1a8d-427d-aa6d-261ea63d5650" [label="AN1233: Analytic 1233"];
+    }
+    "x-mitre-analytic--0e9add05-93bd-47b2-acf5-1817f03e804a" -> "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="related-to"];
+    "x-mitre-analytic--b95a3fbf-3d6c-4ead-8421-ff9c07ca4019" -> "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="related-to"];
+    "x-mitre-analytic--aace8c0e-4534-432b-9a84-6e01c19570b7" -> "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="related-to"];
+    "x-mitre-analytic--d8cc8663-020b-4fde-a8de-a92ecf97aea4" -> "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="related-to"];
+    "x-mitre-analytic--a79ae1d1-1a8d-427d-aa6d-261ea63d5650" -> "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" [label="related-to"];
+    "x-mitre-detection-strategy--5c44619a-da36-4bbd-9730-efceacf2409f" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="detects"];
+}

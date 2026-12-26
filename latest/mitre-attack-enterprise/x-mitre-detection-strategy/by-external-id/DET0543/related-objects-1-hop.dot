@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="DET0543: Detection Strategy for Encrypted Channel via Asymmetric Cryptography across OS Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7e1c7338-11d5-4ab4-aefc-bbd81e26068d" [label="AN1496: Analytic 1496"];
+        "x-mitre-analytic--284edcb8-0141-4fe6-afb2-9fd8a2b82b49" [label="AN1497: Analytic 1497"];
+        "x-mitre-analytic--6b63caad-5d8d-4f23-be77-4e81d8904da6" [label="AN1498: Analytic 1498"];
+        "x-mitre-analytic--0f9943f2-0e7e-44da-b7dd-e1a7cd52aae0" [label="AN1499: Analytic 1499"];
+        "x-mitre-analytic--3e5930bf-6d79-4f75-9b9e-97cad9bf9232" [label="AN1500: Analytic 1500"];
+    }
+    "x-mitre-analytic--7e1c7338-11d5-4ab4-aefc-bbd81e26068d" -> "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="related-to"];
+    "x-mitre-analytic--284edcb8-0141-4fe6-afb2-9fd8a2b82b49" -> "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="related-to"];
+    "x-mitre-analytic--6b63caad-5d8d-4f23-be77-4e81d8904da6" -> "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="related-to"];
+    "x-mitre-analytic--0f9943f2-0e7e-44da-b7dd-e1a7cd52aae0" -> "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="related-to"];
+    "x-mitre-analytic--3e5930bf-6d79-4f75-9b9e-97cad9bf9232" -> "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" [label="related-to"];
+    "x-mitre-detection-strategy--e5448ab8-39d6-4364-ae7f-0459687251f7" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="detects"];
+}

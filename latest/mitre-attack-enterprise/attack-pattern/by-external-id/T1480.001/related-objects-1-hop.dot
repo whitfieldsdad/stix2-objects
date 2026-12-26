@@ -1,0 +1,55 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="T1480.001: Environmental Keying", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="T1480: Execution Guardrails"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" [label="M1055: Do Not Mitigate"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" [label="G0020: Equation"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--d3afa961-a80c-4043-9509-282cdf69ab21" [label="S0141: Winnti for Windows"];
+        "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" [label="S0240: ROKRAT"];
+        "malware--47afe41c-4c08-485e-b062-c3bd209a1cce" [label="S0260: InvisiMole"];
+        "malware--d52291b4-bb23-45a8-aef0-3dc7e986ba15" [label="S0685: PowerPunch"];
+        "malware--023254de-caaf-4a05-b2c7-e4e2f283f7a5" [label="S1100: Ninja"];
+        "malware--02739f57-7585-4319-acd3-794ae8ff3a70" [label="S1145: Pikabot"];
+        "malware--3824852d-1957-4712-9da0-38143723c060" [label="S1228: PUBLOAD"];
+        "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" [label="S1239: TONESHELL"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" [label="DET0474: Environmental Keying Discovery-to-Decryption Behavioral Chain Detection Strategy"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" -> "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="subtechnique-of"];
+    "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="mitigates"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--d3afa961-a80c-4043-9509-282cdf69ab21" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--60a9c2f0-b7a5-4e8e-959c-e1a3ff314a5f" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--47afe41c-4c08-485e-b062-c3bd209a1cce" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--d52291b4-bb23-45a8-aef0-3dc7e986ba15" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--023254de-caaf-4a05-b2c7-e4e2f283f7a5" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--02739f57-7585-4319-acd3-794ae8ff3a70" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--3824852d-1957-4712-9da0-38143723c060" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="uses"];
+    "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="detects"];
+}

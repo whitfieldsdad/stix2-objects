@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" [label="AN0022: Analytic 0022", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ec870f2d-bba3-43f9-95b8-c2f85678dba4" [label="DET0009: Supply-chain tamper in dependencies/dev-tools (manager→write/install→first-run→egress)"];
+    }
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--9e95639e-633f-47cf-b343-3ea771c19192" -> "x-mitre-detection-strategy--ec870f2d-bba3-43f9-95b8-c2f85678dba4" [label="related-to"];
+}

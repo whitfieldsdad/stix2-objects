@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" [label="S0404: esentutl", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="T1003.003: NTDS"];
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="T1006: Direct Volume Access"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="T1564.004: NTFS File Attributes"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+    }
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" [label="uses"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="uses"];
+}

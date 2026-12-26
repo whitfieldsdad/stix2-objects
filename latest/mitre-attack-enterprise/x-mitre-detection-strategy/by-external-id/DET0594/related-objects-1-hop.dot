@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3796aa06-65fe-4b9d-9d31-e6491b722632" [label="DET0594: Detection of Unauthorized DCSync Operations via Replication API Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f303a39a-6255-4b89-aecc-18c4d8ca7163" [label="T1003.006: DCSync"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" [label="AN1632: Analytic 1632"];
+    }
+    "x-mitre-analytic--9a68f1a7-65f0-4eef-a711-888bccbeb0d5" -> "x-mitre-detection-strategy--3796aa06-65fe-4b9d-9d31-e6491b722632" [label="related-to"];
+    "x-mitre-detection-strategy--3796aa06-65fe-4b9d-9d31-e6491b722632" -> "attack-pattern--f303a39a-6255-4b89-aecc-18c4d8ca7163" [label="detects"];
+}

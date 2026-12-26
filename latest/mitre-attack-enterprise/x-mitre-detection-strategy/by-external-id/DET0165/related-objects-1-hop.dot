@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="DET0165: Behavioral Detection of Command History Clearing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a" [label="T1070.003: Clear Command History"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0ebcdeba-7b02-4f1c-96c9-a602b3663446" [label="AN0467: Analytic 0467"];
+        "x-mitre-analytic--9199891a-1543-4f51-be59-4fffb03dfd43" [label="AN0468: Analytic 0468"];
+        "x-mitre-analytic--01b79770-a269-4b4d-bf09-a4760bae9c94" [label="AN0469: Analytic 0469"];
+        "x-mitre-analytic--d17e0719-d338-47eb-a5b4-8616749584cf" [label="AN0470: Analytic 0470"];
+        "x-mitre-analytic--7879313f-abf1-487a-b4d3-813f385ddce3" [label="AN0471: Analytic 0471"];
+    }
+    "x-mitre-analytic--0ebcdeba-7b02-4f1c-96c9-a602b3663446" -> "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="related-to"];
+    "x-mitre-analytic--9199891a-1543-4f51-be59-4fffb03dfd43" -> "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="related-to"];
+    "x-mitre-analytic--01b79770-a269-4b4d-bf09-a4760bae9c94" -> "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="related-to"];
+    "x-mitre-analytic--d17e0719-d338-47eb-a5b4-8616749584cf" -> "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="related-to"];
+    "x-mitre-analytic--7879313f-abf1-487a-b4d3-813f385ddce3" -> "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" [label="related-to"];
+    "x-mitre-detection-strategy--dcc65927-b113-4f42-b7bd-adb6caebf24a" -> "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a" [label="detects"];
+}

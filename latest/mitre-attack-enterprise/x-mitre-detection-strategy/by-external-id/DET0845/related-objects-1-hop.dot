@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5c228796-349e-4d7e-a3ca-51a5f8cbf294" [label="DET0845: Detection of Malware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970" [label="T1588.001: Malware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--de93de79-3f24-4022-9b03-7228ffacca6f" [label="AN1977: Analytic 1977"];
+    }
+    "x-mitre-analytic--de93de79-3f24-4022-9b03-7228ffacca6f" -> "x-mitre-detection-strategy--5c228796-349e-4d7e-a3ca-51a5f8cbf294" [label="related-to"];
+    "x-mitre-detection-strategy--5c228796-349e-4d7e-a3ca-51a5f8cbf294" -> "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="S0191: Winexe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4" [label="T1569.002: Service Execution"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321" [label="G0091: Silence"];
+        "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" [label="G0105: DarkVishnya"];
+    }
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="uses"];
+    "intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321" -> "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="uses"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" [label="uses"];
+    "tool--96fd6cc4-a693-4118-83ec-619e5352d07d" -> "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4" [label="uses"];
+}

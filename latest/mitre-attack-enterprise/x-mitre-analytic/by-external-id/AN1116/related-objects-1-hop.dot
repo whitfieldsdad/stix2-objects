@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" [label="AN1116: Analytic 1116", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--71a8576b-c9ef-4485-b461-d706fd757a67" [label="DET0398: Detect Office Startup-Based Persistence via Macros, Forms, and Registry Hooks"];
+    }
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--e643c4aa-dc7d-43d9-b36e-f13d733f8e9a" -> "x-mitre-detection-strategy--71a8576b-c9ef-4485-b461-d706fd757a67" [label="related-to"];
+}

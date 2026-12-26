@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1443f662-d249-4458-b8fe-2c2da7b64569" [label="AN1017: Analytic 1017", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--24eeb599-bc8c-4e86-9adf-232153bcb14b" [label="DET0357: Behavioral Detection of Internet Connection Discovery"];
+    }
+    "x-mitre-analytic--1443f662-d249-4458-b8fe-2c2da7b64569" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--1443f662-d249-4458-b8fe-2c2da7b64569" -> "x-mitre-detection-strategy--24eeb599-bc8c-4e86-9adf-232153bcb14b" [label="related-to"];
+}

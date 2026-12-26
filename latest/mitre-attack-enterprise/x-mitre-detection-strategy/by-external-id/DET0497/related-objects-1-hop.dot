@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="DET0497: Detection of Defense Impairment through Disabled or Modified Tools across OS Platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7faf6f37-f074-4b9d-be19-618c3516486d" [label="AN1369: Analytic 1369"];
+        "x-mitre-analytic--bda03bab-3f0b-4bd0-8a8f-77bcb2b1ee7d" [label="AN1370: Analytic 1370"];
+        "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" [label="AN1371: Analytic 1371"];
+        "x-mitre-analytic--5d329e39-a38b-47cd-8d3d-fa7515280fd7" [label="AN1372: Analytic 1372"];
+        "x-mitre-analytic--f421cbe1-d42e-45e9-adad-12c6ed0a5cb8" [label="AN1373: Analytic 1373"];
+        "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" [label="AN1374: Analytic 1374"];
+        "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" [label="AN2044: Analytic 2044"];
+    }
+    "x-mitre-analytic--7faf6f37-f074-4b9d-be19-618c3516486d" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--bda03bab-3f0b-4bd0-8a8f-77bcb2b1ee7d" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--5d329e39-a38b-47cd-8d3d-fa7515280fd7" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--f421cbe1-d42e-45e9-adad-12c6ed0a5cb8" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-analytic--2b990a38-dedf-4a9a-9bd2-9a805c2f1b46" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+    "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="detects"];
+}

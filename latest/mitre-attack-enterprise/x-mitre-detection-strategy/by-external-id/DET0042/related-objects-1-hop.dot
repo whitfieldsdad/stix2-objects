@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1d738832-3de4-45f0-98e5-ac37642619e8" [label="DET0042: Detection Strategy for T1218.012 Verclsid Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="T1218.012: Verclsid"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e9f451b7-1b9e-420e-983a-3442547b7180" [label="AN0118: Analytic 0118"];
+    }
+    "x-mitre-analytic--e9f451b7-1b9e-420e-983a-3442547b7180" -> "x-mitre-detection-strategy--1d738832-3de4-45f0-98e5-ac37642619e8" [label="related-to"];
+    "x-mitre-detection-strategy--1d738832-3de4-45f0-98e5-ac37642619e8" -> "attack-pattern--808e6329-ca91-4b87-ac2d-8eadc5f8f327" [label="detects"];
+}

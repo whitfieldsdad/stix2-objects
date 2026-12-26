@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" [label="AN1089: Analytic 1089", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="DET0386: Cloud Account Enumeration via API, CLI, and Scripting Interfaces"];
+    }
+    "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--0961ff0c-8c36-4820-948d-12855b7f5cc7" -> "x-mitre-detection-strategy--880c0a88-bbd5-4d71-b8bd-72fbab7d58b2" [label="related-to"];
+}

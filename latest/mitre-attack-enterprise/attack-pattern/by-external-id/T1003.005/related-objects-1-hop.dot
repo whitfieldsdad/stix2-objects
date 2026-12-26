@@ -1,0 +1,67 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="T1003.005: Cached Domain Credentials", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" [label="G0064: APT33"];
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" [label="G0077: Leafminer"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--4b6ec280-7bbb-48ff-ae59-b189520ebe83" [label="S0439: Okrum"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--c9cd7ec9-40b7-49db-80be-1399eddd9c52" [label="S0119: Cachedump"];
+        "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" [label="S0192: Pupy"];
+        "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" [label="S0349: LaZagne"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" [label="DET0513: Detection of Cached Domain Credential Dumping via Local Hash Cache Access"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="subtechnique-of"];
+    "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "malware--4b6ec280-7bbb-48ff-ae59-b189520ebe83" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "tool--c9cd7ec9-40b7-49db-80be-1399eddd9c52" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+    "x-mitre-detection-strategy--90b5ad4f-44bf-46e2-ac66-6e81e573e3fb" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="detects"];
+}

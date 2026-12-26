@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="DET0420: Detect User Activity Based Sandbox Evasion via Input & Artifact Probing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="T1497.002: User Activity Based Checks"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5bd6658f-4391-4d77-bed8-9b141b0fa3ae" [label="AN1182: Analytic 1182"];
+        "x-mitre-analytic--21773356-1c94-4edc-b368-008c86a5929e" [label="AN1183: Analytic 1183"];
+        "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" [label="AN1184: Analytic 1184"];
+    }
+    "x-mitre-analytic--5bd6658f-4391-4d77-bed8-9b141b0fa3ae" -> "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="related-to"];
+    "x-mitre-analytic--21773356-1c94-4edc-b368-008c86a5929e" -> "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="related-to"];
+    "x-mitre-analytic--e3a0ea8d-0018-4603-912a-4d40d0f75390" -> "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="related-to"];
+    "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="detects"];
+}

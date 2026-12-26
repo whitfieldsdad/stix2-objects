@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="T1127.003: JamPlus", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ff25900d-76d5-449b-a351-8824e62fc81b" [label="T1127: Trusted Developer Utilities Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--680956cb-d8c6-447c-99b4-82865fb89255" [label="DET0585: Behavior-chain detection strategy for T1127.003 Trusted Developer Utilities Proxy Execution: JamPlus (Windows)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--7d356151-a69d-404e-896b-71618952702a" -> "attack-pattern--ff25900d-76d5-449b-a351-8824e62fc81b" [label="subtechnique-of"];
+    "attack-pattern--7d356151-a69d-404e-896b-71618952702a" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--7d356151-a69d-404e-896b-71618952702a" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="mitigates"];
+    "x-mitre-detection-strategy--680956cb-d8c6-447c-99b4-82865fb89255" -> "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="detects"];
+}

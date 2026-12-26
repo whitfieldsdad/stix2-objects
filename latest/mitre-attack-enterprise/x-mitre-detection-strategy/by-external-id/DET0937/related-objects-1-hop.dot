@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b91d85aa-d207-407e-b3dd-3adc4ed8fab0" [label="DET0937: Detection of Automated CAPTCHA", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d35b46b5-9be7-4a74-810b-2eabdd167fea" [label="T1696.001: Automate CAPTCHA Completion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c3462a9e-35e2-4f7f-a132-d7379dd26eeb" [label="AN2104: Analytic 2104"];
+    }
+    "x-mitre-analytic--c3462a9e-35e2-4f7f-a132-d7379dd26eeb" -> "x-mitre-detection-strategy--b91d85aa-d207-407e-b3dd-3adc4ed8fab0" [label="related-to"];
+    "x-mitre-detection-strategy--b91d85aa-d207-407e-b3dd-3adc4ed8fab0" -> "attack-pattern--d35b46b5-9be7-4a74-810b-2eabdd167fea" [label="detects"];
+}

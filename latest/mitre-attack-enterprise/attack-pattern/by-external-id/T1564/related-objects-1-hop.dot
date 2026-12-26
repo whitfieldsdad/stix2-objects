@@ -1,0 +1,81 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" [label="T1564.001: Hidden Files and Directories"];
+        "attack-pattern--8c4aef43-48d5-49aa-b2af-c0cd58d30c3d" [label="T1564.002: Hidden Users"];
+        "attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0" [label="T1564.003: Hidden Window"];
+        "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" [label="T1564.004: NTFS File Attributes"];
+        "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" [label="T1564.005: Hidden File System"];
+        "attack-pattern--b5327dd1-6bf9-4785-a199-25bcbd1f4a9d" [label="T1564.006: Run Virtual Instance"];
+        "attack-pattern--c898c4b5-bf36-4e6e-a4ad-5b8c4c13e35b" [label="T1564.007: VBA Stomping"];
+        "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="T1564.008: Email Hiding Rules"];
+        "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" [label="T1564.009: Resource Forking"];
+        "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="T1564.010: Process Argument Spoofing"];
+        "attack-pattern--4a2975db-414e-4c0c-bd92-775987514b4b" [label="T1564.011: Ignore Process Interrupts"];
+        "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" [label="T1564.012: File/Path Exclusions"];
+        "attack-pattern--5bd41255-a224-4425-a2e2-e9d293eafe1c" [label="T1564.013: Bind Mounts"];
+        "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" [label="T1564.014: Extended Attributes"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" [label="M1049: Antivirus/Antimalware"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" [label="S0402: OSX/Shlayer"];
+        "malware--7bef1b56-4870-4e74-b32a-7dd88c390c44" [label="S0482: Bundlore"];
+        "malware--fde19a18-e502-467f-be14-58c71b4e7f4b" [label="S0670: WarzoneRAT"];
+        "malware--988976ff-beeb-4fb5-b07d-ca7437ea66e8" [label="S1011: Tarrask"];
+        "malware--5faaf81a-aa5b-4a4b-bae5-522439e068f8" [label="S1066: DarkTortilla"];
+        "malware--66637cd6-ae68-4bcd-af82-32f70a854175" [label="S9025: NOOPLDR"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--7cd0bc75-055b-4098-a00e-83dc8beaff14" [label="S0332: Remcos"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="DET0502: Detection Strategy for Hidden Artifacts Across Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--8c4aef43-48d5-49aa-b2af-c0cd58d30c3d" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--f2857333-11d4-45bf-b064-2c28d8525be5" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--dfebc3b7-d19d-450b-81c7-6dafe4184c04" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--b5327dd1-6bf9-4785-a199-25bcbd1f4a9d" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--c898c4b5-bf36-4e6e-a4ad-5b8c4c13e35b" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--4a2975db-414e-4c0c-bd92-775987514b4b" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--5bd41255-a224-4425-a2e2-e9d293eafe1c" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--762e6f29-a62f-4d96-91ed-d0073181431f" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="mitigates"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="mitigates"];
+    "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "malware--7bef1b56-4870-4e74-b32a-7dd88c390c44" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "malware--fde19a18-e502-467f-be14-58c71b4e7f4b" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "malware--988976ff-beeb-4fb5-b07d-ca7437ea66e8" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "malware--5faaf81a-aa5b-4a4b-bae5-522439e068f8" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "malware--66637cd6-ae68-4bcd-af82-32f70a854175" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "tool--7cd0bc75-055b-4098-a00e-83dc8beaff14" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="uses"];
+    "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="detects"];
+}

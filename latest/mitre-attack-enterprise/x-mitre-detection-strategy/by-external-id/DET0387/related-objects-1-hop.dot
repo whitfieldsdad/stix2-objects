@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" [label="DET0387: Detect ARP Cache Poisoning Across Linux, Windows, and macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="T1557.002: ARP Cache Poisoning"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dc4a80e3-7670-474f-aaf6-c051d5dda83c" [label="AN1091: Analytic 1091"];
+        "x-mitre-analytic--5ee16525-5e86-4634-aa75-37468c4034c4" [label="AN1092: Analytic 1092"];
+        "x-mitre-analytic--0f996058-7524-4759-9d88-a8997e90ff3c" [label="AN1093: Analytic 1093"];
+    }
+    "x-mitre-analytic--dc4a80e3-7670-474f-aaf6-c051d5dda83c" -> "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" [label="related-to"];
+    "x-mitre-analytic--5ee16525-5e86-4634-aa75-37468c4034c4" -> "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" [label="related-to"];
+    "x-mitre-analytic--0f996058-7524-4759-9d88-a8997e90ff3c" -> "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" [label="related-to"];
+    "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="detects"];
+}

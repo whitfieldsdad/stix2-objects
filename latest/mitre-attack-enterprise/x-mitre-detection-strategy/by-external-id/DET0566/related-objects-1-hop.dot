@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--481a55d3-5f23-4428-9438-0220eab78678" [label="DET0566: Template Injection Detection - Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="T1221: Template Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dea5f6cc-d3bb-404b-8aab-f7366988a96e" [label="AN1564: Analytic 1564"];
+    }
+    "x-mitre-analytic--dea5f6cc-d3bb-404b-8aab-f7366988a96e" -> "x-mitre-detection-strategy--481a55d3-5f23-4428-9438-0220eab78678" [label="related-to"];
+    "x-mitre-detection-strategy--481a55d3-5f23-4428-9438-0220eab78678" -> "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="detects"];
+}

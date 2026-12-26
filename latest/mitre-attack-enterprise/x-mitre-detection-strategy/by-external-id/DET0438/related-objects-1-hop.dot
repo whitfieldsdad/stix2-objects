@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--edf894b7-052a-4baf-8984-f01ec773c80c" [label="DET0438: Detect Archiving via Custom Method (T1560.003)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--143c0cbb-a297-4142-9624-87ffc778980b" [label="T1560.003: Archive via Custom Method"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3f47f3e9-2856-4830-9762-7ca0c3924f6d" [label="AN1213: Analytic 1213"];
+        "x-mitre-analytic--32ca8e2c-9c1e-4883-aa98-439efbfc76e4" [label="AN1214: Analytic 1214"];
+        "x-mitre-analytic--1a39005f-28e7-4b07-85e2-14ffa0f6ea3b" [label="AN1215: Analytic 1215"];
+    }
+    "x-mitre-analytic--3f47f3e9-2856-4830-9762-7ca0c3924f6d" -> "x-mitre-detection-strategy--edf894b7-052a-4baf-8984-f01ec773c80c" [label="related-to"];
+    "x-mitre-analytic--32ca8e2c-9c1e-4883-aa98-439efbfc76e4" -> "x-mitre-detection-strategy--edf894b7-052a-4baf-8984-f01ec773c80c" [label="related-to"];
+    "x-mitre-analytic--1a39005f-28e7-4b07-85e2-14ffa0f6ea3b" -> "x-mitre-detection-strategy--edf894b7-052a-4baf-8984-f01ec773c80c" [label="related-to"];
+    "x-mitre-detection-strategy--edf894b7-052a-4baf-8984-f01ec773c80c" -> "attack-pattern--143c0cbb-a297-4142-9624-87ffc778980b" [label="detects"];
+}

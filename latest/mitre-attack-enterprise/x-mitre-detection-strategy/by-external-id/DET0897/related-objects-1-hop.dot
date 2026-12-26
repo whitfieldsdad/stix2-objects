@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7c1262bb-c0d1-4e0c-bab8-a232f7bed9d5" [label="DET0897: Detection of Selective Exclusion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9b00925a-7c4b-4e53-bfc8-9a6a806fde03" [label="T1679: Selective Exclusion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--098f0607-df17-4291-a1b1-a8e3374c075a" [label="AN2030: Analytic 2030"];
+    }
+    "x-mitre-analytic--098f0607-df17-4291-a1b1-a8e3374c075a" -> "x-mitre-detection-strategy--7c1262bb-c0d1-4e0c-bab8-a232f7bed9d5" [label="related-to"];
+    "x-mitre-detection-strategy--7c1262bb-c0d1-4e0c-bab8-a232f7bed9d5" -> "attack-pattern--9b00925a-7c4b-4e53-bfc8-9a6a806fde03" [label="detects"];
+}

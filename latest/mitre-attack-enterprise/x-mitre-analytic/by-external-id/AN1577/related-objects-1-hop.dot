@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" [label="AN1577: Analytic 1577", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="DET0571: Detection of System Process Creation or Modification Across Platforms"];
+    }
+    "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--f315abd4-7115-45ac-9466-64c23367cd41" -> "x-mitre-detection-strategy--dab6c58b-2f44-4539-93e1-b03990fc1649" [label="related-to"];
+}

@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="T1552.007: Container API", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" [label="M1030: Network Segmentation"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--79dd477a-8226-4b3d-ad15-28623675f221" [label="S0683: Peirates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8ca072de-1c09-4e19-acd2-e4228681030c" [label="DET0198: Detect Abuse of Container APIs for Credential Access"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="subtechnique-of"];
+    "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="mitigates"];
+    "course-of-action--86598de0-b347-4928-9eb0-0acbfc21908c" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="mitigates"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="uses"];
+    "x-mitre-detection-strategy--8ca072de-1c09-4e19-acd2-e4228681030c" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="detects"];
+}

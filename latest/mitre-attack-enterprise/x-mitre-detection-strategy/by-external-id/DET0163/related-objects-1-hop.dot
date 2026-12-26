@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--218a24ca-9534-44e2-9282-fb08373e7845" [label="DET0163: Detection Strategy for Network Address Translation Traversal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ffc1794-ec3b-45be-9e52-42dbcb2af2de" [label="T1599.001: Network Address Translation Traversal"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--72033f2d-a943-40be-862c-051317ec541c" [label="AN0465: Analytic 0465"];
+    }
+    "x-mitre-analytic--72033f2d-a943-40be-862c-051317ec541c" -> "x-mitre-detection-strategy--218a24ca-9534-44e2-9282-fb08373e7845" [label="related-to"];
+    "x-mitre-detection-strategy--218a24ca-9534-44e2-9282-fb08373e7845" -> "attack-pattern--4ffc1794-ec3b-45be-9e52-42dbcb2af2de" [label="detects"];
+}

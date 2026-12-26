@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" [label="AN0986: Analytic 0986", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="DC0028: Image Metadata"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="DET0347: Detection Strategy for Masquerading via Legitimate Resource Name or Location"];
+    }
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" -> "x-mitre-data-component--b597a220-6510-4397-b0d8-342cd2c58827" [label="related-to"];
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+}

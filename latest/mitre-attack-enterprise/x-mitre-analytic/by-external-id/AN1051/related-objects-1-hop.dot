@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--25bd8222-a9c0-4771-8250-7d6ce7b2d176" [label="AN1051: Analytic 1051", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--679edb0f-4fa0-4929-9ffd-881d9f82263d" [label="DET0373: Detection Strategy for Addition of Email Delegate Permissions"];
+    }
+    "x-mitre-analytic--25bd8222-a9c0-4771-8250-7d6ce7b2d176" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--25bd8222-a9c0-4771-8250-7d6ce7b2d176" -> "x-mitre-detection-strategy--679edb0f-4fa0-4929-9ffd-881d9f82263d" [label="related-to"];
+}

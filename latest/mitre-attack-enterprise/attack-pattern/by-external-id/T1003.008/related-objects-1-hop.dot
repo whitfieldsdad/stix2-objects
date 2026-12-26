@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="T1003.008: /etc/passwd and /etc/shadow", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" [label="C0045: ShadowRay"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" [label="S0349: LaZagne"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--17c97a51-74c2-449c-bc95-cf6a7647fb83" [label="DET0446: Credential Access via /etc/passwd and /etc/shadow Parsing"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="subtechnique-of"];
+    "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="mitigates"];
+    "tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="uses"];
+    "x-mitre-detection-strategy--17c97a51-74c2-449c-bc95-cf6a7647fb83" -> "attack-pattern--d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--408fb023-a9d7-473c-8db8-a7d3c66eded7" [label="DET0375: Detection Strategy for T1546.017 - Udev Rules (Linux)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c3f644-ab33-433d-8648-75cc03a95792" [label="T1546.017: Udev Rules"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c1167779-9df4-4387-b777-4da097c6b033" [label="AN1056: Analytic 1056"];
+    }
+    "x-mitre-analytic--c1167779-9df4-4387-b777-4da097c6b033" -> "x-mitre-detection-strategy--408fb023-a9d7-473c-8db8-a7d3c66eded7" [label="related-to"];
+    "x-mitre-detection-strategy--408fb023-a9d7-473c-8db8-a7d3c66eded7" -> "attack-pattern--f4c3f644-ab33-433d-8648-75cc03a95792" [label="detects"];
+}

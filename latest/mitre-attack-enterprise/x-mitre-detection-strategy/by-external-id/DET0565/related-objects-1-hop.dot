@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="DET0565: Detection Strategy for System Language Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19" [label="T1614.001: System Language Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b8685b0b-f96e-41a4-8e01-eec252756447" [label="AN1561: Analytic 1561"];
+        "x-mitre-analytic--c625c090-edcc-431a-a2fb-c31e4eb5f2cf" [label="AN1562: Analytic 1562"];
+        "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" [label="AN1563: Analytic 1563"];
+    }
+    "x-mitre-analytic--b8685b0b-f96e-41a4-8e01-eec252756447" -> "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="related-to"];
+    "x-mitre-analytic--c625c090-edcc-431a-a2fb-c31e4eb5f2cf" -> "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="related-to"];
+    "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" -> "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="related-to"];
+    "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" -> "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19" [label="detects"];
+}

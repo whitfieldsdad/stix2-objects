@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="DET0549: Detect Suspicious Access to Private Key Files and Export Attempts Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="T1552.004: Private Keys"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--eb569d45-a5b6-47df-a098-bdb26ef0597f" [label="AN1516: Analytic 1516"];
+        "x-mitre-analytic--3577f79d-0891-451b-a861-1a03a3688a93" [label="AN1517: Analytic 1517"];
+        "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" [label="AN1518: Analytic 1518"];
+        "x-mitre-analytic--57a547e1-1086-427c-9ea8-59059dec1938" [label="AN1519: Analytic 1519"];
+    }
+    "x-mitre-analytic--eb569d45-a5b6-47df-a098-bdb26ef0597f" -> "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="related-to"];
+    "x-mitre-analytic--3577f79d-0891-451b-a861-1a03a3688a93" -> "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="related-to"];
+    "x-mitre-analytic--d7a9c7c8-81a0-4988-9617-51f191ab32c8" -> "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="related-to"];
+    "x-mitre-analytic--57a547e1-1086-427c-9ea8-59059dec1938" -> "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" [label="related-to"];
+    "x-mitre-detection-strategy--84b5d372-eedb-4b69-bf78-9d4815e2b2b7" -> "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="detects"];
+}

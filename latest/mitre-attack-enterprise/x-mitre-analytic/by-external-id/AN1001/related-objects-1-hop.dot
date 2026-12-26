@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" [label="AN1001: Analytic 1001", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--deb22295-7e37-4a3b-ac6f-c86666fbe63d" [label="DC0014: User Account Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="DET0353: Detection Strategy for Hidden User Accounts"];
+    }
+    "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" -> "x-mitre-data-component--deb22295-7e37-4a3b-ac6f-c86666fbe63d" [label="related-to"];
+    "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" -> "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="related-to"];
+}

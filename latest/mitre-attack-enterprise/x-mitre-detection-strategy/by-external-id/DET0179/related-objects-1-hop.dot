@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--685546e7-2ec3-4bfa-9109-86df9fb196ee" [label="DET0179: Behavioral Detection of Permission Groups Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="T1069: Permission Groups Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d14cc347-9e27-479d-8347-1a5950cdd70c" [label="AN0507: Analytic 0507"];
+        "x-mitre-analytic--56a17328-c6b0-4e3d-9404-d4b8ba967a14" [label="AN0508: Analytic 0508"];
+        "x-mitre-analytic--ef8fa56d-882e-42da-990e-2adc3a771041" [label="AN0509: Analytic 0509"];
+    }
+    "x-mitre-analytic--d14cc347-9e27-479d-8347-1a5950cdd70c" -> "x-mitre-detection-strategy--685546e7-2ec3-4bfa-9109-86df9fb196ee" [label="related-to"];
+    "x-mitre-analytic--56a17328-c6b0-4e3d-9404-d4b8ba967a14" -> "x-mitre-detection-strategy--685546e7-2ec3-4bfa-9109-86df9fb196ee" [label="related-to"];
+    "x-mitre-analytic--ef8fa56d-882e-42da-990e-2adc3a771041" -> "x-mitre-detection-strategy--685546e7-2ec3-4bfa-9109-86df9fb196ee" [label="related-to"];
+    "x-mitre-detection-strategy--685546e7-2ec3-4bfa-9109-86df9fb196ee" -> "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="detects"];
+}

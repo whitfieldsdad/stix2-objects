@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a14db1ea-e57e-4bc4-83bb-94a6e7da87b0" [label="DET0467: Detection Strategy for TLS Callback Injection via PE Memory Modification and Hollowing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="T1055.005: Thread Local Storage"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--44500eb7-01f2-4cab-8b76-1227bb48e13e" [label="AN1289: Analytic 1289"];
+    }
+    "x-mitre-analytic--44500eb7-01f2-4cab-8b76-1227bb48e13e" -> "x-mitre-detection-strategy--a14db1ea-e57e-4bc4-83bb-94a6e7da87b0" [label="related-to"];
+    "x-mitre-detection-strategy--a14db1ea-e57e-4bc4-83bb-94a6e7da87b0" -> "attack-pattern--e49ee9d2-0d98-44ef-85e5-5d3100065744" [label="detects"];
+}

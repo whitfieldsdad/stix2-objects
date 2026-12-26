@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ad99833c-d2de-45be-a20b-9cbb6d797a35" [label="DET0840: Detection of Install Digital Certificate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c071d8c1-3b3a-4f22-9407-ca4e96921069" [label="T1608.003: Install Digital Certificate"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a05f564d-365c-46ce-ab98-ba377aa3b660" [label="AN1972: Analytic 1972"];
+    }
+    "x-mitre-analytic--a05f564d-365c-46ce-ab98-ba377aa3b660" -> "x-mitre-detection-strategy--ad99833c-d2de-45be-a20b-9cbb6d797a35" [label="related-to"];
+    "x-mitre-detection-strategy--ad99833c-d2de-45be-a20b-9cbb6d797a35" -> "attack-pattern--c071d8c1-3b3a-4f22-9407-ca4e96921069" [label="detects"];
+}

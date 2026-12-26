@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--c9703cd3-141c-43a0-a926-380082be5d04" [label="S0111: schtasks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" [label="G0022: APT3"];
+        "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" [label="G0060: BRONZE BUTLER"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+    }
+    "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" -> "tool--c9703cd3-141c-43a0-a926-380082be5d04" [label="uses"];
+    "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" -> "tool--c9703cd3-141c-43a0-a926-380082be5d04" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "tool--c9703cd3-141c-43a0-a926-380082be5d04" [label="uses"];
+    "tool--c9703cd3-141c-43a0-a926-380082be5d04" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+}

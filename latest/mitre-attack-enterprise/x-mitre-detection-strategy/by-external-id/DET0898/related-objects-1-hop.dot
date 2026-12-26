@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ad21a251-e824-4368-a04c-8a480ee653cc" [label="DET0898: Detection of Spoofed User-Agent", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--afac5dbc-4383-4fb6-9ba6-45b25d49e530" [label="T1036.012: Browser Fingerprint"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b73489af-2e95-4f41-b82e-327a84da2a1d" [label="AN2029: Analytic 2029"];
+        "x-mitre-analytic--acabb18b-e2d6-4531-92bb-4165f0a16595" [label="AN2031: Analytic 2031"];
+        "x-mitre-analytic--29ca0e06-e848-44cd-821a-24576276a8af" [label="AN2032: Analytic 2032"];
+    }
+    "x-mitre-analytic--b73489af-2e95-4f41-b82e-327a84da2a1d" -> "x-mitre-detection-strategy--ad21a251-e824-4368-a04c-8a480ee653cc" [label="related-to"];
+    "x-mitre-analytic--acabb18b-e2d6-4531-92bb-4165f0a16595" -> "x-mitre-detection-strategy--ad21a251-e824-4368-a04c-8a480ee653cc" [label="related-to"];
+    "x-mitre-analytic--29ca0e06-e848-44cd-821a-24576276a8af" -> "x-mitre-detection-strategy--ad21a251-e824-4368-a04c-8a480ee653cc" [label="related-to"];
+    "x-mitre-detection-strategy--ad21a251-e824-4368-a04c-8a480ee653cc" -> "attack-pattern--afac5dbc-4383-4fb6-9ba6-45b25d49e530" [label="detects"];
+}

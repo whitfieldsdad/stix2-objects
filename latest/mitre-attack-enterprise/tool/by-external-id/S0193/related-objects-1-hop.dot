@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" [label="S0193: Forfiles", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="T1202: Indirect Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" [label="uses"];
+    "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="uses"];
+}

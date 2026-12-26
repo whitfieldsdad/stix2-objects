@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--126cff4b-4ba7-4464-bfc8-4daabed5e05b" [label="AN0203: Analytic 0203", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="DET0074: Detect Use of Stolen Web Session Cookies Across Platforms"];
+    }
+    "x-mitre-analytic--126cff4b-4ba7-4464-bfc8-4daabed5e05b" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--126cff4b-4ba7-4464-bfc8-4daabed5e05b" -> "x-mitre-detection-strategy--8d30c115-84f7-4fcc-ba22-96cb092d8114" [label="related-to"];
+}

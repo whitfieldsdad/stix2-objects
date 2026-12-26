@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" [label="DET0425: Suspicious Use of Web Services for C2", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--830c9528-df21-472c-8c14-a036bf17d665" [label="T1102: Web Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5a10a19a-035e-469e-8ec5-fafb1f0f0fe6" [label="AN1189: Analytic 1189"];
+        "x-mitre-analytic--6e053521-1d6d-493f-8cd5-34f9a5992fc7" [label="AN1190: Analytic 1190"];
+        "x-mitre-analytic--aff88199-cad0-47f8-b065-0ad7a86ec8a7" [label="AN1191: Analytic 1191"];
+        "x-mitre-analytic--900bc498-4b81-43b6-bec2-3b55edc5c0ff" [label="AN1192: Analytic 1192"];
+    }
+    "x-mitre-analytic--5a10a19a-035e-469e-8ec5-fafb1f0f0fe6" -> "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" [label="related-to"];
+    "x-mitre-analytic--6e053521-1d6d-493f-8cd5-34f9a5992fc7" -> "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" [label="related-to"];
+    "x-mitre-analytic--aff88199-cad0-47f8-b065-0ad7a86ec8a7" -> "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" [label="related-to"];
+    "x-mitre-analytic--900bc498-4b81-43b6-bec2-3b55edc5c0ff" -> "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" [label="related-to"];
+    "x-mitre-detection-strategy--769615c5-08d5-4f51-8f3b-7ac2f1febce8" -> "attack-pattern--830c9528-df21-472c-8c14-a036bf17d665" [label="detects"];
+}

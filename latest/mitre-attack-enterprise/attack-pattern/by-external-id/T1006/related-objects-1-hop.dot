@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="T1006: Direct Volume Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" [label="C0051: APT28 Nearest Neighbor Campaign"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" [label="S0404: esentutl"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" [label="DET0426: Detection of Direct Volume Access for File System Evasion"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="mitigates"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="mitigates"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "tool--c256da91-6dd5-40b2-beeb-ee3b22ab3d27" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "x-mitre-detection-strategy--ee674b38-f59a-4f21-860a-19d065e13aaf" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="detects"];
+}

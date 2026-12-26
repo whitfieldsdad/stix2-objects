@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dc017318-98a3-450b-b903-fe1e7d988197" [label="DET0593: Detecting OS Credential Dumping via /proc Filesystem Access on Linux", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="T1003.007: Proc Filesystem"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--98b71f96-ae0a-47b4-bec2-156cb6e5bfcb" [label="AN1631: Analytic 1631"];
+    }
+    "x-mitre-analytic--98b71f96-ae0a-47b4-bec2-156cb6e5bfcb" -> "x-mitre-detection-strategy--dc017318-98a3-450b-b903-fe1e7d988197" [label="related-to"];
+    "x-mitre-detection-strategy--dc017318-98a3-450b-b903-fe1e7d988197" -> "attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d" [label="detects"];
+}

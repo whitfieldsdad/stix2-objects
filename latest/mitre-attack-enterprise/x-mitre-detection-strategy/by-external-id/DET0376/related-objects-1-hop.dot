@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="DET0376: Behavioral Detection Strategy for Network Service Discovery Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" [label="AN1057: Analytic 1057"];
+        "x-mitre-analytic--287661d0-714e-4bb4-a9f7-c272ad0018b1" [label="AN1058: Analytic 1058"];
+        "x-mitre-analytic--28fbe1b0-9663-4997-9d4e-ef43803be114" [label="AN1059: Analytic 1059"];
+        "x-mitre-analytic--5d7b1be3-1c8a-40bf-a4d2-85e26dd82d76" [label="AN1060: Analytic 1060"];
+    }
+    "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" -> "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="related-to"];
+    "x-mitre-analytic--287661d0-714e-4bb4-a9f7-c272ad0018b1" -> "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="related-to"];
+    "x-mitre-analytic--28fbe1b0-9663-4997-9d4e-ef43803be114" -> "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="related-to"];
+    "x-mitre-analytic--5d7b1be3-1c8a-40bf-a4d2-85e26dd82d76" -> "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="related-to"];
+    "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="detects"];
+}

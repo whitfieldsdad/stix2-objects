@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="DET0102: Behavioral Detection of Input Capture Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dd283114-84d8-4b1a-a765-f3a7f378c2d1" [label="AN0282: Analytic 0282"];
+        "x-mitre-analytic--79f3bf7a-cf35-442c-b707-ba4dabd6ed62" [label="AN0283: Analytic 0283"];
+        "x-mitre-analytic--13f8fd10-3982-4a10-85c1-4641712c7286" [label="AN0284: Analytic 0284"];
+        "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" [label="AN0285: Analytic 0285"];
+    }
+    "x-mitre-analytic--dd283114-84d8-4b1a-a765-f3a7f378c2d1" -> "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="related-to"];
+    "x-mitre-analytic--79f3bf7a-cf35-442c-b707-ba4dabd6ed62" -> "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="related-to"];
+    "x-mitre-analytic--13f8fd10-3982-4a10-85c1-4641712c7286" -> "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="related-to"];
+    "x-mitre-analytic--6db136be-4e41-4cb7-8237-eee81ee6a3cd" -> "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" [label="related-to"];
+    "x-mitre-detection-strategy--c922d994-74bd-4847-a870-c0ae216318c9" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="detects"];
+}

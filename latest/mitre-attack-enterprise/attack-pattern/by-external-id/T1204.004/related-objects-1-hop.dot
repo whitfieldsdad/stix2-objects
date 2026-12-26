@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="T1204.004: Malicious Copy and Paste", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="T1204: User Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--1996aed9-6234-4c1d-a145-e8a4913679dd" [label="S1229: Havoc"];
+        "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" [label="S9044: Kali365"];
+        "malware--947119be-4875-49aa-8247-776c34233063" [label="S9050: Vidar"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" [label="DET0340: User Execution – Malicious Copy & Paste (browser/email → shell with obfuscated one-liner) – T1204.004"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" -> "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="subtechnique-of"];
+    "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="mitigates"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "malware--1996aed9-6234-4c1d-a145-e8a4913679dd" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "malware--947119be-4875-49aa-8247-776c34233063" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="uses"];
+    "x-mitre-detection-strategy--0dabfa5e-9c35-48ec-b825-ff1cce7a3d00" -> "attack-pattern--e261a979-f354-41a8-963e-6cadac27c4bf" [label="detects"];
+}

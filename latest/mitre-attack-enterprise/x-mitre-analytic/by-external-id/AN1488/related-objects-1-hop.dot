@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--036a6a5d-bd87-45c7-bd68-43df76167786" [label="AN1488: Analytic 1488", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="DC0069: Cloud Service Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8bc479cf-727b-40d1-92d2-5755766d8544" [label="DET0539: Detection Strategy for Cloud Application Integration"];
+    }
+    "x-mitre-analytic--036a6a5d-bd87-45c7-bd68-43df76167786" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--036a6a5d-bd87-45c7-bd68-43df76167786" -> "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="related-to"];
+    "x-mitre-analytic--036a6a5d-bd87-45c7-bd68-43df76167786" -> "x-mitre-detection-strategy--8bc479cf-727b-40d1-92d2-5755766d8544" [label="related-to"];
+}

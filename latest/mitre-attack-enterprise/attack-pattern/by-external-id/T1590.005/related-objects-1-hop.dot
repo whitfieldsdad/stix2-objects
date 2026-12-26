@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="T1590.005: IP Addresses", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="T1590: Gather Victim Network Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" [label="G0125: HAFNIUM"];
+        "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8" [label="G0138: Andariel"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--55ddc6ba-a04a-4e68-bb34-741d38d2c33d" [label="DET0815: Detection of IP Addresses"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" -> "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="subtechnique-of"];
+    "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="mitigates"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="uses"];
+    "intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87" -> "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="uses"];
+    "intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8" -> "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="uses"];
+    "x-mitre-detection-strategy--55ddc6ba-a04a-4e68-bb34-741d38d2c33d" -> "attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="DET0353: Detection Strategy for Hidden User Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8c4aef43-48d5-49aa-b2af-c0cd58d30c3d" [label="T1564.002: Hidden Users"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" [label="AN1001: Analytic 1001"];
+        "x-mitre-analytic--397a553d-c08d-497e-8fb0-9526f5a205bc" [label="AN1002: Analytic 1002"];
+        "x-mitre-analytic--cabc275f-5097-4d2e-aabe-b49a31ba87b9" [label="AN1003: Analytic 1003"];
+    }
+    "x-mitre-analytic--6039c777-6a85-4df4-86b9-40d95796046e" -> "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="related-to"];
+    "x-mitre-analytic--397a553d-c08d-497e-8fb0-9526f5a205bc" -> "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="related-to"];
+    "x-mitre-analytic--cabc275f-5097-4d2e-aabe-b49a31ba87b9" -> "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" [label="related-to"];
+    "x-mitre-detection-strategy--c48fd7e3-fbfb-4ab5-b577-12cc0be21f2c" -> "attack-pattern--8c4aef43-48d5-49aa-b2af-c0cd58d30c3d" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b376d299-69ef-444a-8ba1-15a6c7049605" [label="DET0379: Detect Evil Twin Wi-Fi Access Points on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="T1557.004: Evil Twin"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--670462e3-6c3e-4779-af75-2a0424a5d221" [label="AN1069: Analytic 1069"];
+    }
+    "x-mitre-analytic--670462e3-6c3e-4779-af75-2a0424a5d221" -> "x-mitre-detection-strategy--b376d299-69ef-444a-8ba1-15a6c7049605" [label="related-to"];
+    "x-mitre-detection-strategy--b376d299-69ef-444a-8ba1-15a6c7049605" -> "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="detects"];
+}

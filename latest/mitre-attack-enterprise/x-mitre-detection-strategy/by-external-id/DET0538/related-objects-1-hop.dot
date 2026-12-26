@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" [label="DET0538: Detection Strategy for Protocol Tunneling accross OS platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="T1572: Protocol Tunneling"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--64c6aa46-a824-4c8e-8462-d0a58b78acfb" [label="AN1483: Analytic 1483"];
+        "x-mitre-analytic--5acd81f3-466a-472d-bb1f-9bda231ac4c0" [label="AN1484: Analytic 1484"];
+        "x-mitre-analytic--359ab8ab-f306-4e67-8ff4-f8e1c8ec7db3" [label="AN1485: Analytic 1485"];
+        "x-mitre-analytic--7f128f2c-5b38-4088-9026-e251237f8add" [label="AN1486: Analytic 1486"];
+    }
+    "x-mitre-analytic--64c6aa46-a824-4c8e-8462-d0a58b78acfb" -> "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" [label="related-to"];
+    "x-mitre-analytic--5acd81f3-466a-472d-bb1f-9bda231ac4c0" -> "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" [label="related-to"];
+    "x-mitre-analytic--359ab8ab-f306-4e67-8ff4-f8e1c8ec7db3" -> "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" [label="related-to"];
+    "x-mitre-analytic--7f128f2c-5b38-4088-9026-e251237f8add" -> "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" [label="related-to"];
+    "x-mitre-detection-strategy--fff8e15e-f7eb-4c07-8b77-8e7ef2eb01b6" -> "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="detects"];
+}

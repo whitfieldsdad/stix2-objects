@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--deb0a989-7d09-4403-b1a1-8658e36a0f9a" [label="DET0816: Detection of Threat Intel Vendors", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--51e54974-a541-4fb6-a61b-0518e4c6de41" [label="T1597.001: Threat Intel Vendors"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--23855fa6-f6d6-4a9c-a270-ea1f2830ef60" [label="AN1948: Analytic 1948"];
+    }
+    "x-mitre-analytic--23855fa6-f6d6-4a9c-a270-ea1f2830ef60" -> "x-mitre-detection-strategy--deb0a989-7d09-4403-b1a1-8658e36a0f9a" [label="related-to"];
+    "x-mitre-detection-strategy--deb0a989-7d09-4403-b1a1-8658e36a0f9a" -> "attack-pattern--51e54974-a541-4fb6-a61b-0518e4c6de41" [label="detects"];
+}

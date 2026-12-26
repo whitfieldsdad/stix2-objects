@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" [label="AN1365: Analytic 1365", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="DET0495: Detection Strategy for Financial Theft"];
+    }
+    "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+}

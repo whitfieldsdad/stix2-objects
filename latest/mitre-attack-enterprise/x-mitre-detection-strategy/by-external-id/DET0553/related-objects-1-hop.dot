@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9c2a1b83-eec8-4d0c-a0b5-e5b561dbd68f" [label="DET0553: Detection Strategy for Obfuscated Files or Information: Binary Padding", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="T1027.001: Binary Padding"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f9079cb0-76ff-4b4a-a73c-4f6572e7eef5" [label="AN1528: Analytic 1528"];
+        "x-mitre-analytic--5523b4ab-42b1-480a-854b-819879905f8d" [label="AN1529: Analytic 1529"];
+        "x-mitre-analytic--d27caeb7-7af2-4a55-9dcb-734730c0ccf1" [label="AN1530: Analytic 1530"];
+    }
+    "x-mitre-analytic--f9079cb0-76ff-4b4a-a73c-4f6572e7eef5" -> "x-mitre-detection-strategy--9c2a1b83-eec8-4d0c-a0b5-e5b561dbd68f" [label="related-to"];
+    "x-mitre-analytic--5523b4ab-42b1-480a-854b-819879905f8d" -> "x-mitre-detection-strategy--9c2a1b83-eec8-4d0c-a0b5-e5b561dbd68f" [label="related-to"];
+    "x-mitre-analytic--d27caeb7-7af2-4a55-9dcb-734730c0ccf1" -> "x-mitre-detection-strategy--9c2a1b83-eec8-4d0c-a0b5-e5b561dbd68f" [label="related-to"];
+    "x-mitre-detection-strategy--9c2a1b83-eec8-4d0c-a0b5-e5b561dbd68f" -> "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="detects"];
+}

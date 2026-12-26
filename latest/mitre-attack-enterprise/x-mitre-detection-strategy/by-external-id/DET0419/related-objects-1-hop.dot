@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" [label="DET0419: Detection Strategy for Dynamic Resolution using Domain Generation Algorithms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--118f61a5-eb3e-4fb6-931f-2096647f4ecd" [label="T1568.002: Domain Generation Algorithms"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ee7499f8-4262-47cf-8fff-5344f60bf2cf" [label="AN1178: Analytic 1178"];
+        "x-mitre-analytic--0faa41a3-0d4c-42d1-885a-12436fbee9c1" [label="AN1179: Analytic 1179"];
+        "x-mitre-analytic--63de336c-105c-4e8f-aefc-420a3eac32e9" [label="AN1180: Analytic 1180"];
+        "x-mitre-analytic--5a652a8f-a8e1-4010-bc2b-2ffaa2838333" [label="AN1181: Analytic 1181"];
+    }
+    "x-mitre-analytic--ee7499f8-4262-47cf-8fff-5344f60bf2cf" -> "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" [label="related-to"];
+    "x-mitre-analytic--0faa41a3-0d4c-42d1-885a-12436fbee9c1" -> "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" [label="related-to"];
+    "x-mitre-analytic--63de336c-105c-4e8f-aefc-420a3eac32e9" -> "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" [label="related-to"];
+    "x-mitre-analytic--5a652a8f-a8e1-4010-bc2b-2ffaa2838333" -> "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" [label="related-to"];
+    "x-mitre-detection-strategy--263a0357-5f6d-4066-bfda-afeb883e51d7" -> "attack-pattern--118f61a5-eb3e-4fb6-931f-2096647f4ecd" [label="detects"];
+}

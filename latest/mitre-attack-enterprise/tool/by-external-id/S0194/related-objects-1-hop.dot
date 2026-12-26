@@ -1,0 +1,96 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="S0194: PowerSploit", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="T1012: Query Registry"];
+        "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="T1027.005: Indicator Removal from Tools"];
+        "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="T1027.010: Command Obfuscation"];
+        "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="T1047: Windows Management Instrumentation"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--f4599aa0-4f85-4a32-80ea-fc39dc965945" [label="T1055.001: Dynamic-link Library Injection"];
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" [label="T1087.001: Local Account"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+        "attack-pattern--1035cdf2-3e5f-446f-a7a7-e8f6d7925967" [label="T1123: Audio Capture"];
+        "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="T1134: Access Token Manipulation"];
+        "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="T1482: Domain Trust Discovery"];
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+        "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="T1547.001: Registry Run Keys / Startup Folder"];
+        "attack-pattern--5095a853-299c-4876-abd7-ac0050fb5462" [label="T1547.005: Security Support Provider"];
+        "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="T1552.002: Credentials in Registry"];
+        "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="T1552.006: Group Policy Preferences"];
+        "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="T1555.004: Windows Credential Manager"];
+        "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="T1558.003: Kerberoasting"];
+        "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="T1574.001: DLL"];
+        "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="T1574.007: Path Interception by PATH Environment Variable"];
+        "attack-pattern--58af3705-8740-4c68-9329-ec015a7013c2" [label="T1574.008: Path Interception by Search Order Hijacking"];
+        "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="T1574.009: Path Interception by Unquoted Path"];
+        "attack-pattern--4933e63b-9b77-476e-ab29-761bc5b7d15a" [label="T1620: Reflective Code Loading"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" [label="C0004: CostaRicto"];
+        "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" [label="C0014: Operation Wocao"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0" [label="G0040: Patchwork"];
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" [label="G0064: APT33"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" [label="G0092: TA505"];
+        "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+    }
+    "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--f4599aa0-4f85-4a32-80ea-fc39dc965945" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--1035cdf2-3e5f-446f-a7a7-e8f6d7925967" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--5095a853-299c-4876-abd7-ac0050fb5462" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--58af3705-8740-4c68-9329-ec015a7013c2" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="uses"];
+    "tool--13cd9151-83b7-410d-9f98-25d0f0d1d80d" -> "attack-pattern--4933e63b-9b77-476e-ab29-761bc5b7d15a" [label="uses"];
+}

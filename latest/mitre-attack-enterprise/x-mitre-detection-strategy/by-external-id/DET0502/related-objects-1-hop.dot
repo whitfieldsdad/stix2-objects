@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="DET0502: Detection Strategy for Hidden Artifacts Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" [label="AN1384: Analytic 1384"];
+        "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" [label="AN1385: Analytic 1385"];
+        "x-mitre-analytic--8963772e-2ee5-421e-aec0-b952d05d4efc" [label="AN1386: Analytic 1386"];
+        "x-mitre-analytic--a3c087a6-b7dc-464f-9e84-278bf3076ed1" [label="AN1387: Analytic 1387"];
+        "x-mitre-analytic--a6299804-cf50-4496-a242-1394ff89c147" [label="AN1388: Analytic 1388"];
+    }
+    "x-mitre-analytic--e01b29cd-2369-4ad5-bd91-98994f36cd1e" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+    "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+    "x-mitre-analytic--8963772e-2ee5-421e-aec0-b952d05d4efc" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+    "x-mitre-analytic--a3c087a6-b7dc-464f-9e84-278bf3076ed1" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+    "x-mitre-analytic--a6299804-cf50-4496-a242-1394ff89c147" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+    "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="detects"];
+}

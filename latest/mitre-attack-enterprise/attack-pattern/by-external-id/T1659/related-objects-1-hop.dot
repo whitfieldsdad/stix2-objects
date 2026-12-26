@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="T1659: Content Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" [label="G1019: MoustachedBouncer"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--e1445afd-c359-45ed-8f27-626dc4d5e157" [label="S1088: Disco"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" [label="DET0349: Detection Strategy for Content Injection"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="mitigates"];
+    "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="uses"];
+    "malware--e1445afd-c359-45ed-8f27-626dc4d5e157" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="uses"];
+    "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="DET0526: Detect Archiving and Encryption of Collected Data (T1560)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a" [label="T1560: Archive Collected Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--eaeb2a44-eebe-41f3-875a-a34abdc03252" [label="AN1458: Analytic 1458"];
+        "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" [label="AN1459: Analytic 1459"];
+        "x-mitre-analytic--0f4789c9-7946-473f-967b-e8ca59fa3c8c" [label="AN1460: Analytic 1460"];
+    }
+    "x-mitre-analytic--eaeb2a44-eebe-41f3-875a-a34abdc03252" -> "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="related-to"];
+    "x-mitre-analytic--8018e3a6-ab64-4fe2-9771-ca129091bc17" -> "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="related-to"];
+    "x-mitre-analytic--0f4789c9-7946-473f-967b-e8ca59fa3c8c" -> "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" [label="related-to"];
+    "x-mitre-detection-strategy--043bc738-1f07-4d28-9f5c-1b1f81525e7c" -> "attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a" [label="detects"];
+}

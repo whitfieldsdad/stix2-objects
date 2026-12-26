@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="DET0900: Detection of Defense Impairment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463" [label="T1687: Exploitation for Defense Impairment"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7ec436a3-dd31-4d23-a51b-0e03d3c474bd" [label="AN2038: Analytic 2038"];
+        "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" [label="AN2039: Analytic 2039"];
+        "x-mitre-analytic--9df50fd3-bbad-43ce-b511-1bf995f1b583" [label="AN2040: Analytic 2040"];
+        "x-mitre-analytic--47df93f9-b33f-4333-95b6-b3cca9418a4d" [label="AN2041: Analytic 2041"];
+        "x-mitre-analytic--f46639b5-4d99-4d52-8da9-112a468cc6d8" [label="AN2042: Analytic 2042"];
+    }
+    "x-mitre-analytic--7ec436a3-dd31-4d23-a51b-0e03d3c474bd" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+    "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+    "x-mitre-analytic--9df50fd3-bbad-43ce-b511-1bf995f1b583" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+    "x-mitre-analytic--47df93f9-b33f-4333-95b6-b3cca9418a4d" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+    "x-mitre-analytic--f46639b5-4d99-4d52-8da9-112a468cc6d8" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+    "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" -> "attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463" [label="detects"];
+}

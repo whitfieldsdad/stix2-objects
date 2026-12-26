@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--03f2259d-45c2-4422-83ad-58955f89350c" [label="AN1061: Analytic 1061", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="DC0060: Service Creation"];
+        "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="DC0079: Driver Load"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--00a4e92b-8164-4342-a71c-013ecc777ad0" [label="DET0377: Detection of Kernel/User-Level Rootkit Behavior Across Platforms"];
+    }
+    "x-mitre-analytic--03f2259d-45c2-4422-83ad-58955f89350c" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--03f2259d-45c2-4422-83ad-58955f89350c" -> "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="related-to"];
+    "x-mitre-analytic--03f2259d-45c2-4422-83ad-58955f89350c" -> "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="related-to"];
+    "x-mitre-analytic--03f2259d-45c2-4422-83ad-58955f89350c" -> "x-mitre-detection-strategy--00a4e92b-8164-4342-a71c-013ecc777ad0" [label="related-to"];
+}

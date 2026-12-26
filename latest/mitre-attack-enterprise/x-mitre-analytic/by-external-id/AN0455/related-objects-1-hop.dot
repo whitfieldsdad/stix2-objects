@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" [label="AN0455: Analytic 0455", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="DC0071: Active Directory Object Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="DET0161: Password Policy Discovery – cross-platform behavior-chain analytics"];
+    }
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" -> "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="related-to"];
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+}

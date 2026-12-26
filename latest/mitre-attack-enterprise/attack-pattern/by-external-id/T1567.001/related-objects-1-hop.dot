@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="T1567.001: Exfiltration to Code Repository", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" [label="M1021: Restrict Web-Based Content"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" [label="S9043: Mini Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" [label="S0363: Empire"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ac9c6b7c-bf94-4eeb-926c-f576673c0a14" [label="DET0318: Detection Strategy for Exfiltration to Code Repository"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="subtechnique-of"];
+    "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="uses"];
+    "course-of-action--21da4fd4-27ad-4e9c-b93d-0b9b14d02c96" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="mitigates"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="uses"];
+    "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="uses"];
+    "tool--3433a9e8-1c47-4320-b9bf-ed449061d1c3" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="uses"];
+    "x-mitre-detection-strategy--ac9c6b7c-bf94-4eeb-926c-f576673c0a14" -> "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="detects"];
+}

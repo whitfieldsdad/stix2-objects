@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f273ee4a-e468-4a01-bb1a-f3a687518ded" [label="DET0491: Peripheral Device Enumeration via System Utilities and API Calls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="T1120: Peripheral Device Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a986c8fd-6779-4769-895a-e6d167d9f1a9" [label="AN1353: Analytic 1353"];
+        "x-mitre-analytic--c8d9ad93-e4ce-4b00-89cb-8f0f6452923d" [label="AN1354: Analytic 1354"];
+        "x-mitre-analytic--479e5749-a746-4b17-9543-ca4b9d41576a" [label="AN1355: Analytic 1355"];
+    }
+    "x-mitre-analytic--a986c8fd-6779-4769-895a-e6d167d9f1a9" -> "x-mitre-detection-strategy--f273ee4a-e468-4a01-bb1a-f3a687518ded" [label="related-to"];
+    "x-mitre-analytic--c8d9ad93-e4ce-4b00-89cb-8f0f6452923d" -> "x-mitre-detection-strategy--f273ee4a-e468-4a01-bb1a-f3a687518ded" [label="related-to"];
+    "x-mitre-analytic--479e5749-a746-4b17-9543-ca4b9d41576a" -> "x-mitre-detection-strategy--f273ee4a-e468-4a01-bb1a-f3a687518ded" [label="related-to"];
+    "x-mitre-detection-strategy--f273ee4a-e468-4a01-bb1a-f3a687518ded" -> "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="detects"];
+}

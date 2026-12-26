@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--552a7d85-4ac4-48cd-9072-61a4c6b2c682" [label="DET0580: Detect Network Provider DLL Registration and Credential Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--90c4a591-d02d-490b-92aa-619d9701ac04" [label="T1556.008: Network Provider DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c94f0795-ef0b-4e22-8395-bbba4f28346f" [label="AN1598: Analytic 1598"];
+    }
+    "x-mitre-analytic--c94f0795-ef0b-4e22-8395-bbba4f28346f" -> "x-mitre-detection-strategy--552a7d85-4ac4-48cd-9072-61a4c6b2c682" [label="related-to"];
+    "x-mitre-detection-strategy--552a7d85-4ac4-48cd-9072-61a4c6b2c682" -> "attack-pattern--90c4a591-d02d-490b-92aa-619d9701ac04" [label="detects"];
+}

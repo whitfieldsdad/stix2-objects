@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" [label="T1681: Search Threat Vendor Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6b173b90-4b1d-4de8-a506-95b8b10921a7" [label="DET0866: Detection of Search Threat Vendor Data"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" [label="mitigates"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" [label="uses"];
+    "x-mitre-detection-strategy--6b173b90-4b1d-4de8-a506-95b8b10921a7" -> "attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2" [label="detects"];
+}

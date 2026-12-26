@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" [label="S1091: Pacu", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="T1049: System Network Connections Discovery"];
+        "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="T1059.009: Cloud API"];
+        "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="T1069.003: Cloud Groups"];
+        "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="T1078.004: Cloud Accounts"];
+        "attack-pattern--8f104855-e5b7-4077-b1f5-bc3103b41abe" [label="T1087.004: Cloud Account"];
+        "attack-pattern--8a2f40cf-8325-47f9-96e4-b1ca4c7389bd" [label="T1098.001: Additional Cloud Credentials"];
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+        "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="T1518.001: Security Software Discovery"];
+        "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="T1526: Cloud Service Discovery"];
+        "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="T1530: Data from Cloud Storage"];
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+        "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="T1555.006: Cloud Secrets Management Stores"];
+        "attack-pattern--ed2e45f9-d338-4eb2-8ce5-3a2e03323bc1" [label="T1578.001: Create Snapshot"];
+        "attack-pattern--57a3d31a-d04f-4663-b2da-7df8ec3f8c9d" [label="T1580: Cloud Infrastructure Discovery"];
+        "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="T1619: Cloud Storage Object Discovery"];
+        "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="T1648: Serverless Execution"];
+        "attack-pattern--d94b3ae9-8059-4989-8e9f-ea0f601f80a7" [label="T1651: Cloud Administration Command"];
+        "attack-pattern--866d0d6d-02c6-42bd-aa2f-02907fdc0969" [label="T1654: Log Enumeration"];
+        "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="T1685.002: Disable or Modify Cloud Log"];
+        "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="T1686.001: Cloud Firewall"];
+    }
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--8f104855-e5b7-4077-b1f5-bc3103b41abe" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--8a2f40cf-8325-47f9-96e4-b1ca4c7389bd" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--ed2e45f9-d338-4eb2-8ce5-3a2e03323bc1" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--57a3d31a-d04f-4663-b2da-7df8ec3f8c9d" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--e848506b-8484-4410-8017-3d235a52f5b3" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--d94b3ae9-8059-4989-8e9f-ea0f601f80a7" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--866d0d6d-02c6-42bd-aa2f-02907fdc0969" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="uses"];
+    "tool--1b3b8f96-43b1-4460-8e02-1f53d7802fb9" -> "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="uses"];
+}

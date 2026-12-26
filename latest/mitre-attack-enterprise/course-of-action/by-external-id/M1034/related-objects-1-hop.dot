@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" [label="M1034: Limit Hardware Installation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="T1052.001: Exfiltration over USB"];
+        "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="T1052: Exfiltration Over Physical Medium"];
+        "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="T1091: Replication Through Removable Media"];
+        "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="T1200: Hardware Additions"];
+        "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" [label="T1219.003: Remote Access Hardware"];
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+        "attack-pattern--63e3d25c-d57d-407d-8e6a-2cecd71f90be" [label="T1674: Input Injection"];
+    }
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="mitigates"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--63e3d25c-d57d-407d-8e6a-2cecd71f90be" [label="mitigates"];
+}

@@ -1,0 +1,63 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="T1021.005: VNC", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f" [label="G0036: GCMAN"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" [label="G0117: Fox Kitten"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556" [label="S0266: TrickBot"];
+        "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" [label="S0279: Proton"];
+        "malware--cfc75b0d-e579-40ae-ad07-a1ce00d49a6c" [label="S0412: ZxShell"];
+        "malware--bbcd7a02-ef24-4171-ac94-a93540173b94" [label="S0484: Carberp"];
+        "malware--fde19a18-e502-467f-be14-58c71b4e7f4b" [label="S0670: WarzoneRAT"];
+        "malware--b8d48deb-450c-44f6-a934-ac8765aa89cb" [label="S1014: DanBot"];
+        "malware--76fde8df-3495-47c9-82eb-125c4f7fb621" [label="S1160: Latrodectus"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" [label="DET0178: Behavioral Detection of Unauthorized VNC Remote Control Sessions"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" -> "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="subtechnique-of"];
+    "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="mitigates"];
+    "intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--00806466-754d-44ea-ad6f-0caf59cb8556" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--cfc75b0d-e579-40ae-ad07-a1ce00d49a6c" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--bbcd7a02-ef24-4171-ac94-a93540173b94" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--fde19a18-e502-467f-be14-58c71b4e7f4b" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--b8d48deb-450c-44f6-a934-ac8765aa89cb" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "malware--76fde8df-3495-47c9-82eb-125c4f7fb621" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="uses"];
+    "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="detects"];
+}

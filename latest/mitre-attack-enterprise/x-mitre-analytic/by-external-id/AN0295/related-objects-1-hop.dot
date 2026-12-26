@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0084089f-6e5f-42c4-8b0d-78e95cd55d0f" [label="AN0295: Analytic 0295", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="DET0105: Post-Credential Dump Password Cracking Detection via Suspicious File Access and Hash Analysis Tools"];
+    }
+    "x-mitre-analytic--0084089f-6e5f-42c4-8b0d-78e95cd55d0f" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--0084089f-6e5f-42c4-8b0d-78e95cd55d0f" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+}

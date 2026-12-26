@@ -1,0 +1,74 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" [label="T1213.001: Confluence"];
+        "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="T1213.002: Sharepoint"];
+        "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" [label="T1213.003: Code Repositories"];
+        "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" [label="T1213.004: Customer Relationship Management Software"];
+        "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="T1213.005: Messaging Applications"];
+        "attack-pattern--248d3fe1-7fe1-4d71-91c7-8bb7ef35cad3" [label="T1213.006: Databases"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+        "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" [label="M1060: Out-of-Band Communications Channel"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--b5a8fb8b-4ff1-43e5-a1ad-75ae565f5175" [label="S1148: Raccoon Stealer"];
+        "malware--d6748457-75c2-4989-a41f-2d017994057e" [label="S1196: Troll Stealer"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="DET0413: Abuse of Information Repositories for Data Collection"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--bbfbb096-6561-4d7d-aa2c-a5ee8e44c696" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--248d3fe1-7fe1-4d71-91c7-8bb7ef35cad3" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="subtechnique-of"];
+    "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "course-of-action--80a0e940-f683-4fbd-ac00-e9f935f2f808" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "malware--b5a8fb8b-4ff1-43e5-a1ad-75ae565f5175" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "malware--d6748457-75c2-4989-a41f-2d017994057e" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="uses"];
+    "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="detects"];
+}

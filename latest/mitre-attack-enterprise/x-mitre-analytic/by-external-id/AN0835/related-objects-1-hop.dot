@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e268a6cb-2264-473e-9683-fb0f33ecd793" [label="AN0835: Analytic 0835", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--682ddf59-6de3-4765-a1c0-09b539fa5d4f" [label="DET0299: Multi-Platform File and Directory Permissions Modification Detection Strategy"];
+    }
+    "x-mitre-analytic--e268a6cb-2264-473e-9683-fb0f33ecd793" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--e268a6cb-2264-473e-9683-fb0f33ecd793" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--e268a6cb-2264-473e-9683-fb0f33ecd793" -> "x-mitre-detection-strategy--682ddf59-6de3-4765-a1c0-09b539fa5d4f" [label="related-to"];
+}

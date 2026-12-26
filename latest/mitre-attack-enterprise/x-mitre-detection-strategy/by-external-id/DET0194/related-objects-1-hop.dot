@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--012e526a-dacd-4019-a019-bc68733395d2" [label="DET0194: Detection of Malicious Control Panel Item Execution via control.exe or Rundll32", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f" [label="T1218.002: Control Panel"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8581bca4-9d34-4c78-87f7-29244581d140" [label="AN0558: Analytic 0558"];
+    }
+    "x-mitre-analytic--8581bca4-9d34-4c78-87f7-29244581d140" -> "x-mitre-detection-strategy--012e526a-dacd-4019-a019-bc68733395d2" [label="related-to"];
+    "x-mitre-detection-strategy--012e526a-dacd-4019-a019-bc68733395d2" -> "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f" [label="detects"];
+}

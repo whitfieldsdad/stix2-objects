@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" [label="DET0581: Detect One-Way Web Service Command Channels", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c99724c-a483-4d60-ad9d-7f004e42e8e8" [label="T1102.003: One-Way Communication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8626f553-efed-4418-bbc6-b9fa83b0b315" [label="AN1599: Analytic 1599"];
+        "x-mitre-analytic--e83afa89-0ec1-49e7-b351-eef67b085480" [label="AN1600: Analytic 1600"];
+        "x-mitre-analytic--d49f06ba-7a81-440b-bc16-c583ba918a3d" [label="AN1601: Analytic 1601"];
+        "x-mitre-analytic--5ce50294-f89c-4158-b5f2-7ca257a88837" [label="AN1602: Analytic 1602"];
+    }
+    "x-mitre-analytic--8626f553-efed-4418-bbc6-b9fa83b0b315" -> "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" [label="related-to"];
+    "x-mitre-analytic--e83afa89-0ec1-49e7-b351-eef67b085480" -> "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" [label="related-to"];
+    "x-mitre-analytic--d49f06ba-7a81-440b-bc16-c583ba918a3d" -> "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" [label="related-to"];
+    "x-mitre-analytic--5ce50294-f89c-4158-b5f2-7ca257a88837" -> "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" [label="related-to"];
+    "x-mitre-detection-strategy--e3718a7a-77b3-4790-99ba-aba7703815fd" -> "attack-pattern--9c99724c-a483-4d60-ad9d-7f004e42e8e8" [label="detects"];
+}

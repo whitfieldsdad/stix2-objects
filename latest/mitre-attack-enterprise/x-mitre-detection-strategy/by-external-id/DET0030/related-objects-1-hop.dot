@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4cd84c0e-b125-4576-9441-57c1664bf014" [label="DET0030: Detect Conditional Access Policy Modification in Identity and Cloud Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ceaeb6d8-95ee-4da2-9d42-dc6aa6ca43ae" [label="T1556.009: Conditional Access Policies"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b88f87d2-4a64-44a2-937e-85a929203843" [label="AN0087: Analytic 0087"];
+        "x-mitre-analytic--9eb2a081-e252-4009-a16e-90c9a85f70f1" [label="AN0088: Analytic 0088"];
+    }
+    "x-mitre-analytic--b88f87d2-4a64-44a2-937e-85a929203843" -> "x-mitre-detection-strategy--4cd84c0e-b125-4576-9441-57c1664bf014" [label="related-to"];
+    "x-mitre-analytic--9eb2a081-e252-4009-a16e-90c9a85f70f1" -> "x-mitre-detection-strategy--4cd84c0e-b125-4576-9441-57c1664bf014" [label="related-to"];
+    "x-mitre-detection-strategy--4cd84c0e-b125-4576-9441-57c1664bf014" -> "attack-pattern--ceaeb6d8-95ee-4da2-9d42-dc6aa6ca43ae" [label="detects"];
+}

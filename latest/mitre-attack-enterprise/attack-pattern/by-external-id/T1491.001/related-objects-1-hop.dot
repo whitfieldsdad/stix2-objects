@@ -1,0 +1,70 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="T1491.001: Internal Defacement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="T1491: Defacement"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" [label="M1053: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" [label="G1043: BlackByte"];
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--4e9bdf9a-4957-47f6-87b3-c76898d3f623" [label="S0659: Diavol"];
+        "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" [label="S0688: Meteor"];
+        "malware--50c44c34-3abb-48ae-9433-a2337de5b0bc" [label="S1068: BlackCat"];
+        "malware--8d242fb4-9033-4f13-8a88-4b9b4bcd9a53" [label="S1070: Black Basta"];
+        "malware--f25d4207-25b2-4bb0-a17a-403943c670ad" [label="S1139: INC Ransomware"];
+        "malware--be471c69-12d5-4bcc-9dad-3d42c3dbca4b" [label="S1150: ROADSWEEP"];
+        "malware--3fc44c12-b16e-4de1-8869-cf0eb4446070" [label="S1178: ShrinkLocker"];
+        "malware--16662bee-9d15-4564-a128-1fce214866e9" [label="S1212: RansomHub"];
+        "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="S1242: Qilin"];
+        "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" [label="S9030: SameCoin"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--7cd0bc75-055b-4098-a00e-83dc8beaff14" [label="S0332: Remcos"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c8b4a2e4-386f-45b3-b32a-8ca4113e5592" [label="DET0082: Internal Website and System Content Defacement via UI or Messaging Modifications"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="subtechnique-of"];
+    "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="mitigates"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--4e9bdf9a-4957-47f6-87b3-c76898d3f623" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--50c44c34-3abb-48ae-9433-a2337de5b0bc" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--8d242fb4-9033-4f13-8a88-4b9b4bcd9a53" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--f25d4207-25b2-4bb0-a17a-403943c670ad" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--be471c69-12d5-4bcc-9dad-3d42c3dbca4b" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--3fc44c12-b16e-4de1-8869-cf0eb4446070" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--16662bee-9d15-4564-a128-1fce214866e9" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "tool--7cd0bc75-055b-4098-a00e-83dc8beaff14" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="uses"];
+    "x-mitre-detection-strategy--c8b4a2e4-386f-45b3-b32a-8ca4113e5592" -> "attack-pattern--8c41090b-aa47-4331-986b-8c9a51a91103" [label="detects"];
+}

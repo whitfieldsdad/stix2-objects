@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="DET0287: Exploitation for Client Execution – cross-platform behavior chain (browser/Office/3rd-party apps)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="T1203: Exploitation for Client Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--065f2c96-6903-4cd1-a737-99ecf1fdc73e" [label="AN0797: Analytic 0797"];
+        "x-mitre-analytic--b3b58ac5-6b60-4c34-9842-46f5ee517bcb" [label="AN0798: Analytic 0798"];
+        "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" [label="AN0799: Analytic 0799"];
+    }
+    "x-mitre-analytic--065f2c96-6903-4cd1-a737-99ecf1fdc73e" -> "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="related-to"];
+    "x-mitre-analytic--b3b58ac5-6b60-4c34-9842-46f5ee517bcb" -> "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="related-to"];
+    "x-mitre-analytic--4aaf0a98-c6a9-4b30-a9d9-3a014473bd0e" -> "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" [label="related-to"];
+    "x-mitre-detection-strategy--1894c2d7-ce4f-4cfd-8644-decb1e14f0c5" -> "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="detects"];
+}

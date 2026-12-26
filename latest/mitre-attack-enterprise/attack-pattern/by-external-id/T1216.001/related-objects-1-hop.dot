@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="T1216.001: PubPrn", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="T1216: System Script Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" [label="G0050: APT32"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4e2e06c5-a7bd-40d9-af9b-99fdfe725360" [label="DET0528: Detecting Remote Script Proxy Execution via PubPrn.vbs"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="subtechnique-of"];
+    "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="mitigates"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="mitigates"];
+    "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" -> "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="uses"];
+    "x-mitre-detection-strategy--4e2e06c5-a7bd-40d9-af9b-99fdfe725360" -> "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="detects"];
+}

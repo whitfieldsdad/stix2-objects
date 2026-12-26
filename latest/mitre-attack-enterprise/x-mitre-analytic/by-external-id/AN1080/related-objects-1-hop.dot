@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fb767270-25ad-4fea-a8e7-8f9c57ac1fa8" [label="AN1080: Analytic 1080", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--deb22295-7e37-4a3b-ac6f-c86666fbe63d" [label="DC0014: User Account Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="DET0383: Detection Strategy for Masquerading via Account Name Similarity"];
+    }
+    "x-mitre-analytic--fb767270-25ad-4fea-a8e7-8f9c57ac1fa8" -> "x-mitre-data-component--deb22295-7e37-4a3b-ac6f-c86666fbe63d" [label="related-to"];
+    "x-mitre-analytic--fb767270-25ad-4fea-a8e7-8f9c57ac1fa8" -> "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="related-to"];
+}

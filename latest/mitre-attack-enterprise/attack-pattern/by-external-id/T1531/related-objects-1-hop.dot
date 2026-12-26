@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="T1531: Account Access Removal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" [label="S0372: LockerGoga"];
+        "malware--909617c3-6d87-4330-8f32-bd3af38c3b92" [label="S0576: MegaCortex"];
+        "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" [label="S0688: Meteor"];
+        "malware--f2e6af17-3828-4f10-88e7-343591618ddb" [label="S1134: DEADWOOD"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--655a8556-c82d-4148-b52a-7bc48fe7ce20" [label="DET0120: Account Access Removal via Multi-Platform Audit Correlation"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "malware--909617c3-6d87-4330-8f32-bd3af38c3b92" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "malware--d79e7a60-5de9-448e-a074-f95d2d80f8d0" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "malware--f2e6af17-3828-4f10-88e7-343591618ddb" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="uses"];
+    "x-mitre-detection-strategy--655a8556-c82d-4148-b52a-7bc48fe7ce20" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="detects"];
+}

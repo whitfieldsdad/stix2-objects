@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="T1003.005: Cached Domain Credentials"];
+        "attack-pattern--f303a39a-6255-4b89-aecc-18c4d8ca7163" [label="T1003.006: DCSync"];
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+        "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="T1078.004: Cloud Accounts"];
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="T1134.005: SID-History Injection"];
+        "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="T1550.003: Pass the Ticket"];
+        "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="T1550: Use Alternate Authentication Material"];
+        "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="T1552.006: Group Policy Preferences"];
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+        "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="T1558.001: Golden Ticket"];
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+        "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="T1606.002: SAML Tokens"];
+        "attack-pattern--7de1f7ac-5d0c-4c9c-8873-627202205331" [label="T1649: Steal or Forge Authentication Certificates"];
+    }
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--f303a39a-6255-4b89-aecc-18c4d8ca7163" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--b7dc639b-24cd-482d-a7f1-8897eda21023" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--768dce68-8d0d-477a-b01d-0eea98b963a1" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="mitigates"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--7de1f7ac-5d0c-4c9c-8873-627202205331" [label="mitigates"];
+}

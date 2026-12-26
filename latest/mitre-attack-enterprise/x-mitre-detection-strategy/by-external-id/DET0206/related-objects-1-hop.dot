@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a1e17bbb-73d6-48d5-b0ab-1350189b0ecd" [label="DET0206: Detection of Malicious Kubernetes CronJob Scheduling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1126cab1-c700-412f-a510-61f4937bb096" [label="T1053.007: Container Orchestration Job"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f2c03ef0-cd36-42b8-9c2d-e25a3b1b8b1c" [label="AN0582: Analytic 0582"];
+    }
+    "x-mitre-analytic--f2c03ef0-cd36-42b8-9c2d-e25a3b1b8b1c" -> "x-mitre-detection-strategy--a1e17bbb-73d6-48d5-b0ab-1350189b0ecd" [label="related-to"];
+    "x-mitre-detection-strategy--a1e17bbb-73d6-48d5-b0ab-1350189b0ecd" -> "attack-pattern--1126cab1-c700-412f-a510-61f4937bb096" [label="detects"];
+}

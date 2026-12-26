@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="T1553.001: Gatekeeper Bypass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+        "attack-pattern--6fb6408c-0db3-41d9-a3a1-a32e5f16454e" [label="attack-pattern--6fb6408c-0db3-41d9-a3a1-a32e5f16454e"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--b00f90b6-c75c-4bfd-b813-ca9e6c9ebf29" [label="S0352: OSX_OCEANLOTUS.D"];
+        "malware--d1531eaa-9e17-473e-a680-3298469662c3" [label="S0369: CoinTicker"];
+        "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" [label="S0402: OSX/Shlayer"];
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+        "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" [label="S1016: MacMa"];
+        "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" [label="S1153: Cuckoo Stealer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--62d7a748-dee5-46c7-b61c-77f57f371b4f" [label="DET0288: Detect Gatekeeper Bypass via Quarantine Flag and Trust Control Manipulation"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--6fb6408c-0db3-41d9-a3a1-a32e5f16454e" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="mitigates"];
+    "malware--b00f90b6-c75c-4bfd-b813-ca9e6c9ebf29" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "malware--d1531eaa-9e17-473e-a680-3298469662c3" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "malware--457a5e8d-d964-4130-bde3-c07bb41a093e" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="uses"];
+    "x-mitre-detection-strategy--62d7a748-dee5-46c7-b61c-77f57f371b4f" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="detects"];
+}

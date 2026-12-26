@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" [label="T1055.014: VDSO Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" [label="DET0448: Detection Strategy for VDSO Hijacking on Linux"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="subtechnique-of"];
+    "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" [label="mitigates"];
+    "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" -> "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" [label="detects"];
+}

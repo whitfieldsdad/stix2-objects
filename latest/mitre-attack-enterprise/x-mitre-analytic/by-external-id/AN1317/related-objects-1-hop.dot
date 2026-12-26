@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" [label="AN1317: Analytic 1317", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a5ae90ca-0c4b-481c-959f-0eb18a7ff953" [label="DC0072: Container Creation"];
+        "x-mitre-data-component--5fe82895-28e5-4aac-845e-dc886b63be2e" [label="DC0077: Container Start"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="DET0478: User Execution – multi-surface behavior chain (documents/links → helper/unpacker → LOLBIN/child → egress)"];
+    }
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" -> "x-mitre-data-component--a5ae90ca-0c4b-481c-959f-0eb18a7ff953" [label="related-to"];
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" -> "x-mitre-data-component--5fe82895-28e5-4aac-845e-dc886b63be2e" [label="related-to"];
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+}

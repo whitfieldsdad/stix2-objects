@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" [label="G0043: Group5", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+        "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="T1070.004: File Deletion"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--b4d80f8b-d2b9-4448-8844-4bef777ed676" [label="S0336: NanoCore"];
+        "malware--d906e6f7-434c-44c0-b51a-ed50af8f7945" [label="S0385: njRAT"];
+    }
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="uses"];
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="uses"];
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "attack-pattern--d63a3fb8-9452-4e9d-a60a-54be68d5998c" [label="uses"];
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="uses"];
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "malware--b4d80f8b-d2b9-4448-8844-4bef777ed676" [label="uses"];
+    "intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40" -> "malware--d906e6f7-434c-44c0-b51a-ed50af8f7945" [label="uses"];
+}

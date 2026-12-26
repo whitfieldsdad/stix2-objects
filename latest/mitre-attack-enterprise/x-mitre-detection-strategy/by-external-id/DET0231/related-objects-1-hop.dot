@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7578b2e3-2b9c-491d-9157-699a4bd6a136" [label="DET0231: Behavioral Detection of Systemd Timer Abuse for Scheduled Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21" [label="T1053.006: Systemd Timers"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a80f58c9-deb2-45ed-a8fb-4f3df5082874" [label="AN0645: Analytic 0645"];
+    }
+    "x-mitre-analytic--a80f58c9-deb2-45ed-a8fb-4f3df5082874" -> "x-mitre-detection-strategy--7578b2e3-2b9c-491d-9157-699a4bd6a136" [label="related-to"];
+    "x-mitre-detection-strategy--7578b2e3-2b9c-491d-9157-699a4bd6a136" -> "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21" [label="detects"];
+}

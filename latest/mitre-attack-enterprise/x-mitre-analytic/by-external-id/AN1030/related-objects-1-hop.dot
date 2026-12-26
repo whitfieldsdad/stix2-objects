@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" [label="AN1030: Analytic 1030", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--793c70fb-bc7a-4a77-95aa-7b0c583f10b4" [label="DET0363: Detection of Credential Dumping from LSASS Memory via Access and Dump Sequence"];
+    }
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--2b0dd3b6-6949-4dd5-b0dd-7b0b6f431dbe" -> "x-mitre-detection-strategy--793c70fb-bc7a-4a77-95aa-7b0c583f10b4" [label="related-to"];
+}

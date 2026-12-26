@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="T1216: System Script Proxy Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" [label="T1216.001: PubPrn"];
+        "attack-pattern--e6f19759-dde3-47fc-99cc-d9f5fa4ade60" [label="T1216.002: SyncAppvPublishingServer"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8ac2b0d0-a589-4c72-9287-a7d9e47065a9" [label="DET0466: Detection of Script-Based Proxy Execution via Signed Microsoft Utilities"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="subtechnique-of"];
+    "attack-pattern--e6f19759-dde3-47fc-99cc-d9f5fa4ade60" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="subtechnique-of"];
+    "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="mitigates"];
+    "x-mitre-detection-strategy--8ac2b0d0-a589-4c72-9287-a7d9e47065a9" -> "attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe" [label="detects"];
+}

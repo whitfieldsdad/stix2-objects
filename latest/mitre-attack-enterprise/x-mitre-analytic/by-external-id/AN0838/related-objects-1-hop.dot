@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" [label="AN0838: Analytic 0838", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="DET0300: Detection Strategy for Reflective Code Loading"];
+    }
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--2432f5a3-ddae-4138-9981-f916ad23a1e1" -> "x-mitre-detection-strategy--dc415caf-2f8f-4208-8aa8-7db10729cbfb" [label="related-to"];
+}

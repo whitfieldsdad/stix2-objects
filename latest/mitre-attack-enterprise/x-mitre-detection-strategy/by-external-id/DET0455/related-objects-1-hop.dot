@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--72b209e2-8c65-4217-8532-fabd0cb54ae5" [label="DET0455: Abuse of PowerShell for Arbitrary Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--78864416-9ea3-4285-aab4-ecf31c935253" [label="AN1252: Analytic 1252"];
+    }
+    "x-mitre-analytic--78864416-9ea3-4285-aab4-ecf31c935253" -> "x-mitre-detection-strategy--72b209e2-8c65-4217-8532-fabd0cb54ae5" [label="related-to"];
+    "x-mitre-detection-strategy--72b209e2-8c65-4217-8532-fabd0cb54ae5" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="detects"];
+}

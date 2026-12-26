@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" [label="AN2034: Analytic 2034", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="DET0899: Detect Social Engineering"];
+    }
+    "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--e817eb45-0830-476d-9fd7-8e8acb14af8a" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+}

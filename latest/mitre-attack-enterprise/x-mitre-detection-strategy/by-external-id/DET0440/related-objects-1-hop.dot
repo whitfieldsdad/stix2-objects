@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ba3578d1-5913-4ed1-ab83-473a39b63f7d" [label="DET0440: Detecting PowerShell Execution via SyncAppvPublishingServer.vbs Proxy Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e6f19759-dde3-47fc-99cc-d9f5fa4ade60" [label="T1216.002: SyncAppvPublishingServer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a59042de-ecac-45bf-a852-af3df41b86d8" [label="AN1220: Analytic 1220"];
+    }
+    "x-mitre-analytic--a59042de-ecac-45bf-a852-af3df41b86d8" -> "x-mitre-detection-strategy--ba3578d1-5913-4ed1-ab83-473a39b63f7d" [label="related-to"];
+    "x-mitre-detection-strategy--ba3578d1-5913-4ed1-ab83-473a39b63f7d" -> "attack-pattern--e6f19759-dde3-47fc-99cc-d9f5fa4ade60" [label="detects"];
+}

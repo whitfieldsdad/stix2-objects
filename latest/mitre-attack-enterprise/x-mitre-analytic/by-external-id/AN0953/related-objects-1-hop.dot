@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" [label="AN0953: Analytic 0953", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--45d0ff14-b9c4-41f5-8603-156657c20b75" [label="DC0073: Instance Modification"];
+        "x-mitre-data-component--f8213cde-6b3a-420d-9ab7-41c9af1a919f" [label="DC0080: Instance Start"];
+        "x-mitre-data-component--1361e324-b594-4c0e-a517-20cee32b8d7f" [label="DC0089: Instance Stop"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f5ee584b-bbbd-481a-af63-c49166b8b1a8" [label="DET0337: Detection Strategy for Modify Cloud Compute Infrastructure: Revert Cloud Instance"];
+    }
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" -> "x-mitre-data-component--45d0ff14-b9c4-41f5-8603-156657c20b75" [label="related-to"];
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" -> "x-mitre-data-component--f8213cde-6b3a-420d-9ab7-41c9af1a919f" [label="related-to"];
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" -> "x-mitre-data-component--1361e324-b594-4c0e-a517-20cee32b8d7f" [label="related-to"];
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" -> "x-mitre-detection-strategy--f5ee584b-bbbd-481a-af63-c49166b8b1a8" [label="related-to"];
+}

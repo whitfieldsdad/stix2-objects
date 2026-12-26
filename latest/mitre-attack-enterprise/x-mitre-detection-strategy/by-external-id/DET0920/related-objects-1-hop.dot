@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="DET0920: Detection Strategy for Invisible Unicode", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" [label="T1027.018: Invisible Unicode"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1a9f097a-d5b9-424d-ae20-19ed73eb9dcf" [label="AN2063: Analytic 2063"];
+        "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" [label="AN2064: Analytic 2064"];
+        "x-mitre-analytic--6195e912-ed73-4ec7-a03b-097631ec0b26" [label="AN2065: Analytic 2065"];
+    }
+    "x-mitre-analytic--1a9f097a-d5b9-424d-ae20-19ed73eb9dcf" -> "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="related-to"];
+    "x-mitre-analytic--a32c4f38-feaf-4291-9dad-3043114b4d37" -> "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="related-to"];
+    "x-mitre-analytic--6195e912-ed73-4ec7-a03b-097631ec0b26" -> "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="related-to"];
+    "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" -> "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" [label="detects"];
+}

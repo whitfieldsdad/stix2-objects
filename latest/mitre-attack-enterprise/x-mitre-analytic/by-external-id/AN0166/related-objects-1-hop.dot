@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" [label="AN0166: Analytic 0166", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="DET0060: Detect Ingress Tool Transfers via Behavioral Chain"];
+    }
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+}

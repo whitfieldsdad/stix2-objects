@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" [label="G0033: Poseidon Group", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="T1007: System Service Discovery"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="T1049: System Network Connections Discovery"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" [label="T1087.001: Local Account"];
+        "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="T1087.002: Domain Account"];
+        "attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08" [label="T1087: Account Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" -> "attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08" [label="subtechnique-of"];
+    "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" -> "attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08" [label="subtechnique-of"];
+    "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e" [label="uses"];
+    "intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446" -> "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="uses"];
+}

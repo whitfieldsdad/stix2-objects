@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="DET0478: User Execution – multi-surface behavior chain (documents/links → helper/unpacker → LOLBIN/child → egress)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="T1204: User Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dcd6253b-a986-4c8a-bd89-46389007ea83" [label="AN1314: Analytic 1314"];
+        "x-mitre-analytic--a6e7697d-f0b8-4fcc-b32a-fec5b28cd8f7" [label="AN1315: Analytic 1315"];
+        "x-mitre-analytic--66107cd1-c123-4ad5-bb0b-62d8a9a451a6" [label="AN1316: Analytic 1316"];
+        "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" [label="AN1317: Analytic 1317"];
+        "x-mitre-analytic--e707cd33-8e20-4b1d-ad3f-fd3a3233fcdd" [label="AN1318: Analytic 1318"];
+    }
+    "x-mitre-analytic--dcd6253b-a986-4c8a-bd89-46389007ea83" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+    "x-mitre-analytic--a6e7697d-f0b8-4fcc-b32a-fec5b28cd8f7" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+    "x-mitre-analytic--66107cd1-c123-4ad5-bb0b-62d8a9a451a6" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+    "x-mitre-analytic--3a6fdd1a-59c6-4f46-a761-0de502229da0" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+    "x-mitre-analytic--e707cd33-8e20-4b1d-ad3f-fd3a3233fcdd" -> "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" [label="related-to"];
+    "x-mitre-detection-strategy--70c9f174-2e96-4086-b59c-d2358e434f8e" -> "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="detects"];
+}

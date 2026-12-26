@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" [label="S9009: TruffleHog", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="T1059.009: Cloud API"];
+        "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="T1078.004: Cloud Accounts"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" [label="T1213.001: Confluence"];
+        "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="T1213.002: Sharepoint"];
+        "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" [label="T1213.003: Code Repositories"];
+        "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="T1213.005: Messaging Applications"];
+        "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="T1526: Cloud Service Discovery"];
+        "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="T1528: Steal Application Access Token"];
+        "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="T1530: Data from Cloud Storage"];
+        "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="T1552.001: Credentials In Files"];
+        "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="T1552.005: Cloud Instance Metadata API"];
+        "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="T1555.006: Cloud Secrets Management Stores"];
+        "attack-pattern--57a3d31a-d04f-4663-b2da-7df8ec3f8c9d" [label="T1580: Cloud Infrastructure Discovery"];
+        "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="T1619: Cloud Storage Object Discovery"];
+    }
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--7ad38ef1-381a-406d-872a-38b136eb5ecc" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--e24fcba8-2557-4442-a139-1ee2f2e784db" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--cfb525cc-5494-401d-a82b-2539ca46a561" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--57a3d31a-d04f-4663-b2da-7df8ec3f8c9d" [label="uses"];
+    "tool--76f8a686-3157-481f-9af6-e8558883a8d6" -> "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cc6c18b5-1fa6-4e27-8c78-e479428bef44" [label="DET0396: Detect Access to macOS Keychain for Credential Theft", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="T1555.001: Keychain"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--015260e0-432e-4eaf-978e-b1a32fa6af6a" [label="AN1112: Analytic 1112"];
+    }
+    "x-mitre-analytic--015260e0-432e-4eaf-978e-b1a32fa6af6a" -> "x-mitre-detection-strategy--cc6c18b5-1fa6-4e27-8c78-e479428bef44" [label="related-to"];
+    "x-mitre-detection-strategy--cc6c18b5-1fa6-4e27-8c78-e479428bef44" -> "attack-pattern--1eaebf46-e361-4437-bc23-d5d65a3b92e3" [label="detects"];
+}

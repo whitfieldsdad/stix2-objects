@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="DET0127: Behavioral Detection of Masquerading Across Platforms via Metadata and Execution Discrepancy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e3d982ec-2729-4e98-b340-affa13096fd6" [label="AN0355: Analytic 0355"];
+        "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" [label="AN0356: Analytic 0356"];
+        "x-mitre-analytic--7ebea786-db9c-439d-9caf-d0dd740047f3" [label="AN0357: Analytic 0357"];
+        "x-mitre-analytic--6927a2ad-c56f-4e87-9392-6e3eef07e57e" [label="AN0358: Analytic 0358"];
+        "x-mitre-analytic--f3dfb562-94ef-44ea-be4f-17ac2d0771b5" [label="AN0359: Analytic 0359"];
+    }
+    "x-mitre-analytic--e3d982ec-2729-4e98-b340-affa13096fd6" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+    "x-mitre-analytic--7ebea786-db9c-439d-9caf-d0dd740047f3" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+    "x-mitre-analytic--6927a2ad-c56f-4e87-9392-6e3eef07e57e" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+    "x-mitre-analytic--f3dfb562-94ef-44ea-be4f-17ac2d0771b5" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+    "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="detects"];
+}

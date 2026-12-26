@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7ff1f384-2373-4ea9-9311-1587b520a5c4" [label="DET0477: Behavioral Detection of WinRM-Based Remote Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="T1021.006: Windows Remote Management"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9dab17bf-62c7-4187-90f4-7335790df7c0" [label="AN1313: Analytic 1313"];
+    }
+    "x-mitre-analytic--9dab17bf-62c7-4187-90f4-7335790df7c0" -> "x-mitre-detection-strategy--7ff1f384-2373-4ea9-9311-1587b520a5c4" [label="related-to"];
+    "x-mitre-detection-strategy--7ff1f384-2373-4ea9-9311-1587b520a5c4" -> "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="detects"];
+}

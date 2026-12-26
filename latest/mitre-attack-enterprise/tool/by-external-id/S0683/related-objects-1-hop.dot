@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" [label="S0683: Peirates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+        "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="T1078.004: Cloud Accounts"];
+        "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="T1528: Steal Application Access Token"];
+        "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="T1530: Data from Cloud Storage"];
+        "attack-pattern--f005e783-57d4-4837-88ad-dbe7faee1c51" [label="T1550.001: Application Access Token"];
+        "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="T1552.005: Cloud Instance Metadata API"];
+        "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="T1552.007: Container API"];
+        "attack-pattern--7b50a1d3-4ca7-45d1-989d-a6503f04bfe1" [label="T1609: Container Administration Command"];
+        "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="T1610: Deploy Container"];
+        "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="T1611: Escape to Host"];
+        "attack-pattern--0470e792-32f8-46b0-a351-652bc35e9336" [label="T1613: Container and Resource Discovery"];
+        "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="T1619: Cloud Storage Object Discovery"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+    }
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "tool--79dd477a-8226-4b3d-ad15-28623675f221" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--f005e783-57d4-4837-88ad-dbe7faee1c51" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--7b50a1d3-4ca7-45d1-989d-a6503f04bfe1" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--0470e792-32f8-46b0-a351-652bc35e9336" [label="uses"];
+    "tool--79dd477a-8226-4b3d-ad15-28623675f221" -> "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f722c058-8449-49ee-8e18-c3e76ec60a51" [label="DET0472: Detect Malicious Password Filter DLL Registration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="T1556.002: Password Filter DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9fb6bb78-418a-483f-ae23-518ffde414d1" [label="AN1303: Analytic 1303"];
+    }
+    "x-mitre-analytic--9fb6bb78-418a-483f-ae23-518ffde414d1" -> "x-mitre-detection-strategy--f722c058-8449-49ee-8e18-c3e76ec60a51" [label="related-to"];
+    "x-mitre-detection-strategy--f722c058-8449-49ee-8e18-c3e76ec60a51" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="detects"];
+}

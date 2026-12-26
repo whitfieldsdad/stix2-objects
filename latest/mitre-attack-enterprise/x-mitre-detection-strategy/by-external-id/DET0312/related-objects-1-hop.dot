@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ba8d3a5d-9ddc-4301-b021-84ca2c6854de" [label="DET0312: Detect Active Setup Persistence via StubPath Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="T1547.014: Active Setup"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0be2ac94-5f56-4bdc-bf07-ec9ea08c8bb7" [label="AN0871: Analytic 0871"];
+    }
+    "x-mitre-analytic--0be2ac94-5f56-4bdc-bf07-ec9ea08c8bb7" -> "x-mitre-detection-strategy--ba8d3a5d-9ddc-4301-b021-84ca2c6854de" [label="related-to"];
+    "x-mitre-detection-strategy--ba8d3a5d-9ddc-4301-b021-84ca2c6854de" -> "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="detects"];
+}

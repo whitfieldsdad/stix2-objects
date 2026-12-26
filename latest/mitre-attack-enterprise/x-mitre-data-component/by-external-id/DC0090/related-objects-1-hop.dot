@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="DC0090: Cloud Service Disable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a788e3ed-8faf-4443-bb26-fd530ca930d1" [label="AN0801: Analytic 0801"];
+        "x-mitre-analytic--967f7636-1547-4db7-921a-1b84f312a2cd" [label="AN0804: Analytic 0804"];
+        "x-mitre-analytic--ac692681-2851-41b4-aff9-4b5efc4c40c8" [label="AN0891: Analytic 0891"];
+        "x-mitre-analytic--47df93f9-b33f-4333-95b6-b3cca9418a4d" [label="AN2041: Analytic 2041"];
+    }
+    "x-mitre-analytic--a788e3ed-8faf-4443-bb26-fd530ca930d1" -> "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="related-to"];
+    "x-mitre-analytic--967f7636-1547-4db7-921a-1b84f312a2cd" -> "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="related-to"];
+    "x-mitre-analytic--ac692681-2851-41b4-aff9-4b5efc4c40c8" -> "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="related-to"];
+    "x-mitre-analytic--47df93f9-b33f-4333-95b6-b3cca9418a4d" -> "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="related-to"];
+}

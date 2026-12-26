@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1167a6c8-d735-4d5d-81f5-d81c6eafe239" [label="DET0128: Detection Strategy for Hidden Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0" [label="T1564.003: Hidden Window"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b3bad14e-39a8-4e90-b3e3-46974fd9c2bd" [label="AN0360: Analytic 0360"];
+        "x-mitre-analytic--7ef0d746-f233-4b41-b999-43a6b1484574" [label="AN0361: Analytic 0361"];
+        "x-mitre-analytic--3d9fb03c-fcc9-4f19-9c49-09d8321f28b9" [label="AN0362: Analytic 0362"];
+    }
+    "x-mitre-analytic--b3bad14e-39a8-4e90-b3e3-46974fd9c2bd" -> "x-mitre-detection-strategy--1167a6c8-d735-4d5d-81f5-d81c6eafe239" [label="related-to"];
+    "x-mitre-analytic--7ef0d746-f233-4b41-b999-43a6b1484574" -> "x-mitre-detection-strategy--1167a6c8-d735-4d5d-81f5-d81c6eafe239" [label="related-to"];
+    "x-mitre-analytic--3d9fb03c-fcc9-4f19-9c49-09d8321f28b9" -> "x-mitre-detection-strategy--1167a6c8-d735-4d5d-81f5-d81c6eafe239" [label="related-to"];
+    "x-mitre-detection-strategy--1167a6c8-d735-4d5d-81f5-d81c6eafe239" -> "attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0" [label="detects"];
+}

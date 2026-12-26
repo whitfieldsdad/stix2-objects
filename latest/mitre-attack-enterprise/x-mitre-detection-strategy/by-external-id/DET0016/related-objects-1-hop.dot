@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="DET0016: Security Software Discovery Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="T1518.001: Security Software Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d0d1375d-f5c2-4271-b5e7-415c478d5e86" [label="AN0048: Analytic 0048"];
+        "x-mitre-analytic--3928ff9c-961e-455c-a2b1-d79ca788591f" [label="AN0049: Analytic 0049"];
+        "x-mitre-analytic--9d76d84b-6393-45cf-b872-eb5921508ee3" [label="AN0050: Analytic 0050"];
+    }
+    "x-mitre-analytic--d0d1375d-f5c2-4271-b5e7-415c478d5e86" -> "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="related-to"];
+    "x-mitre-analytic--3928ff9c-961e-455c-a2b1-d79ca788591f" -> "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="related-to"];
+    "x-mitre-analytic--9d76d84b-6393-45cf-b872-eb5921508ee3" -> "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="related-to"];
+    "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" -> "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="detects"];
+}

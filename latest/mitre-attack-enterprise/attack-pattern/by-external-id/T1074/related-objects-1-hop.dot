@@ -1,0 +1,55 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="T1074: Data Staged", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="T1074.001: Local Data Staging"];
+        "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="T1074.002: Remote Data Staging"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--9abdda30-08e0-4ab1-9cf0-d447654c6de9" [label="S0641: Kobalos"];
+        "malware--99854cc8-f202-4e03-aa0a-4f8a4af93229" [label="S1019: Shark"];
+        "malware--e7863f5d-cb6a-4f81-8804-0a635eec160a" [label="S1020: Kevin"];
+        "malware--93289ecf-4d15-4d6b-a9c3-4ab27e145ef4" [label="S1076: QUIETCANARY"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--11f7fa69-2da4-4280-90d2-abc2f0722683" [label="DET0014: Detection of Data Staging Prior to Exfiltration"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="subtechnique-of"];
+    "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="subtechnique-of"];
+    "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "malware--9abdda30-08e0-4ab1-9cf0-d447654c6de9" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "malware--99854cc8-f202-4e03-aa0a-4f8a4af93229" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "malware--e7863f5d-cb6a-4f81-8804-0a635eec160a" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "malware--93289ecf-4d15-4d6b-a9c3-4ab27e145ef4" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="uses"];
+    "x-mitre-detection-strategy--11f7fa69-2da4-4280-90d2-abc2f0722683" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="detects"];
+}

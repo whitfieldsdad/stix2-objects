@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3c335443-c161-4149-9c85-d7a014550099" [label="DET0253: Detection of Systemd Service Creation or Modification on Linux", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dfefe2ed-4389-4318-8762-f0272b350a1b" [label="T1543.002: Systemd Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4da5660a-3b1c-4b4d-ad79-991bef456b20" [label="AN0701: Analytic 0701"];
+    }
+    "x-mitre-analytic--4da5660a-3b1c-4b4d-ad79-991bef456b20" -> "x-mitre-detection-strategy--3c335443-c161-4149-9c85-d7a014550099" [label="related-to"];
+    "x-mitre-detection-strategy--3c335443-c161-4149-9c85-d7a014550099" -> "attack-pattern--dfefe2ed-4389-4318-8762-f0272b350a1b" [label="detects"];
+}

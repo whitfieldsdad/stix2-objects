@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4554ad15-dc0a-44f8-92b6-b8e7dc64385e" [label="DET0100: Behavioral Detection of Asynchronous Procedure Call (APC) Injection via Remote Thread Queuing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7c0f17c9-1af6-4628-9cbd-9e45482dd605" [label="T1055.004: Asynchronous Procedure Call"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f0fce510-b195-4688-a4ac-b78584febd08" [label="AN0277: Analytic 0277"];
+    }
+    "x-mitre-analytic--f0fce510-b195-4688-a4ac-b78584febd08" -> "x-mitre-detection-strategy--4554ad15-dc0a-44f8-92b6-b8e7dc64385e" [label="related-to"];
+    "x-mitre-detection-strategy--4554ad15-dc0a-44f8-92b6-b8e7dc64385e" -> "attack-pattern--7c0f17c9-1af6-4628-9cbd-9e45482dd605" [label="detects"];
+}

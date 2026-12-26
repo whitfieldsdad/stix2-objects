@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="DET0296: Detect Adversary-in-the-Middle via Network and Configuration Anomalies", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c15f60a8-6e58-460f-8dcf-1bce272b5eaf" [label="AN0823: Analytic 0823"];
+        "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" [label="AN0824: Analytic 0824"];
+        "x-mitre-analytic--7535f2e7-d7bb-4e92-8a63-36cd9ccc01be" [label="AN0825: Analytic 0825"];
+        "x-mitre-analytic--bb3daf14-f237-4688-a319-a4d7570e407e" [label="AN0826: Analytic 0826"];
+    }
+    "x-mitre-analytic--c15f60a8-6e58-460f-8dcf-1bce272b5eaf" -> "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="related-to"];
+    "x-mitre-analytic--3cdef7d3-4ca6-4d4a-933b-656af73f8433" -> "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="related-to"];
+    "x-mitre-analytic--7535f2e7-d7bb-4e92-8a63-36cd9ccc01be" -> "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="related-to"];
+    "x-mitre-analytic--bb3daf14-f237-4688-a319-a4d7570e407e" -> "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" [label="related-to"];
+    "x-mitre-detection-strategy--0eb48c77-9056-4178-900b-7ac23fd1c7cd" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="detects"];
+}

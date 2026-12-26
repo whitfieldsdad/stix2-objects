@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" [label="G0039: Suckfly", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="T1553.002: Code Signing"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--9e9b9415-a7df-406b-b14d-92bfe6809fbe" [label="S0118: Nidiran"];
+    }
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="uses"];
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="uses"];
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="uses"];
+    "intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d" -> "malware--9e9b9415-a7df-406b-b14d-92bfe6809fbe" [label="uses"];
+}

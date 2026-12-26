@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" [label="AN0210: Analytic 0210", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="DET0076: Behavioral Detection of Visual Basic Execution (VBS/VBA/VBScript)"];
+    }
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--668bc76f-04cc-4274-8a66-cfa00e83ef14" -> "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="related-to"];
+}

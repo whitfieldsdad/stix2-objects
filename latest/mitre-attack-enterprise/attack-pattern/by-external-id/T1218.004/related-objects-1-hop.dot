@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="T1218.004: InstallUtil", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="T1218: System Binary Proxy Execution"];
+        "attack-pattern--f792d02f-813d-402b-86a5-ab98cb391d3b" [label="attack-pattern--f792d02f-813d-402b-86a5-ab98cb391d3b"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--77e0ecf7-ca91-4c06-8012-8e728986a87a" [label="S0631: Chaes"];
+        "malware--49fee0b0-390e-4bde-97f8-97ed46bd19b7" [label="S0689: WhisperGate"];
+        "malware--7724581b-06ff-4d2b-b77c-80dc8d53070b" [label="S1018: Saint Bot"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" [label="S1155: Covenant"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7f7679d8-c2eb-4fcc-be46-27055ef491a6" [label="DET0138: Detection of Malicious Code Execution via InstallUtil.exe"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" -> "attack-pattern--457c7820-d331-465a-915e-42f85500ccc4" [label="subtechnique-of"];
+    "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--f792d02f-813d-402b-86a5-ab98cb391d3b" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="revoked-by"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="mitigates"];
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "malware--77e0ecf7-ca91-4c06-8012-8e728986a87a" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "malware--49fee0b0-390e-4bde-97f8-97ed46bd19b7" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "malware--7724581b-06ff-4d2b-b77c-80dc8d53070b" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "tool--05fb53c8-e2ac-4e17-a0c9-a0825e1198bf" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="uses"];
+    "x-mitre-detection-strategy--7f7679d8-c2eb-4fcc-be46-27055ef491a6" -> "attack-pattern--2cd950a6-16c4-404a-aa01-044322395107" [label="detects"];
+}

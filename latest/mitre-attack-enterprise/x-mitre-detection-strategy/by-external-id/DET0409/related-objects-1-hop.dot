@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5692084b-878d-44f7-8b38-a3d125894845" [label="DET0409: Detection Strategy for T1550.002 - Pass the Hash (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="T1550.002: Pass the Hash"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" [label="AN1144: Analytic 1144"];
+    }
+    "x-mitre-analytic--d1bcc6a4-e84a-4251-b86b-e8fe2ecc0dd1" -> "x-mitre-detection-strategy--5692084b-878d-44f7-8b38-a3d125894845" [label="related-to"];
+    "x-mitre-detection-strategy--5692084b-878d-44f7-8b38-a3d125894845" -> "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="detects"];
+}

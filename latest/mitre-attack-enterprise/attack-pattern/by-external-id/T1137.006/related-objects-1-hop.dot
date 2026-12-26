@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="T1137.006: Add-ins", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="T1137: Office Application Startup"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" [label="G0019: Naikon"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--65ffc206-d7c1-45b3-b543-f6b726e7840d" [label="S0268: Bisonal"];
+        "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" [label="S1142: LunarMail"];
+        "malware--6490afef-d88e-4e2b-b9d9-a472508ca59d" [label="S1143: LunarLoader"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" [label="DET0050: Detect Persistence via Malicious Office Add-ins"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" -> "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="subtechnique-of"];
+    "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="mitigates"];
+    "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="uses"];
+    "malware--65ffc206-d7c1-45b3-b543-f6b726e7840d" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="uses"];
+    "malware--a5789a26-2b7b-4b2d-a25f-31182468d4bb" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="uses"];
+    "malware--6490afef-d88e-4e2b-b9d9-a472508ca59d" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="uses"];
+    "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="detects"];
+}

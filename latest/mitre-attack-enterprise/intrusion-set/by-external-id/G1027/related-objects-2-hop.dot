@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="G1027: CyberAv3ngers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="T1491: Defacement"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="uses"];
+}

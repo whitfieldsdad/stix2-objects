@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--172b779a-9d14-4c5f-ba4c-3e784b4ae1b6" [label="DET0870: Detection of Social Media Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="T1586.001: Social Media Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--51133710-7c09-4eb5-a0bc-6fc5338cd68d" [label="AN2002: Analytic 2002"];
+    }
+    "x-mitre-analytic--51133710-7c09-4eb5-a0bc-6fc5338cd68d" -> "x-mitre-detection-strategy--172b779a-9d14-4c5f-ba4c-3e784b4ae1b6" [label="related-to"];
+    "x-mitre-detection-strategy--172b779a-9d14-4c5f-ba4c-3e784b4ae1b6" -> "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="detects"];
+}

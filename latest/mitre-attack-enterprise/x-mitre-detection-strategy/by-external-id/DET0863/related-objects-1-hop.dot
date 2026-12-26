@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dce8edf3-894f-4857-8f85-04db84bcebd9" [label="DET0863: Detection of Domains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="T1584.001: Domains"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0cadbf9f-befa-4bd8-85b8-e5af53383953" [label="AN1995: Analytic 1995"];
+    }
+    "x-mitre-analytic--0cadbf9f-befa-4bd8-85b8-e5af53383953" -> "x-mitre-detection-strategy--dce8edf3-894f-4857-8f85-04db84bcebd9" [label="related-to"];
+    "x-mitre-detection-strategy--dce8edf3-894f-4857-8f85-04db84bcebd9" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="detects"];
+}

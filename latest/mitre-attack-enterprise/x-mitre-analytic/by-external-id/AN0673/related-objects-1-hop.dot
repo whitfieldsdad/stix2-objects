@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--62285936-d8a3-4b18-b3b4-a521fbef10ec" [label="AN0673: Analytic 0673", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7b0ea292-22f5-4963-b1c2-0d396fb17619" [label="DET0240: Detection Strategy for Steal or Forge Authentication Certificates"];
+    }
+    "x-mitre-analytic--62285936-d8a3-4b18-b3b4-a521fbef10ec" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--62285936-d8a3-4b18-b3b4-a521fbef10ec" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--62285936-d8a3-4b18-b3b4-a521fbef10ec" -> "x-mitre-detection-strategy--7b0ea292-22f5-4963-b1c2-0d396fb17619" [label="related-to"];
+}

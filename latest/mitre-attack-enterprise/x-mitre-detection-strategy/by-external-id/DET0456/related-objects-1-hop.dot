@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--78aa8d17-c96f-4ba9-b431-f91157f38553" [label="DET0456: Behavior-chain detection for T1134.002 Create Process with Token (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--677569f9-a8b0-459e-ab24-7f18091fa7bf" [label="T1134.002: Create Process with Token"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0929e9c5-2e1a-4cc1-a9c5-df081b180201" [label="AN1253: Analytic 1253"];
+    }
+    "x-mitre-analytic--0929e9c5-2e1a-4cc1-a9c5-df081b180201" -> "x-mitre-detection-strategy--78aa8d17-c96f-4ba9-b431-f91157f38553" [label="related-to"];
+    "x-mitre-detection-strategy--78aa8d17-c96f-4ba9-b431-f91157f38553" -> "attack-pattern--677569f9-a8b0-459e-ab24-7f18091fa7bf" [label="detects"];
+}

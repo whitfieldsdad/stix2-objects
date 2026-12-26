@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="T1593.002: Search Engines", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="T1593: Search Open Websites/Domains"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cf1329da-a87c-42bb-8950-58fcf36b9b9b" [label="DET0811: Detection of Search Engines"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="subtechnique-of"];
+    "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="uses"];
+    "x-mitre-detection-strategy--cf1329da-a87c-42bb-8950-58fcf36b9b9b" -> "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" [label="DET0235: Detecting Steganographic Command and Control via File + Network Correlation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eec23884-3fa1-4d8a-ac50-6f104d51e235" [label="T1001.002: Steganography"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e7be37f1-88f9-45e3-91d0-1ff37bc94892" [label="AN0651: Analytic 0651"];
+        "x-mitre-analytic--191d5ea7-ff08-4433-ba1b-1c0ed755ca67" [label="AN0652: Analytic 0652"];
+        "x-mitre-analytic--eb6edb6d-9684-4ef7-96b2-13c087276d80" [label="AN0653: Analytic 0653"];
+        "x-mitre-analytic--80caf81c-0714-4fa5-8b77-8e2144e316b9" [label="AN0654: Analytic 0654"];
+    }
+    "x-mitre-analytic--e7be37f1-88f9-45e3-91d0-1ff37bc94892" -> "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" [label="related-to"];
+    "x-mitre-analytic--191d5ea7-ff08-4433-ba1b-1c0ed755ca67" -> "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" [label="related-to"];
+    "x-mitre-analytic--eb6edb6d-9684-4ef7-96b2-13c087276d80" -> "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" [label="related-to"];
+    "x-mitre-analytic--80caf81c-0714-4fa5-8b77-8e2144e316b9" -> "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" [label="related-to"];
+    "x-mitre-detection-strategy--0aa86929-f232-4fa7-bdc9-120f917a3509" -> "attack-pattern--eec23884-3fa1-4d8a-ac50-6f104d51e235" [label="detects"];
+}

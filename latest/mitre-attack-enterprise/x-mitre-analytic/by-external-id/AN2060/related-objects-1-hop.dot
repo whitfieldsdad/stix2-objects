@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3c500af0-d284-48c3-b23b-a22f8b77649d" [label="AN2060: Analytic 2060", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bbda89d6-a007-4ba9-bfd0-cb03344fc540" [label="DET0917: Detection of Written Content"];
+    }
+    "x-mitre-analytic--3c500af0-d284-48c3-b23b-a22f8b77649d" -> "x-mitre-detection-strategy--bbda89d6-a007-4ba9-bfd0-cb03344fc540" [label="related-to"];
+}

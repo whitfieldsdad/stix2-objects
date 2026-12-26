@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--255379f1-e115-4f3c-835a-23c8d279847e" [label="AN2062: Analytic 2062", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e2c3189b-34cf-4160-bc9f-2dcf4df451c6" [label="DET0919: Detection of Query Public AI Services"];
+    }
+    "x-mitre-analytic--255379f1-e115-4f3c-835a-23c8d279847e" -> "x-mitre-detection-strategy--e2c3189b-34cf-4160-bc9f-2dcf4df451c6" [label="related-to"];
+}

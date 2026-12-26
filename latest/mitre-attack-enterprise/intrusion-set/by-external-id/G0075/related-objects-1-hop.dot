@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" [label="G0075: Rancor", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="T1059.005: Visual Basic"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336" [label="T1218.007: Msiexec"];
+        "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" [label="T1546.003: Windows Management Instrumentation Event Subscription"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--21c0b55b-5ff3-4654-a05e-e3fc1ee1ce1b" [label="S0254: PLAINTEE"];
+        "malware--d186c1d6-e3ac-4c3d-a534-9ddfeb8c57bb" [label="S0255: DDKONG"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="S0075: Reg"];
+        "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc" [label="S0160: certutil"];
+    }
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--dfd7cc1d-e1d8-4394-a198-97c4cab8aa67" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "malware--21c0b55b-5ff3-4654-a05e-e3fc1ee1ce1b" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "malware--d186c1d6-e3ac-4c3d-a534-9ddfeb8c57bb" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "tool--cde2d700-9ed1-46cf-9bce-07364fe8b24f" [label="uses"];
+    "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142" -> "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc" [label="uses"];
+}

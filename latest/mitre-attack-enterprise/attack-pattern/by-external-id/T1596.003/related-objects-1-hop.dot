@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" [label="T1596.003: Digital Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="T1596: Search Open Technical Databases"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--15afa7ae-955a-4c19-b48e-ad13b68d7a54" [label="DET0831: Detection of Digital Certificates"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" [label="mitigates"];
+    "x-mitre-detection-strategy--15afa7ae-955a-4c19-b48e-ad13b68d7a54" -> "attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca" [label="detects"];
+}

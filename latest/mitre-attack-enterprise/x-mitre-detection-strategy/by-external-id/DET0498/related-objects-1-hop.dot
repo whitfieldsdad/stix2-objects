@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d9cf8032-7b53-4251-8519-a7ccbf6a027a" [label="DET0498: Behavior‑chain detection for T1134.003 Make and Impersonate Token (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8cdeb020-e31e-4f88-a582-f53dcfbda819" [label="T1134.003: Make and Impersonate Token"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6eab700a-548f-48aa-8821-163682fe8bbe" [label="AN1375: Analytic 1375"];
+    }
+    "x-mitre-analytic--6eab700a-548f-48aa-8821-163682fe8bbe" -> "x-mitre-detection-strategy--d9cf8032-7b53-4251-8519-a7ccbf6a027a" [label="related-to"];
+    "x-mitre-detection-strategy--d9cf8032-7b53-4251-8519-a7ccbf6a027a" -> "attack-pattern--8cdeb020-e31e-4f88-a582-f53dcfbda819" [label="detects"];
+}

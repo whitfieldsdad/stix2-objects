@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" [label="S9003: evilginx2", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842" [label="T1001: Data Obfuscation"];
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="T1059.007: JavaScript"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="T1090.002: External Proxy"];
+        "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception"];
+        "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="T1132: Data Encoding"];
+        "attack-pattern--544b0346-29ad-41e1-a808-501bb4193f47" [label="T1185: Browser Session Hijacking"];
+        "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="T1480: Execution Guardrails"];
+        "attack-pattern--4bed873f-0b7d-41d4-b93a-b6905d1f90b0" [label="T1497.003: Time Based Checks"];
+        "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="T1539: Steal Web Session Cookie"];
+        "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="T1553.004: Install Root Certificate"];
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+        "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="T1598.003: Spearphishing Link"];
+    }
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--544b0346-29ad-41e1-a808-501bb4193f47" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--4bed873f-0b7d-41d4-b93a-b6905d1f90b0" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="uses"];
+    "tool--1eb9627d-a661-4db6-bf53-41b7dcc63087" -> "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="uses"];
+}

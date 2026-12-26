@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a9de0990-69e9-4b1a-9754-1c7fb4102ac9" [label="DET0346: Detect Screen Capture via Commands and API Calls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--20e00aff-6389-4c8a-8e38-3b63924e1612" [label="AN0980: Analytic 0980"];
+        "x-mitre-analytic--5f1a4795-74e5-49b9-85bb-e186ca699648" [label="AN0981: Analytic 0981"];
+        "x-mitre-analytic--121a5310-3157-47b1-925e-998767c0ec06" [label="AN0982: Analytic 0982"];
+    }
+    "x-mitre-analytic--20e00aff-6389-4c8a-8e38-3b63924e1612" -> "x-mitre-detection-strategy--a9de0990-69e9-4b1a-9754-1c7fb4102ac9" [label="related-to"];
+    "x-mitre-analytic--5f1a4795-74e5-49b9-85bb-e186ca699648" -> "x-mitre-detection-strategy--a9de0990-69e9-4b1a-9754-1c7fb4102ac9" [label="related-to"];
+    "x-mitre-analytic--121a5310-3157-47b1-925e-998767c0ec06" -> "x-mitre-detection-strategy--a9de0990-69e9-4b1a-9754-1c7fb4102ac9" [label="related-to"];
+    "x-mitre-detection-strategy--a9de0990-69e9-4b1a-9754-1c7fb4102ac9" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="detects"];
+}

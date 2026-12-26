@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="T1098.002: Additional Email Delegate Permissions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="T1098: Account Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--679edb0f-4fa0-4929-9ffd-881d9f82263d" [label="DET0373: Detection Strategy for Addition of Email Delegate Permissions"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" -> "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="subtechnique-of"];
+    "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="uses"];
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="uses"];
+    "x-mitre-detection-strategy--679edb0f-4fa0-4929-9ffd-881d9f82263d" -> "attack-pattern--e74de37c-a829-446c-937d-56a44f0e9306" [label="detects"];
+}

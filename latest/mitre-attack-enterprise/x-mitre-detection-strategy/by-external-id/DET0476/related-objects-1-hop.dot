@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="DET0476: Email Collection via Local Email Access and Auto-Forwarding Behavior", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="T1114: Email Collection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4f15b707-9b44-4716-bfcd-e3f28659077b" [label="AN1309: Analytic 1309"];
+        "x-mitre-analytic--ba43428d-b5d2-4815-a614-42ff1ea816a9" [label="AN1310: Analytic 1310"];
+        "x-mitre-analytic--ae581308-5c1f-40b9-ae6e-51c375821476" [label="AN1311: Analytic 1311"];
+        "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" [label="AN1312: Analytic 1312"];
+    }
+    "x-mitre-analytic--4f15b707-9b44-4716-bfcd-e3f28659077b" -> "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="related-to"];
+    "x-mitre-analytic--ba43428d-b5d2-4815-a614-42ff1ea816a9" -> "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="related-to"];
+    "x-mitre-analytic--ae581308-5c1f-40b9-ae6e-51c375821476" -> "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="related-to"];
+    "x-mitre-analytic--2faaefb9-7816-4eb5-a9f5-b4006c99c20b" -> "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" [label="related-to"];
+    "x-mitre-detection-strategy--2470975e-6748-42a5-9a48-74dc7b687fe9" -> "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="detects"];
+}

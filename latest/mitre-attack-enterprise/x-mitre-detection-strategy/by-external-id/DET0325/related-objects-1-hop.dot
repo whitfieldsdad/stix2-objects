@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="DET0325: External Proxy Behavior via Outbound Relay to Intermediate Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="T1090.002: External Proxy"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--99b2296f-dc1c-4b0e-a05a-883a0dbb1535" [label="AN0922: Analytic 0922"];
+        "x-mitre-analytic--9a0c2390-f8e9-4f03-ae21-0e1e876fed89" [label="AN0923: Analytic 0923"];
+        "x-mitre-analytic--cd7fee55-79e6-42f4-9c68-e653cc8a1d24" [label="AN0924: Analytic 0924"];
+        "x-mitre-analytic--0c8a9540-51d7-4ba3-8594-8860b3fa8485" [label="AN0925: Analytic 0925"];
+        "x-mitre-analytic--bca44b88-4615-45b8-8fb9-ce934c65c8be" [label="AN0926: Analytic 0926"];
+    }
+    "x-mitre-analytic--99b2296f-dc1c-4b0e-a05a-883a0dbb1535" -> "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="related-to"];
+    "x-mitre-analytic--9a0c2390-f8e9-4f03-ae21-0e1e876fed89" -> "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="related-to"];
+    "x-mitre-analytic--cd7fee55-79e6-42f4-9c68-e653cc8a1d24" -> "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="related-to"];
+    "x-mitre-analytic--0c8a9540-51d7-4ba3-8594-8860b3fa8485" -> "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="related-to"];
+    "x-mitre-analytic--bca44b88-4615-45b8-8fb9-ce934c65c8be" -> "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" [label="related-to"];
+    "x-mitre-detection-strategy--bfb5cb12-7025-44c3-9a2d-79cfe42ecf54" -> "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="detects"];
+}

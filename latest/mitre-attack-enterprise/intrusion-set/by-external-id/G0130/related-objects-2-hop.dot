@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" [label="G0130: Ajax Security Team", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="T1204: User Execution"];
+        "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="T1555.003: Credentials from Web Browsers"];
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="T1566.003: Spearphishing via Service"];
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="T1566: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" [label="S0224: Havij"];
+        "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="S0225: sqlmap"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="subtechnique-of"];
+    "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" -> "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5" [label="subtechnique-of"];
+    "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="subtechnique-of"];
+    "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="subtechnique-of"];
+    "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="subtechnique-of"];
+    "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" [label="uses"];
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" [label="uses"];
+    "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "tool--9a2640c2-9f43-46fe-b13f-bde881e55555" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+}

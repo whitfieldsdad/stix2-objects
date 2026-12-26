@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" [label="M1052: User Account Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="T1546.011: Application Shimming"];
+        "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="T1548.002: Bypass User Account Control"];
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+        "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="T1550.002: Pass the Hash"];
+        "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="T1574.005: Executable Installer File Permissions Weakness"];
+        "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="T1574.010: Services File Permissions Weakness"];
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+    }
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="mitigates"];
+    "course-of-action--2c2ad92a-d710-41ab-a996-1db143bb4808" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="mitigates"];
+}

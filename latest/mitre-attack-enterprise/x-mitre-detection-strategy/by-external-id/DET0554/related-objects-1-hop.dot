@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--267a6c25-8d34-47ae-8357-9ae173adaa13" [label="DET0554: Detection of Bluetooth-Based Data Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" [label="T1011.001: Exfiltration Over Bluetooth"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--02fb4d83-d2db-4d49-acbc-85eff3b517d6" [label="AN1531: Analytic 1531"];
+        "x-mitre-analytic--01588556-4b25-4418-b746-9bca0279be2c" [label="AN1532: Analytic 1532"];
+        "x-mitre-analytic--2f6dd4a5-b0cc-4c13-abb8-e2d747d591b2" [label="AN1533: Analytic 1533"];
+    }
+    "x-mitre-analytic--02fb4d83-d2db-4d49-acbc-85eff3b517d6" -> "x-mitre-detection-strategy--267a6c25-8d34-47ae-8357-9ae173adaa13" [label="related-to"];
+    "x-mitre-analytic--01588556-4b25-4418-b746-9bca0279be2c" -> "x-mitre-detection-strategy--267a6c25-8d34-47ae-8357-9ae173adaa13" [label="related-to"];
+    "x-mitre-analytic--2f6dd4a5-b0cc-4c13-abb8-e2d747d591b2" -> "x-mitre-detection-strategy--267a6c25-8d34-47ae-8357-9ae173adaa13" [label="related-to"];
+    "x-mitre-detection-strategy--267a6c25-8d34-47ae-8357-9ae173adaa13" -> "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" [label="S0224: Havij", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" [label="G0130: Ajax Security Team"];
+    }
+    "intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7" -> "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" [label="uses"];
+    "tool--fbd727ea-c0dc-42a9-8448-9e12962d1ab5" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="DET0008: Behavioral Detection of Remote Cloud Logins via Valid Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8861073d-d1b8-4941-82ce-dce621d398f0" [label="T1021.007: Cloud Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7d4732f8-989c-4425-81c4-aa3e1bcb8d0e" [label="AN0017: Analytic 0017"];
+        "x-mitre-analytic--ecb9db5c-55ef-48df-8ccb-f57db8c32a08" [label="AN0018: Analytic 0018"];
+        "x-mitre-analytic--c85d0aea-06c4-4b0f-8552-0d0873394ffa" [label="AN0019: Analytic 0019"];
+        "x-mitre-analytic--fb23f9ee-cdc8-46be-8f40-3631afbaff5a" [label="AN0020: Analytic 0020"];
+    }
+    "x-mitre-analytic--7d4732f8-989c-4425-81c4-aa3e1bcb8d0e" -> "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="related-to"];
+    "x-mitre-analytic--ecb9db5c-55ef-48df-8ccb-f57db8c32a08" -> "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="related-to"];
+    "x-mitre-analytic--c85d0aea-06c4-4b0f-8552-0d0873394ffa" -> "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="related-to"];
+    "x-mitre-analytic--fb23f9ee-cdc8-46be-8f40-3631afbaff5a" -> "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" [label="related-to"];
+    "x-mitre-detection-strategy--f6e514c0-120a-4ab1-ae3d-aa2de14e4324" -> "attack-pattern--8861073d-d1b8-4941-82ce-dce621d398f0" [label="detects"];
+}

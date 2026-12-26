@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="T1574.011: Services Registry Permissions Weakness", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="T1574: Hijack Execution Flow"];
+        "attack-pattern--39a130e1-6ab7-434a-8bd2-418e7d9d6427" [label="attack-pattern--39a130e1-6ab7-434a-8bd2-418e7d9d6427"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4553292d-12c6-4a93-934d-12160370d4e0" [label="C0006: Operation Honeybee"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a44e6677-25d9-495a-91fd-e2611dac9477" [label="DET0427: Detection Strategy for Hijack Execution Flow through Service Registry Premission Weakness."];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" -> "attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6" [label="subtechnique-of"];
+    "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--39a130e1-6ab7-434a-8bd2-418e7d9d6427" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="revoked-by"];
+    "campaign--4553292d-12c6-4a93-934d-12160370d4e0" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="uses"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="mitigates"];
+    "x-mitre-detection-strategy--a44e6677-25d9-495a-91fd-e2611dac9477" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="detects"];
+}

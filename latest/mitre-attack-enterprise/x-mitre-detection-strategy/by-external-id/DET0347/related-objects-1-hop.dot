@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="DET0347: Detection Strategy for Masquerading via Legitimate Resource Name or Location", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--61256fb2-d490-4e1d-b308-665a2d68ec64" [label="AN0983: Analytic 0983"];
+        "x-mitre-analytic--adf3e421-95ec-4b5a-9c00-0262cb888c0a" [label="AN0984: Analytic 0984"];
+        "x-mitre-analytic--466a2102-fcb3-4372-9a8d-ad8fe34e94ec" [label="AN0985: Analytic 0985"];
+        "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" [label="AN0986: Analytic 0986"];
+        "x-mitre-analytic--d16be21c-6df4-4648-91cd-36152dafa38d" [label="AN0987: Analytic 0987"];
+    }
+    "x-mitre-analytic--61256fb2-d490-4e1d-b308-665a2d68ec64" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+    "x-mitre-analytic--adf3e421-95ec-4b5a-9c00-0262cb888c0a" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+    "x-mitre-analytic--466a2102-fcb3-4372-9a8d-ad8fe34e94ec" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+    "x-mitre-analytic--c9bdc7a6-ff19-46e9-a534-fa2fd3e0a193" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+    "x-mitre-analytic--d16be21c-6df4-4648-91cd-36152dafa38d" -> "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" [label="related-to"];
+    "x-mitre-detection-strategy--b667390b-a805-401d-9e02-929204825114" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="detects"];
+}

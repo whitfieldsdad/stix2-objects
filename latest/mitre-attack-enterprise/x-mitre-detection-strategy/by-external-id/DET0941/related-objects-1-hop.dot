@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a9b41f4c-89ba-493e-85fe-c10adbd7deed" [label="DET0941: Instruction Override with Unauthorized AI Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d7e9cba9-3b43-4208-8e90-fdb18bff4a6a" [label="T1699: Direct Prompt Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6c25c2ec-01f9-4447-beb7-b8669c320a9c" [label="AN2292: Analytic 2292"];
+    }
+    "x-mitre-analytic--6c25c2ec-01f9-4447-beb7-b8669c320a9c" -> "x-mitre-detection-strategy--a9b41f4c-89ba-493e-85fe-c10adbd7deed" [label="related-to"];
+    "x-mitre-detection-strategy--a9b41f4c-89ba-493e-85fe-c10adbd7deed" -> "attack-pattern--d7e9cba9-3b43-4208-8e90-fdb18bff4a6a" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" [label="DET0468: Detect DHCP Spoofing Across Linux, Windows, and macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="T1557.003: DHCP Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--780021a3-d3e6-4c5b-a976-1c3715b990e2" [label="AN1290: Analytic 1290"];
+        "x-mitre-analytic--05d8ce15-eaeb-47f5-abb7-8f8868dd8aaa" [label="AN1291: Analytic 1291"];
+        "x-mitre-analytic--4f2bc468-a57d-44e9-b9cd-d491df6b0daf" [label="AN1292: Analytic 1292"];
+    }
+    "x-mitre-analytic--780021a3-d3e6-4c5b-a976-1c3715b990e2" -> "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" [label="related-to"];
+    "x-mitre-analytic--05d8ce15-eaeb-47f5-abb7-8f8868dd8aaa" -> "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" [label="related-to"];
+    "x-mitre-analytic--4f2bc468-a57d-44e9-b9cd-d491df6b0daf" -> "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" [label="related-to"];
+    "x-mitre-detection-strategy--9f227978-8d56-406f-9d50-ef10aae1bf77" -> "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="detects"];
+}

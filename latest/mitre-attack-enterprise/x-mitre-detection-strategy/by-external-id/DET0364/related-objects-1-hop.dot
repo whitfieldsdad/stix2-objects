@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8374a5e5-6d9f-4896-9546-a4d998188ac5" [label="DET0364: Behavioral Detection Strategy for WMI Execution Abuse on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="T1047: Windows Management Instrumentation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--17687fa0-bfbf-4ff2-9eb0-520538e6af31" [label="AN1031: Analytic 1031"];
+    }
+    "x-mitre-analytic--17687fa0-bfbf-4ff2-9eb0-520538e6af31" -> "x-mitre-detection-strategy--8374a5e5-6d9f-4896-9546-a4d998188ac5" [label="related-to"];
+    "x-mitre-detection-strategy--8374a5e5-6d9f-4896-9546-a4d998188ac5" -> "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="detects"];
+}

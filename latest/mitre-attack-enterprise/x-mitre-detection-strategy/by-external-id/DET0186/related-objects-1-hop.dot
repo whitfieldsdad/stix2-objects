@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" [label="DET0186: Automated File and API Collection Detection Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--29433de9-360e-4189-9f6d-fb00c9a57e41" [label="AN0531: Analytic 0531"];
+        "x-mitre-analytic--70df3731-9576-4450-bd32-0f52cc8f0ec3" [label="AN0532: Analytic 0532"];
+        "x-mitre-analytic--f6ad51e5-b869-455d-acb1-ef725acb27cb" [label="AN0533: Analytic 0533"];
+        "x-mitre-analytic--00b2801f-752e-4b70-95fd-c2644ccef671" [label="AN0534: Analytic 0534"];
+    }
+    "x-mitre-analytic--29433de9-360e-4189-9f6d-fb00c9a57e41" -> "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" [label="related-to"];
+    "x-mitre-analytic--70df3731-9576-4450-bd32-0f52cc8f0ec3" -> "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" [label="related-to"];
+    "x-mitre-analytic--f6ad51e5-b869-455d-acb1-ef725acb27cb" -> "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" [label="related-to"];
+    "x-mitre-analytic--00b2801f-752e-4b70-95fd-c2644ccef671" -> "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" [label="related-to"];
+    "x-mitre-detection-strategy--5e9a51b5-7e4a-4e78-a1ba-215ce937c877" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="detects"];
+}

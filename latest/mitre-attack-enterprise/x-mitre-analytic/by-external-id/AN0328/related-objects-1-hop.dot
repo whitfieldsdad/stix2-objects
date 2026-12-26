@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--70e3066e-6ba3-444b-8e88-dfc3575f2706" [label="AN0328: Analytic 0328", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ee73dd97-cf1a-4220-a7cf-52d864811bb4" [label="DET0118: Exploitation of Remote Services – multi-platform lateral movement detection"];
+    }
+    "x-mitre-analytic--70e3066e-6ba3-444b-8e88-dfc3575f2706" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--70e3066e-6ba3-444b-8e88-dfc3575f2706" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--70e3066e-6ba3-444b-8e88-dfc3575f2706" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--70e3066e-6ba3-444b-8e88-dfc3575f2706" -> "x-mitre-detection-strategy--ee73dd97-cf1a-4220-a7cf-52d864811bb4" [label="related-to"];
+}

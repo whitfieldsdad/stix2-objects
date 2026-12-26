@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--22f3a380-389d-44f7-a846-c6223fc06ddd" [label="DET0371: Detection Strategy for Debugger Evasion (T1622)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e4dc8c01-417f-458d-9ee0-bb0617c1b391" [label="T1622: Debugger Evasion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d5f0b652-3699-45af-97e6-81e7426558bd" [label="AN1045: Analytic 1045"];
+        "x-mitre-analytic--e4a9dd91-3354-40c8-a55c-941d53f2ddec" [label="AN1046: Analytic 1046"];
+        "x-mitre-analytic--c78d2e09-07d7-48ef-add1-bde622e502a2" [label="AN1047: Analytic 1047"];
+    }
+    "x-mitre-analytic--d5f0b652-3699-45af-97e6-81e7426558bd" -> "x-mitre-detection-strategy--22f3a380-389d-44f7-a846-c6223fc06ddd" [label="related-to"];
+    "x-mitre-analytic--e4a9dd91-3354-40c8-a55c-941d53f2ddec" -> "x-mitre-detection-strategy--22f3a380-389d-44f7-a846-c6223fc06ddd" [label="related-to"];
+    "x-mitre-analytic--c78d2e09-07d7-48ef-add1-bde622e502a2" -> "x-mitre-detection-strategy--22f3a380-389d-44f7-a846-c6223fc06ddd" [label="related-to"];
+    "x-mitre-detection-strategy--22f3a380-389d-44f7-a846-c6223fc06ddd" -> "attack-pattern--e4dc8c01-417f-458d-9ee0-bb0617c1b391" [label="detects"];
+}

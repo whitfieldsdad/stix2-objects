@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--97ec7ade-18b7-43b7-b267-85470862b6ac" [label="AN1978: Analytic 1978", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" [label="DET0846: Detection of Cloud Accounts"];
+    }
+    "x-mitre-analytic--97ec7ade-18b7-43b7-b267-85470862b6ac" -> "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d340864e-5685-48d5-8a78-3c55a7169207" [label="DET0532: Detection of Event Log Clearing on Windows via Behavioral Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--75b9a4d2-d4e2-4ca1-9aab-1badd9e05fd0" [label="T1685.005: Clear Windows Event Logs"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6482fa33-322b-47e4-a9f7-c2bcc92d132a" [label="AN1472: Analytic 1472"];
+    }
+    "x-mitre-analytic--6482fa33-322b-47e4-a9f7-c2bcc92d132a" -> "x-mitre-detection-strategy--d340864e-5685-48d5-8a78-3c55a7169207" [label="related-to"];
+    "x-mitre-detection-strategy--d340864e-5685-48d5-8a78-3c55a7169207" -> "attack-pattern--75b9a4d2-d4e2-4ca1-9aab-1badd9e05fd0" [label="detects"];
+}

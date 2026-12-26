@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="DET0316: Detection Strategy for Disk Content Wipe via Direct Access and Overwrite", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="T1561.001: Disk Content Wipe"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" [label="AN0882: Analytic 0882"];
+        "x-mitre-analytic--b55c84a0-d045-43f6-a5a9-e8f6edbd275e" [label="AN0883: Analytic 0883"];
+        "x-mitre-analytic--1065ad69-8969-4ae0-9df6-dc7e7b1129c2" [label="AN0884: Analytic 0884"];
+        "x-mitre-analytic--d0e64036-83fb-4ff7-b81b-9b67b6c6b9dc" [label="AN0885: Analytic 0885"];
+    }
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" -> "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="related-to"];
+    "x-mitre-analytic--b55c84a0-d045-43f6-a5a9-e8f6edbd275e" -> "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="related-to"];
+    "x-mitre-analytic--1065ad69-8969-4ae0-9df6-dc7e7b1129c2" -> "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="related-to"];
+    "x-mitre-analytic--d0e64036-83fb-4ff7-b81b-9b67b6c6b9dc" -> "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="related-to"];
+    "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" -> "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="detects"];
+}

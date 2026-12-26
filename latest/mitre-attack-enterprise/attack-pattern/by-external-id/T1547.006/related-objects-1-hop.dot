@@ -1,0 +1,53 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="T1547.006: Kernel Modules and Extensions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+        "attack-pattern--6be14413-578e-46c1-8304-310762b3ecd5" [label="attack-pattern--6be14413-578e-46c1-8304-310762b3ecd5"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b" [label="C0012: Operation CuckooBees"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" [label="M1049: Antivirus/Antimalware"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--4b68b5ea-2e1b-4225-845b-8632f702b9a0" [label="S0468: Skidmap"];
+        "malware--99164b38-1775-40bc-b77b-a2373b14540a" [label="S0502: Drovorub"];
+        "malware--4ea492ee-36f8-4017-938f-d01ce951ef94" [label="S1219: REPTILE"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" [label="DET0450: Detection Strategy for Kernel Modules and Extensions Autostart Execution"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--6be14413-578e-46c1-8304-310762b3ecd5" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="revoked-by"];
+    "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="mitigates"];
+    "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="mitigates"];
+    "malware--4b68b5ea-2e1b-4225-845b-8632f702b9a0" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="uses"];
+    "malware--99164b38-1775-40bc-b77b-a2373b14540a" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="uses"];
+    "malware--4ea492ee-36f8-4017-938f-d01ce951ef94" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="uses"];
+    "x-mitre-detection-strategy--df1da8e4-cabf-42f0-8f5f-2fa8086b1423" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="detects"];
+}

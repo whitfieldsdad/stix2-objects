@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5ac0e527-2ebd-44a1-8d87-4de8463b761c" [label="DET0125: Detect persistence via reopened application plist modification (macOS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="T1547.007: Re-opened Applications"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--67d1900f-9e02-4290-a14c-6d32be508d19" [label="AN0349: Analytic 0349"];
+    }
+    "x-mitre-analytic--67d1900f-9e02-4290-a14c-6d32be508d19" -> "x-mitre-detection-strategy--5ac0e527-2ebd-44a1-8d87-4de8463b761c" [label="related-to"];
+    "x-mitre-detection-strategy--5ac0e527-2ebd-44a1-8d87-4de8463b761c" -> "attack-pattern--e5cc9e7a-e61a-46a1-b869-55fb6eab058e" [label="detects"];
+}

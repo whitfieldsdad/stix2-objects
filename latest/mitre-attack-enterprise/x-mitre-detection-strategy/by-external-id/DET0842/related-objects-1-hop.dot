@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d6c1064c-9ea9-4067-835e-7c0627024b0c" [label="DET0842: Detection of Artificial Intelligence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e" [label="T1588.007: Artificial Intelligence"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e4b35edc-f7fe-4f0d-aaaf-60fabc9d2698" [label="AN1974: Analytic 1974"];
+    }
+    "x-mitre-analytic--e4b35edc-f7fe-4f0d-aaaf-60fabc9d2698" -> "x-mitre-detection-strategy--d6c1064c-9ea9-4067-835e-7c0627024b0c" [label="related-to"];
+    "x-mitre-detection-strategy--d6c1064c-9ea9-4067-835e-7c0627024b0c" -> "attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e" [label="detects"];
+}

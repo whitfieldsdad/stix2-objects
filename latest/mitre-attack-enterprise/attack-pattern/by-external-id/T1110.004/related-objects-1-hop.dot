@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="T1110.004: Credential Stuffing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="T1110: Brute Force"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+        "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" [label="M1036: Account Use Policies"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556" [label="S0266: TrickBot"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" [label="DET0460: Credential Stuffing Detection via Reused Breached Credentials Across Services"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" -> "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="subtechnique-of"];
+    "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="mitigates"];
+    "course-of-action--f9f9e6ef-bc0a-41ad-ba11-0924e5e84c4c" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="mitigates"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="uses"];
+    "malware--00806466-754d-44ea-ad6f-0caf59cb8556" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="uses"];
+    "x-mitre-detection-strategy--630ea167-088b-4958-ac19-0fc59310e262" -> "attack-pattern--b2d03cea-aec1-45ca-9744-9ee583c1e1cc" [label="detects"];
+}

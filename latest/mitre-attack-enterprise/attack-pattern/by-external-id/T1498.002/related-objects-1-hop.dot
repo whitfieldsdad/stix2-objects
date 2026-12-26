@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="T1498.002: Reflection Amplification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="T1498: Network Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="DET0408: Detection Strategy for Reflection Amplification DoS (T1498.002)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="subtechnique-of"];
+    "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="mitigates"];
+    "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" -> "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="detects"];
+}

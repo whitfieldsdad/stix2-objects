@@ -1,0 +1,71 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="T1690: Prevent Command History Logging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--086952c4-5b90-4185-b573-02bad8e11953" [label="attack-pattern--086952c4-5b90-4185-b573-02bad8e11953"];
+        "attack-pattern--8f504411-cb96-4dac-a537-8d2bb7679c59" [label="attack-pattern--8f504411-cb96-4dac-a537-8d2bb7679c59"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" [label="C0046: ArcaneDoor"];
+        "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" [label="C0056: RedPenguin"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--609191bf-7d06-40e4-b1f8-9e11eb3ff8a6" [label="M1039: Environment Variable Permissions"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" [label="G1041: Sea Turtle"];
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" [label="S1161: BPFDoor"];
+        "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" [label="S1186: Line Dancer"];
+        "malware--df0b59fe-0193-49ea-84e1-9207139c716c" [label="S1217: VIRTUALPITA"];
+        "malware--0450ed20-e9a7-4799-b601-2f2710300796" [label="S9015: BRICKSTORM"];
+        "malware--d1974f35-0e06-478e-bc74-7530545d814b" [label="S9024: SPAWNCHIMERA"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8577b89d-01e2-4423-8657-caff7ed22737" [label="DET0563: Detection Strategy for Defense Impairment via Prevent Command History Logging across OS platforms."];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--086952c4-5b90-4185-b573-02bad8e11953" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="revoked-by"];
+    "attack-pattern--8f504411-cb96-4dac-a537-8d2bb7679c59" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="revoked-by"];
+    "campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="mitigates"];
+    "course-of-action--609191bf-7d06-40e4-b1f8-9e11eb3ff8a6" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--8d1f89fd-4dde-40ab-80e0-a7b80249162e" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--4c8ad4ed-3bbb-4088-bf14-f4caf2bf62a0" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--df0b59fe-0193-49ea-84e1-9207139c716c" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--0450ed20-e9a7-4799-b601-2f2710300796" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--d1974f35-0e06-478e-bc74-7530545d814b" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="uses"];
+    "x-mitre-detection-strategy--8577b89d-01e2-4423-8657-caff7ed22737" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" [label="AN1211: Analytic 1211", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="DC0060: Service Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7e71997a-80b5-4d0d-807e-472116b46b77" [label="DET0436: Detection Strategy for Hijack Execution Flow through Services File Permissions Weakness."];
+    }
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" -> "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705" [label="related-to"];
+    "x-mitre-analytic--0a847430-f140-419e-b0fe-bd891bde85a6" -> "x-mitre-detection-strategy--7e71997a-80b5-4d0d-807e-472116b46b77" [label="related-to"];
+}

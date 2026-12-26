@@ -1,0 +1,60 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="T1550.003: Pass the Ticket", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="T1550: Use Alternate Authentication Material"];
+        "attack-pattern--a257ed11-ff3b-4216-8c9d-3938ef57064c" [label="attack-pattern--a257ed11-ff3b-4216-8c9d-3938ef57064c"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" [label="M1015: Active Directory Configuration"];
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" [label="G0050: APT32"];
+        "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" [label="G0060: BRONZE BUTLER"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--67e6d66b-1b82-4699-b47a-e2efb6268d14" [label="S0053: SeaDuke"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" [label="S0192: Pupy"];
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5f53739d-3a41-4f7e-a83d-219a0c64e7a1" [label="DET0352: Detection Strategy for T1550.003 - Pass the Ticket (Windows)"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement"];
+    }
+    "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" -> "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="subtechnique-of"];
+    "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--a257ed11-ff3b-4216-8c9d-3938ef57064c" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="revoked-by"];
+    "course-of-action--e3388c78-2a8d-47c2-8422-c1398b324462" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="mitigates"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "malware--67e6d66b-1b82-4699-b47a-e2efb6268d14" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "tool--cb69b20d-56d0-41ab-8440-4a4b251614d4" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="uses"];
+    "x-mitre-detection-strategy--5f53739d-3a41-4f7e-a83d-219a0c64e7a1" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="detects"];
+}

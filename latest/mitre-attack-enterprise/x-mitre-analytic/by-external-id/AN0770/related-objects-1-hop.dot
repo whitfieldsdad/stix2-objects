@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" [label="AN0770: Analytic 0770", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="DC0066: Active Directory Object Modification"];
+        "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="DC0071: Active Directory Object Access"];
+        "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="DC0084: Active Directory Credential Request"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--18b236d8-7224-488f-9d2f-50076a0f653a" [label="DC0087: Active Directory Object Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" [label="DET0276: Detection Strategy for Rogue Domain Controller (DCShadow) Registration and Replication Abuse"];
+    }
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-data-component--5b8b466b-2c81-4fe7-946f-d677a74ae3db" [label="related-to"];
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-data-component--5c6de881-bc70-4070-855a-7a9631a407f7" [label="related-to"];
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-data-component--02d090b6-8157-48da-98a2-517f7edd49fc" [label="related-to"];
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-data-component--18b236d8-7224-488f-9d2f-50076a0f653a" [label="related-to"];
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" [label="related-to"];
+}

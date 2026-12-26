@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="DET0148: Detection Strategy for Forged SAML Tokens", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="T1606.002: SAML Tokens"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3cb835e5-ded1-42c4-a5cc-38911078b0a5" [label="AN0418: Analytic 0418"];
+        "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" [label="AN0419: Analytic 0419"];
+        "x-mitre-analytic--5d2820b1-af59-4ca2-9f9e-b5bc76f55395" [label="AN0420: Analytic 0420"];
+        "x-mitre-analytic--93c97a07-283e-46c5-b2ac-560db0382ea9" [label="AN0421: Analytic 0421"];
+        "x-mitre-analytic--8359e4ed-c4a1-4734-a3dd-e2d3eb33bc90" [label="AN0422: Analytic 0422"];
+    }
+    "x-mitre-analytic--3cb835e5-ded1-42c4-a5cc-38911078b0a5" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+    "x-mitre-analytic--5c6e9102-b3ef-4eaa-85c1-bb5702df0f45" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+    "x-mitre-analytic--5d2820b1-af59-4ca2-9f9e-b5bc76f55395" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+    "x-mitre-analytic--93c97a07-283e-46c5-b2ac-560db0382ea9" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+    "x-mitre-analytic--8359e4ed-c4a1-4734-a3dd-e2d3eb33bc90" -> "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" [label="related-to"];
+    "x-mitre-detection-strategy--b6d7d7cb-b56f-4095-b3ac-21147b0123e5" -> "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="detects"];
+}

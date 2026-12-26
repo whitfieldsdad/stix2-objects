@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="T1568.001: Fast Flux DNS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="T1568: Dynamic Resolution"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" [label="G0047: Gamaredon Group"];
+        "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" [label="G0092: TA505"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" [label="S0032: gh0st RAT"];
+        "malware--d906e6f7-434c-44c0-b51a-ed50af8f7945" [label="S0385: njRAT"];
+        "malware--05318127-5962-444b-b900-a9dcfe0ff6e9" [label="S1025: Amadey"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" [label="DET0485: Detection Strategy for Dynamic Resolution using Fast Flux DNS"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" -> "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b" [label="subtechnique-of"];
+    "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "malware--88c621a7-aef9-4ae0-94e3-1fc87123eb24" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "malware--d906e6f7-434c-44c0-b51a-ed50af8f7945" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "malware--05318127-5962-444b-b900-a9dcfe0ff6e9" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="uses"];
+    "x-mitre-detection-strategy--4556646a-39df-48bf-9df3-623d4da7a859" -> "attack-pattern--29ba5a15-3b7b-4732-b817-65ea8f6468e6" [label="detects"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="DET0054: Internal Spearphishing via Trusted Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="T1534: Internal Spearphishing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0bf5b548-50d0-4e73-bb3c-413cbdfafd97" [label="AN0147: Analytic 0147"];
+        "x-mitre-analytic--b5b53b9d-f72b-4cd5-946b-d1ddfdad3c0f" [label="AN0148: Analytic 0148"];
+        "x-mitre-analytic--3533fba3-e80d-4ad0-be45-62460b28ad7c" [label="AN0149: Analytic 0149"];
+        "x-mitre-analytic--1e2211b9-1730-4645-89f6-11259b35e0a4" [label="AN0150: Analytic 0150"];
+        "x-mitre-analytic--5e3f407f-192b-4e6f-aab0-e0682da3a4a9" [label="AN0151: Analytic 0151"];
+    }
+    "x-mitre-analytic--0bf5b548-50d0-4e73-bb3c-413cbdfafd97" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+    "x-mitre-analytic--b5b53b9d-f72b-4cd5-946b-d1ddfdad3c0f" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+    "x-mitre-analytic--3533fba3-e80d-4ad0-be45-62460b28ad7c" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+    "x-mitre-analytic--1e2211b9-1730-4645-89f6-11259b35e0a4" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+    "x-mitre-analytic--5e3f407f-192b-4e6f-aab0-e0682da3a4a9" -> "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" [label="related-to"];
+    "x-mitre-detection-strategy--acc27d20-8aad-42ce-b928-6cda3c22e51b" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="detects"];
+}

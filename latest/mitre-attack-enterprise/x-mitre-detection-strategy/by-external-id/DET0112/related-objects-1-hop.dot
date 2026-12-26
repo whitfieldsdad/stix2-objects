@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="DET0112: Boot or Logon Initialization Scripts Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--682bd971-c540-4c16-a25a-b928201a320d" [label="AN0311: Analytic 0311"];
+        "x-mitre-analytic--0f8a0af6-7544-4f29-8e08-6b07dda1337e" [label="AN0312: Analytic 0312"];
+        "x-mitre-analytic--3b218f49-59ce-44a5-a10b-889c99e78934" [label="AN0313: Analytic 0313"];
+        "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" [label="AN0314: Analytic 0314"];
+        "x-mitre-analytic--416b5616-a16d-4ccc-b214-5873f96e5b1f" [label="AN0315: Analytic 0315"];
+    }
+    "x-mitre-analytic--682bd971-c540-4c16-a25a-b928201a320d" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+    "x-mitre-analytic--0f8a0af6-7544-4f29-8e08-6b07dda1337e" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+    "x-mitre-analytic--3b218f49-59ce-44a5-a10b-889c99e78934" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+    "x-mitre-analytic--32199f21-430f-4c91-b2d7-a0b7409cd5f0" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+    "x-mitre-analytic--416b5616-a16d-4ccc-b214-5873f96e5b1f" -> "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" [label="related-to"];
+    "x-mitre-detection-strategy--6928b108-f04e-4a9b-bda5-53bb0c64ec9b" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="detects"];
+}

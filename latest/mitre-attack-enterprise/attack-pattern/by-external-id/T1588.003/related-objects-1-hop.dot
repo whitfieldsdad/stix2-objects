@@ -1,0 +1,62 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="T1588.003: Code Signing Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="T1588: Obtain Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826" [label="G0061: FIN8"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" [label="G0098: BlackTech"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" [label="G1059: NIMBUS MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--909617c3-6d87-4330-8f32-bd3af38c3b92" [label="S0576: MegaCortex"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1e8c8a62-9546-4323-a561-83e9fad94fa0" [label="DET0875: Detection of Code Signing Certificates"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" -> "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="subtechnique-of"];
+    "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="mitigates"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "malware--909617c3-6d87-4330-8f32-bd3af38c3b92" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="uses"];
+    "x-mitre-detection-strategy--1e8c8a62-9546-4323-a561-83e9fad94fa0" -> "attack-pattern--e7cbc1de-1f79-48ee-abfd-da1241c65a15" [label="detects"];
+}

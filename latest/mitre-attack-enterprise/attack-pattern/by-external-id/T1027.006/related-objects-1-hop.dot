@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="T1027.006: HTML Smuggling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2f8229dc-da94-41c6-89ba-b5b6c32f6b7d" [label="S0634: EnvyScout"];
+        "malware--edc5e045-5401-42bb-ad92-52b5b2ee0de9" [label="S0650: QakBot"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" [label="DET0313: Detection Strategy for HTML Smuggling via JavaScript Blob + Dynamic File Drop"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="subtechnique-of"];
+    "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="uses"];
+    "malware--2f8229dc-da94-41c6-89ba-b5b6c32f6b7d" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="uses"];
+    "malware--edc5e045-5401-42bb-ad92-52b5b2ee0de9" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="uses"];
+    "x-mitre-detection-strategy--a8067c32-46d5-426e-9c1a-e91d360be83d" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="detects"];
+}

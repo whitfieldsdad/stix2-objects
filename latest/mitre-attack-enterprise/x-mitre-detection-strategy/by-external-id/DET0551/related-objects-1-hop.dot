@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="DET0551: Password Guessing via Multi-Source Authentication Failure Correlation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119" [label="T1110.001: Password Guessing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--52dfd8de-910a-4caa-98a7-6dcf44ef903e" [label="AN1521: Analytic 1521"];
+        "x-mitre-analytic--14390641-6cba-4351-a488-bf97c6eee8a7" [label="AN1522: Analytic 1522"];
+        "x-mitre-analytic--53336c8f-a218-462a-b97c-aac07cf96077" [label="AN1523: Analytic 1523"];
+        "x-mitre-analytic--f525a464-a4e5-40fb-831a-162af2f232e7" [label="AN1524: Analytic 1524"];
+        "x-mitre-analytic--13556e3f-80f0-4aac-83f0-0d6c706e76ff" [label="AN1525: Analytic 1525"];
+        "x-mitre-analytic--1d8bc80f-8719-41f0-a73e-127d6830f516" [label="AN1526: Analytic 1526"];
+    }
+    "x-mitre-analytic--52dfd8de-910a-4caa-98a7-6dcf44ef903e" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-analytic--14390641-6cba-4351-a488-bf97c6eee8a7" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-analytic--53336c8f-a218-462a-b97c-aac07cf96077" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-analytic--f525a464-a4e5-40fb-831a-162af2f232e7" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-analytic--13556e3f-80f0-4aac-83f0-0d6c706e76ff" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-analytic--1d8bc80f-8719-41f0-a73e-127d6830f516" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+    "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" -> "attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119" [label="detects"];
+}

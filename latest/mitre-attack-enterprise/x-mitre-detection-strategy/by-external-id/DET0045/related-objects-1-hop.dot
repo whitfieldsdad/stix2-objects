@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" [label="DET0045: Detection Strategy for Process Argument Spoofing on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="T1564.010: Process Argument Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" [label="AN0126: Analytic 0126"];
+    }
+    "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" -> "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" [label="related-to"];
+    "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" -> "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="detects"];
+}

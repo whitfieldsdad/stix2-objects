@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" [label="AN1255: Analytic 1255", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="DET0457: Detection of Non-Application Layer Protocols for C2"];
+    }
+    "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+}

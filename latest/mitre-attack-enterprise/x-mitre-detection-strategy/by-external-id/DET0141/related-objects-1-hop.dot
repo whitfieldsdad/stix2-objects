@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="DET0141: Detect Time-Based Evasion via Sleep, Timer Loops, and Delayed Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4bed873f-0b7d-41d4-b93a-b6905d1f90b0" [label="T1497.003: Time Based Checks"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--10c89810-d298-42d6-80dd-1228e737e33f" [label="AN0396: Analytic 0396"];
+        "x-mitre-analytic--2bbe41df-b8a6-4503-8fb0-028b7387cb1d" [label="AN0397: Analytic 0397"];
+        "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" [label="AN0398: Analytic 0398"];
+    }
+    "x-mitre-analytic--10c89810-d298-42d6-80dd-1228e737e33f" -> "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="related-to"];
+    "x-mitre-analytic--2bbe41df-b8a6-4503-8fb0-028b7387cb1d" -> "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="related-to"];
+    "x-mitre-analytic--fbbe7372-5d33-4181-a68a-e68f5da94df7" -> "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" [label="related-to"];
+    "x-mitre-detection-strategy--90b6ef43-3f63-47c5-af59-ed4f95cc9c87" -> "attack-pattern--4bed873f-0b7d-41d4-b93a-b6905d1f90b0" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a57c9ffb-8b18-4178-a07f-e596abe389bd" [label="DET0119: Detection Strategy for Steganographic Abuse in File & Script Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="T1027.003: Steganography"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a7666a4d-ece8-4e5b-ae85-d2987f14b950" [label="AN0331: Analytic 0331"];
+        "x-mitre-analytic--f884a712-ace6-426c-ab81-8ff33e83be92" [label="AN0332: Analytic 0332"];
+        "x-mitre-analytic--eb5334b4-8a19-4efd-a225-44a2783c6d39" [label="AN0333: Analytic 0333"];
+    }
+    "x-mitre-analytic--a7666a4d-ece8-4e5b-ae85-d2987f14b950" -> "x-mitre-detection-strategy--a57c9ffb-8b18-4178-a07f-e596abe389bd" [label="related-to"];
+    "x-mitre-analytic--f884a712-ace6-426c-ab81-8ff33e83be92" -> "x-mitre-detection-strategy--a57c9ffb-8b18-4178-a07f-e596abe389bd" [label="related-to"];
+    "x-mitre-analytic--eb5334b4-8a19-4efd-a225-44a2783c6d39" -> "x-mitre-detection-strategy--a57c9ffb-8b18-4178-a07f-e596abe389bd" [label="related-to"];
+    "x-mitre-detection-strategy--a57c9ffb-8b18-4178-a07f-e596abe389bd" -> "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="detects"];
+}

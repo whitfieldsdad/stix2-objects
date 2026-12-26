@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="DET0161: Password Policy Discovery – cross-platform behavior-chain analytics", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6075259-dba3-44e9-87c7-e954f37ec0d5" [label="T1201: Password Policy Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" [label="AN0455: Analytic 0455"];
+        "x-mitre-analytic--bcf6e9cb-fee9-4efd-8998-03de4908448b" [label="AN0456: Analytic 0456"];
+        "x-mitre-analytic--4f71c7bd-dd25-43c7-ac5c-7a85c7588759" [label="AN0457: Analytic 0457"];
+        "x-mitre-analytic--12f9a28b-126d-48b1-bc93-5bc3c1635905" [label="AN0458: Analytic 0458"];
+        "x-mitre-analytic--0b0d50a0-d07b-4cf1-9cb0-23c95e8321b2" [label="AN0459: Analytic 0459"];
+        "x-mitre-analytic--d71a1e3e-6507-438b-9ee2-f80dc1f938d2" [label="AN0460: Analytic 0460"];
+        "x-mitre-analytic--d93312e3-210a-4757-b638-4ed19fca8621" [label="AN0461: Analytic 0461"];
+    }
+    "x-mitre-analytic--ae82099a-0baf-4887-953c-67ef5e2d4470" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--bcf6e9cb-fee9-4efd-8998-03de4908448b" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--4f71c7bd-dd25-43c7-ac5c-7a85c7588759" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--12f9a28b-126d-48b1-bc93-5bc3c1635905" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--0b0d50a0-d07b-4cf1-9cb0-23c95e8321b2" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--d71a1e3e-6507-438b-9ee2-f80dc1f938d2" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-analytic--d93312e3-210a-4757-b638-4ed19fca8621" -> "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" [label="related-to"];
+    "x-mitre-detection-strategy--72742281-7457-4124-a277-7f3cf5e23f4e" -> "attack-pattern--b6075259-dba3-44e9-87c7-e954f37ec0d5" [label="detects"];
+}

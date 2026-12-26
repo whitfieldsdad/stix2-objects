@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--09df0b88-e1ae-4a1e-86c4-8bb00e79baed" [label="AN0192: Analytic 0192", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7ee73f2e-76b2-4f00-bcc0-7fb79d31d344" [label="DET0070: Detection Strategy for Phishing across platforms."];
+    }
+    "x-mitre-analytic--09df0b88-e1ae-4a1e-86c4-8bb00e79baed" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--09df0b88-e1ae-4a1e-86c4-8bb00e79baed" -> "x-mitre-detection-strategy--7ee73f2e-76b2-4f00-bcc0-7fb79d31d344" [label="related-to"];
+}

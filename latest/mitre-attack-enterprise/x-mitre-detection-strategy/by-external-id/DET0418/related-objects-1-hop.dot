@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a1b25828-57bf-470c-8f47-8ad4e1f6bbdb" [label="DET0418: Windows DACL Manipulation Behavioral Chain Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" [label="T1222.001: Windows Permissions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7e4ac594-c46c-4c7e-ba6d-9a457ab1e767" [label="AN1177: Analytic 1177"];
+    }
+    "x-mitre-analytic--7e4ac594-c46c-4c7e-ba6d-9a457ab1e767" -> "x-mitre-detection-strategy--a1b25828-57bf-470c-8f47-8ad4e1f6bbdb" [label="related-to"];
+    "x-mitre-detection-strategy--a1b25828-57bf-470c-8f47-8ad4e1f6bbdb" -> "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" [label="detects"];
+}

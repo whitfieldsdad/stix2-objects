@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="DET0105: Post-Credential Dump Password Cracking Detection via Suspicious File Access and Hash Analysis Tools", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="T1110.002: Password Cracking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d2a45051-b999-4969-aeb0-d7f83d453976" [label="AN0292: Analytic 0292"];
+        "x-mitre-analytic--7efdc4e3-8a2e-4d0d-8ced-03155f2c55ac" [label="AN0293: Analytic 0293"];
+        "x-mitre-analytic--3682e3c9-33a7-4328-b0c5-73c8bbcb9b53" [label="AN0294: Analytic 0294"];
+        "x-mitre-analytic--0084089f-6e5f-42c4-8b0d-78e95cd55d0f" [label="AN0295: Analytic 0295"];
+        "x-mitre-analytic--029db14d-fb94-49ee-9d6d-3c7212671377" [label="AN0296: Analytic 0296"];
+    }
+    "x-mitre-analytic--d2a45051-b999-4969-aeb0-d7f83d453976" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+    "x-mitre-analytic--7efdc4e3-8a2e-4d0d-8ced-03155f2c55ac" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+    "x-mitre-analytic--3682e3c9-33a7-4328-b0c5-73c8bbcb9b53" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+    "x-mitre-analytic--0084089f-6e5f-42c4-8b0d-78e95cd55d0f" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+    "x-mitre-analytic--029db14d-fb94-49ee-9d6d-3c7212671377" -> "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="related-to"];
+    "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="detects"];
+}

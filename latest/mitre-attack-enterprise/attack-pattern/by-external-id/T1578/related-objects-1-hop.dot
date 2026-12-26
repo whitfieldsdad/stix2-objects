@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="T1578: Modify Cloud Compute Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ed2e45f9-d338-4eb2-8ce5-3a2e03323bc1" [label="T1578.001: Create Snapshot"];
+        "attack-pattern--cf1c2504-433f-4c4e-a1f8-91de45a0318c" [label="T1578.002: Create Cloud Instance"];
+        "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" [label="T1578.003: Delete Cloud Instance"];
+        "attack-pattern--0708ae90-d0eb-4938-9a76-d0fc94f6eec1" [label="T1578.004: Revert Cloud Instance"];
+        "attack-pattern--ca00366b-83a1-4c7b-a0ce-8ff950a7c87f" [label="T1578.005: Modify Cloud Compute Configurations"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--af0d25b2-1912-4821-85db-305abe318535" [label="DET0308: Detection Strategy for Modify Cloud Compute Infrastructure"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--ed2e45f9-d338-4eb2-8ce5-3a2e03323bc1" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--cf1c2504-433f-4c4e-a1f8-91de45a0318c" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--70857657-bd0b-4695-ad3e-b13f92cac1b4" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--0708ae90-d0eb-4938-9a76-d0fc94f6eec1" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--ca00366b-83a1-4c7b-a0ce-8ff950a7c87f" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="subtechnique-of"];
+    "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="mitigates"];
+    "x-mitre-detection-strategy--af0d25b2-1912-4821-85db-305abe318535" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="detects"];
+}

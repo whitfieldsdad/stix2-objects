@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--264a9ce0-b26f-4cc6-bdf4-384b0d188a95" [label="DET0277: Detection Strategy for Role Addition to Cloud Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2dbbdcd5-92cf-44c0-aea2-fe24783a6bc3" [label="T1098.003: Additional Cloud Roles"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--04412d94-62ac-4484-9408-c4ca1c206f1b" [label="AN0771: Analytic 0771"];
+        "x-mitre-analytic--a52321d0-5961-497b-8212-61602e05420b" [label="AN0772: Analytic 0772"];
+        "x-mitre-analytic--8601dbfa-8767-4328-8809-1930b53b5e31" [label="AN0773: Analytic 0773"];
+    }
+    "x-mitre-analytic--04412d94-62ac-4484-9408-c4ca1c206f1b" -> "x-mitre-detection-strategy--264a9ce0-b26f-4cc6-bdf4-384b0d188a95" [label="related-to"];
+    "x-mitre-analytic--a52321d0-5961-497b-8212-61602e05420b" -> "x-mitre-detection-strategy--264a9ce0-b26f-4cc6-bdf4-384b0d188a95" [label="related-to"];
+    "x-mitre-analytic--8601dbfa-8767-4328-8809-1930b53b5e31" -> "x-mitre-detection-strategy--264a9ce0-b26f-4cc6-bdf4-384b0d188a95" [label="related-to"];
+    "x-mitre-detection-strategy--264a9ce0-b26f-4cc6-bdf4-384b0d188a95" -> "attack-pattern--2dbbdcd5-92cf-44c0-aea2-fe24783a6bc3" [label="detects"];
+}

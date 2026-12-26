@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7a3dd710-39a7-4327-8d3b-150c50b2c680" [label="AN1283: Analytic 1283", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="DET0465: Detection of Default Account Abuse Across Platforms"];
+    }
+    "x-mitre-analytic--7a3dd710-39a7-4327-8d3b-150c50b2c680" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--7a3dd710-39a7-4327-8d3b-150c50b2c680" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+}

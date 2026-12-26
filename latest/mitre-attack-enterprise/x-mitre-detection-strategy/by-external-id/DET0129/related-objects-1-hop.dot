@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--50569af3-7910-4591-977e-cbf4caa12cfd" [label="DET0129: Domain Account Enumeration Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="T1087.002: Domain Account"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8f0ac116-4c8a-4819-b7c0-744e05d672c9" [label="AN0363: Analytic 0363"];
+        "x-mitre-analytic--4bad86cf-6cab-46f4-8748-28dc8c8ec81b" [label="AN0364: Analytic 0364"];
+        "x-mitre-analytic--ef50b854-172a-457b-9d0e-c95d9835eaaa" [label="AN0365: Analytic 0365"];
+    }
+    "x-mitre-analytic--8f0ac116-4c8a-4819-b7c0-744e05d672c9" -> "x-mitre-detection-strategy--50569af3-7910-4591-977e-cbf4caa12cfd" [label="related-to"];
+    "x-mitre-analytic--4bad86cf-6cab-46f4-8748-28dc8c8ec81b" -> "x-mitre-detection-strategy--50569af3-7910-4591-977e-cbf4caa12cfd" [label="related-to"];
+    "x-mitre-analytic--ef50b854-172a-457b-9d0e-c95d9835eaaa" -> "x-mitre-detection-strategy--50569af3-7910-4591-977e-cbf4caa12cfd" [label="related-to"];
+    "x-mitre-detection-strategy--50569af3-7910-4591-977e-cbf4caa12cfd" -> "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="detects"];
+}

@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" [label="G1007: Aoqin Dragon", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062" [label="T1027.002: Software Packing"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="T1091: Replication Through Removable Media"];
+        "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="T1203: Exploitation for Client Execution"];
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--6fb36c6f-bb3d-4ed6-9471-cb9933e5c154" [label="S1026: Mongall"];
+        "malware--dff90475-9f72-41a6-84ed-1fbefd3874c0" [label="S1027: Heyoka Backdoor"];
+    }
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "malware--6fb36c6f-bb3d-4ed6-9471-cb9933e5c154" [label="uses"];
+    "intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa" -> "malware--dff90475-9f72-41a6-84ed-1fbefd3874c0" [label="uses"];
+}

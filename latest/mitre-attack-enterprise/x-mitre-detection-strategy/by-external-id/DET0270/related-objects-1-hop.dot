@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3eb428c7-5192-4ae2-a5a3-022ca9695ec8" [label="DET0270: Detection of Domain or Tenant Policy Modifications via AD and Identity Provider", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="T1484: Domain or Tenant Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f403ae40-31ff-4550-b21f-e1c24315276d" [label="AN0755: Analytic 0755"];
+        "x-mitre-analytic--65a1926d-e504-4153-b19f-555e8a06e5a5" [label="AN0756: Analytic 0756"];
+    }
+    "x-mitre-analytic--f403ae40-31ff-4550-b21f-e1c24315276d" -> "x-mitre-detection-strategy--3eb428c7-5192-4ae2-a5a3-022ca9695ec8" [label="related-to"];
+    "x-mitre-analytic--65a1926d-e504-4153-b19f-555e8a06e5a5" -> "x-mitre-detection-strategy--3eb428c7-5192-4ae2-a5a3-022ca9695ec8" [label="related-to"];
+    "x-mitre-detection-strategy--3eb428c7-5192-4ae2-a5a3-022ca9695ec8" -> "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d" [label="detects"];
+}

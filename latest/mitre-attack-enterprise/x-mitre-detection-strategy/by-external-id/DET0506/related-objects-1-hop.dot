@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8d06728f-5b50-4925-a05c-4d56b17ba5d2" [label="DET0506: Detecting Mshta-based Proxy Execution via Suspicious HTA or Script Invocation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" [label="T1218.005: Mshta"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e6037bea-ba25-40bf-b681-361d4f901adb" [label="AN1397: Analytic 1397"];
+    }
+    "x-mitre-analytic--e6037bea-ba25-40bf-b681-361d4f901adb" -> "x-mitre-detection-strategy--8d06728f-5b50-4925-a05c-4d56b17ba5d2" [label="related-to"];
+    "x-mitre-detection-strategy--8d06728f-5b50-4925-a05c-4d56b17ba5d2" -> "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade" [label="detects"];
+}

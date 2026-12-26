@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" [label="AN0739: Analytic 0739", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="DET0266: Behavioral Detection of Mailbox Data and Log Deletion for Anti-Forensics"];
+    }
+    "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--cd10c7fd-edef-4f85-aff3-9eaa35906b18" -> "x-mitre-detection-strategy--08633541-0006-480a-a2d9-e1c81952cc71" [label="related-to"];
+}

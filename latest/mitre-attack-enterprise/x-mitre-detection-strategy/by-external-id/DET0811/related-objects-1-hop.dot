@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cf1329da-a87c-42bb-8950-58fcf36b9b9b" [label="DET0811: Detection of Search Engines", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="T1593.002: Search Engines"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--746ebd79-2d1f-4e58-8bdb-b49a236a9642" [label="AN1943: Analytic 1943"];
+    }
+    "x-mitre-analytic--746ebd79-2d1f-4e58-8bdb-b49a236a9642" -> "x-mitre-detection-strategy--cf1329da-a87c-42bb-8950-58fcf36b9b9b" [label="related-to"];
+    "x-mitre-detection-strategy--cf1329da-a87c-42bb-8950-58fcf36b9b9b" -> "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="detects"];
+}

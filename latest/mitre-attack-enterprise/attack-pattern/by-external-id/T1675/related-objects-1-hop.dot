@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="T1675: ESXi Administration Command", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--df0b59fe-0193-49ea-84e1-9207139c716c" [label="S1217: VIRTUALPITA"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c1d8aa38-aefb-4ea8-8c80-2dfa05eaaecb" [label="DET0232: Detection Strategy for ESXi Administration Command"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+    }
+    "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="mitigates"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="uses"];
+    "malware--df0b59fe-0193-49ea-84e1-9207139c716c" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="uses"];
+    "x-mitre-detection-strategy--c1d8aa38-aefb-4ea8-8c80-2dfa05eaaecb" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="detects"];
+}

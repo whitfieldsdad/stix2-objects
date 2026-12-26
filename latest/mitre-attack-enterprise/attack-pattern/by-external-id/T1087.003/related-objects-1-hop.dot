@@ -1,0 +1,66 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="T1087.003: Email Account", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08" [label="T1087: Account Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" [label="C0027: C0027"];
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" [label="G0092: TA505"];
+        "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" [label="G1039: RedCurl"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--083bb47b-02c8-4423-81a2-f9ef58572974" [label="S0093: Backdoor.Oldrea"];
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556" [label="S0266: TrickBot"];
+        "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023" [label="S0367: Emotet"];
+        "malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7" [label="S0531: Grandoreiro"];
+        "malware--c26f1c05-b861-4970-94dc-2f7f921a3074" [label="S0635: BoomBox"];
+        "malware--f74a5069-015d-4404-83ad-5ca01056c0dc" [label="S0681: Lizar"];
+        "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" [label="S9044: Kali365"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--90ac9266-68ce-46f2-b24f-5eb3b2a8ea38" [label="S0358: Ruler"];
+        "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" [label="S0413: MailSniper"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" [label="DET0229: Enumeration of Global Address Lists via Email Account Discovery"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" -> "attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08" [label="subtechnique-of"];
+    "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--083bb47b-02c8-4423-81a2-f9ef58572974" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--00806466-754d-44ea-ad6f-0caf59cb8556" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--c26f1c05-b861-4970-94dc-2f7f921a3074" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--f74a5069-015d-4404-83ad-5ca01056c0dc" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "tool--90ac9266-68ce-46f2-b24f-5eb3b2a8ea38" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "tool--999c4e6e-b8dc-4b4f-8d6e-1b829f29997e" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="uses"];
+    "x-mitre-detection-strategy--e2f961bd-ddc5-4940-bc62-e2b0bd3405f8" -> "attack-pattern--4bc31b94-045b-4752-8920-aebaebdb6470" [label="detects"];
+}

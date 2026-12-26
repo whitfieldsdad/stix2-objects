@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="DET0480: Detection of Credential Harvesting via Web Portal Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="T1056.003: Web Portal Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5233d621-6658-4338-b183-01bd73e52861" [label="AN1320: Analytic 1320"];
+        "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" [label="AN1321: Analytic 1321"];
+        "x-mitre-analytic--564071d9-44b1-44b8-92c0-348e22e544b7" [label="AN1322: Analytic 1322"];
+    }
+    "x-mitre-analytic--5233d621-6658-4338-b183-01bd73e52861" -> "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="related-to"];
+    "x-mitre-analytic--4f33b538-1370-4df1-934f-fe3a609453fb" -> "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="related-to"];
+    "x-mitre-analytic--564071d9-44b1-44b8-92c0-348e22e544b7" -> "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="related-to"];
+    "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--387ae9f0-0b8b-49b9-ab85-8f325a583d24" [label="DET0517: Detection Strategy for Hijack Execution Flow through the AppDomainManager on Windows.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="T1574.014: AppDomainManager"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--aa3484d0-d7ae-40e2-8a44-6b963883a35d" [label="AN1433: Analytic 1433"];
+    }
+    "x-mitre-analytic--aa3484d0-d7ae-40e2-8a44-6b963883a35d" -> "x-mitre-detection-strategy--387ae9f0-0b8b-49b9-ab85-8f325a583d24" [label="related-to"];
+    "x-mitre-detection-strategy--387ae9f0-0b8b-49b9-ab85-8f325a583d24" -> "attack-pattern--356662f7-e315-4759-86c9-6214e2a50ff8" [label="detects"];
+}

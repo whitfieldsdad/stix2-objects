@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="T1685.006: Clear Linux or Mac System Logs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+        "attack-pattern--2bce5b30-7014-4a5d-ade7-12913fe6ac36" [label="attack-pattern--2bce5b30-7014-4a5d-ade7-12913fe6ac36"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" [label="M1029: Remote Data Storage"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" [label="G0106: Rocke"];
+        "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" [label="G0139: TeamTNT"];
+        "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" [label="G1041: Sea Turtle"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" [label="S0279: Proton"];
+        "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" [label="S1016: MacMa"];
+        "malware--2692bdd0-da52-44ff-88a3-9db28b948ea2" [label="S1164: UPSTYLE"];
+        "malware--05489800-6c6f-4922-a0de-d573b333e612" [label="S1206: JumbledPath"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" [label="DET0520: Behavioral Detection of Log File Clearing on Linux and macOS"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="subtechnique-of"];
+    "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--2bce5b30-7014-4a5d-ade7-12913fe6ac36" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="mitigates"];
+    "course-of-action--20a2baeb-98c2-4901-bad7-dc62d0a03dea" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="mitigates"];
+    "intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "malware--c541efb4-e7b1-4ad6-9da8-b4e113f5dd42" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "malware--bdee9574-7479-4073-a7dc-e86d8acd073a" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "malware--2692bdd0-da52-44ff-88a3-9db28b948ea2" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "malware--05489800-6c6f-4922-a0de-d573b333e612" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="uses"];
+    "x-mitre-detection-strategy--20d79eae-0c09-410a-b99a-f8cb6ec9153c" -> "attack-pattern--5e29d64d-2b14-4f92-875e-4c9c498e213c" [label="detects"];
+}

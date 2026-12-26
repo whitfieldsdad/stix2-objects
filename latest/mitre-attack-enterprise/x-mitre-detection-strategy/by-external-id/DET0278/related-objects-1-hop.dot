@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="DET0278: Detection Strategy for T1542 Pre-OS Boot", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e2ca60b5-82df-4e7e-8528-dd24d9a79750" [label="AN0774: Analytic 0774"];
+        "x-mitre-analytic--08dd2c3b-e07c-4b47-bae6-aa09c2a86d87" [label="AN0775: Analytic 0775"];
+        "x-mitre-analytic--43834e1c-533a-4f08-b508-8632d35b10ad" [label="AN0776: Analytic 0776"];
+        "x-mitre-analytic--e64aebfd-8343-45ec-bdce-6681a8255637" [label="AN0777: Analytic 0777"];
+    }
+    "x-mitre-analytic--e2ca60b5-82df-4e7e-8528-dd24d9a79750" -> "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="related-to"];
+    "x-mitre-analytic--08dd2c3b-e07c-4b47-bae6-aa09c2a86d87" -> "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="related-to"];
+    "x-mitre-analytic--43834e1c-533a-4f08-b508-8632d35b10ad" -> "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="related-to"];
+    "x-mitre-analytic--e64aebfd-8343-45ec-bdce-6681a8255637" -> "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="related-to"];
+    "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="detects"];
+}

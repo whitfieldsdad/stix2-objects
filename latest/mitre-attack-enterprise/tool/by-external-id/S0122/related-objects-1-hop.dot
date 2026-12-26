@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--a52edc76-328d-4596-85e7-d56ef5a9eb69" [label="S0122: Pass-The-Hash Toolkit", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="T1550.002: Pass the Hash"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" [label="G0006: APT1"];
+    }
+    "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" -> "tool--a52edc76-328d-4596-85e7-d56ef5a9eb69" [label="uses"];
+    "tool--a52edc76-328d-4596-85e7-d56ef5a9eb69" -> "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="uses"];
+}

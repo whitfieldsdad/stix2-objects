@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" [label="DET0196: Domain Fronting Behavior via Mismatched TLS SNI and HTTP Host Headers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="T1090.004: Domain Fronting"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e5cb92b6-75b0-4eed-aa1e-4ea529f50fbb" [label="AN0564: Analytic 0564"];
+        "x-mitre-analytic--e031d1a5-92a9-46df-9467-d6899d48f57b" [label="AN0565: Analytic 0565"];
+        "x-mitre-analytic--b4cf91ba-a22b-49b4-978e-32c3e1301c74" [label="AN0566: Analytic 0566"];
+        "x-mitre-analytic--4192b311-da7a-4ef1-b09a-a03a8c2a1670" [label="AN0567: Analytic 0567"];
+    }
+    "x-mitre-analytic--e5cb92b6-75b0-4eed-aa1e-4ea529f50fbb" -> "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" [label="related-to"];
+    "x-mitre-analytic--e031d1a5-92a9-46df-9467-d6899d48f57b" -> "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" [label="related-to"];
+    "x-mitre-analytic--b4cf91ba-a22b-49b4-978e-32c3e1301c74" -> "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" [label="related-to"];
+    "x-mitre-analytic--4192b311-da7a-4ef1-b09a-a03a8c2a1670" -> "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" [label="related-to"];
+    "x-mitre-detection-strategy--92203cb2-b7bd-4bc3-ab6f-9859a9856efc" -> "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="detects"];
+}

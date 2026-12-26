@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="DET0146: Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="T1485: Data Destruction"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" [label="AN0411: Analytic 0411"];
+        "x-mitre-analytic--839d7053-fc62-433a-8eb2-ed87605160f7" [label="AN0412: Analytic 0412"];
+        "x-mitre-analytic--5e1b310a-ce3d-4271-83e0-87cd2862f959" [label="AN0413: Analytic 0413"];
+        "x-mitre-analytic--c6f35e44-459c-456b-97a7-997eb2baefb9" [label="AN0414: Analytic 0414"];
+        "x-mitre-analytic--9ea1e329-691a-43a7-b56d-affbc00fb9e7" [label="AN0415: Analytic 0415"];
+        "x-mitre-analytic--7735a0b1-f3bc-44fc-a909-75738e77bded" [label="AN0416: Analytic 0416"];
+    }
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-analytic--839d7053-fc62-433a-8eb2-ed87605160f7" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-analytic--5e1b310a-ce3d-4271-83e0-87cd2862f959" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-analytic--c6f35e44-459c-456b-97a7-997eb2baefb9" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-analytic--9ea1e329-691a-43a7-b56d-affbc00fb9e7" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-analytic--7735a0b1-f3bc-44fc-a909-75738e77bded" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+    "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" -> "attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c" [label="detects"];
+}

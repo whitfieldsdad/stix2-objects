@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--994c7fc6-ad85-47e6-9079-fb872ec7e541" [label="DET0249: Behavior-chain detection for T1610 Deploy Container across Docker & Kubernetes control/node planes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="T1610: Deploy Container"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c345908d-4f74-4341-a203-8c76be2a136b" [label="AN0693: Analytic 0693"];
+    }
+    "x-mitre-analytic--c345908d-4f74-4341-a203-8c76be2a136b" -> "x-mitre-detection-strategy--994c7fc6-ad85-47e6-9079-fb872ec7e541" [label="related-to"];
+    "x-mitre-detection-strategy--994c7fc6-ad85-47e6-9079-fb872ec7e541" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="detects"];
+}

@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="T1689: Downgrade Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--824add00-99a1-4b15-9a2d-6c5683b7b497" [label="attack-pattern--824add00-99a1-4b15-9a2d-6c5683b7b497"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" [label="C0041: FrostyGoop Incident"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--9454bb5d-3bdb-40f9-a878-b5fb446ded3d" [label="S1180: BlackByte Ransomware"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--63d80d1b-ca5b-427d-b603-cf65e6e245b9" [label="DET0350: Detecting Downgrade Attacks"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--824add00-99a1-4b15-9a2d-6c5683b7b497" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="revoked-by"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="uses"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="mitigates"];
+    "malware--9454bb5d-3bdb-40f9-a878-b5fb446ded3d" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="uses"];
+    "x-mitre-detection-strategy--63d80d1b-ca5b-427d-b603-cf65e6e245b9" -> "attack-pattern--30904c16-39f9-41c6-b01a-500eb8878442" [label="detects"];
+}

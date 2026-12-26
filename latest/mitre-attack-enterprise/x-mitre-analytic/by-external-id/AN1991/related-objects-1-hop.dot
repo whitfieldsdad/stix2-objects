@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4384e648-0f49-442d-b989-6a47f2194130" [label="AN1991: Analytic 1991", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--31fef61c-301b-4a3d-aced-06632e321926" [label="DET0859: Detection of Network Devices"];
+    }
+    "x-mitre-analytic--4384e648-0f49-442d-b989-6a47f2194130" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--4384e648-0f49-442d-b989-6a47f2194130" -> "x-mitre-detection-strategy--31fef61c-301b-4a3d-aced-06632e321926" [label="related-to"];
+}

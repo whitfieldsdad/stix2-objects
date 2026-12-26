@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" [label="DET0458: Detection of Trust Relationship Modifications in Domain or Tenant Policies", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="T1484.002: Trust Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c84ed29d-c0bf-465c-9e4a-7685cd4ff444" [label="AN1259: Analytic 1259"];
+        "x-mitre-analytic--a2d3072a-0f3a-46a1-a92e-f0d7ae030b48" [label="AN1260: Analytic 1260"];
+    }
+    "x-mitre-analytic--c84ed29d-c0bf-465c-9e4a-7685cd4ff444" -> "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" [label="related-to"];
+    "x-mitre-analytic--a2d3072a-0f3a-46a1-a92e-f0d7ae030b48" -> "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" [label="related-to"];
+    "x-mitre-detection-strategy--9e93c9d8-3e37-45ae-88d5-12914d98ba5a" -> "attack-pattern--24769ab5-14bd-4f4e-a752-cfb185da53ee" [label="detects"];
+}

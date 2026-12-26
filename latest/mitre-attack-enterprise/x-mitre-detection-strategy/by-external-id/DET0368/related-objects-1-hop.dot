@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" [label="DET0368: Hardware Supply Chain Compromise Detection via Host Status & Boot Integrity Checks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8ba8d516-486a-4347-9a48-56a312e83897" [label="AN1035: Analytic 1035"];
+        "x-mitre-analytic--1c25310b-d8fa-472d-a10e-c327a8fba693" [label="AN1036: Analytic 1036"];
+        "x-mitre-analytic--0834f268-5810-4a90-8ef6-279dc0482471" [label="AN1037: Analytic 1037"];
+    }
+    "x-mitre-analytic--8ba8d516-486a-4347-9a48-56a312e83897" -> "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" [label="related-to"];
+    "x-mitre-analytic--1c25310b-d8fa-472d-a10e-c327a8fba693" -> "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" [label="related-to"];
+    "x-mitre-analytic--0834f268-5810-4a90-8ef6-279dc0482471" -> "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" [label="related-to"];
+    "x-mitre-detection-strategy--4dfcf95f-0bbb-4ae7-8bd5-91e3e6c51809" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="detects"];
+}

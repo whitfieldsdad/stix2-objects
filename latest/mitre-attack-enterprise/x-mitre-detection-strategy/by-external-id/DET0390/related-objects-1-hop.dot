@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c265ea42-9c5a-41f0-9627-d7ac0063ec98" [label="DET0390: Linux Detection Strategy for T1547.013 - XDG Autostart Entries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="T1547.013: XDG Autostart Entries"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7bd7f602-0f85-4e96-bd40-ae4a6f490b32" [label="AN1096: Analytic 1096"];
+    }
+    "x-mitre-analytic--7bd7f602-0f85-4e96-bd40-ae4a6f490b32" -> "x-mitre-detection-strategy--c265ea42-9c5a-41f0-9627-d7ac0063ec98" [label="related-to"];
+    "x-mitre-detection-strategy--c265ea42-9c5a-41f0-9627-d7ac0063ec98" -> "attack-pattern--e0232cb0-ded5-4c2e-9dc7-2893142a5c11" [label="detects"];
+}

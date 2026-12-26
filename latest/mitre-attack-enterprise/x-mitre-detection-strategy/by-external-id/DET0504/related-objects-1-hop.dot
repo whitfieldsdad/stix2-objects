@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3f3ebc58-fff0-4083-bc5c-ee7308026a20" [label="DET0504: Detect Abuse of Dynamic Data Exchange (T1559.002)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="T1559.002: Dynamic Data Exchange"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d9383849-c91c-4eef-88a0-97c2454ca1af" [label="AN1393: Analytic 1393"];
+    }
+    "x-mitre-analytic--d9383849-c91c-4eef-88a0-97c2454ca1af" -> "x-mitre-detection-strategy--3f3ebc58-fff0-4083-bc5c-ee7308026a20" [label="related-to"];
+    "x-mitre-detection-strategy--3f3ebc58-fff0-4083-bc5c-ee7308026a20" -> "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="detects"];
+}

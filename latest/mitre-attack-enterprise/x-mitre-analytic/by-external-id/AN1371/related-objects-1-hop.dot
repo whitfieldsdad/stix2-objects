@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" [label="AN1371: Analytic 1371", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="DET0497: Detection of Defense Impairment through Disabled or Modified Tools across OS Platforms."];
+    }
+    "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--9e9a5111-038b-4c68-a8bc-6d094723def4" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+}

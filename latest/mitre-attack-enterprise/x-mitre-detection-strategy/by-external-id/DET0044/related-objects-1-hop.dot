@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" [label="DET0044: Detecting Malicious Browser Extensions Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="T1176.001: Browser Extensions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--db45c19b-d9d6-4794-8b49-ba232cca34b0" [label="AN0123: Analytic 0123"];
+        "x-mitre-analytic--41153f33-d415-4e1d-b3c8-7333b2f1915e" [label="AN0124: Analytic 0124"];
+        "x-mitre-analytic--b5020e23-475e-4f74-a943-787e090d3e2f" [label="AN0125: Analytic 0125"];
+    }
+    "x-mitre-analytic--db45c19b-d9d6-4794-8b49-ba232cca34b0" -> "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" [label="related-to"];
+    "x-mitre-analytic--41153f33-d415-4e1d-b3c8-7333b2f1915e" -> "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" [label="related-to"];
+    "x-mitre-analytic--b5020e23-475e-4f74-a943-787e090d3e2f" -> "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" [label="related-to"];
+    "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="detects"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="T1202: Indirect Command Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" [label="G1039: RedCurl"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--bdb27a1d-1844-42f1-a0c0-826027ae0326" [label="S0379: Revenge RAT"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" [label="S0193: Forfiles"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f3cc2f0f-c657-4453-90a8-d7c9a59d6e37" [label="DET0200: Indirect Command Execution – Windows utility abuse behavior chain"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="uses"];
+    "intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="uses"];
+    "malware--bdb27a1d-1844-42f1-a0c0-826027ae0326" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="uses"];
+    "tool--90ec2b22-7061-4469-b539-0989ec4f96c2" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="uses"];
+    "x-mitre-detection-strategy--f3cc2f0f-c657-4453-90a8-d7c9a59d6e37" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="detects"];
+}

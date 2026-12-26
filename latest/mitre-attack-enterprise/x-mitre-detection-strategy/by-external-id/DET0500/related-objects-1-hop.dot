@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--960d6663-6a7f-4f95-affe-a28d71afc7d9" [label="DET0500: Detecting Abnormal SharePoint Data Mining by Privileged or Rare Users", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="T1213.002: Sharepoint"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--afb1860a-e29a-4ce8-9524-ab371c5f8d4f" [label="AN1380: Analytic 1380"];
+    }
+    "x-mitre-analytic--afb1860a-e29a-4ce8-9524-ab371c5f8d4f" -> "x-mitre-detection-strategy--960d6663-6a7f-4f95-affe-a28d71afc7d9" [label="related-to"];
+    "x-mitre-detection-strategy--960d6663-6a7f-4f95-affe-a28d71afc7d9" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="detects"];
+}

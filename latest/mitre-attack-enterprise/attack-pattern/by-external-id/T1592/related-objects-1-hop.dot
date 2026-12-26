@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="T1592: Gather Victim Host Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--24286c33-d4a4-4419-85c2-1d094a896c26" [label="T1592.001: Hardware"];
+        "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="T1592.002: Software"];
+        "attack-pattern--b85f6ce5-81e8-4f36-aff2-3df9d02a9c9d" [label="T1592.003: Firmware"];
+        "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" [label="T1592.004: Client Configurations"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" [label="G1060: VAPOR PANDA"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b172a0fa-e429-4e6e-89b4-54dcfcefa893" [label="DET0826: Detection of Gather Victim Host Information"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--24286c33-d4a4-4419-85c2-1d094a896c26" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--b85f6ce5-81e8-4f36-aff2-3df9d02a9c9d" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="subtechnique-of"];
+    "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="mitigates"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="uses"];
+    "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="uses"];
+    "x-mitre-detection-strategy--b172a0fa-e429-4e6e-89b4-54dcfcefa893" -> "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f" [label="detects"];
+}

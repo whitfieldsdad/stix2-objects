@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" [label="AN0184: Analytic 0184", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222" [label="DC0065: Service Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" [label="DET0068: Detection Strategy for T1505.004 - Malicious IIS Components"];
+    }
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222" [label="related-to"];
+    "x-mitre-analytic--09ef4725-8e20-452d-b08c-f7db3cbee174" -> "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" [label="related-to"];
+}

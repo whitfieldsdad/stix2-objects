@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b61673d6-244f-4888-9370-1a3ef391a6c2" [label="AN1568: Analytic 1568", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="DC0042: Drive Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f54b8799-acfd-4df4-a2c4-e83071750bde" [label="DET0568: Detection Strategy for Input Injection"];
+    }
+    "x-mitre-analytic--b61673d6-244f-4888-9370-1a3ef391a6c2" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--b61673d6-244f-4888-9370-1a3ef391a6c2" -> "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="related-to"];
+    "x-mitre-analytic--b61673d6-244f-4888-9370-1a3ef391a6c2" -> "x-mitre-detection-strategy--f54b8799-acfd-4df4-a2c4-e83071750bde" [label="related-to"];
+}

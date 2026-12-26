@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="DET0394: Web Shell Detection via Server Behavior and File Execution Chains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="T1505.003: Web Shell"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--66c98f78-2848-43f4-a69d-5562f03712ec" [label="AN1108: Analytic 1108"];
+        "x-mitre-analytic--9e80763b-5287-451f-b2ab-37168b159387" [label="AN1109: Analytic 1109"];
+        "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" [label="AN1110: Analytic 1110"];
+    }
+    "x-mitre-analytic--66c98f78-2848-43f4-a69d-5562f03712ec" -> "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="related-to"];
+    "x-mitre-analytic--9e80763b-5287-451f-b2ab-37168b159387" -> "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="related-to"];
+    "x-mitre-analytic--e5a0bbf3-e5d0-41f1-b757-c67eccece77b" -> "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" [label="related-to"];
+    "x-mitre-detection-strategy--abb052c6-4edd-4592-9b9b-e53a55ac53b8" -> "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="detects"];
+}

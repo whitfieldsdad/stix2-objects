@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" [label="DET0518: Behavioral Detection of T1498 – Network Denial of Service Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="T1498: Network Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0eff49de-834e-42d3-9a7a-3ac032aa9836" [label="AN1434: Analytic 1434"];
+        "x-mitre-analytic--1578f892-0644-4974-bf55-9abb802612fa" [label="AN1435: Analytic 1435"];
+    }
+    "x-mitre-analytic--0eff49de-834e-42d3-9a7a-3ac032aa9836" -> "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" [label="related-to"];
+    "x-mitre-analytic--1578f892-0644-4974-bf55-9abb802612fa" -> "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" [label="related-to"];
+    "x-mitre-detection-strategy--8103189e-83c8-4246-a56c-193e19c98182" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="detects"];
+}

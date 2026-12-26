@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="T1552.003: Shell History", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+        "attack-pattern--44dca04b-808d-46ca-b25f-d85236d4b9f8" [label="attack-pattern--44dca04b-808d-46ca-b25f-d85236d4b9f8"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--d6e55656-e43f-411f-a7af-45df650471c5" [label="S0599: Kinsing"];
+        "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" [label="S9041: TeamPCP Cloud Stealer"];
+        "malware--ab183324-4634-45bc-98af-9458bb94bcef" [label="S9045: BACKUPOSINT v9.0 APEX PREDATOR"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="DET0385: Detect Access and Parsing of .bash_history Files for Credential Harvesting"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="subtechnique-of"];
+    "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--44dca04b-808d-46ca-b25f-d85236d4b9f8" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="revoked-by"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="uses"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="uses"];
+    "malware--d6e55656-e43f-411f-a7af-45df650471c5" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="uses"];
+    "malware--fe5b2f0f-8fdc-459d-85b7-dd45c0217a0c" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="uses"];
+    "malware--ab183324-4634-45bc-98af-9458bb94bcef" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="uses"];
+    "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="detects"];
+}

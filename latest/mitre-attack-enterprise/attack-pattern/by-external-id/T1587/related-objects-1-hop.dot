@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="T1587: Develop Capabilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="T1587.002: Code Signing Certificates"];
+        "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" [label="T1587.003: Digital Certificates"];
+        "attack-pattern--bbc3cba7-84ae-410d-b18b-16750731dfa2" [label="T1587.004: Exploits"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" [label="G1036: Moonstone Sleet"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7ad9b54d-cd23-4ec3-a5b2-db5e58e82a02" [label="DET0853: Detection of Develop Capabilities"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--1cec9319-743b-4840-bb65-431547bce82a" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--bbc3cba7-84ae-410d-b18b-16750731dfa2" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="uses"];
+    "x-mitre-detection-strategy--7ad9b54d-cd23-4ec3-a5b2-db5e58e82a02" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="detects"];
+}

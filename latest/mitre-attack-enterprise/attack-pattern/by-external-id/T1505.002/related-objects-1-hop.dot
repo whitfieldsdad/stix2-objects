@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="T1505.002: Transport Agent", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" [label="S0395: LightNeuron"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--90ee8005-5476-422f-abe0-6c231f004cd6" [label="DET0166: Detection Strategy for T1505.002 - Transport Agent Abuse (Windows/Linux)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="subtechnique-of"];
+    "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="mitigates"];
+    "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="uses"];
+    "x-mitre-detection-strategy--90ee8005-5476-422f-abe0-6c231f004cd6" -> "attack-pattern--35187df2-31ed-43b6-a1f5-2f1d3d58d3f1" [label="detects"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="DET0465: Detection of Default Account Abuse Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6151cbea-819b-455a-9fa6-99a1cc58797d" [label="T1078.001: Default Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7a3dd710-39a7-4327-8d3b-150c50b2c680" [label="AN1283: Analytic 1283"];
+        "x-mitre-analytic--c804a181-f0be-41dd-81ce-95e0a3e5245d" [label="AN1284: Analytic 1284"];
+        "x-mitre-analytic--a8ed4e86-c79a-40db-84e5-1b4cf0e917d3" [label="AN1285: Analytic 1285"];
+        "x-mitre-analytic--96fe3582-b1a3-40e4-9e9d-bab764f2af7e" [label="AN1286: Analytic 1286"];
+        "x-mitre-analytic--305b6a70-6d5b-4b32-a40b-ae0cae342e62" [label="AN1287: Analytic 1287"];
+    }
+    "x-mitre-analytic--7a3dd710-39a7-4327-8d3b-150c50b2c680" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+    "x-mitre-analytic--c804a181-f0be-41dd-81ce-95e0a3e5245d" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+    "x-mitre-analytic--a8ed4e86-c79a-40db-84e5-1b4cf0e917d3" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+    "x-mitre-analytic--96fe3582-b1a3-40e4-9e9d-bab764f2af7e" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+    "x-mitre-analytic--305b6a70-6d5b-4b32-a40b-ae0cae342e62" -> "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" [label="related-to"];
+    "x-mitre-detection-strategy--cff5ca37-cc4a-431c-b481-d0ccabbf6980" -> "attack-pattern--6151cbea-819b-455a-9fa6-99a1cc58797d" [label="detects"];
+}

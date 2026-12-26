@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--928a6ce6-fca0-4d66-aba3-1121431b953e" [label="DET0018: Behavior-chain, platform-aware detection strategy for T1129 Shared Modules", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a5231ec-41af-4a35-83d0-6bdf11f28c65" [label="T1129: Shared Modules"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cc5f309c-6eb0-4f96-ba1a-0f4fd3bc1b79" [label="AN0052: Analytic 0052"];
+        "x-mitre-analytic--01c969ef-7057-44bd-bced-9b64a98234ec" [label="AN0053: Analytic 0053"];
+        "x-mitre-analytic--52a5dffb-f3a3-45fc-97b3-2c09fed8e0b4" [label="AN0054: Analytic 0054"];
+    }
+    "x-mitre-analytic--cc5f309c-6eb0-4f96-ba1a-0f4fd3bc1b79" -> "x-mitre-detection-strategy--928a6ce6-fca0-4d66-aba3-1121431b953e" [label="related-to"];
+    "x-mitre-analytic--01c969ef-7057-44bd-bced-9b64a98234ec" -> "x-mitre-detection-strategy--928a6ce6-fca0-4d66-aba3-1121431b953e" [label="related-to"];
+    "x-mitre-analytic--52a5dffb-f3a3-45fc-97b3-2c09fed8e0b4" -> "x-mitre-detection-strategy--928a6ce6-fca0-4d66-aba3-1121431b953e" [label="related-to"];
+    "x-mitre-detection-strategy--928a6ce6-fca0-4d66-aba3-1121431b953e" -> "attack-pattern--0a5231ec-41af-4a35-83d0-6bdf11f28c65" [label="detects"];
+}

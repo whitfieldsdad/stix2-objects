@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--81cd2610-bc6c-46bf-8d3c-d6e30c7f51c8" [label="AN0186: Analytic 0186", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="DC0042: Drive Creation"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e8d186eb-5450-4dc9-8458-89bbaed45643" [label="DET0069: Detect unauthorized or suspicious Hardware Additions (USB/Thunderbolt/Network)"];
+    }
+    "x-mitre-analytic--81cd2610-bc6c-46bf-8d3c-d6e30c7f51c8" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--81cd2610-bc6c-46bf-8d3c-d6e30c7f51c8" -> "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="related-to"];
+    "x-mitre-analytic--81cd2610-bc6c-46bf-8d3c-d6e30c7f51c8" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--81cd2610-bc6c-46bf-8d3c-d6e30c7f51c8" -> "x-mitre-detection-strategy--e8d186eb-5450-4dc9-8458-89bbaed45643" [label="related-to"];
+}

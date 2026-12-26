@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="T1567.004: Exfiltration Over Webhook", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" [label="M1057: Data Loss Prevention"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" [label="DET0153: Detection Strategy for Exfiltration Over Webhook"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+    }
+    "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="subtechnique-of"];
+    "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="uses"];
+    "course-of-action--65401701-019d-44ff-b223-08d520bb0e7b" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="mitigates"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="uses"];
+    "x-mitre-detection-strategy--dcc26ef4-3ecd-4b37-b4b4-66faee084352" -> "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="detects"];
+}

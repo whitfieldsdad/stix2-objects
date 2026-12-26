@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" [label="DET0927: Detect AI-Enabled Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="T1700: AI-Enabled Exfiltration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--68906af9-7457-4285-9663-0d6ae7afccf4" [label="AN2078: Analytic 2078"];
+        "x-mitre-analytic--d701cd5a-fa95-4c94-808b-ceb44120314d" [label="AN2079: Analytic 2079"];
+        "x-mitre-analytic--5e07498b-9aba-41fa-bd95-212f9a9dc2fe" [label="AN2080: Analytic 2080"];
+    }
+    "x-mitre-analytic--68906af9-7457-4285-9663-0d6ae7afccf4" -> "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" [label="related-to"];
+    "x-mitre-analytic--d701cd5a-fa95-4c94-808b-ceb44120314d" -> "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" [label="related-to"];
+    "x-mitre-analytic--5e07498b-9aba-41fa-bd95-212f9a9dc2fe" -> "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" [label="related-to"];
+    "x-mitre-detection-strategy--0567c079-3df3-404a-b69d-1690efd638b4" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="detects"];
+}

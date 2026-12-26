@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--78f4f0fe-55ef-4598-85ac-865cba1920d3" [label="AN0317: Analytic 0317", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="DET0114: Behavioral Detection of Local Group Enumeration Across OS Platforms"];
+    }
+    "x-mitre-analytic--78f4f0fe-55ef-4598-85ac-865cba1920d3" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--78f4f0fe-55ef-4598-85ac-865cba1920d3" -> "x-mitre-detection-strategy--de120f6a-c19b-4346-b62f-c8cd95fcb291" [label="related-to"];
+}

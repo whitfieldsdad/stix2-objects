@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c254ecff-c728-4de8-a0f8-e5ad5015aa32" [label="DET0328: Detection of Malicious Profile Installation via CMSTP.exe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49" [label="T1218.003: CMSTP"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ae250934-772b-43a5-9a29-9cbd92972858" [label="AN0932: Analytic 0932"];
+    }
+    "x-mitre-analytic--ae250934-772b-43a5-9a29-9cbd92972858" -> "x-mitre-detection-strategy--c254ecff-c728-4de8-a0f8-e5ad5015aa32" [label="related-to"];
+    "x-mitre-detection-strategy--c254ecff-c728-4de8-a0f8-e5ad5015aa32" -> "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49" [label="detects"];
+}

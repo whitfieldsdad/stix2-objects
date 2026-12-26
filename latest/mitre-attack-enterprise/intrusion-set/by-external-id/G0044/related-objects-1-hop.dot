@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" [label="G0044: Winnti Group", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="T1014: Rootkit"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="T1553.002: Code Signing"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="S0013: PlugX"];
+        "malware--d3afa961-a80c-4043-9509-282cdf69ab21" [label="S0141: Winnti for Windows"];
+        "malware--8393dac0-0583-456a-9372-fd81691bca20" [label="S0501: PipeMon"];
+    }
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "malware--d3afa961-a80c-4043-9509-282cdf69ab21" [label="uses"];
+    "intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff" -> "malware--8393dac0-0583-456a-9372-fd81691bca20" [label="uses"];
+}

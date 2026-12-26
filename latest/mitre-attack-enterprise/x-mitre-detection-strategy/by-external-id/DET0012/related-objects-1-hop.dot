@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="DET0012: Detection Strategy for VBA Stomping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c898c4b5-bf36-4e6e-a4ad-5b8c4c13e35b" [label="T1564.007: VBA Stomping"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0ea214f3-5d66-4170-b33d-58a6577bb074" [label="AN0034: Analytic 0034"];
+        "x-mitre-analytic--f9f7e5e7-edbf-442b-b4ea-d35455982ba8" [label="AN0035: Analytic 0035"];
+        "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" [label="AN0036: Analytic 0036"];
+    }
+    "x-mitre-analytic--0ea214f3-5d66-4170-b33d-58a6577bb074" -> "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="related-to"];
+    "x-mitre-analytic--f9f7e5e7-edbf-442b-b4ea-d35455982ba8" -> "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="related-to"];
+    "x-mitre-analytic--025e89c6-9383-48b5-b9f2-85ab31b6a7bb" -> "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" [label="related-to"];
+    "x-mitre-detection-strategy--6d2e2f19-f5ae-4ba0-aea7-52cc257169e5" -> "attack-pattern--c898c4b5-bf36-4e6e-a4ad-5b8c4c13e35b" [label="detects"];
+}

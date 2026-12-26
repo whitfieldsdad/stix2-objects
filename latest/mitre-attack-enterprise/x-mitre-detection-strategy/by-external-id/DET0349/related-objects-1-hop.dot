@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" [label="DET0349: Detection Strategy for Content Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="T1659: Content Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8384d942-2f83-4968-9959-fd2f55afb311" [label="AN0992: Analytic 0992"];
+        "x-mitre-analytic--5e8af32c-5246-43e1-a7d9-c4d263c7b135" [label="AN0993: Analytic 0993"];
+        "x-mitre-analytic--ba6a9282-30e0-491c-90a7-35bf4ad25ba3" [label="AN0994: Analytic 0994"];
+    }
+    "x-mitre-analytic--8384d942-2f83-4968-9959-fd2f55afb311" -> "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" [label="related-to"];
+    "x-mitre-analytic--5e8af32c-5246-43e1-a7d9-c4d263c7b135" -> "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" [label="related-to"];
+    "x-mitre-analytic--ba6a9282-30e0-491c-90a7-35bf4ad25ba3" -> "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" [label="related-to"];
+    "x-mitre-detection-strategy--7a084a47-c4ea-4996-8d23-ffe0b19206fb" -> "attack-pattern--43c9bc06-715b-42db-972f-52d25c09a20c" [label="detects"];
+}

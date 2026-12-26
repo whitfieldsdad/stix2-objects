@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a44e6677-25d9-495a-91fd-e2611dac9477" [label="DET0427: Detection Strategy for Hijack Execution Flow through Service Registry Premission Weakness.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="T1574.011: Services Registry Permissions Weakness"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--43f5598c-5c63-40f4-b936-2978bd0f3aa0" [label="AN1195: Analytic 1195"];
+    }
+    "x-mitre-analytic--43f5598c-5c63-40f4-b936-2978bd0f3aa0" -> "x-mitre-detection-strategy--a44e6677-25d9-495a-91fd-e2611dac9477" [label="related-to"];
+    "x-mitre-detection-strategy--a44e6677-25d9-495a-91fd-e2611dac9477" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="detects"];
+}

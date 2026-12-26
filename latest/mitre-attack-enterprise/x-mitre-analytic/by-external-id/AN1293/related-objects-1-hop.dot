@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" [label="AN1293: Analytic 1293", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ca16d7e8-77f3-4d0c-88a3-31696224ed67" [label="DET0469: Detection Strategy for Patch System Image on Network Devices"];
+    }
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--bf64c48c-5834-426c-be21-6db0efbc7909" -> "x-mitre-detection-strategy--ca16d7e8-77f3-4d0c-88a3-31696224ed67" [label="related-to"];
+}

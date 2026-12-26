@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="T1546.004: Unix Shell Configuration Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--01df3350-ce05-4bdf-bdf8-0a919a66d4a8" [label="attack-pattern--01df3350-ce05-4bdf-bdf8-0a919a66d4a8"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" [label="C0045: ShadowRay"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--0efefea5-78da-4022-92bc-d726139e8883" [label="S0362: Linux Rabbit"];
+        "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" [label="S0658: XCSSET"];
+        "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" [label="S0690: Green Lambert"];
+        "malware--08e844a8-371f-4fe3-9d1f-e056e64a7fde" [label="S1078: RotaJakiro"];
+        "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" [label="S9014: PHASEJAM"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f09870f8-77d4-4b58-8bda-2b3f2e29c897" [label="DET0020: Detect Shell Configuration Modification for Persistence via Event-Triggered Execution"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--01df3350-ce05-4bdf-bdf8-0a919a66d4a8" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="revoked-by"];
+    "campaign--57899965-b171-48ed-bbb4-8faffa3d836a" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="mitigates"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "malware--0efefea5-78da-4022-92bc-d726139e8883" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "malware--08e844a8-371f-4fe3-9d1f-e056e64a7fde" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "malware--ca3f5123-b853-45ef-83cb-1d1bca22e03f" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="uses"];
+    "x-mitre-detection-strategy--f09870f8-77d4-4b58-8bda-2b3f2e29c897" -> "attack-pattern--b63a34e8-0a61-4c97-a23b-bf8a2ed812e2" [label="detects"];
+}

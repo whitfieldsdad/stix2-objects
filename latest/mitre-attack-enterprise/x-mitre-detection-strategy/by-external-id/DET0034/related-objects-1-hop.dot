@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="DET0034: Detection of Adversarial Process Discovery Behavior", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--625983e7-9736-44f4-98ba-f372b3a3d236" [label="AN0095: Analytic 0095"];
+        "x-mitre-analytic--59aedd87-8373-45d3-93e3-5697e4cc7a48" [label="AN0096: Analytic 0096"];
+        "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" [label="AN0097: Analytic 0097"];
+        "x-mitre-analytic--7e029a7f-beb5-4da9-9d75-8fcfc812103b" [label="AN0098: Analytic 0098"];
+        "x-mitre-analytic--f6985c70-6de1-4600-aba0-5b3324184dce" [label="AN0099: Analytic 0099"];
+    }
+    "x-mitre-analytic--625983e7-9736-44f4-98ba-f372b3a3d236" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+    "x-mitre-analytic--59aedd87-8373-45d3-93e3-5697e4cc7a48" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+    "x-mitre-analytic--80939714-6d17-4cc0-accd-3e1d634846bc" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+    "x-mitre-analytic--7e029a7f-beb5-4da9-9d75-8fcfc812103b" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+    "x-mitre-analytic--f6985c70-6de1-4600-aba0-5b3324184dce" -> "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" [label="related-to"];
+    "x-mitre-detection-strategy--309ca3cd-d3f0-4aea-8932-558550aa89f4" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="detects"];
+}

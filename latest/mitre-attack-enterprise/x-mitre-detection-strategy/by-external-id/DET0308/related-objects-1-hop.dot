@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--af0d25b2-1912-4821-85db-305abe318535" [label="DET0308: Detection Strategy for Modify Cloud Compute Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="T1578: Modify Cloud Compute Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c9be9fb3-460f-42bc-9b56-3bb88839aeab" [label="AN0861: Analytic 0861"];
+    }
+    "x-mitre-analytic--c9be9fb3-460f-42bc-9b56-3bb88839aeab" -> "x-mitre-detection-strategy--af0d25b2-1912-4821-85db-305abe318535" [label="related-to"];
+    "x-mitre-detection-strategy--af0d25b2-1912-4821-85db-305abe318535" -> "attack-pattern--144e007b-e638-431d-a894-45d90c54ab90" [label="detects"];
+}

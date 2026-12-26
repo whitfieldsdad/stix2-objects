@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="T1137.005: Outlook Rules", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="T1137: Office Application Startup"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--90ac9266-68ce-46f2-b24f-5eb3b2a8ea38" [label="S0358: Ruler"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" [label="DET0095: Detect Persistence via Malicious Outlook Rules"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" -> "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="subtechnique-of"];
+    "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="mitigates"];
+    "tool--90ac9266-68ce-46f2-b24f-5eb3b2a8ea38" -> "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="uses"];
+    "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" -> "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="detects"];
+}

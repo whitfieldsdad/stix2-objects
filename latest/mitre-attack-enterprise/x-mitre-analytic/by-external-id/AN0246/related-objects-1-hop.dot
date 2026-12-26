@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" [label="AN0246: Analytic 0246", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="DET0089: Behavioral Detection of Keylogging Activity Across Platforms"];
+    }
+    "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--63a1b615-8389-4776-a79c-6db04037a7b7" -> "x-mitre-detection-strategy--fe0d7d82-1575-4685-9a4f-4bf83e0227a0" [label="related-to"];
+}

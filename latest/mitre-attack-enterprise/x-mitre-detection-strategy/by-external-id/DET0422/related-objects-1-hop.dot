@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d65ea5cc-52c6-4ec6-98a8-eef0be23ee72" [label="DET0422: Detection Strategy for IFEO Injection on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="T1546.012: Image File Execution Options Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3e5b15b0-e6b2-402a-9c4f-e483c968a38e" [label="AN1186: Analytic 1186"];
+    }
+    "x-mitre-analytic--3e5b15b0-e6b2-402a-9c4f-e483c968a38e" -> "x-mitre-detection-strategy--d65ea5cc-52c6-4ec6-98a8-eef0be23ee72" [label="related-to"];
+    "x-mitre-detection-strategy--d65ea5cc-52c6-4ec6-98a8-eef0be23ee72" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="detects"];
+}

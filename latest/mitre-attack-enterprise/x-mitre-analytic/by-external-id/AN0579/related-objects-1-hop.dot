@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d9bcfaee-d2d1-4673-b834-5c219f8dba9b" [label="AN0579: Analytic 0579", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c2768ab6-522f-4b88-b3f7-a30230208ceb" [label="DET0203: Detection Strategy for Ptrace-Based Process Injection on Linux"];
+    }
+    "x-mitre-analytic--d9bcfaee-d2d1-4673-b834-5c219f8dba9b" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--d9bcfaee-d2d1-4673-b834-5c219f8dba9b" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d9bcfaee-d2d1-4673-b834-5c219f8dba9b" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--d9bcfaee-d2d1-4673-b834-5c219f8dba9b" -> "x-mitre-detection-strategy--c2768ab6-522f-4b88-b3f7-a30230208ceb" [label="related-to"];
+}

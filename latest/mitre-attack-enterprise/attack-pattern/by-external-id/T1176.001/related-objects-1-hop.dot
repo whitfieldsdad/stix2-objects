@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="T1176.001: Browser Extensions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--389735f1-f21c-4208-b8f0-f8031e7169b8" [label="T1176: Software Extensions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" [label="M1033: Limit Software Installation"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" [label="S0402: OSX/Shlayer"];
+        "malware--7bef1b56-4870-4e74-b32a-7dd88c390c44" [label="S0482: Bundlore"];
+        "malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7" [label="S0531: Grandoreiro"];
+        "malware--4e6464d2-69df-4e56-8d4c-1973f84d7b80" [label="S1122: Mispadu"];
+        "malware--4b72b6a7-72be-45d9-af02-fdcf0fc6d358" [label="S1201: TRANSLATEXT"];
+        "malware--674c514f-e485-47a8-9d49-1aaa70de155b" [label="S1213: Lumma Stealer"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" [label="DET0044: Detecting Malicious Browser Extensions Across Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" -> "attack-pattern--389735f1-f21c-4208-b8f0-f8031e7169b8" [label="subtechnique-of"];
+    "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="mitigates"];
+    "course-of-action--23843cff-f7b9-4659-a7b7-713ef347f547" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--f1314e75-ada8-49f4-b281-b1fb8b48f2a7" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--7bef1b56-4870-4e74-b32a-7dd88c390c44" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--4e6464d2-69df-4e56-8d4c-1973f84d7b80" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--4b72b6a7-72be-45d9-af02-fdcf0fc6d358" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "malware--674c514f-e485-47a8-9d49-1aaa70de155b" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="uses"];
+    "x-mitre-detection-strategy--101e19ca-f902-4c2d-8ceb-ddd07a43f1a7" -> "attack-pattern--278716b1-61ce-4a74-8d17-891d0c494101" [label="detects"];
+}

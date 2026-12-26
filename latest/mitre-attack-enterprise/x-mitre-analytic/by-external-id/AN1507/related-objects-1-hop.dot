@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ea250997-091b-4c5e-8827-a41f03e34caf" [label="AN1507: Analytic 1507", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="DC0001: Scheduled Job Creation"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--27b606f9-dde4-456c-8d90-51289313994f" [label="DET0547: Detection Strategy for T1505 - Server Software Component"];
+    }
+    "x-mitre-analytic--ea250997-091b-4c5e-8827-a41f03e34caf" -> "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="related-to"];
+    "x-mitre-analytic--ea250997-091b-4c5e-8827-a41f03e34caf" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ea250997-091b-4c5e-8827-a41f03e34caf" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--ea250997-091b-4c5e-8827-a41f03e34caf" -> "x-mitre-detection-strategy--27b606f9-dde4-456c-8d90-51289313994f" [label="related-to"];
+}

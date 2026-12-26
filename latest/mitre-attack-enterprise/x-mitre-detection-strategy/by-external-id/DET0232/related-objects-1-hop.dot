@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c1d8aa38-aefb-4ea8-8c80-2dfa05eaaecb" [label="DET0232: Detection Strategy for ESXi Administration Command", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="T1675: ESXi Administration Command"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f25cf3cf-53b8-4fa4-be4c-d0a7a02bf739" [label="AN0646: Analytic 0646"];
+    }
+    "x-mitre-analytic--f25cf3cf-53b8-4fa4-be4c-d0a7a02bf739" -> "x-mitre-detection-strategy--c1d8aa38-aefb-4ea8-8c80-2dfa05eaaecb" [label="related-to"];
+    "x-mitre-detection-strategy--c1d8aa38-aefb-4ea8-8c80-2dfa05eaaecb" -> "attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b" [label="detects"];
+}

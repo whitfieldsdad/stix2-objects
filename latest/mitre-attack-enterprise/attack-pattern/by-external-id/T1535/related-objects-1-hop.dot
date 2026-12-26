@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" [label="T1535: Unused/Unsupported Cloud Regions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ec3e5f66-a2b8-48ae-9adf-eb4f5014ba70" [label="DET0247: Detection of Adversary Use of Unused or Unsupported Cloud Regions (IaaS)"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" [label="mitigates"];
+    "x-mitre-detection-strategy--ec3e5f66-a2b8-48ae-9adf-eb4f5014ba70" -> "attack-pattern--59bd0dec-f8b2-4b9a-9141-37a1e6899761" [label="detects"];
+}

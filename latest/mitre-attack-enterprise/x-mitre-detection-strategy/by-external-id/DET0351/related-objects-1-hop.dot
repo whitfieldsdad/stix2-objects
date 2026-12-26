@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" [label="DET0351: Unix-like File Permission Manipulation Behavioral Chain Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345" [label="T1222.002: Linux and Mac Permissions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" [label="AN0998: Analytic 0998"];
+        "x-mitre-analytic--2d21fb1f-f9c3-4e72-a6dd-3d7872be3294" [label="AN0999: Analytic 0999"];
+    }
+    "x-mitre-analytic--971ddd36-1ecd-46bf-b94c-22e8f05c1462" -> "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" [label="related-to"];
+    "x-mitre-analytic--2d21fb1f-f9c3-4e72-a6dd-3d7872be3294" -> "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" [label="related-to"];
+    "x-mitre-detection-strategy--3243e976-0cf8-4f18-8b50-38b9ee5bfc4c" -> "attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345" [label="detects"];
+}

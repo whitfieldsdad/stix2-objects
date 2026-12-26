@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d8e18081-2670-4a88-9246-59a1dc52c51c" [label="AN0029: Analytic 0029", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" [label="DET0010: Behavioral Detection of Event Triggered Execution Across Platforms"];
+    }
+    "x-mitre-analytic--d8e18081-2670-4a88-9246-59a1dc52c51c" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--d8e18081-2670-4a88-9246-59a1dc52c51c" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--d8e18081-2670-4a88-9246-59a1dc52c51c" -> "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" [label="related-to"];
+}

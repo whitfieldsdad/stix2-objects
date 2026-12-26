@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="T1055.013: Process Doppelgänging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+        "attack-pattern--c1a452f3-6499-4c12-b7e9-a6a0a102af76" [label="attack-pattern--c1a452f3-6499-4c12-b7e9-a6a0a102af76"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" [label="G0077: Leafminer"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--04227b24-7817-4de1-9050-b7b1b57f5866" [label="S0242: SynAck"];
+        "malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0" [label="S0534: Bazar"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8373cca7-feb8-44e4-94d0-fc39ea3586d7" [label="DET0544: Detection Strategy for Process Doppelgänging on Windows"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="subtechnique-of"];
+    "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--c1a452f3-6499-4c12-b7e9-a6a0a102af76" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="revoked-by"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="mitigates"];
+    "intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="uses"];
+    "malware--04227b24-7817-4de1-9050-b7b1b57f5866" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="uses"];
+    "malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="uses"];
+    "x-mitre-detection-strategy--8373cca7-feb8-44e4-94d0-fc39ea3586d7" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d76081f4-26cd-4e62-91e8-4e4a3992dd90" [label="AN1153: Analytic 1153", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="DC0063: Windows Registry Key Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d1912fbc-aaac-4bb1-82f1-0713280ca9a1" [label="DET0412: Detect Access or Search for Unsecured Credentials Across Platforms"];
+    }
+    "x-mitre-analytic--d76081f4-26cd-4e62-91e8-4e4a3992dd90" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d76081f4-26cd-4e62-91e8-4e4a3992dd90" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--d76081f4-26cd-4e62-91e8-4e4a3992dd90" -> "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170" [label="related-to"];
+    "x-mitre-analytic--d76081f4-26cd-4e62-91e8-4e4a3992dd90" -> "x-mitre-detection-strategy--d1912fbc-aaac-4bb1-82f1-0713280ca9a1" [label="related-to"];
+}

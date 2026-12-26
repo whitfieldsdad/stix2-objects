@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="DET0359: Multi-hop Proxy Behavior via Relay Node Chaining, Onion Routing, and Network Tunneling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="T1090.003: Multi-hop Proxy"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--128315ea-6407-4c28-8528-209e799ad8e1" [label="AN1020: Analytic 1020"];
+        "x-mitre-analytic--2416a634-3ad9-4f91-a894-8fb0d9d83b76" [label="AN1021: Analytic 1021"];
+        "x-mitre-analytic--b97a1c6e-bb02-4e14-ae57-6a9e96512657" [label="AN1022: Analytic 1022"];
+        "x-mitre-analytic--08370ff8-9442-42c0-bfb5-c7f5792c74ea" [label="AN1023: Analytic 1023"];
+        "x-mitre-analytic--a691ee45-94bf-4244-a286-b80c21859d2e" [label="AN1024: Analytic 1024"];
+    }
+    "x-mitre-analytic--128315ea-6407-4c28-8528-209e799ad8e1" -> "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="related-to"];
+    "x-mitre-analytic--2416a634-3ad9-4f91-a894-8fb0d9d83b76" -> "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="related-to"];
+    "x-mitre-analytic--b97a1c6e-bb02-4e14-ae57-6a9e96512657" -> "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="related-to"];
+    "x-mitre-analytic--08370ff8-9442-42c0-bfb5-c7f5792c74ea" -> "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="related-to"];
+    "x-mitre-analytic--a691ee45-94bf-4244-a286-b80c21859d2e" -> "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" [label="related-to"];
+    "x-mitre-detection-strategy--407286ed-c904-412a-9f2d-7426ea7304a4" -> "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="detects"];
+}

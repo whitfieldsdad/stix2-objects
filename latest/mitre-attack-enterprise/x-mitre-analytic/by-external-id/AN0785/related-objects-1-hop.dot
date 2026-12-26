@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" [label="AN0785: Analytic 0785", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0a931f22-4820-48aa-8051-056da15a6183" [label="DET0282: Detection Strategy for System Binary Proxy Execution: Regsvr32"];
+    }
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--50658b7e-57c5-4e31-b156-1b294574a9f2" -> "x-mitre-detection-strategy--0a931f22-4820-48aa-8051-056da15a6183" [label="related-to"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="T1036.006: Space after Filename", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+        "attack-pattern--e2907cea-4b43-4ed7-a570-0fdf0fbeea00" [label="attack-pattern--e2907cea-4b43-4ed7-a570-0fdf0fbeea00"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--4b072c90-bc7a-432b-940e-016fc1c01761" [label="S0276: Keydnap"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" [label="DET0292: Masquerading via Space After Filename - Behavioral Detection Strategy"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--e2907cea-4b43-4ed7-a570-0fdf0fbeea00" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="revoked-by"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="uses"];
+    "malware--4b072c90-bc7a-432b-940e-016fc1c01761" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="uses"];
+    "x-mitre-detection-strategy--16462629-5b36-4bb6-a565-de4df01f75d4" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="detects"];
+}

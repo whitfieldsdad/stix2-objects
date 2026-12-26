@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7f3e2c35-7394-4cc6-baef-73a830930953" [label="DET0885: Detection of Compromise Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--816aaddd-dc6d-49da-8ecd-8afde6278181" [label="AN2017: Analytic 2017"];
+    }
+    "x-mitre-analytic--816aaddd-dc6d-49da-8ecd-8afde6278181" -> "x-mitre-detection-strategy--7f3e2c35-7394-4cc6-baef-73a830930953" [label="related-to"];
+    "x-mitre-detection-strategy--7f3e2c35-7394-4cc6-baef-73a830930953" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="detects"];
+}

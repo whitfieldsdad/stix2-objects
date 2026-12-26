@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8cbeecbb-429f-4f30-9f42-266aaa7b2c0f" [label="AN0743: Analytic 0743", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="DET0267: Resource Hijacking Detection Strategy"];
+    }
+    "x-mitre-analytic--8cbeecbb-429f-4f30-9f42-266aaa7b2c0f" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--8cbeecbb-429f-4f30-9f42-266aaa7b2c0f" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--8cbeecbb-429f-4f30-9f42-266aaa7b2c0f" -> "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="related-to"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" [label="AN0976: Analytic 0976", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="DET0345: Detection Strategy for Abuse Elevation Control Mechanism (T1548)"];
+    }
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--90a8d89c-f54a-49dd-8734-6f85e5e3a2a5" -> "x-mitre-detection-strategy--9646aa18-4ebf-43c8-bf4c-670063bc5ef8" [label="related-to"];
+}

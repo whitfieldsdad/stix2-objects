@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--eaa0f0da-bee7-4ce3-97e5-46d5ac2a9257" [label="DET0092: Detection of Malicious or Unauthorized Software Extensions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--389735f1-f21c-4208-b8f0-f8031e7169b8" [label="T1176: Software Extensions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ce76c289-b810-44cf-b71e-afc76a70f7bf" [label="AN0251: Analytic 0251"];
+        "x-mitre-analytic--d8f9ab20-4c82-42fc-9316-91781fa9e5e1" [label="AN0252: Analytic 0252"];
+        "x-mitre-analytic--560f859b-2174-4655-b927-b274ad0bda3f" [label="AN0253: Analytic 0253"];
+    }
+    "x-mitre-analytic--ce76c289-b810-44cf-b71e-afc76a70f7bf" -> "x-mitre-detection-strategy--eaa0f0da-bee7-4ce3-97e5-46d5ac2a9257" [label="related-to"];
+    "x-mitre-analytic--d8f9ab20-4c82-42fc-9316-91781fa9e5e1" -> "x-mitre-detection-strategy--eaa0f0da-bee7-4ce3-97e5-46d5ac2a9257" [label="related-to"];
+    "x-mitre-analytic--560f859b-2174-4655-b927-b274ad0bda3f" -> "x-mitre-detection-strategy--eaa0f0da-bee7-4ce3-97e5-46d5ac2a9257" [label="related-to"];
+    "x-mitre-detection-strategy--eaa0f0da-bee7-4ce3-97e5-46d5ac2a9257" -> "attack-pattern--389735f1-f21c-4208-b8f0-f8031e7169b8" [label="detects"];
+}

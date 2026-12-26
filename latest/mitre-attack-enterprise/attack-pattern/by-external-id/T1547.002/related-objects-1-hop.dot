@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="T1547.002: Authentication Package", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+        "attack-pattern--52d40641-c480-4ad5-81a3-c80ccaddf82d" [label="attack-pattern--52d40641-c480-4ad5-81a3-c80ccaddf82d"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" [label="M1025: Privileged Process Integrity"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--ff6840c9-4c87-4d07-bbb6-9f50aa33d498" [label="S0143: Flame"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1525b951-a0fb-42ac-97b7-05ac6f412020" [label="DET0207: Detect LSA Authentication Package Persistence via Registry and LSASS DLL Load"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="subtechnique-of"];
+    "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--52d40641-c480-4ad5-81a3-c80ccaddf82d" -> "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="revoked-by"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="mitigates"];
+    "malware--ff6840c9-4c87-4d07-bbb6-9f50aa33d498" -> "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="uses"];
+    "x-mitre-detection-strategy--1525b951-a0fb-42ac-97b7-05ac6f412020" -> "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec" [label="detects"];
+}

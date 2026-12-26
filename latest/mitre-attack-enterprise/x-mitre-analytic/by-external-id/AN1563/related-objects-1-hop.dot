@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" [label="AN1563: Analytic 1563", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="DET0565: Detection Strategy for System Language Discovery"];
+    }
+    "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--ffc71b21-982b-4fc7-8276-bd679d67bc95" -> "x-mitre-detection-strategy--9d3a5603-ae0e-41fe-b2f5-7f3e44c903d7" [label="related-to"];
+}

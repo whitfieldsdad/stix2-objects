@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="T1505.004: IIS Components", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+        "campaign--1a0576df-df21-4775-843e-844d8a58a94b" [label="C0058: SharePoint ToolShell Exploitation"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--a60657fa-e2e7-4f8f-8128-a882534ae8c5" [label="S0072: OwaAuth"];
+        "malware--b9eec47e-98f4-4b3c-b574-3fa8a87ebe05" [label="S0258: RGDoor"];
+        "malware--dd889a55-fb2c-4ec7-8e9f-c399939a49e1" [label="S1022: IceApple"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" [label="DET0068: Detection Strategy for T1505.004 - Malicious IIS Components"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="subtechnique-of"];
+    "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="uses"];
+    "campaign--1a0576df-df21-4775-843e-844d8a58a94b" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="mitigates"];
+    "malware--a60657fa-e2e7-4f8f-8128-a882534ae8c5" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="uses"];
+    "malware--b9eec47e-98f4-4b3c-b574-3fa8a87ebe05" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="uses"];
+    "malware--dd889a55-fb2c-4ec7-8e9f-c399939a49e1" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="uses"];
+    "x-mitre-detection-strategy--32af4177-8c33-43d8-8e2c-9e11ac6dd451" -> "attack-pattern--b46a801b-fd98-491c-a25a-bca25d6e3001" [label="detects"];
+}

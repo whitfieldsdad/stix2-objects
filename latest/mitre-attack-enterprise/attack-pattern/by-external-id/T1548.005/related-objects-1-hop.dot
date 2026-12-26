@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="T1548.005: Temporary Elevated Cloud Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" [label="DET0393: Detection Strategy for Temporary Elevated Cloud Access Abuse (T1548.005)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="mitigates"];
+    "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" -> "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="detects"];
+}

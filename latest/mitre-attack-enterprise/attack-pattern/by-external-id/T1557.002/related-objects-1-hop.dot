@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="T1557.002: ARP Cache Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" [label="G0003: Cleaver"];
+        "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" [label="G1014: LuminousMoth"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" [label="DET0387: Detect ARP Cache Poisoning Across Linux, Windows, and macOS"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="subtechnique-of"];
+    "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="uses"];
+    "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="uses"];
+    "x-mitre-detection-strategy--99758bfb-f638-43aa-a233-d27646452116" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="detects"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="T1137.002: Office Test", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="T1137: Office Application Startup"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" [label="M1040: Behavior Prevention on Endpoint"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" [label="DET0315: Detect Persistence via Office Test Registry DLL Injection"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" -> "attack-pattern--2c4d4e92-0ccf-4a97-b54c-86d662988a53" [label="subtechnique-of"];
+    "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--90f39ee1-d5a3-4aaa-9f28-3b42815b0d46" -> "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="uses"];
+    "x-mitre-detection-strategy--cb0a01e5-d88a-4ac8-a70a-1472c5dccd10" -> "attack-pattern--ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a" [label="detects"];
+}

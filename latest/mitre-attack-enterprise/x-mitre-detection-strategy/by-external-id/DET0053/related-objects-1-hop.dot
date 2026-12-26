@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="DET0053: Detect Obfuscated C2 via Network Traffic Analysis", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842" [label="T1001: Data Obfuscation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--79c7d394-e772-479c-acf9-ddd05b8a68b9" [label="AN0144: Analytic 0144"];
+        "x-mitre-analytic--07deb060-c373-4059-b73b-736688a25c80" [label="AN0145: Analytic 0145"];
+        "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" [label="AN0146: Analytic 0146"];
+    }
+    "x-mitre-analytic--79c7d394-e772-479c-acf9-ddd05b8a68b9" -> "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="related-to"];
+    "x-mitre-analytic--07deb060-c373-4059-b73b-736688a25c80" -> "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="related-to"];
+    "x-mitre-analytic--dc87f086-1764-43c2-a7bf-1a5ba2ea8191" -> "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" [label="related-to"];
+    "x-mitre-detection-strategy--e17b2809-7534-4749-9bd8-95fdb24e4891" -> "attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842" [label="detects"];
+}

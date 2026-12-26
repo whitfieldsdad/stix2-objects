@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--c9cd7ec9-40b7-49db-80be-1399eddd9c52" [label="S0119: Cachedump", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="T1003.005: Cached Domain Credentials"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" [label="G0006: APT1"];
+    }
+    "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" -> "tool--c9cd7ec9-40b7-49db-80be-1399eddd9c52" [label="uses"];
+    "tool--c9cd7ec9-40b7-49db-80be-1399eddd9c52" -> "attack-pattern--6add2ab5-2711-4e9d-87c8-7a0be8531530" [label="uses"];
+}

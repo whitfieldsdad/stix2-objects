@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="T1505.005: Terminal Services DLL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d9073646-f875-4c38-9b37-e9ac11c40188" [label="DET0212: Detection Strategy for T1505.005 – Terminal Services DLL Modification (Windows)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+    }
+    "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="subtechnique-of"];
+    "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="mitigates"];
+    "x-mitre-detection-strategy--d9073646-f875-4c38-9b37-e9ac11c40188" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7f5dde79-7872-48dd-8718-cd2e10d7cbfc" [label="DET0046: Detection Strategy for T1497 Virtualization/Sandbox Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d" [label="T1497: Virtualization/Sandbox Evasion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--55808d73-7aa9-4f2c-8122-8e60bf14f4c6" [label="AN0127: Analytic 0127"];
+        "x-mitre-analytic--412b76ec-d44e-4064-9dc1-32cf793f0176" [label="AN0128: Analytic 0128"];
+        "x-mitre-analytic--b12639b9-5daa-46aa-a21f-521f6962f042" [label="AN0129: Analytic 0129"];
+    }
+    "x-mitre-analytic--55808d73-7aa9-4f2c-8122-8e60bf14f4c6" -> "x-mitre-detection-strategy--7f5dde79-7872-48dd-8718-cd2e10d7cbfc" [label="related-to"];
+    "x-mitre-analytic--412b76ec-d44e-4064-9dc1-32cf793f0176" -> "x-mitre-detection-strategy--7f5dde79-7872-48dd-8718-cd2e10d7cbfc" [label="related-to"];
+    "x-mitre-analytic--b12639b9-5daa-46aa-a21f-521f6962f042" -> "x-mitre-detection-strategy--7f5dde79-7872-48dd-8718-cd2e10d7cbfc" [label="related-to"];
+    "x-mitre-detection-strategy--7f5dde79-7872-48dd-8718-cd2e10d7cbfc" -> "attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d" [label="detects"];
+}

@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="T1037.004: RC Scripts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+        "attack-pattern--18d4ab39-12ed-4a16-9fdb-ae311bba4a0f" [label="attack-pattern--18d4ab39-12ed-4a16-9fdb-ae311bba4a0f"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971" [label="G1047: Velvet Ant"];
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513" [label="S0278: iKitten"];
+        "malware--fc774af4-533b-4724-96d2-ac1026316794" [label="S0394: HiddenWasp"];
+        "malware--b350b47f-88fe-4921-8538-6d9c59bac84e" [label="S0687: Cyclops Blink"];
+        "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" [label="S0690: Green Lambert"];
+        "malware--bcd0f2cd-0b21-4109-8310-8a90be320514" [label="S9046: IOControl"];
+        "malware--73526d60-8813-4895-88ac-915c68dfe8dd" [label="S9051: The Gentlemen Ransomware"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--be6a466c-40c6-4611-9b68-7cfcbcb35fb0" [label="DET0237: Detection Strategy for Boot or Logon Initialization Scripts: RC Scripts"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="subtechnique-of"];
+    "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--18d4ab39-12ed-4a16-9fdb-ae311bba4a0f" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="revoked-by"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--fc774af4-533b-4724-96d2-ac1026316794" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--b350b47f-88fe-4921-8538-6d9c59bac84e" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--bcd0f2cd-0b21-4109-8310-8a90be320514" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "malware--73526d60-8813-4895-88ac-915c68dfe8dd" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="uses"];
+    "x-mitre-detection-strategy--be6a466c-40c6-4611-9b68-7cfcbcb35fb0" -> "attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211" [label="detects"];
+}

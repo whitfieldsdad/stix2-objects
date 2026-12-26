@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--2fab555f-7664-4623-b4e0-1675ae38190b" [label="S0121: Lslsass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" [label="G0006: APT1"];
+    }
+    "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" -> "tool--2fab555f-7664-4623-b4e0-1675ae38190b" [label="uses"];
+    "tool--2fab555f-7664-4623-b4e0-1675ae38190b" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="uses"];
+}

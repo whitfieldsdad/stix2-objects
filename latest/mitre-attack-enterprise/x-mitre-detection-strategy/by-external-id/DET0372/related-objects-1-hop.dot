@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="DET0372: Multi-Platform Detection Strategy for T1678 - Delay Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b" [label="T1678: Delay Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" [label="AN1048: Analytic 1048"];
+        "x-mitre-analytic--dcc422d4-90fc-4e2a-afd5-b4fbc3d6c4a1" [label="AN1049: Analytic 1049"];
+        "x-mitre-analytic--94871740-e9ae-458a-9d09-ef0f58c05905" [label="AN1050: Analytic 1050"];
+    }
+    "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" -> "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="related-to"];
+    "x-mitre-analytic--dcc422d4-90fc-4e2a-afd5-b4fbc3d6c4a1" -> "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="related-to"];
+    "x-mitre-analytic--94871740-e9ae-458a-9d09-ef0f58c05905" -> "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="related-to"];
+    "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" -> "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b" [label="detects"];
+}

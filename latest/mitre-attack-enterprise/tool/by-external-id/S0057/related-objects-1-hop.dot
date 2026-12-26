@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="S0057: Tasklist", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="T1007: System Service Discovery"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+        "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="T1518.001: Security Software Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4553292d-12c6-4a93-934d-12160370d4e0" [label="C0006: Operation Honeybee"];
+        "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8" [label="C0007: FunnyDream"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" [label="G0006: APT1"];
+        "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064" [label="G0009: Deep Panda"];
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" [label="G0019: Naikon"];
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" [label="G1006: Earth Lusca"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" [label="G1023: APT5"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+        "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" [label="G1054: MirrorFace"];
+        "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" [label="G1060: VAPOR PANDA"];
+    }
+    "campaign--4553292d-12c6-4a93-934d-12160370d4e0" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "intrusion-set--bd221618-63ec-48b4-b9fd-b7515e4b1b5c" -> "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" [label="uses"];
+    "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" -> "attack-pattern--322bad5a-1c49-4d23-ab79-76d641794afa" [label="uses"];
+    "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="uses"];
+    "tool--2e45723a-31da-4a7e-aaa6-e01998a6788f" -> "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384" [label="uses"];
+}

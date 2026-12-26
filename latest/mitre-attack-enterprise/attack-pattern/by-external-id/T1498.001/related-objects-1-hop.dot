@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="T1498.001: Direct Network Flood", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="T1498: Network Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6e1ea095-9f21-4544-8e9b-4fab2668033e" [label="DET0343: Direct Network Flood Detection across IaaS, Linux, Windows, and macOS"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" -> "attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab" [label="subtechnique-of"];
+    "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="mitigates"];
+    "x-mitre-detection-strategy--6e1ea095-9f21-4544-8e9b-4fab2668033e" -> "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="detects"];
+}

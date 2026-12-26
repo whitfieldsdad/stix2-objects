@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="T1688: Safe Mode Boot", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--28170e17-8384-415c-8486-2e6b294cb803" [label="attack-pattern--28170e17-8384-415c-8486-2e6b294cb803"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+        "malware--0945a1a5-a79a-47c8-9079-10c16cdfcb5d" [label="S1053: AvosLocker"];
+        "malware--8d242fb4-9033-4f13-8a88-4b9b4bcd9a53" [label="S1070: Black Basta"];
+        "malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52" [label="S1202: LockBit 3.0"];
+        "malware--16662bee-9d15-4564-a128-1fce214866e9" [label="S1212: RansomHub"];
+        "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" [label="S1242: Qilin"];
+        "malware--82adb90e-43b8-4bce-9efe-afeba65457b2" [label="S1247: Embargo"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8c92a33f-ac2f-4ae9-9258-7a6a67922ad4" [label="DET0116: Detection Strategy for Safe Mode Boot Abuse"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--28170e17-8384-415c-8486-2e6b294cb803" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="revoked-by"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="mitigates"];
+    "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--0945a1a5-a79a-47c8-9079-10c16cdfcb5d" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--8d242fb4-9033-4f13-8a88-4b9b4bcd9a53" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--16662bee-9d15-4564-a128-1fce214866e9" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--e23d2777-b85d-44fc-861e-9149d399fbb9" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "malware--82adb90e-43b8-4bce-9efe-afeba65457b2" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="uses"];
+    "x-mitre-detection-strategy--8c92a33f-ac2f-4ae9-9258-7a6a67922ad4" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="detects"];
+}

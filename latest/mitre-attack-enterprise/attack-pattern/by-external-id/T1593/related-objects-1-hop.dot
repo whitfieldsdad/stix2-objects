@@ -1,0 +1,55 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="T1593: Search Open Websites/Domains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3" [label="T1593.001: Social Media"];
+        "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" [label="T1593.002: Search Engines"];
+        "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="T1593.003: Code Repositories"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+        "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" [label="G1033: Star Blizzard"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+    }
+    subgraph cluster_3 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3ada68d4-a4ab-4c06-98ce-33aaef54a115" [label="DET0856: Detection of Search Open Websites/Domains"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="subtechnique-of"];
+    "attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="subtechnique-of"];
+    "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="subtechnique-of"];
+    "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="uses"];
+    "x-mitre-detection-strategy--3ada68d4-a4ab-4c06-98ce-33aaef54a115" -> "attack-pattern--a0e6614a-7740-4b24-bd65-f1bde09fc365" [label="detects"];
+}

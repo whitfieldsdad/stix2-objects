@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037" [label="DET0294: User Execution – Malicious File via download/open → spawn chain (T1204.002)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--328d639e-6b8d-400c-9cdd-3c255d343e47" [label="AN0819: Analytic 0819"];
+        "x-mitre-analytic--5becf65d-da9f-46e1-8edc-eea05c9dc6cb" [label="AN0820: Analytic 0820"];
+        "x-mitre-analytic--e0b64d4e-79e0-47b8-a95c-414e2b69406d" [label="AN0821: Analytic 0821"];
+    }
+    "x-mitre-analytic--328d639e-6b8d-400c-9cdd-3c255d343e47" -> "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037" [label="related-to"];
+    "x-mitre-analytic--5becf65d-da9f-46e1-8edc-eea05c9dc6cb" -> "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037" [label="related-to"];
+    "x-mitre-analytic--e0b64d4e-79e0-47b8-a95c-414e2b69406d" -> "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037" [label="related-to"];
+    "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="detects"];
+}

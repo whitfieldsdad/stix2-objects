@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" [label="AN0766: Analytic 0766", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="DET0274: Boot or Logon Autostart Execution Detection Strategy"];
+    }
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--eb0d78b0-f35d-49db-a8a5-d3cf840db6fd" -> "x-mitre-detection-strategy--a9796458-df5d-467f-b037-acad6c261f25" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4e940cf7-b024-40d4-8b1f-f516588b08fa" [label="DET0850: Detection of Obtain Capabilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="T1588: Obtain Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5697a257-0888-4fd5-84fd-756f6fa67690" [label="AN1982: Analytic 1982"];
+    }
+    "x-mitre-analytic--5697a257-0888-4fd5-84fd-756f6fa67690" -> "x-mitre-detection-strategy--4e940cf7-b024-40d4-8b1f-f516588b08fa" [label="related-to"];
+    "x-mitre-detection-strategy--4e940cf7-b024-40d4-8b1f-f516588b08fa" -> "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="detects"];
+}

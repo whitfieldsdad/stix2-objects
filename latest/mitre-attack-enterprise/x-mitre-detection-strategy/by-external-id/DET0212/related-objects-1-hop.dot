@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d9073646-f875-4c38-9b37-e9ac11c40188" [label="DET0212: Detection Strategy for T1505.005 – Terminal Services DLL Modification (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="T1505.005: Terminal Services DLL"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--01f18cc1-2948-4ea7-adaf-017da939b9ff" [label="AN0595: Analytic 0595"];
+    }
+    "x-mitre-analytic--01f18cc1-2948-4ea7-adaf-017da939b9ff" -> "x-mitre-detection-strategy--d9073646-f875-4c38-9b37-e9ac11c40188" [label="related-to"];
+    "x-mitre-detection-strategy--d9073646-f875-4c38-9b37-e9ac11c40188" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="detects"];
+}

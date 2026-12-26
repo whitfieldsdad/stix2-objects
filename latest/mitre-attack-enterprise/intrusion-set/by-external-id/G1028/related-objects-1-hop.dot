@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394" [label="G1028: APT-C-23", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--8c050cea-86e1-4b63-bf21-7af4fa483349" [label="S0339: Micropsia"];
+    }
+    "intrusion-set--8332952e-b86b-486b-acc3-1c2a85d39394" -> "malware--8c050cea-86e1-4b63-bf21-7af4fa483349" [label="uses"];
+}

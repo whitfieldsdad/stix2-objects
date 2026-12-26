@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--92955a28-74fb-4f60-834a-10dc93377140" [label="DET0832: Detection of WHOIS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--166de1c6-2814-4fe5-8438-4e80f76b169f" [label="T1596.002: WHOIS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b5842814-7d1b-484d-acd8-d1f776c6851f" [label="AN1964: Analytic 1964"];
+    }
+    "x-mitre-analytic--b5842814-7d1b-484d-acd8-d1f776c6851f" -> "x-mitre-detection-strategy--92955a28-74fb-4f60-834a-10dc93377140" [label="related-to"];
+    "x-mitre-detection-strategy--92955a28-74fb-4f60-834a-10dc93377140" -> "attack-pattern--166de1c6-2814-4fe5-8438-4e80f76b169f" [label="detects"];
+}

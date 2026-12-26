@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--524a2282-e312-4707-82d1-2c34f015c85c" [label="DET0569: Detection Strategy for Downgrade System Image on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="T1601.002: Downgrade System Image"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--370daadc-e640-4487-8ba0-c897f46459bc" [label="AN1570: Analytic 1570"];
+    }
+    "x-mitre-analytic--370daadc-e640-4487-8ba0-c897f46459bc" -> "x-mitre-detection-strategy--524a2282-e312-4707-82d1-2c34f015c85c" [label="related-to"];
+    "x-mitre-detection-strategy--524a2282-e312-4707-82d1-2c34f015c85c" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="detects"];
+}

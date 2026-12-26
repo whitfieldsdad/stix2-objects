@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9f2af07f-ef27-4737-b262-a8862faebffa" [label="DET0805: Detection of Code Repositories", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="T1593.003: Code Repositories"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3b25198c-e31d-4e0c-9d26-eb8e714c71a8" [label="AN1937: Analytic 1937"];
+    }
+    "x-mitre-analytic--3b25198c-e31d-4e0c-9d26-eb8e714c71a8" -> "x-mitre-detection-strategy--9f2af07f-ef27-4737-b262-a8862faebffa" [label="related-to"];
+    "x-mitre-detection-strategy--9f2af07f-ef27-4737-b262-a8862faebffa" -> "attack-pattern--70910fbd-58dc-4c1c-8c48-814d11fcd022" [label="detects"];
+}

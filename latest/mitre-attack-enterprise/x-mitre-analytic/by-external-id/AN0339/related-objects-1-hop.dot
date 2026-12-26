@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--af7bff30-45c5-4baf-9ced-68208b7ae836" [label="AN0339: Analytic 0339", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--655a8556-c82d-4148-b52a-7bc48fe7ce20" [label="DET0120: Account Access Removal via Multi-Platform Audit Correlation"];
+    }
+    "x-mitre-analytic--af7bff30-45c5-4baf-9ced-68208b7ae836" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--af7bff30-45c5-4baf-9ced-68208b7ae836" -> "x-mitre-detection-strategy--655a8556-c82d-4148-b52a-7bc48fe7ce20" [label="related-to"];
+}

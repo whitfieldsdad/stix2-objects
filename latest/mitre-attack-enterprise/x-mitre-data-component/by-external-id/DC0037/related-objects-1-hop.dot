@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--07688e40-a7fa-4436-937f-1216674341a0" [label="DC0037: Pod Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3947e311-cada-4eab-b4fd-1ea1f3fc3485" [label="AN1352: Analytic 1352"];
+    }
+    "x-mitre-analytic--3947e311-cada-4eab-b4fd-1ea1f3fc3485" -> "x-mitre-data-component--07688e40-a7fa-4436-937f-1216674341a0" [label="related-to"];
+}

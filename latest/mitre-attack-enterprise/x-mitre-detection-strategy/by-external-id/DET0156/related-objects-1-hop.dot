@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9c36b7a8-22bb-4420-a8ac-8e46ddef5674" [label="DET0156: Detection Strategy for Resource Hijacking: SMS Pumping via SaaS Application Logs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="T1496.003: SMS Pumping"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5beb62fd-7dac-485f-828c-72cf151124a8" [label="AN0443: Analytic 0443"];
+    }
+    "x-mitre-analytic--5beb62fd-7dac-485f-828c-72cf151124a8" -> "x-mitre-detection-strategy--9c36b7a8-22bb-4420-a8ac-8e46ddef5674" [label="related-to"];
+    "x-mitre-detection-strategy--9c36b7a8-22bb-4420-a8ac-8e46ddef5674" -> "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="detects"];
+}

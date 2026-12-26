@@ -1,0 +1,63 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="T1053: Scheduled Task/Job", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" [label="T1053.002: At"];
+        "attack-pattern--2acf44aa-542f-4366-b4eb-55ef5747759c" [label="T1053.003: Cron"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21" [label="T1053.006: Systemd Timers"];
+        "attack-pattern--1126cab1-c700-412f-a510-61f4937bb096" [label="T1053.007: Container Orchestration Job"];
+        "attack-pattern--8faedf87-dceb-4c35-b2a2-7286f59a3bc3" [label="attack-pattern--8faedf87-dceb-4c35-b2a2-7286f59a3bc3"];
+        "attack-pattern--c0a384a4-9a25-40e1-97b6-458388474bc8" [label="attack-pattern--c0a384a4-9a25-40e1-97b6-458388474bc8"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" [label="M1022: Restrict File and Directory Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae" [label="S0447: Lokibot"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" [label="DET0094: Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--2acf44aa-542f-4366-b4eb-55ef5747759c" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--1126cab1-c700-412f-a510-61f4937bb096" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--8faedf87-dceb-4c35-b2a2-7286f59a3bc3" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="subtechnique-of"];
+    "attack-pattern--c0a384a4-9a25-40e1-97b6-458388474bc8" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="revoked-by"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="mitigates"];
+    "course-of-action--987988f0-cf86-4680-a875-2f6456ab2448" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="mitigates"];
+    "malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="uses"];
+    "x-mitre-detection-strategy--df11466a-27a2-4cb1-bf73-2a3a4aaee0d9" -> "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9" [label="detects"];
+}

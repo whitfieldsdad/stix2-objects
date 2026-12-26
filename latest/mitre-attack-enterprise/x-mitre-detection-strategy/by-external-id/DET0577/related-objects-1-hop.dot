@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7ee8426e-2b65-44ed-b6d4-3800b92adf2e" [label="DET0577: Detection Strategy for Hijack Execution Flow through the KernelCallbackTable on Windows.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a4657bc9-d22f-47d2-a7b7-dd6ec33f3dde" [label="T1574.013: KernelCallbackTable"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--da853af7-f2e4-45c2-b78f-3d960fff638e" [label="AN1593: Analytic 1593"];
+    }
+    "x-mitre-analytic--da853af7-f2e4-45c2-b78f-3d960fff638e" -> "x-mitre-detection-strategy--7ee8426e-2b65-44ed-b6d4-3800b92adf2e" [label="related-to"];
+    "x-mitre-detection-strategy--7ee8426e-2b65-44ed-b6d4-3800b92adf2e" -> "attack-pattern--a4657bc9-d22f-47d2-a7b7-dd6ec33f3dde" [label="detects"];
+}

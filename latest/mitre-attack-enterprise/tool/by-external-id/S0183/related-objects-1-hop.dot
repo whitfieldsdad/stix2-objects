@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="S0183: Tor", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="T1090.003: Multi-hop Proxy"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" [label="C0004: CostaRicto"];
+        "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" [label="C0014: Operation Wocao"];
+        "campaign--f494272a-c110-4574-be90-42c4957f7ae7" [label="C0053: FLORAHOX Activity"];
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+        "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" [label="G1050: Water Galura"];
+        "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" [label="G1057: ShinyHunters"];
+    }
+    "campaign--f9cc545e-b0ef-4b92-8884-a3a4427609f6" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "campaign--f494272a-c110-4574-be90-42c4957f7ae7" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299" -> "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" [label="uses"];
+    "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" -> "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="uses"];
+    "tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+}

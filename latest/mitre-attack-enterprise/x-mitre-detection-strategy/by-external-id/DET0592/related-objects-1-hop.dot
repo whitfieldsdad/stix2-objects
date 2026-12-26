@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ff993025-1f12-486f-936f-6cc563050278" [label="DET0592: Detection Strategy for Data from Configuration Repository on Network Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="T1602: Data from Configuration Repository"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c5544183-4868-4a5c-ad8c-8a9359358298" [label="AN1630: Analytic 1630"];
+    }
+    "x-mitre-analytic--c5544183-4868-4a5c-ad8c-8a9359358298" -> "x-mitre-detection-strategy--ff993025-1f12-486f-936f-6cc563050278" [label="related-to"];
+    "x-mitre-detection-strategy--ff993025-1f12-486f-936f-6cc563050278" -> "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="detects"];
+}

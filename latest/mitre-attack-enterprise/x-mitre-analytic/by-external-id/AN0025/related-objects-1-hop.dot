@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--92d182e9-6723-43e4-9eab-f00aa6d53153" [label="AN0025: Analytic 0025", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="DC0001: Scheduled Job Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" [label="DET0010: Behavioral Detection of Event Triggered Execution Across Platforms"];
+    }
+    "x-mitre-analytic--92d182e9-6723-43e4-9eab-f00aa6d53153" -> "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="related-to"];
+    "x-mitre-analytic--92d182e9-6723-43e4-9eab-f00aa6d53153" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--92d182e9-6723-43e4-9eab-f00aa6d53153" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--92d182e9-6723-43e4-9eab-f00aa6d53153" -> "x-mitre-detection-strategy--c5e3823f-5ee0-43db-b6fa-b63d6587b24c" [label="related-to"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" [label="AN0157: Analytic 0157", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="DET0057: Detect Suspicious Access to securityd Memory for Credential Extraction"];
+    }
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--9e0af3ac-dfeb-48c3-8d15-5f9edd69be69" -> "x-mitre-detection-strategy--f07cfa67-8a83-4a62-ae18-bee29bfc7569" [label="related-to"];
+}

@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" [label="C0010: C0010", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+        "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="T1189: Drive-by Compromise"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+        "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="T1584.001: Domains"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+        "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e" [label="T1608.001: Upload Malware"];
+        "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d" [label="T1608.002: Upload Tool"];
+        "attack-pattern--31fe0ba2-62fd-4fd9-9293-4043d84f7fe9" [label="T1608.004: Drive-by Target"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--9c10cede-c0bb-4c5c-91c0-8baec30abaf6" [label="S1042: SUGARDUMP"];
+        "malware--44e2a842-415b-47f4-8549-83fbdb8a5674" [label="S1049: SUGARUSH"];
+    }
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--f9cc4d06-775f-4ee1-b401-4e2cc0da30ba" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "attack-pattern--31fe0ba2-62fd-4fd9-9293-4043d84f7fe9" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "malware--9c10cede-c0bb-4c5c-91c0-8baec30abaf6" [label="uses"];
+    "campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81" -> "malware--44e2a842-415b-47f4-8549-83fbdb8a5674" [label="uses"];
+}

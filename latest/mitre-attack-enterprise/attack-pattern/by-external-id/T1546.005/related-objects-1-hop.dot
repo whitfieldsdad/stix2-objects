@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--63220765-d418-44de-8fae-694b3912317d" [label="T1546.005: Trap", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--b53dbcc6-147d-48bb-9df4-bcb8bb808ff6" [label="attack-pattern--b53dbcc6-147d-48bb-9df4-bcb8bb808ff6"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--07fb6847-efcb-426e-9344-bfc9dfcdebd4" [label="DET0369: Detection Strategy for Event Triggered Execution via Trap (T1546.005)"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--63220765-d418-44de-8fae-694b3912317d" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--63220765-d418-44de-8fae-694b3912317d" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--63220765-d418-44de-8fae-694b3912317d" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--b53dbcc6-147d-48bb-9df4-bcb8bb808ff6" -> "attack-pattern--63220765-d418-44de-8fae-694b3912317d" [label="revoked-by"];
+    "x-mitre-detection-strategy--07fb6847-efcb-426e-9344-bfc9dfcdebd4" -> "attack-pattern--63220765-d418-44de-8fae-694b3912317d" [label="detects"];
+}

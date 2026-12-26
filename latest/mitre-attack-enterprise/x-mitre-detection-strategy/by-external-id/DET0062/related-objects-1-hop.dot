@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" [label="DET0062: Detection Strategy for Disable or Modify Linux Audit System Log", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="T1685.004: Disable or Modify Linux Audit System Log"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" [label="AN0171: Analytic 0171"];
+    }
+    "x-mitre-analytic--3e9734aa-b9b4-4716-927c-27c2c2aa972e" -> "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" [label="related-to"];
+    "x-mitre-detection-strategy--1d769567-7e82-47f4-8dc8-5a503f524134" -> "attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75" [label="detects"];
+}

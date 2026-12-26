@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" [label="AN0356: Analytic 0356", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="DET0127: Behavioral Detection of Masquerading Across Platforms via Metadata and Execution Discrepancy"];
+    }
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--3191336e-8cdb-4d41-80a4-aa2ab869f7bf" -> "x-mitre-detection-strategy--408aedab-4a23-41ad-809d-fe9c3805b7f6" [label="related-to"];
+}

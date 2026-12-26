@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="DET0104: Detect Modification of Authentication Processes Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--818b46ce-9c93-47c9-a649-8bc5d3b734a5" [label="AN0287: Analytic 0287"];
+        "x-mitre-analytic--776b9173-cbe0-4d1e-8ac9-af19b3db9dd7" [label="AN0288: Analytic 0288"];
+        "x-mitre-analytic--ee0f60f3-2fb3-4857-b02e-58c69b5aab52" [label="AN0289: Analytic 0289"];
+        "x-mitre-analytic--bbaa7fb3-974c-41ef-9cec-a0789a66445c" [label="AN0290: Analytic 0290"];
+        "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" [label="AN0291: Analytic 0291"];
+    }
+    "x-mitre-analytic--818b46ce-9c93-47c9-a649-8bc5d3b734a5" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+    "x-mitre-analytic--776b9173-cbe0-4d1e-8ac9-af19b3db9dd7" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+    "x-mitre-analytic--ee0f60f3-2fb3-4857-b02e-58c69b5aab52" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+    "x-mitre-analytic--bbaa7fb3-974c-41ef-9cec-a0789a66445c" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+    "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+    "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" [label="AN0108: Analytic 0108", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--07b1eb42-4f7b-4420-972e-2f28f17c0fa0" [label="DET0038: Detection Strategy for Hijack Execution Flow using Executable Installer File Permissions Weakness"];
+    }
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--4f132f21-1287-4fc2-a13e-d7770d856610" -> "x-mitre-detection-strategy--07b1eb42-4f7b-4420-972e-2f28f17c0fa0" [label="related-to"];
+}

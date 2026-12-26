@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="T1564.010: Process Argument Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+        "malware--425771c5-48b4-4ecd-9f95-74ed3fc9da59" [label="S0615: SombRAT"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" [label="DET0045: Detection Strategy for Process Argument Spoofing on Windows"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="uses"];
+    "malware--425771c5-48b4-4ecd-9f95-74ed3fc9da59" -> "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="uses"];
+    "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" -> "attack-pattern--ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--48d80184-842f-419a-ab84-01030f866bd4" [label="DET0501: Detection Strategy for Compile After Delivery - Source Code to Executable Transformation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c726e0a2-a57a-4b7b-a973-d0f013246617" [label="T1027.004: Compile After Delivery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3cd889a5-7955-4d38-a49b-89e8d276ceab" [label="AN1381: Analytic 1381"];
+        "x-mitre-analytic--774d555e-b94b-4dbd-bc3b-fb60d55e6e2d" [label="AN1382: Analytic 1382"];
+        "x-mitre-analytic--56a814a9-2b6b-4fcc-a530-e9ca62faaa17" [label="AN1383: Analytic 1383"];
+    }
+    "x-mitre-analytic--3cd889a5-7955-4d38-a49b-89e8d276ceab" -> "x-mitre-detection-strategy--48d80184-842f-419a-ab84-01030f866bd4" [label="related-to"];
+    "x-mitre-analytic--774d555e-b94b-4dbd-bc3b-fb60d55e6e2d" -> "x-mitre-detection-strategy--48d80184-842f-419a-ab84-01030f866bd4" [label="related-to"];
+    "x-mitre-analytic--56a814a9-2b6b-4fcc-a530-e9ca62faaa17" -> "x-mitre-detection-strategy--48d80184-842f-419a-ab84-01030f866bd4" [label="related-to"];
+    "x-mitre-detection-strategy--48d80184-842f-419a-ab84-01030f866bd4" -> "attack-pattern--c726e0a2-a57a-4b7b-a973-d0f013246617" [label="detects"];
+}

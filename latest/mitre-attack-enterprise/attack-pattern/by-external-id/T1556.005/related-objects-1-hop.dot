@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="T1556.005: Reversible Encryption", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" [label="DET0589: Detect Modification of Authentication Process via Reversible Encryption"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="subtechnique-of"];
+    "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="mitigates"];
+    "x-mitre-detection-strategy--b865c4e8-f3de-471e-846c-2290b6d52da9" -> "attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48" [label="detects"];
+}

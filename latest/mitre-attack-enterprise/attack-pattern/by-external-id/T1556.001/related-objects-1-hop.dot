@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="T1556.001: Domain Controller Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" [label="M1025: Privileged Process Integrity"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--89f63ae4-f229-4a5c-95ad-6f22ed2b5c49" [label="S0007: Skeleton Key"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3ac249d7-5e15-47b4-a507-18d94b11de4d" [label="DET0271: Detect Domain Controller Authentication Process Modification (Skeleton Key)"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="subtechnique-of"];
+    "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="mitigates"];
+    "course-of-action--72dade3e-1cba-4182-b3b3-a77ca52f02a1" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="mitigates"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="uses"];
+    "malware--89f63ae4-f229-4a5c-95ad-6f22ed2b5c49" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="uses"];
+    "x-mitre-detection-strategy--3ac249d7-5e15-47b4-a507-18d94b11de4d" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="detects"];
+}

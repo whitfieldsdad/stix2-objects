@@ -1,0 +1,61 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="T1074.002: Remote Data Staging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="T1074: Data Staged"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" [label="C0002: Night Dragon"];
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+        "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" [label="G0027: Threat Group-3390"];
+        "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" [label="G0037: FIN6"];
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826" [label="G0061: FIN8"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" [label="G0114: Chimera"];
+        "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" [label="G1019: MoustachedBouncer"];
+        "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3" [label="G1022: ToddyCat"];
+        "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" [label="G1041: Sea Turtle"];
+        "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" [label="G1054: MirrorFace"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--a394448a-4576-41b8-81cc-9b61abad94ab" [label="S1043: ccf32"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" [label="DET0071: Detection of Remote Data Staging Prior to Exfiltration"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" -> "attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e" [label="subtechnique-of"];
+    "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "malware--a394448a-4576-41b8-81cc-9b61abad94ab" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="uses"];
+    "x-mitre-detection-strategy--20f11806-1639-49c5-ae0b-84633a142870" -> "attack-pattern--359b00ad-9425-420b-bba5-6de8d600cbc0" [label="detects"];
+}

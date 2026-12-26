@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" [label="AN1140: Analytic 1140", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="DET0408: Detection Strategy for Reflection Amplification DoS (T1498.002)"];
+    }
+    "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--fdf11d76-3bd7-41c4-b117-7b0f17b31b17" -> "x-mitre-detection-strategy--20f5a44b-e9bb-48e9-9bea-e7a3d757005f" [label="related-to"];
+}

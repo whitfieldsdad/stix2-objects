@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2e700f3b-bf9c-427c-a099-b80d233c1ccb" [label="AN0163: Analytic 0163", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--cce3ccaf-87ac-47ae-b9e2-6507b91cb63d" [label="DET0059: Detection Strategy for Data Manipulation"];
+    }
+    "x-mitre-analytic--2e700f3b-bf9c-427c-a099-b80d233c1ccb" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--2e700f3b-bf9c-427c-a099-b80d233c1ccb" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--2e700f3b-bf9c-427c-a099-b80d233c1ccb" -> "x-mitre-detection-strategy--cce3ccaf-87ac-47ae-b9e2-6507b91cb63d" [label="related-to"];
+}

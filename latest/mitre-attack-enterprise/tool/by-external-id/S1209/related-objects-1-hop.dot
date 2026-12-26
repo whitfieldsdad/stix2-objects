@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--fcdb30de-5449-4777-a4f4-922e71f65932" [label="S1209: Quick Assist", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+        "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="T1125: Video Capture"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" [label="G1046: Storm-1811"];
+    }
+    "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" -> "tool--fcdb30de-5449-4777-a4f4-922e71f65932" [label="uses"];
+    "tool--fcdb30de-5449-4777-a4f4-922e71f65932" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "tool--fcdb30de-5449-4777-a4f4-922e71f65932" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="uses"];
+    "tool--fcdb30de-5449-4777-a4f4-922e71f65932" -> "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="uses"];
+}

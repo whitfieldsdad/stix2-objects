@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c71bf861-9b5a-4f39-a53f-bb6f45f7a971" [label="AN1149: Analytic 1149", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="DC0106: Response Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ba2efedb-2670-4072-b56f-8f12daa31923" [label="DET0411: Detection Strategy for Hide Infrastructure"];
+    }
+    "x-mitre-analytic--c71bf861-9b5a-4f39-a53f-bb6f45f7a971" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--c71bf861-9b5a-4f39-a53f-bb6f45f7a971" -> "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="related-to"];
+    "x-mitre-analytic--c71bf861-9b5a-4f39-a53f-bb6f45f7a971" -> "x-mitre-detection-strategy--ba2efedb-2670-4072-b56f-8f12daa31923" [label="related-to"];
+}

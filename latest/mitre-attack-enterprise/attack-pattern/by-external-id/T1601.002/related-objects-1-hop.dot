@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="T1601.002: Downgrade System Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="T1601: Modify System Image"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+        "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" [label="M1043: Credential Access Protection"];
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--524a2282-e312-4707-82d1-2c34f015c85c" [label="DET0569: Detection Strategy for Downgrade System Image on Network Devices"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" -> "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="subtechnique-of"];
+    "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "x-mitre-detection-strategy--524a2282-e312-4707-82d1-2c34f015c85c" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="detects"];
+}

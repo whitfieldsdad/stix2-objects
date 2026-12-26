@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--65c18137-cad3-4fd3-8b24-22a61850c8a1" [label="DET0106: Behavioral Detection of PE Injection via Remote Memory Mapping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--806a49c4-970d-43f9-9acc-ac0ee11e6662" [label="T1055.002: Portable Executable Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d845dc30-6950-4f0c-9342-29b7a7315bd2" [label="AN0297: Analytic 0297"];
+    }
+    "x-mitre-analytic--d845dc30-6950-4f0c-9342-29b7a7315bd2" -> "x-mitre-detection-strategy--65c18137-cad3-4fd3-8b24-22a61850c8a1" [label="related-to"];
+    "x-mitre-detection-strategy--65c18137-cad3-4fd3-8b24-22a61850c8a1" -> "attack-pattern--806a49c4-970d-43f9-9acc-ac0ee11e6662" [label="detects"];
+}

@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="T1495: Firmware Corruption", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556" [label="S0266: TrickBot"];
+        "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" [label="S0606: Bad Rabbit"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ab9027fb-3499-474b-845c-50ee113c3be5" [label="DET0167: Firmware Modification via Flash Tool or Corrupted Firmware Upload"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="mitigates"];
+    "malware--00806466-754d-44ea-ad6f-0caf59cb8556" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="uses"];
+    "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="uses"];
+    "x-mitre-detection-strategy--ab9027fb-3499-474b-845c-50ee113c3be5" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="detects"];
+}

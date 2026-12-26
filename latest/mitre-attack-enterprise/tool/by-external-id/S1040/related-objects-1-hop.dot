@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="S1040: Rclone", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="T1030: Data Transfer Size Limits"];
+        "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="T1048.002: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol"];
+        "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="T1048.003: Exfiltration Over Unencrypted Non-C2 Protocol"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+        "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="T1567.002: Exfiltration to Cloud Storage"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" [label="C0015: C0015"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater"];
+        "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1" [label="G0090: WIRTE"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+        "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" [label="G1021: Cinnamon Tempest"];
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+        "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" [label="G1053: Storm-0501"];
+    }
+    "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97" -> "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="uses"];
+    "tool--59096109-a1dd-463b-87e7-a8d110fe3a79" -> "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="uses"];
+}

@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" [label="G0013: APT30", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="T1204.002: Malicious File"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--b1de6916-7a22-4460-8d26-6b5483ffaa2a" [label="S0028: SHIPSHAPE"];
+        "malware--fb261c56-b80e-43a9-8351-c84081e7213d" [label="S0031: BACKSPACE"];
+        "malware--53cf6cc4-65aa-445a-bcf8-c3d296f8a7a2" [label="S0034: NETEAGLE"];
+        "malware--8b880b41-5139-4807-baa9-309690218719" [label="S0035: SPACESHIP"];
+        "malware--43213480-78f7-4fb3-976f-d48f5f6a4c2a" [label="S0036: FLASHFLOOD"];
+    }
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "malware--b1de6916-7a22-4460-8d26-6b5483ffaa2a" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "malware--fb261c56-b80e-43a9-8351-c84081e7213d" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "malware--53cf6cc4-65aa-445a-bcf8-c3d296f8a7a2" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "malware--8b880b41-5139-4807-baa9-309690218719" [label="uses"];
+    "intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd" -> "malware--43213480-78f7-4fb3-976f-d48f5f6a4c2a" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--72d668ba-f4d1-43ff-b7b1-0dbad9ec6ed9" [label="DET0505: Detection Strategy for Command Obfuscation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="T1027.010: Command Obfuscation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e6e98024-2fa7-444c-af90-32ec5d4d2666" [label="AN1394: Analytic 1394"];
+        "x-mitre-analytic--cad9e775-f40f-42fb-8e86-c7aba249a8e4" [label="AN1395: Analytic 1395"];
+        "x-mitre-analytic--20157d55-1760-483c-a3b1-c6e219eeb75c" [label="AN1396: Analytic 1396"];
+    }
+    "x-mitre-analytic--e6e98024-2fa7-444c-af90-32ec5d4d2666" -> "x-mitre-detection-strategy--72d668ba-f4d1-43ff-b7b1-0dbad9ec6ed9" [label="related-to"];
+    "x-mitre-analytic--cad9e775-f40f-42fb-8e86-c7aba249a8e4" -> "x-mitre-detection-strategy--72d668ba-f4d1-43ff-b7b1-0dbad9ec6ed9" [label="related-to"];
+    "x-mitre-analytic--20157d55-1760-483c-a3b1-c6e219eeb75c" -> "x-mitre-detection-strategy--72d668ba-f4d1-43ff-b7b1-0dbad9ec6ed9" [label="related-to"];
+    "x-mitre-detection-strategy--72d668ba-f4d1-43ff-b7b1-0dbad9ec6ed9" -> "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377" [label="detects"];
+}

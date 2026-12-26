@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" [label="DET0124: Behavior-chain detection for T1132.001 Data Encoding: Standard Encoding (Base64/Hex/MIME) across Windows, Linux, macOS, ESXi", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c" [label="T1132.001: Standard Encoding"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--861ee805-c979-44c9-8b0c-86bd3a6f5872" [label="AN0345: Analytic 0345"];
+        "x-mitre-analytic--904100f0-1af9-4ded-89be-dfda7180bcbc" [label="AN0346: Analytic 0346"];
+        "x-mitre-analytic--5eefb166-8f2b-45e0-b5c8-bf71984dec08" [label="AN0347: Analytic 0347"];
+        "x-mitre-analytic--1b53dd1b-c98e-4b25-a7fd-70dad586ebf1" [label="AN0348: Analytic 0348"];
+    }
+    "x-mitre-analytic--861ee805-c979-44c9-8b0c-86bd3a6f5872" -> "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" [label="related-to"];
+    "x-mitre-analytic--904100f0-1af9-4ded-89be-dfda7180bcbc" -> "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" [label="related-to"];
+    "x-mitre-analytic--5eefb166-8f2b-45e0-b5c8-bf71984dec08" -> "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" [label="related-to"];
+    "x-mitre-analytic--1b53dd1b-c98e-4b25-a7fd-70dad586ebf1" -> "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" [label="related-to"];
+    "x-mitre-detection-strategy--1f6a450a-fd29-4e5c-9708-1ae4616c28c3" -> "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c" [label="detects"];
+}

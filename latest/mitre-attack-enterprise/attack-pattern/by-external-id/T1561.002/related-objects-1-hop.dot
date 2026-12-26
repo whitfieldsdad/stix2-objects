@@ -1,0 +1,83 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="T1561.002: Disk Structure Wipe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1988cc35-ced8-4dad-b2d1-7628488fa967" [label="T1561: Disk Wipe"];
+        "attack-pattern--2e114e45-2c50-404c-804a-3af9564d240e" [label="attack-pattern--2e114e45-2c50-404c-804a-3af9564d240e"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--7e21077d-2589-43a7-a5f9-490061289526" [label="C0038: HomeLand Justice"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" [label="M1053: Data Backup"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c" [label="G0067: APT37"];
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+        "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" [label="G1055: VOID MANTICORE"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--8901ac23-6b50-410c-b0dd-d8174a86f9b3" [label="S0140: Shamoon"];
+        "malware--8dbadf80-468c-4a62-b817-4e4d8b606887" [label="S0380: StoneDrill"];
+        "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" [label="S0607: KillDisk"];
+        "malware--49fee0b0-390e-4bde-97f8-97ed46bd19b7" [label="S0689: WhisperGate"];
+        "malware--b30d999d-64e0-4e35-9856-884e4b83d611" [label="S0693: CaddyWiper"];
+        "malware--a0ab8a96-40c9-4483-8a54-3fafa6d6007a" [label="S0697: HermeticWiper"];
+        "malware--f2e6af17-3828-4f10-88e7-343591618ddb" [label="S1134: DEADWOOD"];
+        "malware--663d7dee-5a47-459e-a5ef-e850a94a8ee5" [label="S1135: MultiLayer Wiper"];
+        "malware--d6aefbbf-fbef-485a-973e-b5403d8f8b18" [label="S1136: BFG Agonizer"];
+        "malware--8d8518db-0f52-4f3c-8017-01389a8522bb" [label="S1151: ZeroCleare"];
+        "malware--3fc44c12-b16e-4de1-8869-cf0eb4446070" [label="S1178: ShrinkLocker"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" [label="S0364: RawDisk"];
+        "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" [label="S9002: Diskpart"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="DET0297: Detection Strategy for Disk Structure Wipe via Boot/Partition Overwrite"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" -> "attack-pattern--1988cc35-ced8-4dad-b2d1-7628488fa967" [label="subtechnique-of"];
+    "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "attack-pattern--2e114e45-2c50-404c-804a-3af9564d240e" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="revoked-by"];
+    "campaign--7e21077d-2589-43a7-a5f9-490061289526" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "course-of-action--3efe43d1-6f3f-4fcb-ab39-4a730971f70b" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="mitigates"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--8901ac23-6b50-410c-b0dd-d8174a86f9b3" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--8dbadf80-468c-4a62-b817-4e4d8b606887" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--49fee0b0-390e-4bde-97f8-97ed46bd19b7" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--b30d999d-64e0-4e35-9856-884e4b83d611" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--a0ab8a96-40c9-4483-8a54-3fafa6d6007a" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--f2e6af17-3828-4f10-88e7-343591618ddb" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--663d7dee-5a47-459e-a5ef-e850a94a8ee5" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--d6aefbbf-fbef-485a-973e-b5403d8f8b18" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--8d8518db-0f52-4f3c-8017-01389a8522bb" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "malware--3fc44c12-b16e-4de1-8869-cf0eb4446070" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "tool--3ffbdc1f-d2bf-41ab-91a2-c7b857e98079" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+    "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="detects"];
+}

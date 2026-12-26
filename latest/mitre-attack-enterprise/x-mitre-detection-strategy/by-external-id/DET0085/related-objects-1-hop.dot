@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--13c88a68-15e3-45e5-958b-82fe7b948561" [label="DET0085: Credential Dumping from SAM via Registry Dump and Local File Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="T1003.002: Security Account Manager"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8c881d82-21c3-482c-8895-c240360eec8e" [label="AN0235: Analytic 0235"];
+    }
+    "x-mitre-analytic--8c881d82-21c3-482c-8895-c240360eec8e" -> "x-mitre-detection-strategy--13c88a68-15e3-45e5-958b-82fe7b948561" [label="related-to"];
+    "x-mitre-detection-strategy--13c88a68-15e3-45e5-958b-82fe7b948561" -> "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="detects"];
+}

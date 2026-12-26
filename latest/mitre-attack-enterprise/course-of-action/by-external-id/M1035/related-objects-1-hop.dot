@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+        "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="T1133: External Remote Services"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="T1200: Hardware Additions"];
+        "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="T1542.005: TFTP Boot"];
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+        "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="T1546.008: Accessibility Features"];
+        "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="T1552.005: Cloud Instance Metadata API"];
+        "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="T1552.007: Container API"];
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+        "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="T1557.002: ARP Cache Poisoning"];
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+        "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c" [label="T1563.002: RDP Hijacking"];
+        "attack-pattern--7b50a1d3-4ca7-45d1-989d-a6503f04bfe1" [label="T1609: Container Administration Command"];
+        "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="T1610: Deploy Container"];
+        "attack-pattern--800f9819-7007-4540-a520-40e655876800" [label="T1612: Build Image on Host"];
+        "attack-pattern--0470e792-32f8-46b0-a351-652bc35e9336" [label="T1613: Container and Resource Discovery"];
+    }
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--f8ef3a62-3f44-40a4-abca-761ab235c436" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--7b50a1d3-4ca7-45d1-989d-a6503f04bfe1" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--56e0d8b8-3e25-49dd-9050-3aa252f5aa92" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--800f9819-7007-4540-a520-40e655876800" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--0470e792-32f8-46b0-a351-652bc35e9336" [label="mitigates"];
+}

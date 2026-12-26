@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" [label="AN1048: Analytic 1048", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="DET0372: Multi-Platform Detection Strategy for T1678 - Delay Execution"];
+    }
+    "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--28e26a6a-e470-4f1c-845f-f2cbd816a1f7" -> "x-mitre-detection-strategy--e98d37af-727b-44a7-a72b-cdcf8a481a12" [label="related-to"];
+}

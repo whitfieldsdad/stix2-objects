@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" [label="DET0183: Detection Strategy for Lateral Tool Transfer across OS platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ce0f284b-f8d9-4cb0-84ad-97e1e8390d0c" [label="AN0516: Analytic 0516"];
+        "x-mitre-analytic--24af9441-602e-4202-a2e7-04a46c008406" [label="AN0517: Analytic 0517"];
+        "x-mitre-analytic--34d6af16-fe37-458c-b15c-413ff2d5b2f7" [label="AN0518: Analytic 0518"];
+        "x-mitre-analytic--f8857048-181f-4883-a50b-65aca5204228" [label="AN0519: Analytic 0519"];
+    }
+    "x-mitre-analytic--ce0f284b-f8d9-4cb0-84ad-97e1e8390d0c" -> "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" [label="related-to"];
+    "x-mitre-analytic--24af9441-602e-4202-a2e7-04a46c008406" -> "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" [label="related-to"];
+    "x-mitre-analytic--34d6af16-fe37-458c-b15c-413ff2d5b2f7" -> "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" [label="related-to"];
+    "x-mitre-analytic--f8857048-181f-4883-a50b-65aca5204228" -> "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" [label="related-to"];
+    "x-mitre-detection-strategy--156ddd81-b3ae-4a79-8c4e-7a75b6fd994c" -> "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="detects"];
+}

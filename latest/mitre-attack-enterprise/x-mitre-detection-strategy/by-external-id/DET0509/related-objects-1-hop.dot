@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="DET0509: Detection of Web Session Cookie Theft via File, Memory, and Network Artifacts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="T1539: Steal Web Session Cookie"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dd105985-5d61-43f0-b69b-b4fd52632257" [label="AN1402: Analytic 1402"];
+        "x-mitre-analytic--9bcedfe7-c851-418a-b709-dd8883c7fc5e" [label="AN1403: Analytic 1403"];
+        "x-mitre-analytic--3fdd7ef4-b382-4880-9f72-bf0ad696af85" [label="AN1404: Analytic 1404"];
+        "x-mitre-analytic--916993bd-600a-43e2-abbf-30c56be84459" [label="AN1405: Analytic 1405"];
+        "x-mitre-analytic--5e1d71ce-5653-4580-a609-9832c88e2c87" [label="AN1406: Analytic 1406"];
+    }
+    "x-mitre-analytic--dd105985-5d61-43f0-b69b-b4fd52632257" -> "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="related-to"];
+    "x-mitre-analytic--9bcedfe7-c851-418a-b709-dd8883c7fc5e" -> "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="related-to"];
+    "x-mitre-analytic--3fdd7ef4-b382-4880-9f72-bf0ad696af85" -> "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="related-to"];
+    "x-mitre-analytic--916993bd-600a-43e2-abbf-30c56be84459" -> "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="related-to"];
+    "x-mitre-analytic--5e1d71ce-5653-4580-a609-9832c88e2c87" -> "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" [label="related-to"];
+    "x-mitre-detection-strategy--26fdbcb2-abc1-4844-8e5d-2c6039336cb7" -> "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="detects"];
+}

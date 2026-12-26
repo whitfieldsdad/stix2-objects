@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" [label="AN2039: Analytic 2039", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="DET0900: Detection of Defense Impairment"];
+    }
+    "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--c6fb992c-387e-49ee-beaf-a1351aded262" -> "x-mitre-detection-strategy--3a3820cd-260b-43d0-b5af-89b7ba81a044" [label="related-to"];
+}

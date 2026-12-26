@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+        "attack-pattern--10d5f3b7-6be6-4da5-9a77-0f1e2bbfcc44" [label="attack-pattern--10d5f3b7-6be6-4da5-9a77-0f1e2bbfcc44"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" [label="G0020: Equation"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--b350b47f-88fe-4921-8538-6d9c59bac84e" [label="S0687: Cyclops Blink"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" [label="DET0323: Detection Strategy for T1542.002 Pre-OS Boot: Component Firmware"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--10d5f3b7-6be6-4da5-9a77-0f1e2bbfcc44" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="revoked-by"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="mitigates"];
+    "intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="uses"];
+    "malware--b350b47f-88fe-4921-8538-6d9c59bac84e" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="uses"];
+    "x-mitre-detection-strategy--a53d62ae-b269-45e8-9937-17def4e28663" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="detects"];
+}

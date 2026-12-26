@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="T1591.002: Business Relationships", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="T1591: Gather Victim Org Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" [label="DET0855: Detection of Business Relationships"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" -> "attack-pattern--937e4772-8441-4e4a-8bf0-8d447d667e23" [label="subtechnique-of"];
+    "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="uses"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="uses"];
+    "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" -> "attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f" [label="detects"];
+}

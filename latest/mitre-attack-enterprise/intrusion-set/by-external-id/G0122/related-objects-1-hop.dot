@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="T1110.003: Password Spraying"];
+        "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="T1114.003: Email Forwarding Rule"];
+        "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="T1114: Email Collection"];
+        "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="T1583.001: Domains"];
+        "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" [label="T1585.002: Email Accounts"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+        "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="T1588.004: Digital Certificates"];
+        "attack-pattern--69f897fd-12a9-4c89-ad6a-46d2f3c38262" [label="T1589.002: Email Addresses"];
+        "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="T1589.003: Employee Names"];
+        "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="T1594: Search Victim-Owned Websites"];
+        "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="T1598.003: Spearphishing Link"];
+        "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="T1608.005: Link Target"];
+    }
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--7d77a07d-02fe-4e88-8bd9-e9c008c01bf0" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--40f5caa0-4cb7-4117-89fc-d421bb493df3" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--69f897fd-12a9-4c89-ad6a-46d2f3c38262" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--16cdd21f-da65-4e4f-bc04-dd7d198c7b26" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--84ae8255-b4f4-4237-b5c5-e717405a9701" [label="uses"];
+}

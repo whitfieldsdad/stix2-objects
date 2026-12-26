@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--80741edd-b775-4c33-91a2-4a0d1ee4f6bc" [label="DET0808: Detection of Vulnerabilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2b5aa86b-a0df-4382-848d-30abea443327" [label="T1588.006: Vulnerabilities"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068" [label="AN1940: Analytic 1940"];
+    }
+    "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068" -> "x-mitre-detection-strategy--80741edd-b775-4c33-91a2-4a0d1ee4f6bc" [label="related-to"];
+    "x-mitre-detection-strategy--80741edd-b775-4c33-91a2-4a0d1ee4f6bc" -> "attack-pattern--2b5aa86b-a0df-4382-848d-30abea443327" [label="detects"];
+}

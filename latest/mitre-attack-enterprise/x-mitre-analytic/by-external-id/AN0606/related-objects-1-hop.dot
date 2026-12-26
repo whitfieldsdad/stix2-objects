@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--57d8fd27-9af5-4d01-9d1a-fdde8ec0c902" [label="AN0606: Analytic 0606", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--45977f14-1bcc-4ec4-ac14-a30fd3a11f44" [label="DC0023: Cloud Storage Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="DET0215: Detection of Multi-Platform File Encryption for Impact"];
+    }
+    "x-mitre-analytic--57d8fd27-9af5-4d01-9d1a-fdde8ec0c902" -> "x-mitre-data-component--45977f14-1bcc-4ec4-ac14-a30fd3a11f44" [label="related-to"];
+    "x-mitre-analytic--57d8fd27-9af5-4d01-9d1a-fdde8ec0c902" -> "x-mitre-detection-strategy--d080a1b1-5ad1-45a1-8f7b-b736986c20d9" [label="related-to"];
+}

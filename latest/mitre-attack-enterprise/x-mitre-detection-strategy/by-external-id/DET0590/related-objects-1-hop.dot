@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="DET0590: Behavioral Detection of External Website Defacement across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="T1491.002: External Defacement"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--67febd8b-36fe-4f72-8647-95fe449ecb5d" [label="AN1622: Analytic 1622"];
+        "x-mitre-analytic--1affb8e9-25b4-49c1-b290-687e9696fa83" [label="AN1623: Analytic 1623"];
+        "x-mitre-analytic--c9b3d194-843a-4f65-ad8b-4b3192571fc5" [label="AN1624: Analytic 1624"];
+        "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" [label="AN1625: Analytic 1625"];
+    }
+    "x-mitre-analytic--67febd8b-36fe-4f72-8647-95fe449ecb5d" -> "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="related-to"];
+    "x-mitre-analytic--1affb8e9-25b4-49c1-b290-687e9696fa83" -> "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="related-to"];
+    "x-mitre-analytic--c9b3d194-843a-4f65-ad8b-4b3192571fc5" -> "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="related-to"];
+    "x-mitre-analytic--afd585f3-20fa-4bd8-8930-243cb5dbe5f8" -> "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" [label="related-to"];
+    "x-mitre-detection-strategy--33bbfada-99c8-4cac-8b21-fa013959001d" -> "attack-pattern--0cfe31a7-81fc-472c-bc45-e2808d1066a3" [label="detects"];
+}

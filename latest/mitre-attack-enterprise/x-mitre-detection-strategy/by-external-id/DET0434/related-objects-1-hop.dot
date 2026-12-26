@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4dbd7441-627f-4d5a-a060-28fe6a8cbb9e" [label="DET0434: Detection of Launch Agent Creation or Modification on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d10cbd34-42e3-45c0-84d2-535a09849584" [label="T1543.001: Launch Agent"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--441bfb28-3fe5-410b-93a5-2280a7f19dad" [label="AN1208: Analytic 1208"];
+    }
+    "x-mitre-analytic--441bfb28-3fe5-410b-93a5-2280a7f19dad" -> "x-mitre-detection-strategy--4dbd7441-627f-4d5a-a060-28fe6a8cbb9e" [label="related-to"];
+    "x-mitre-detection-strategy--4dbd7441-627f-4d5a-a060-28fe6a8cbb9e" -> "attack-pattern--d10cbd34-42e3-45c0-84d2-535a09849584" [label="detects"];
+}

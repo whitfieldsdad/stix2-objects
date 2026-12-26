@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--04f3b20d-e208-4ca3-b1e5-9e996013bc8a" [label="DET0330: Detection Strategy for T1546.016 - Event Triggered Execution via Installer Packages", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--da051493-ae9c-4b1b-9760-c009c46c9b56" [label="T1546.016: Installer Packages"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3ae8f3c1-c3a1-4c45-9231-1bb6f9c61ee1" [label="AN0938: Analytic 0938"];
+        "x-mitre-analytic--2f9c7e44-de3a-4fbd-955a-482ef9f341ed" [label="AN0939: Analytic 0939"];
+        "x-mitre-analytic--9c9db399-4f87-477b-be31-536857b7912d" [label="AN0940: Analytic 0940"];
+    }
+    "x-mitre-analytic--3ae8f3c1-c3a1-4c45-9231-1bb6f9c61ee1" -> "x-mitre-detection-strategy--04f3b20d-e208-4ca3-b1e5-9e996013bc8a" [label="related-to"];
+    "x-mitre-analytic--2f9c7e44-de3a-4fbd-955a-482ef9f341ed" -> "x-mitre-detection-strategy--04f3b20d-e208-4ca3-b1e5-9e996013bc8a" [label="related-to"];
+    "x-mitre-analytic--9c9db399-4f87-477b-be31-536857b7912d" -> "x-mitre-detection-strategy--04f3b20d-e208-4ca3-b1e5-9e996013bc8a" [label="related-to"];
+    "x-mitre-detection-strategy--04f3b20d-e208-4ca3-b1e5-9e996013bc8a" -> "attack-pattern--da051493-ae9c-4b1b-9760-c009c46c9b56" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="DET0101: Detection Strategy for Lua Scripting Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="T1059.011: Lua"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b3ea7945-a7ef-421c-be84-af86b2b95ae5" [label="AN0278: Analytic 0278"];
+        "x-mitre-analytic--f8e77c9a-2b8c-47d2-b44a-23857d246016" [label="AN0279: Analytic 0279"];
+        "x-mitre-analytic--4b53b71f-16b4-483b-b64a-eacf6c9db077" [label="AN0280: Analytic 0280"];
+        "x-mitre-analytic--755fb4b5-903f-4694-b591-04078afa27aa" [label="AN0281: Analytic 0281"];
+    }
+    "x-mitre-analytic--b3ea7945-a7ef-421c-be84-af86b2b95ae5" -> "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="related-to"];
+    "x-mitre-analytic--f8e77c9a-2b8c-47d2-b44a-23857d246016" -> "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="related-to"];
+    "x-mitre-analytic--4b53b71f-16b4-483b-b64a-eacf6c9db077" -> "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="related-to"];
+    "x-mitre-analytic--755fb4b5-903f-4694-b591-04078afa27aa" -> "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" [label="related-to"];
+    "x-mitre-detection-strategy--be7a4dda-a46a-4245-8837-e69946a79d3f" -> "attack-pattern--afddee82-3385-4682-ad90-eeced33f2d07" [label="detects"];
+}

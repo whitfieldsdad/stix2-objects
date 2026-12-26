@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" [label="AN0371: Analytic 0371", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="DET0131: Behavioral Detection Strategy for Exfiltration Over Alternative Protocol"];
+    }
+    "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--3810988a-78be-4628-a9a5-500020f9c075" -> "x-mitre-detection-strategy--ed9ef930-ec1f-4e57-a110-9b647e2ca195" [label="related-to"];
+}

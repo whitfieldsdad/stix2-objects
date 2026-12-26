@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="T1589.003: Employee Names", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5282dd9a-d26d-4e16-88b7-7c0f4553daf4" [label="T1589: Gather Victim Identity Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3268135a-a73f-4594-95e6-6ea8813a39d3" [label="DET0857: Detection of Employee Names"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" -> "attack-pattern--5282dd9a-d26d-4e16-88b7-7c0f4553daf4" [label="subtechnique-of"];
+    "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="uses"];
+    "x-mitre-detection-strategy--3268135a-a73f-4594-95e6-6ea8813a39d3" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="detects"];
+}

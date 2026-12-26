@@ -1,0 +1,60 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" [label="C0051: APT28 Nearest Neighbor Campaign", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="T1003.002: Security Account Manager"];
+        "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="T1003.003: NTDS"];
+        "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="T1006: Direct Volume Access"];
+        "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="T1016.002: Wi-Fi Discovery"];
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="T1074.001: Local Data Staging"];
+        "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="T1090.001: Internal Proxy"];
+        "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="T1110.003: Password Spraying"];
+        "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="T1140: Deobfuscate/Decode Files or Information"];
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+        "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="T1561.001: Disk Content Wipe"];
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+        "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="T1584: Compromise Infrastructure"];
+        "attack-pattern--fde016f6-211a-41c8-a4ab-301f1e419c62" [label="T1669: Wi-Fi Networks"];
+        "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="T1686.003: Windows Host Firewall"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" [label="S0108: netsh"];
+        "tool--da66959d-9875-4fde-bfed-11111a55895e" [label="S1205: cipher.exe"];
+    }
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--edf91964-b26e-4b4a-9600-ccacd7d7df24" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--0c8ab3eb-df48-4b9c-ace7-beacaac81cc5" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--fb640c43-aa6b-431e-a961-a279010424ac" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--fde016f6-211a-41c8-a4ab-301f1e419c62" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "attack-pattern--291ede6c-1473-454c-b614-5ac5ea63c987" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="attributed-to"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" [label="uses"];
+    "campaign--a010610e-22cb-437e-bfde-b78861bdca7a" -> "tool--da66959d-9875-4fde-bfed-11111a55895e" [label="uses"];
+}

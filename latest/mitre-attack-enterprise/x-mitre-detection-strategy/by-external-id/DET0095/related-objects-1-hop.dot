@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" [label="DET0095: Detect Persistence via Malicious Outlook Rules", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="T1137.005: Outlook Rules"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--22cba5f6-b3d5-4a1a-9275-ed7db0bd4c7c" [label="AN0263: Analytic 0263"];
+        "x-mitre-analytic--8c0c52d0-7357-4073-84fc-d262632d268f" [label="AN0264: Analytic 0264"];
+    }
+    "x-mitre-analytic--22cba5f6-b3d5-4a1a-9275-ed7db0bd4c7c" -> "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" [label="related-to"];
+    "x-mitre-analytic--8c0c52d0-7357-4073-84fc-d262632d268f" -> "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" [label="related-to"];
+    "x-mitre-detection-strategy--83a814c2-73ac-4942-84ad-704a272cd864" -> "attack-pattern--3d1b9d7e-3921-4d25-845a-7d9f15c0da44" [label="detects"];
+}

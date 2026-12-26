@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="T1585.003: Cloud Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="T1585: Establish Accounts"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f" [label="C0042: Outer Space"];
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" [label="G1046: Storm-1811"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" [label="DET0846: Detection of Cloud Accounts"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="subtechnique-of"];
+    "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--a1f5df89-ec82-45ef-b229-4ca6a407dc4f" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="uses"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="mitigates"];
+    "intrusion-set--319fd652-edde-46b2-9987-3519493989f5" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="uses"];
+    "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="detects"];
+}

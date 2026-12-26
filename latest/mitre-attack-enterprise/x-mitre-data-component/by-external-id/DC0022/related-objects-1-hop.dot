@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--4c41e296-b8d2-4a37-b789-eb565c87c00c" [label="DC0022: Cloud Storage Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c6f35e44-459c-456b-97a7-997eb2baefb9" [label="AN0414: Analytic 0414"];
+        "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" [label="AN0937: Analytic 0937"];
+    }
+    "x-mitre-analytic--c6f35e44-459c-456b-97a7-997eb2baefb9" -> "x-mitre-data-component--4c41e296-b8d2-4a37-b789-eb565c87c00c" [label="related-to"];
+    "x-mitre-analytic--e50f8247-73da-4461-a560-745ed84f1209" -> "x-mitre-data-component--4c41e296-b8d2-4a37-b789-eb565c87c00c" [label="related-to"];
+}

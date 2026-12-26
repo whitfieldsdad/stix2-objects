@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" [label="AN0486: Analytic 0486", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="DC0007: Web Credential Usage"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="DET0171: Detection Strategy for Forged Web Cookies"];
+    }
+    "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" -> "x-mitre-data-component--ff93f688-d7a4-49cf-9c79-a14454da8428" [label="related-to"];
+    "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--27a0146c-0af8-4323-9c41-fbd3df9af1fa" -> "x-mitre-detection-strategy--e1854c9f-2b70-4311-9a46-a420f6c0b6d0" [label="related-to"];
+}

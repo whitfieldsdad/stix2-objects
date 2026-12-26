@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" [label="T1696.002: Avoid CAPTCHA", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f" [label="T1696: Anti-Automation Evasion"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--211b4197-345a-4776-8391-0c368eb534e2" [label="DET0938: Detection of Avoid CAPTCHA"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" -> "attack-pattern--c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f" [label="subtechnique-of"];
+    "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" [label="mitigates"];
+    "x-mitre-detection-strategy--211b4197-345a-4776-8391-0c368eb534e2" -> "attack-pattern--d52e7766-3e2e-4500-8730-0bd1bb8f7eaf" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1221d0cb-6404-4fe7-837e-6057a96e7acb" [label="DET0424: Detection Strategy for Disable or Modify Cloud Firewall", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="T1686.001: Cloud Firewall"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" [label="AN1188: Analytic 1188"];
+    }
+    "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" -> "x-mitre-detection-strategy--1221d0cb-6404-4fe7-837e-6057a96e7acb" [label="related-to"];
+    "x-mitre-detection-strategy--1221d0cb-6404-4fe7-837e-6057a96e7acb" -> "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="detects"];
+}

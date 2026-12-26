@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a948dd3c-a8f3-4bc0-aec3-4c5264e7a012" [label="DET0332: Detection Strategy for AutoHotKey & AutoIT Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3a32740a-11b0-4bcf-b0a9-3abd0f6d3cd5" [label="T1059.010: AutoHotKey & AutoIT"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7975ae39-8c6b-45cc-9280-98e94b666c85" [label="AN0942: Analytic 0942"];
+    }
+    "x-mitre-analytic--7975ae39-8c6b-45cc-9280-98e94b666c85" -> "x-mitre-detection-strategy--a948dd3c-a8f3-4bc0-aec3-4c5264e7a012" [label="related-to"];
+    "x-mitre-detection-strategy--a948dd3c-a8f3-4bc0-aec3-4c5264e7a012" -> "attack-pattern--3a32740a-11b0-4bcf-b0a9-3abd0f6d3cd5" [label="detects"];
+}

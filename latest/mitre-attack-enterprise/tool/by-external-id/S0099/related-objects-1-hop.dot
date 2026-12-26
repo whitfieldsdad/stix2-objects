@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="S0099: Arp", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="T1018: Remote System Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" [label="C0026: C0026"];
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" [label="G0010: Turla"];
+        "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" [label="G0050: APT32"];
+        "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" [label="G0071: Orangeworm"];
+        "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" [label="G1043: BlackByte"];
+    }
+    "campaign--c89fa3ff-4773-4daf-8aec-d8f43f10116e" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" -> "tool--30489451-5886-4c46-90c9-0dff9adc5252" [label="uses"];
+    "tool--30489451-5886-4c46-90c9-0dff9adc5252" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+    "tool--30489451-5886-4c46-90c9-0dff9adc5252" -> "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="uses"];
+}

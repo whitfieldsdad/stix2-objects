@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ac4bf64e-da14-4416-8961-f0736eb4d9be" [label="AN1998: Analytic 1998", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6b173b90-4b1d-4de8-a506-95b8b10921a7" [label="DET0866: Detection of Search Threat Vendor Data"];
+    }
+    "x-mitre-analytic--ac4bf64e-da14-4416-8961-f0736eb4d9be" -> "x-mitre-detection-strategy--6b173b90-4b1d-4de8-a506-95b8b10921a7" [label="related-to"];
+}

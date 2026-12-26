@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="T1556.002: Password Filter DLL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+        "attack-pattern--b8c5c9dd-a662-479d-9428-ae745872537c" [label="attack-pattern--b8c5c9dd-a662-479d-9428-ae745872537c"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" [label="G0041: Strider"];
+        "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" [label="G0049: OilRig"];
+        "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" [label="G1054: MirrorFace"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="S0125: Remsec"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f722c058-8449-49ee-8e18-c3e76ec60a51" [label="DET0472: Detect Malicious Password Filter DLL Registration"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="subtechnique-of"];
+    "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--b8c5c9dd-a662-479d-9428-ae745872537c" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="revoked-by"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="mitigates"];
+    "intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="uses"];
+    "intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="uses"];
+    "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="uses"];
+    "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="uses"];
+    "x-mitre-detection-strategy--f722c058-8449-49ee-8e18-c3e76ec60a51" -> "attack-pattern--3731fbcd-0e43-47ae-ae6c-d15e510f0d42" [label="detects"];
+}

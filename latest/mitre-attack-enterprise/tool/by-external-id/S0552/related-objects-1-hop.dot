@@ -1,0 +1,56 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="S0552: AdFind", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="T1018: Remote System Discovery"];
+        "attack-pattern--2aed01ad-3df3-4410-a8cb-11ea4ded587c" [label="T1069.002: Domain Groups"];
+        "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="T1087.002: Domain Account"];
+        "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="T1482: Domain Trust Discovery"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" [label="C0015: C0015"];
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7" [label="G0030: Lotus Blossom"];
+        "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" [label="G0037: FIN6"];
+        "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" [label="G0045: menuPass"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+        "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" [label="G0092: TA505"];
+        "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" [label="G0102: Wizard Spider"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" [label="G1024: Akira"];
+        "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" [label="G1032: INC Ransom"];
+        "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d" [label="G1040: Play"];
+        "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" [label="G1043: BlackByte"];
+    }
+    "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a" -> "tool--f59508a6-3615-47c3-b493-6676e1a39a87" [label="uses"];
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" -> "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="uses"];
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" -> "attack-pattern--2aed01ad-3df3-4410-a8cb-11ea4ded587c" [label="uses"];
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" -> "attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af" [label="uses"];
+    "tool--f59508a6-3615-47c3-b493-6676e1a39a87" -> "attack-pattern--767dbf9e-df3f-45cb-8998-4903ab5f80c0" [label="uses"];
+}

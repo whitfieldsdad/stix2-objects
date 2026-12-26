@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="T1187: Forced Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01" [label="G0079: DarkHydrus"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2f8229dc-da94-41c6-89ba-b5b6c32f6b7d" [label="S0634: EnvyScout"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b45310bb-d520-43b3-8758-e9d5a9738429" [label="DET0022: Detect Forced SMB/WebDAV Authentication via lure files and outbound NTLM"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="uses"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="mitigates"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="mitigates"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="uses"];
+    "intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="uses"];
+    "malware--2f8229dc-da94-41c6-89ba-b5b6c32f6b7d" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="uses"];
+    "x-mitre-detection-strategy--b45310bb-d520-43b3-8758-e9d5a9738429" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="detects"];
+}

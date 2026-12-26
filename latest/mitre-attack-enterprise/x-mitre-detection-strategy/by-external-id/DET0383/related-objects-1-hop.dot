@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="DET0383: Detection Strategy for Masquerading via Account Name Similarity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d349c66e-18e1-4d8b-a2d7-65af7cbd2ba0" [label="T1036.010: Masquerade Account Name"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8c3a43bc-dd07-4e72-a987-a2dc36e162fa" [label="AN1077: Analytic 1077"];
+        "x-mitre-analytic--5f584d00-63b5-44c5-b629-ff238f5b9931" [label="AN1078: Analytic 1078"];
+        "x-mitre-analytic--0252a0ff-a4fb-4196-9b43-d759af950d55" [label="AN1079: Analytic 1079"];
+        "x-mitre-analytic--fb767270-25ad-4fea-a8e7-8f9c57ac1fa8" [label="AN1080: Analytic 1080"];
+    }
+    "x-mitre-analytic--8c3a43bc-dd07-4e72-a987-a2dc36e162fa" -> "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="related-to"];
+    "x-mitre-analytic--5f584d00-63b5-44c5-b629-ff238f5b9931" -> "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="related-to"];
+    "x-mitre-analytic--0252a0ff-a4fb-4196-9b43-d759af950d55" -> "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="related-to"];
+    "x-mitre-analytic--fb767270-25ad-4fea-a8e7-8f9c57ac1fa8" -> "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" [label="related-to"];
+    "x-mitre-detection-strategy--f1f9b6fc-a261-4bcf-a0c0-3ae42cdc28fc" -> "attack-pattern--d349c66e-18e1-4d8b-a2d7-65af7cbd2ba0" [label="detects"];
+}

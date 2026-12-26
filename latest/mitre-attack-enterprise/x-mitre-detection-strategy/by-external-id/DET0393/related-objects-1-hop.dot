@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" [label="DET0393: Detection Strategy for Temporary Elevated Cloud Access Abuse (T1548.005)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="T1548.005: Temporary Elevated Cloud Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--adfcc782-0285-43ef-af18-127dd60d1dff" [label="AN1105: Analytic 1105"];
+        "x-mitre-analytic--23b9a5cd-9c49-48d8-9d0d-71e35ad78337" [label="AN1106: Analytic 1106"];
+        "x-mitre-analytic--2ec84f0f-1148-4821-acf0-a5527381865f" [label="AN1107: Analytic 1107"];
+    }
+    "x-mitre-analytic--adfcc782-0285-43ef-af18-127dd60d1dff" -> "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" [label="related-to"];
+    "x-mitre-analytic--23b9a5cd-9c49-48d8-9d0d-71e35ad78337" -> "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" [label="related-to"];
+    "x-mitre-analytic--2ec84f0f-1148-4821-acf0-a5527381865f" -> "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" [label="related-to"];
+    "x-mitre-detection-strategy--210a0dee-7c4b-4948-80ed-67c3e04886c2" -> "attack-pattern--6fa224c7-5091-4595-bf15-3fc9fe2f2c7c" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" [label="AN0131: Analytic 0131", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" [label="DET0048: Detect Remote Email Collection via Abnormal Login and Programmatic Access"];
+    }
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" [label="related-to"];
+}

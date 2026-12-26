@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="DET0457: Detection of Non-Application Layer Protocols for C2", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="T1095: Non-Application Layer Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4412fb07-9a44-49de-80af-8746b0be3865" [label="AN1254: Analytic 1254"];
+        "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" [label="AN1255: Analytic 1255"];
+        "x-mitre-analytic--4742e058-a301-47e1-b594-8daa8eabfc79" [label="AN1256: Analytic 1256"];
+        "x-mitre-analytic--cae917e6-7542-41d0-8b03-ad2b7ab1eb01" [label="AN1257: Analytic 1257"];
+        "x-mitre-analytic--688ed638-d3ba-47dc-baa7-16b16a9fe9c8" [label="AN1258: Analytic 1258"];
+    }
+    "x-mitre-analytic--4412fb07-9a44-49de-80af-8746b0be3865" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+    "x-mitre-analytic--7d0a3871-8cee-47bd-8829-637e132c98f7" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+    "x-mitre-analytic--4742e058-a301-47e1-b594-8daa8eabfc79" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+    "x-mitre-analytic--cae917e6-7542-41d0-8b03-ad2b7ab1eb01" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+    "x-mitre-analytic--688ed638-d3ba-47dc-baa7-16b16a9fe9c8" -> "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" [label="related-to"];
+    "x-mitre-detection-strategy--2cb544af-ef54-4376-9608-b399ad67d3d6" -> "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="detects"];
+}

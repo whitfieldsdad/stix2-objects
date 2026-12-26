@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--106e32a9-29b7-4ec7-80cf-768662706490" [label="DET0209: Detection of Registry Query for Environmental Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="T1012: Query Registry"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8986f2ab-2e6d-4c68-99ac-6a1c5f29fb7b" [label="AN0589: Analytic 0589"];
+    }
+    "x-mitre-analytic--8986f2ab-2e6d-4c68-99ac-6a1c5f29fb7b" -> "x-mitre-detection-strategy--106e32a9-29b7-4ec7-80cf-768662706490" [label="related-to"];
+    "x-mitre-detection-strategy--106e32a9-29b7-4ec7-80cf-768662706490" -> "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="detects"];
+}

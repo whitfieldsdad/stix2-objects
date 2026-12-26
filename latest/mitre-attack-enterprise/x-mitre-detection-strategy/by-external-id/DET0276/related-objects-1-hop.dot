@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" [label="DET0276: Detection Strategy for Rogue Domain Controller (DCShadow) Registration and Replication Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" [label="T1207: Rogue Domain Controller"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" [label="AN0770: Analytic 0770"];
+    }
+    "x-mitre-analytic--34fecfa5-24fb-46c1-955f-68ecd4cc402c" -> "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" [label="related-to"];
+    "x-mitre-detection-strategy--f012e122-9f78-4370-a481-d2efaa181359" -> "attack-pattern--564998d8-ab3e-4123-93fb-eccaa6b9714a" [label="detects"];
+}

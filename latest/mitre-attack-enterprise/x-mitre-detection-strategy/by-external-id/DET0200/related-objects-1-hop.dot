@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f3cc2f0f-c657-4453-90a8-d7c9a59d6e37" [label="DET0200: Indirect Command Execution – Windows utility abuse behavior chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="T1202: Indirect Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9f3aea30-e100-432a-8aa0-959bd7f4e069" [label="AN0576: Analytic 0576"];
+    }
+    "x-mitre-analytic--9f3aea30-e100-432a-8aa0-959bd7f4e069" -> "x-mitre-detection-strategy--f3cc2f0f-c657-4453-90a8-d7c9a59d6e37" [label="related-to"];
+    "x-mitre-detection-strategy--f3cc2f0f-c657-4453-90a8-d7c9a59d6e37" -> "attack-pattern--3b0e52ce-517a-4614-a523-1bd5deef6c5e" [label="detects"];
+}

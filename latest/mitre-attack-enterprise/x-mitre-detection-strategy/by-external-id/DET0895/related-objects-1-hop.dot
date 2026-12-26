@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--56752265-8647-4ce2-bc6c-c38c2e14685c" [label="DET0895: Detection of Acquire Infrastructure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2" [label="T1583: Acquire Infrastructure"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" [label="AN2027: Analytic 2027"];
+    }
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-detection-strategy--56752265-8647-4ce2-bc6c-c38c2e14685c" [label="related-to"];
+    "x-mitre-detection-strategy--56752265-8647-4ce2-bc6c-c38c2e14685c" -> "attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2" [label="detects"];
+}

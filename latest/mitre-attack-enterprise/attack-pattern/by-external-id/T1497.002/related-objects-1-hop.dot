@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="T1497.002: User Activity Based Checks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d" [label="T1497: Virtualization/Sandbox Evasion"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383" [label="G0012: Darkhotel"];
+        "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" [label="G0046: FIN7"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+        "malware--4b6ec280-7bbb-48ff-ae59-b189520ebe83" [label="S0439: Okrum"];
+        "malware--03ea629c-517a-41e3-94f8-c7e5368cf8f4" [label="S0543: Spark"];
+        "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" [label="S1239: TONESHELL"];
+        "malware--251f1715-fc97-4487-b939-5c8823ef7a39" [label="S9026: ROAMINGHOUSE"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" [label="DET0420: Detect User Activity Based Sandbox Evasion via Input & Artifact Probing"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" -> "attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d" [label="subtechnique-of"];
+    "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "malware--4b6ec280-7bbb-48ff-ae59-b189520ebe83" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "malware--03ea629c-517a-41e3-94f8-c7e5368cf8f4" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "malware--2683fde8-1dc4-415c-94bd-9bb95cc5b7ff" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "malware--251f1715-fc97-4487-b939-5c8823ef7a39" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="uses"];
+    "x-mitre-detection-strategy--5463d676-c300-4ab8-9980-d3ed37ac4723" -> "attack-pattern--91541e7e-b969-40c6-bbd8-1b5352ec2938" [label="detects"];
+}

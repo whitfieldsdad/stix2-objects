@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d6c882c8-0f01-4027-b988-b979d60e0030" [label="DET0887: Detection of Hardware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--24286c33-d4a4-4419-85c2-1d094a896c26" [label="T1592.001: Hardware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9ead155d-e99b-4cca-8ace-0a90d533e875" [label="AN2019: Analytic 2019"];
+    }
+    "x-mitre-analytic--9ead155d-e99b-4cca-8ace-0a90d533e875" -> "x-mitre-detection-strategy--d6c882c8-0f01-4027-b988-b979d60e0030" [label="related-to"];
+    "x-mitre-detection-strategy--d6c882c8-0f01-4027-b988-b979d60e0030" -> "attack-pattern--24286c33-d4a4-4419-85c2-1d094a896c26" [label="detects"];
+}

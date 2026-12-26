@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="T1652: Device Driver Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="intrusion-set";
+        "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" [label="G1051: Medusa Group"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" [label="S0125: Remsec"];
+        "malware--454fe82d-6fd2-4ac6-91ab-28a33fe01369" [label="S0376: HOPLIGHT"];
+        "malware--f25d4207-25b2-4bb0-a17a-403943c670ad" [label="S1139: INC Ransomware"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" [label="DET0579: Detection Strategy for Device Driver Discovery"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="uses"];
+    "malware--69d6f4a9-fcf0-4f51-bca7-597c51ad0bb8" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="uses"];
+    "malware--454fe82d-6fd2-4ac6-91ab-28a33fe01369" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="uses"];
+    "malware--f25d4207-25b2-4bb0-a17a-403943c670ad" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="uses"];
+    "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="detects"];
+}

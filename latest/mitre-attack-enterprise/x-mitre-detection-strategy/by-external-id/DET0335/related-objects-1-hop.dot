@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a92f4b5f-9d0d-461f-8581-a50975f5e07a" [label="DET0335: Detect Abuse of XPC Services (T1559.003)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" [label="T1559.003: XPC Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a8284241-0d8e-42da-b86d-48f0d660df6c" [label="AN0948: Analytic 0948"];
+    }
+    "x-mitre-analytic--a8284241-0d8e-42da-b86d-48f0d660df6c" -> "x-mitre-detection-strategy--a92f4b5f-9d0d-461f-8581-a50975f5e07a" [label="related-to"];
+    "x-mitre-detection-strategy--a92f4b5f-9d0d-461f-8581-a50975f5e07a" -> "attack-pattern--8252f135-ed26-4ce1-ae61-f26e94429a19" [label="detects"];
+}

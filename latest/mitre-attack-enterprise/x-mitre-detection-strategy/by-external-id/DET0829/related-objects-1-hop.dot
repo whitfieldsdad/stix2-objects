@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9695c6af-f3cc-40fa-b3a1-351014c6282f" [label="DET0829: Detection of Serverless", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--04a5a8ab-3bc8-4c83-95c9-55274a89786d" [label="T1583.007: Serverless"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c755e8b9-7e07-4e9a-95a1-bc7cb88e878a" [label="AN1961: Analytic 1961"];
+    }
+    "x-mitre-analytic--c755e8b9-7e07-4e9a-95a1-bc7cb88e878a" -> "x-mitre-detection-strategy--9695c6af-f3cc-40fa-b3a1-351014c6282f" [label="related-to"];
+    "x-mitre-detection-strategy--9695c6af-f3cc-40fa-b3a1-351014c6282f" -> "attack-pattern--04a5a8ab-3bc8-4c83-95c9-55274a89786d" [label="detects"];
+}

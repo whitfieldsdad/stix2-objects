@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="T1200: Hardware Additions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" [label="M1034: Limit Hardware Installation"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" [label="G0105: DarkVishnya"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e8d186eb-5450-4dc9-8458-89bbaed45643" [label="DET0069: Detect unauthorized or suspicious Hardware Additions (USB/Thunderbolt/Network)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="TA0001: Initial Access"];
+    }
+    "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" -> "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca" [label="related-to"];
+    "course-of-action--2995bc22-2851-4345-ad19-4e7e295be264" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="mitigates"];
+    "intrusion-set--813636db-3939-4a45-bea9-6113e970c029" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="uses"];
+    "x-mitre-detection-strategy--e8d186eb-5450-4dc9-8458-89bbaed45643" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="detects"];
+}

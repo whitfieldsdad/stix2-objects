@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="DET0002: Behavioral Detection of Publish/Subscribe Protocol Misuse for C2", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="T1071.005: Publish/Subscribe Protocols"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ee4e3e61-e138-498b-93bf-3a5f8fea691c" [label="AN0002: Analytic 0002"];
+        "x-mitre-analytic--3ecc4ba2-bf4f-481c-b813-69c169c28c83" [label="AN0003: Analytic 0003"];
+        "x-mitre-analytic--131d3f89-e10d-4ac9-a9d0-fcb4e8e8760a" [label="AN0004: Analytic 0004"];
+        "x-mitre-analytic--748f457a-5dfa-431b-b5a0-3d5e1d56ebbb" [label="AN0005: Analytic 0005"];
+    }
+    "x-mitre-analytic--ee4e3e61-e138-498b-93bf-3a5f8fea691c" -> "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="related-to"];
+    "x-mitre-analytic--3ecc4ba2-bf4f-481c-b813-69c169c28c83" -> "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="related-to"];
+    "x-mitre-analytic--131d3f89-e10d-4ac9-a9d0-fcb4e8e8760a" -> "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="related-to"];
+    "x-mitre-analytic--748f457a-5dfa-431b-b5a0-3d5e1d56ebbb" -> "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" [label="related-to"];
+    "x-mitre-detection-strategy--16495e17-03ec-4e11-ab80-f76ed6386329" -> "attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd" [label="detects"];
+}

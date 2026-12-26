@@ -1,0 +1,55 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="T1588.004: Digital Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="T1588: Obtain Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4553292d-12c6-4a93-934d-12160370d4e0" [label="C0006: Operation Honeybee"];
+        "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" [label="C0043: Indian Critical Infrastructure Intrusions"];
+        "campaign--276671b5-5425-48db-ad65-c8c2564a969b" [label="C0047: RedDelta Modified PlugX Infection Chain Operations"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group"];
+        "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" [label="G0098: BlackTech"];
+        "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" [label="G0122: Silent Librarian"];
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+        "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" [label="G1014: LuminousMoth"];
+        "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" [label="G1041: Sea Turtle"];
+        "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" [label="G1048: UNC3886"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4cadb231-5487-4135-834b-d0db75a93a45" [label="DET0848: Detection of Digital Certificates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" -> "attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1" [label="subtechnique-of"];
+    "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--4553292d-12c6-4a93-934d-12160370d4e0" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "campaign--276671b5-5425-48db-ad65-c8c2564a969b" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="mitigates"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--56a05d27-4d47-418a-b330-781c5614f202" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="uses"];
+    "x-mitre-detection-strategy--4cadb231-5487-4135-834b-d0db75a93a45" -> "attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421" [label="detects"];
+}

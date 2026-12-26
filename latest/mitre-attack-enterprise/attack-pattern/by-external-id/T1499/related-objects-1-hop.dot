@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="T1499: Endpoint Denial of Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7" [label="T1499.001: OS Exhaustion Flood"];
+        "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="T1499.002: Service Exhaustion Flood"];
+        "attack-pattern--18cffc21-3260-437e-80e4-4ab8bf2ba5e9" [label="T1499.003: Application Exhaustion Flood"];
+        "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" [label="T1499.004: Application or System Exploitation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" [label="M1037: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--b136d088-a829-432c-ac26-5529c26d4c7e" [label="S0052: OnionDuke"];
+        "malware--cfc75b0d-e579-40ae-ad07-a1ce00d49a6c" [label="S0412: ZxShell"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--253b632e-c4cb-4207-9b6a-58a35a07d2ea" [label="DET0208: Endpoint Resource Saturation and Crash Pattern Detection Across Platforms"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="subtechnique-of"];
+    "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="subtechnique-of"];
+    "attack-pattern--18cffc21-3260-437e-80e4-4ab8bf2ba5e9" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="subtechnique-of"];
+    "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="subtechnique-of"];
+    "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="uses"];
+    "malware--b136d088-a829-432c-ac26-5529c26d4c7e" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="uses"];
+    "malware--cfc75b0d-e579-40ae-ad07-a1ce00d49a6c" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="uses"];
+    "x-mitre-detection-strategy--253b632e-c4cb-4207-9b6a-58a35a07d2ea" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="detects"];
+}

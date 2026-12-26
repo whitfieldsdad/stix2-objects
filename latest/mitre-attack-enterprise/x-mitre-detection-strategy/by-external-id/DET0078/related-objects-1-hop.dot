@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e7bd0f37-f2cf-4e3c-a9c1-c41f63b67e1c" [label="DET0078: Behavioral Detection of Malicious Cloud API Scripting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="T1059.009: Cloud API"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fb933fd5-5dd8-4879-b2bb-e68bc26ff60d" [label="AN0215: Analytic 0215"];
+    }
+    "x-mitre-analytic--fb933fd5-5dd8-4879-b2bb-e68bc26ff60d" -> "x-mitre-detection-strategy--e7bd0f37-f2cf-4e3c-a9c1-c41f63b67e1c" [label="related-to"];
+    "x-mitre-detection-strategy--e7bd0f37-f2cf-4e3c-a9c1-c41f63b67e1c" -> "attack-pattern--55bb4471-ff1f-43b4-88c1-c9384ec47abf" [label="detects"];
+}

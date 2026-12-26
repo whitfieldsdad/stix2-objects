@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="T1557.004: Evil Twin", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" [label="M1017: User Training"];
+        "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" [label="M1031: Network Intrusion Prevention"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b376d299-69ef-444a-8ba1-15a6c7049605" [label="DET0379: Detect Evil Twin Wi-Fi Access Points on Network Devices"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="subtechnique-of"];
+    "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "course-of-action--2a4f6c11-a4a7-4cb9-b0ef-6ae1bb3a718a" -> "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="mitigates"];
+    "course-of-action--12241367-a8b7-49b4-b86e-2236901ba50c" -> "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="uses"];
+    "x-mitre-detection-strategy--b376d299-69ef-444a-8ba1-15a6c7049605" -> "attack-pattern--48b836c6-e4ca-435a-82a3-29c03e5b492e" [label="detects"];
+}

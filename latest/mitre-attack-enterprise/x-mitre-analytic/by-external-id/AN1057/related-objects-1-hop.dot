@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" [label="AN1057: Analytic 1057", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="DET0376: Behavioral Detection Strategy for Network Service Discovery Across Platforms"];
+    }
+    "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--84299e85-2a7e-4f78-9767-3d29aa58857a" -> "x-mitre-detection-strategy--82e20b1f-300e-43cc-9259-1d506ef5d1f8" [label="related-to"];
+}

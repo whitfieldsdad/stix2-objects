@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9833b57b-4c83-4f58-b4cf-76f041b29273" [label="DET0508: Behavioral Detection of Process Injection Across Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--337976cc-5fd5-49e8-abcb-79f27d19382c" [label="AN1399: Analytic 1399"];
+        "x-mitre-analytic--61282e0a-3eae-4358-8821-6c8318961e24" [label="AN1400: Analytic 1400"];
+        "x-mitre-analytic--5439d083-91d6-4369-9406-8cfb2cf5cbde" [label="AN1401: Analytic 1401"];
+    }
+    "x-mitre-analytic--337976cc-5fd5-49e8-abcb-79f27d19382c" -> "x-mitre-detection-strategy--9833b57b-4c83-4f58-b4cf-76f041b29273" [label="related-to"];
+    "x-mitre-analytic--61282e0a-3eae-4358-8821-6c8318961e24" -> "x-mitre-detection-strategy--9833b57b-4c83-4f58-b4cf-76f041b29273" [label="related-to"];
+    "x-mitre-analytic--5439d083-91d6-4369-9406-8cfb2cf5cbde" -> "x-mitre-detection-strategy--9833b57b-4c83-4f58-b4cf-76f041b29273" [label="related-to"];
+    "x-mitre-detection-strategy--9833b57b-4c83-4f58-b4cf-76f041b29273" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="detects"];
+}

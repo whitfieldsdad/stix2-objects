@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b6f88f17-e80f-4c75-99a5-f752880196aa" [label="AN0863: Analytic 0863", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--77d3b532-9c4f-4f9f-9581-3009b201435d" [label="DET0309: Compromised software/update chain (installer/write → first-run/child → egress/signature anomaly)"];
+    }
+    "x-mitre-analytic--b6f88f17-e80f-4c75-99a5-f752880196aa" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--b6f88f17-e80f-4c75-99a5-f752880196aa" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--b6f88f17-e80f-4c75-99a5-f752880196aa" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--b6f88f17-e80f-4c75-99a5-f752880196aa" -> "x-mitre-detection-strategy--77d3b532-9c4f-4f9f-9581-3009b201435d" [label="related-to"];
+}

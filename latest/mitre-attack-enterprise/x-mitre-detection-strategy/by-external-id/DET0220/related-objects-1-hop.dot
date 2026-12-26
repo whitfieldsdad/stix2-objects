@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f6dd18b4-8534-4883-8d57-80655418bed4" [label="DET0220: Detection of USB-Based Data Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="T1052.001: Exfiltration over USB"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--67ff7cc5-7b9b-4d15-b115-b55c3d164c64" [label="AN0616: Analytic 0616"];
+        "x-mitre-analytic--9cf3c7bb-296e-445a-ba30-012060b9ccac" [label="AN0617: Analytic 0617"];
+        "x-mitre-analytic--9d7fd025-d8eb-48ab-8fca-df6b09761aec" [label="AN0618: Analytic 0618"];
+    }
+    "x-mitre-analytic--67ff7cc5-7b9b-4d15-b115-b55c3d164c64" -> "x-mitre-detection-strategy--f6dd18b4-8534-4883-8d57-80655418bed4" [label="related-to"];
+    "x-mitre-analytic--9cf3c7bb-296e-445a-ba30-012060b9ccac" -> "x-mitre-detection-strategy--f6dd18b4-8534-4883-8d57-80655418bed4" [label="related-to"];
+    "x-mitre-analytic--9d7fd025-d8eb-48ab-8fca-df6b09761aec" -> "x-mitre-detection-strategy--f6dd18b4-8534-4883-8d57-80655418bed4" [label="related-to"];
+    "x-mitre-detection-strategy--f6dd18b4-8534-4883-8d57-80655418bed4" -> "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="detects"];
+}

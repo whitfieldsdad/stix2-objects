@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="DET0145: Detection of Disabled or Modified System Firewalls across OS Platforms.", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="T1686: Disable or Modify System Firewall"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--df0f8f0a-1e92-415d-b15e-63cea928973a" [label="AN0406: Analytic 0406"];
+        "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" [label="AN0407: Analytic 0407"];
+        "x-mitre-analytic--38c74fcf-2a4d-45cd-8465-b5d80a605bd8" [label="AN0408: Analytic 0408"];
+        "x-mitre-analytic--1fecb6f7-e72f-452e-a078-3298cba8d481" [label="AN0409: Analytic 0409"];
+        "x-mitre-analytic--1216ae5e-bc5c-4672-a216-2706fb9ba3df" [label="AN0410: Analytic 0410"];
+    }
+    "x-mitre-analytic--df0f8f0a-1e92-415d-b15e-63cea928973a" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+    "x-mitre-analytic--3327048a-e90c-47e5-9b67-d2ecaa89523c" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+    "x-mitre-analytic--38c74fcf-2a4d-45cd-8465-b5d80a605bd8" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+    "x-mitre-analytic--1fecb6f7-e72f-452e-a078-3298cba8d481" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+    "x-mitre-analytic--1216ae5e-bc5c-4672-a216-2706fb9ba3df" -> "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" [label="related-to"];
+    "x-mitre-detection-strategy--acb9a314-aa08-4a0f-b3ba-201d87fa4cc8" -> "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="detects"];
+}

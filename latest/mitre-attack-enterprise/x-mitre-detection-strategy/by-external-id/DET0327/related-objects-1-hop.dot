@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--722d2e3d-c3ad-4878-bcef-ca3161465342" [label="DET0327: Multi-event Detection Strategy for RDP-Based Remote Logins and Post-Access Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--63fcb4be-f5c2-47da-951d-cd1b4f1a2cc0" [label="AN0931: Analytic 0931"];
+    }
+    "x-mitre-analytic--63fcb4be-f5c2-47da-951d-cd1b4f1a2cc0" -> "x-mitre-detection-strategy--722d2e3d-c3ad-4878-bcef-ca3161465342" [label="related-to"];
+    "x-mitre-detection-strategy--722d2e3d-c3ad-4878-bcef-ca3161465342" -> "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="detects"];
+}

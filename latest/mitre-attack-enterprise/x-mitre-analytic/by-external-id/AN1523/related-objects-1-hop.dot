@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--53336c8f-a218-462a-b97c-aac07cf96077" [label="AN1523: Analytic 1523", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="DET0551: Password Guessing via Multi-Source Authentication Failure Correlation"];
+    }
+    "x-mitre-analytic--53336c8f-a218-462a-b97c-aac07cf96077" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--53336c8f-a218-462a-b97c-aac07cf96077" -> "x-mitre-detection-strategy--b3ce3826-401f-4549-92ce-c825b4ddafb0" [label="related-to"];
+}

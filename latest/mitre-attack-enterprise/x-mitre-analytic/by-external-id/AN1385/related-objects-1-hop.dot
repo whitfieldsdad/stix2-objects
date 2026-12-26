@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" [label="AN1385: Analytic 1385", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="DET0502: Detection Strategy for Hidden Artifacts Across Platforms"];
+    }
+    "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--2c3ec402-b9e9-4091-a04d-3b73f260e669" -> "x-mitre-detection-strategy--bd2348f8-acef-4310-bd03-cf7b866d2592" [label="related-to"];
+}

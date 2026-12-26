@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" [label="AN0248: Analytic 0248", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="DC0042: Drive Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="DET0090: Cross-host C2 via Removable Media Relay"];
+    }
+    "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" -> "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f" [label="related-to"];
+    "x-mitre-analytic--6f8fdb88-56d1-454e-9a35-3b7170011ca2" -> "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="related-to"];
+}

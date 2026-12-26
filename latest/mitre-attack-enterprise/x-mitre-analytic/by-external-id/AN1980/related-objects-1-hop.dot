@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--babb8a91-12af-4f2d-be59-2df099acc06c" [label="AN1980: Analytic 1980", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--1dad5aa4-4bb5-45e4-9e42-55d40003cfa6" [label="DC0093: Certificate Registration"];
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4cadb231-5487-4135-834b-d0db75a93a45" [label="DET0848: Detection of Digital Certificates"];
+    }
+    "x-mitre-analytic--babb8a91-12af-4f2d-be59-2df099acc06c" -> "x-mitre-data-component--1dad5aa4-4bb5-45e4-9e42-55d40003cfa6" [label="related-to"];
+    "x-mitre-analytic--babb8a91-12af-4f2d-be59-2df099acc06c" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--babb8a91-12af-4f2d-be59-2df099acc06c" -> "x-mitre-detection-strategy--4cadb231-5487-4135-834b-d0db75a93a45" [label="related-to"];
+}

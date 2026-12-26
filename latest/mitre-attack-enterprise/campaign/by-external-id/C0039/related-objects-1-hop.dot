@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" [label="C0039: Versa Director Zero Day Exploitation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="T1095: Non-Application Layer Protocol"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="T1505.003: Web Shell"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869" [label="T1584.008: Network Devices"];
+        "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="T1587.001: Malware"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f" [label="S1154: VersaMem"];
+    }
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0" [label="uses"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="attributed-to"];
+    "campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10" -> "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f" [label="uses"];
+}

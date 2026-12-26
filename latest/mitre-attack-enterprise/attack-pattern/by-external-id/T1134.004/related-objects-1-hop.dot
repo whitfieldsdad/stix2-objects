@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="T1134.004: Parent PID Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="T1134: Access Token Manipulation"];
+        "attack-pattern--9ddc2534-e91c-4dab-a8f6-43dab81e8142" [label="attack-pattern--9ddc2534-e91c-4dab-a8f6-43dab81e8142"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a7881f21-e978-4fe4-af56-92c9416a2616" [label="S0154: Cobalt Strike"];
+        "malware--86b92f6c-9c05-4c51-b361-4c7bb13e21a1" [label="S0356: KONNI"];
+        "malware--8393dac0-0583-456a-9372-fd81691bca20" [label="S0501: PipeMon"];
+        "malware--6f6f67c9-556d-4459-95c2-78d272190e52" [label="S1111: DarkGate"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eb751740-80cd-4ec1-a989-8691bf7f2039" [label="DET0489: Behavior-chain detection for T1134.004 Access Token Manipulation: Parent PID Spoofing (Windows)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" -> "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="subtechnique-of"];
+    "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "attack-pattern--9ddc2534-e91c-4dab-a8f6-43dab81e8142" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="revoked-by"];
+    "malware--a7881f21-e978-4fe4-af56-92c9416a2616" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="uses"];
+    "malware--86b92f6c-9c05-4c51-b361-4c7bb13e21a1" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="uses"];
+    "malware--8393dac0-0583-456a-9372-fd81691bca20" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="uses"];
+    "malware--6f6f67c9-556d-4459-95c2-78d272190e52" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="uses"];
+    "x-mitre-detection-strategy--eb751740-80cd-4ec1-a989-8691bf7f2039" -> "attack-pattern--93591901-3172-4e94-abf8-6034ab26f44a" [label="detects"];
+}

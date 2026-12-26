@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="S1144: FRP", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+        "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="T1049: System Network Connections Discovery"];
+        "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="T1059.007: JavaScript"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="T1090.003: Multi-hop Proxy"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+        "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="T1095: Non-Application Layer Protocol"];
+        "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="T1572: Protocol Tunneling"];
+        "attack-pattern--24bfaeba-cb0d-4525-b3dc-507c77ecec41" [label="T1573.001: Symmetric Cryptography"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" [label="C0043: Indian Critical Infrastructure Intrusions"];
+        "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" [label="C0057: 3CX Supply Chain Attack"];
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" [label="G0059: Magic Hound"];
+        "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee" [label="G0108: Blue Mockingbird"];
+        "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" [label="G1017: Volt Typhoon"];
+    }
+    "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2" -> "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--24bfaeba-cb0d-4525-b3dc-507c77ecec41" [label="uses"];
+    "tool--36dd807e-b5bc-4c3e-91ed-80682360148c" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+}

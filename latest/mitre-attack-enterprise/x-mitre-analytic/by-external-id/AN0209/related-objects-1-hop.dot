@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" [label="AN0209: Analytic 0209", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="DET0076: Behavioral Detection of Visual Basic Execution (VBS/VBA/VBScript)"];
+    }
+    "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0fe7a1db-759d-4d27-8ef1-a71509643594" -> "x-mitre-detection-strategy--4a7f1bc4-4396-49e1-9c75-caa6ecd64047" [label="related-to"];
+}

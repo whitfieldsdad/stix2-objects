@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="T1092: Communication Through Removable Media", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--ccd61dfc-b03f-4689-8c18-7c97eab08472" [label="S0023: CHOPSTICK"];
+        "malware--af2ad3b7-ab6a-4807-91fd-51bcaff9acbb" [label="S0136: USBStealer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" [label="DET0090: Cross-host C2 via Removable Media Relay"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="mitigates"];
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="uses"];
+    "malware--ccd61dfc-b03f-4689-8c18-7c97eab08472" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="uses"];
+    "malware--af2ad3b7-ab6a-4807-91fd-51bcaff9acbb" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="uses"];
+    "x-mitre-detection-strategy--2cbbc0b5-2c4b-4861-91d3-1f64a47ef191" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7c0e4ffa-7f95-41de-9e3b-de2ad4a7a9ae" [label="AN0373: Analytic 0373", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d22f1848-fc32-4fdb-999b-9c0845fb6552" [label="DET0132: Detection of Mutex-Based Execution Guardrails Across Platforms"];
+    }
+    "x-mitre-analytic--7c0e4ffa-7f95-41de-9e3b-de2ad4a7a9ae" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--7c0e4ffa-7f95-41de-9e3b-de2ad4a7a9ae" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--7c0e4ffa-7f95-41de-9e3b-de2ad4a7a9ae" -> "x-mitre-detection-strategy--d22f1848-fc32-4fdb-999b-9c0845fb6552" [label="related-to"];
+}

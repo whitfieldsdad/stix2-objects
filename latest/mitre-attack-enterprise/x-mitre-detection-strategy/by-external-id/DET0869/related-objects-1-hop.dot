@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9031c511-d7ff-410e-9144-d3afee390210" [label="DET0869: Detection of Gather Victim Network Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="T1590: Gather Victim Network Information"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ca1afe09-7edb-4415-a240-92a0f30ac22f" [label="AN2001: Analytic 2001"];
+    }
+    "x-mitre-analytic--ca1afe09-7edb-4415-a240-92a0f30ac22f" -> "x-mitre-detection-strategy--9031c511-d7ff-410e-9144-d3afee390210" [label="related-to"];
+    "x-mitre-detection-strategy--9031c511-d7ff-410e-9144-d3afee390210" -> "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="detects"];
+}

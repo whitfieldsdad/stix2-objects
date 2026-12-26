@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" [label="DET0880: Detection of Purchase Technical Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="T1597.002: Purchase Technical Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--40c8a3ac-4fe9-49c3-a9bd-f8f684d42003" [label="AN2012: Analytic 2012"];
+    }
+    "x-mitre-analytic--40c8a3ac-4fe9-49c3-a9bd-f8f684d42003" -> "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" [label="related-to"];
+    "x-mitre-detection-strategy--4d41c48b-ef2a-49a1-baaa-039625612c20" -> "attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f" [label="detects"];
+}

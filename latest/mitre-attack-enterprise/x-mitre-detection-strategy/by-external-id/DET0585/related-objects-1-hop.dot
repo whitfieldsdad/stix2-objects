@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--680956cb-d8c6-447c-99b4-82865fb89255" [label="DET0585: Behavior-chain detection strategy for T1127.003 Trusted Developer Utilities Proxy Execution: JamPlus (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="T1127.003: JamPlus"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3a5eea3b-b447-47c5-832d-6ced137b1597" [label="AN1610: Analytic 1610"];
+    }
+    "x-mitre-analytic--3a5eea3b-b447-47c5-832d-6ced137b1597" -> "x-mitre-detection-strategy--680956cb-d8c6-447c-99b4-82865fb89255" [label="related-to"];
+    "x-mitre-detection-strategy--680956cb-d8c6-447c-99b4-82865fb89255" -> "attack-pattern--7d356151-a69d-404e-896b-71618952702a" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7eb6ccf9-8fb5-4c7d-8a2c-33081c3ddf81" [label="DET0429: Detect Modification of macOS Startup Items", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="T1037.005: Startup Items"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c46d9fac-eac9-479e-91d3-4f5a1066972d" [label="AN1197: Analytic 1197"];
+    }
+    "x-mitre-analytic--c46d9fac-eac9-479e-91d3-4f5a1066972d" -> "x-mitre-detection-strategy--7eb6ccf9-8fb5-4c7d-8a2c-33081c3ddf81" [label="related-to"];
+    "x-mitre-detection-strategy--7eb6ccf9-8fb5-4c7d-8a2c-33081c3ddf81" -> "attack-pattern--c0dfe7b0-b873-4618-9ff8-53e31f70907f" [label="detects"];
+}

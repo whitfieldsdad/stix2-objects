@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="T1564.008: Email Hiding Rules", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6" [label="G0085: FIN4"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" [label="S9044: Kali365"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" [label="DET0192: Detection Strategy for Email Hiding Rules"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="mitigates"];
+    "intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="uses"];
+    "malware--f5a56c26-e192-489d-a77e-a8b38fd70eee" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="uses"];
+    "x-mitre-detection-strategy--54aaab69-62fb-4d40-b2e0-0d07594353ed" -> "attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff" [label="detects"];
+}

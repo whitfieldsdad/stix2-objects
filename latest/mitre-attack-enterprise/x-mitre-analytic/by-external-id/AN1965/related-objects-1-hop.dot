@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0922c3e9-26fb-4330-8d7a-2b9a4661db88" [label="AN1965: Analytic 1965", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--93a6e38c-02a5-44d8-9035-b2e08459f31f" [label="DC0003: Malware Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c8a4587f-6fa1-4a94-844b-ee731f1c33be" [label="DET0833: Detection of Code Signing Certificates"];
+    }
+    "x-mitre-analytic--0922c3e9-26fb-4330-8d7a-2b9a4661db88" -> "x-mitre-data-component--93a6e38c-02a5-44d8-9035-b2e08459f31f" [label="related-to"];
+    "x-mitre-analytic--0922c3e9-26fb-4330-8d7a-2b9a4661db88" -> "x-mitre-detection-strategy--c8a4587f-6fa1-4a94-844b-ee731f1c33be" [label="related-to"];
+}

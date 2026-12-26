@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" [label="DET0846: Detection of Cloud Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="T1585.003: Cloud Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--97ec7ade-18b7-43b7-b267-85470862b6ac" [label="AN1978: Analytic 1978"];
+    }
+    "x-mitre-analytic--97ec7ade-18b7-43b7-b267-85470862b6ac" -> "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" [label="related-to"];
+    "x-mitre-detection-strategy--1f7b4b6e-17ab-446f-ac4e-5a1e79569dd3" -> "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="detects"];
+}

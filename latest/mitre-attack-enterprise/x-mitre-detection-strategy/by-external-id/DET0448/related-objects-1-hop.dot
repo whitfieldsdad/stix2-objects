@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" [label="DET0448: Detection Strategy for VDSO Hijacking on Linux", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" [label="T1055.014: VDSO Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" [label="AN1241: Analytic 1241"];
+    }
+    "x-mitre-analytic--bfc7e981-ca7e-4b1b-a692-65a8867a7a89" -> "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" [label="related-to"];
+    "x-mitre-detection-strategy--b511a320-18a6-46ff-9588-85065c44312f" -> "attack-pattern--98be40f2-c86b-4ade-b6fc-4964932040e5" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" [label="DET0474: Environmental Keying Discovery-to-Decryption Behavioral Chain Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="T1480.001: Environmental Keying"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1fd68bec-86cb-4457-b0cd-56fc724fd578" [label="AN1305: Analytic 1305"];
+        "x-mitre-analytic--c24eb4e0-f23a-4d93-b2e0-7f5e7cae44f6" [label="AN1306: Analytic 1306"];
+        "x-mitre-analytic--8cd02c43-f3f5-4623-a816-cefe1f586288" [label="AN1307: Analytic 1307"];
+    }
+    "x-mitre-analytic--1fd68bec-86cb-4457-b0cd-56fc724fd578" -> "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" [label="related-to"];
+    "x-mitre-analytic--c24eb4e0-f23a-4d93-b2e0-7f5e7cae44f6" -> "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" [label="related-to"];
+    "x-mitre-analytic--8cd02c43-f3f5-4623-a816-cefe1f586288" -> "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" [label="related-to"];
+    "x-mitre-detection-strategy--a59f4a44-d581-4026-802d-5dc5c0c9f7d5" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="detects"];
+}

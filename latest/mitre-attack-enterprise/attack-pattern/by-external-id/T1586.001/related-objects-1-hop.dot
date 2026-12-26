@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="T1586.001: Social Media Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="T1586: Compromise Accounts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--172b779a-9d14-4c5f-ba4c-3e784b4ae1b6" [label="DET0870: Detection of Social Media Accounts"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" -> "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="subtechnique-of"];
+    "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="uses"];
+    "x-mitre-detection-strategy--172b779a-9d14-4c5f-ba4c-3e784b4ae1b6" -> "attack-pattern--274770e0-2612-4ccf-a678-ef8e7bad365d" [label="detects"];
+}

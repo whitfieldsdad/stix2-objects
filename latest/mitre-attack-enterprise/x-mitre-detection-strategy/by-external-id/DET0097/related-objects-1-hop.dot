@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d2daf569-4fc9-46a3-97b7-4d3d76c04a64" [label="DET0097: Detection of Application Window Enumeration via API or Scripting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ae4f953-fe58-4cc8-a327-33257e30a830" [label="T1010: Application Window Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c76d69b2-f1d4-4867-965b-886b6caf95be" [label="AN0271: Analytic 0271"];
+        "x-mitre-analytic--557d1a5d-31ae-4600-b4ed-a456d9964a83" [label="AN0272: Analytic 0272"];
+        "x-mitre-analytic--a31400ee-ac3e-408e-aa4d-fb2b470142ab" [label="AN0273: Analytic 0273"];
+    }
+    "x-mitre-analytic--c76d69b2-f1d4-4867-965b-886b6caf95be" -> "x-mitre-detection-strategy--d2daf569-4fc9-46a3-97b7-4d3d76c04a64" [label="related-to"];
+    "x-mitre-analytic--557d1a5d-31ae-4600-b4ed-a456d9964a83" -> "x-mitre-detection-strategy--d2daf569-4fc9-46a3-97b7-4d3d76c04a64" [label="related-to"];
+    "x-mitre-analytic--a31400ee-ac3e-408e-aa4d-fb2b470142ab" -> "x-mitre-detection-strategy--d2daf569-4fc9-46a3-97b7-4d3d76c04a64" [label="related-to"];
+    "x-mitre-detection-strategy--d2daf569-4fc9-46a3-97b7-4d3d76c04a64" -> "attack-pattern--4ae4f953-fe58-4cc8-a327-33257e30a830" [label="detects"];
+}

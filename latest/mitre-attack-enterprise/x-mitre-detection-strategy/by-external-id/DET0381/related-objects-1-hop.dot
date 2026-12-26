@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--69b08c7a-c2ab-4e56-935d-ec28143372de" [label="DET0381: Detect Access and Decryption of Group Policy Preference (GPP) Credentials in SYSVOL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="T1552.006: Group Policy Preferences"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e14e67af-6f6e-47d6-aa19-4012ea99284c" [label="AN1075: Analytic 1075"];
+    }
+    "x-mitre-analytic--e14e67af-6f6e-47d6-aa19-4012ea99284c" -> "x-mitre-detection-strategy--69b08c7a-c2ab-4e56-935d-ec28143372de" [label="related-to"];
+    "x-mitre-detection-strategy--69b08c7a-c2ab-4e56-935d-ec28143372de" -> "attack-pattern--8d7bd4f5-3a89-4453-9c82-2c8894d5655e" [label="detects"];
+}

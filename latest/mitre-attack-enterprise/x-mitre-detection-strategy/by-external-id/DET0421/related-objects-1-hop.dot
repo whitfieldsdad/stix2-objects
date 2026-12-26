@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ef1996dc-b6e9-4d8b-a216-77d14323b3e5" [label="DET0421: Detection Strategy for System Services Service Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4" [label="T1569.002: Service Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fedc5a7d-4ea9-4dd7-b2e0-3f10549d90db" [label="AN1185: Analytic 1185"];
+    }
+    "x-mitre-analytic--fedc5a7d-4ea9-4dd7-b2e0-3f10549d90db" -> "x-mitre-detection-strategy--ef1996dc-b6e9-4d8b-a216-77d14323b3e5" [label="related-to"];
+    "x-mitre-detection-strategy--ef1996dc-b6e9-4d8b-a216-77d14323b3e5" -> "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4" [label="detects"];
+}

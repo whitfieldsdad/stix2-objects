@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" [label="T1011.001: Exfiltration Over Bluetooth"];
+        "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" [label="T1011: Exfiltration Over Other Network Medium"];
+        "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" [label="T1020.001: Traffic Duplication"];
+        "attack-pattern--774a3188-6ba9-4dc4-879d-d54ee48a5ce9" [label="T1020: Automated Exfiltration"];
+        "attack-pattern--4eeaf8a9-c86b-4954-a663-9555fb406466" [label="T1029: Scheduled Transfer"];
+        "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="T1030: Data Transfer Size Limits"];
+        "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="T1041: Exfiltration Over C2 Channel"];
+        "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" [label="T1048.001: Exfiltration Over Symmetric Encrypted Non-C2 Protocol"];
+        "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" [label="T1048.002: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol"];
+        "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" [label="T1048.003: Exfiltration Over Unencrypted Non-C2 Protocol"];
+        "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" [label="T1048: Exfiltration Over Alternative Protocol"];
+        "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" [label="T1052.001: Exfiltration over USB"];
+        "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="T1052: Exfiltration Over Physical Medium"];
+        "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="T1537: Transfer Data to Cloud Account"];
+        "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" [label="T1567.001: Exfiltration to Code Repository"];
+        "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" [label="T1567.002: Exfiltration to Cloud Storage"];
+        "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" [label="T1567.003: Exfiltration to Text Storage Sites"];
+        "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" [label="T1567.004: Exfiltration Over Webhook"];
+        "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" [label="T1567: Exfiltration Over Web Service"];
+        "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="T1700: AI-Enabled Exfiltration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--eafc1b4c-5e56-4965-bd4e-66a6a89c88cc" [label="enterprise-attack: Enterprise ATT&CK"];
+    }
+    "attack-pattern--613d08bc-e8f4-4791-80b0-c8b974340dfd" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--51ea26b1-ff1e-4faa-b1a0-1114cd298c87" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--7c46b364-8496-4234-8a56-f7e6727e21e1" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--774a3188-6ba9-4dc4-879d-d54ee48a5ce9" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--4eeaf8a9-c86b-4954-a663-9555fb406466" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--79a4052e-1a89-4b09-aea6-51f1d11fe19c" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--fb8d023d-45be-47e9-bc51-f56bcae6435b" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--a19e86f8-1c0a-4fea-8407-23b73d615776" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--a3e1e6c5-9c74-4fc0-a16c-a9d228c17829" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--86a96bf6-cf8b-411c-aaeb-8959944d64f7" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--ba04e672-da86-4e69-aa15-0eca5db25f43" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--43f2776f-b4bd-4118-94b8-fee47e69676d" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--40597f16-0963-4249-bf4c-ac93b7fb9807" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "x-mitre-matrix--eafc1b4c-5e56-4965-bd4e-66a6a89c88cc" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+}

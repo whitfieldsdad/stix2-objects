@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" [label="M1055: Do Not Mitigate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="T1480.001: Environmental Keying"];
+        "attack-pattern--49fca0d2-685d-41eb-8bd4-05451cc3a742" [label="T1480.002: Mutual Exclusion"];
+        "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="T1480: Execution Guardrails"];
+    }
+    "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" -> "attack-pattern--f244b8dd-af6c-4391-a497-fc03627ce995" [label="mitigates"];
+    "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" -> "attack-pattern--49fca0d2-685d-41eb-8bd4-05451cc3a742" [label="mitigates"];
+    "course-of-action--787fb64d-c87b-4ee5-a341-0ef17ec4c15c" -> "attack-pattern--853c4192-4311-43e1-bfbb-b11b14911852" [label="mitigates"];
+}

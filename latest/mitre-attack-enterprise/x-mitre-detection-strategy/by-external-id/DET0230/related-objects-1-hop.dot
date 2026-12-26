@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--01cc085c-7d7d-49fc-9d15-bc5b2226026a" [label="DET0230: Detect Suspicious or Malicious Code Signing Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="T1553.002: Code Signing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b5d77678-fff4-41cd-9e77-d3f82243240a" [label="AN0643: Analytic 0643"];
+        "x-mitre-analytic--969bd6a3-b89f-4279-9bd2-3fc461880308" [label="AN0644: Analytic 0644"];
+    }
+    "x-mitre-analytic--b5d77678-fff4-41cd-9e77-d3f82243240a" -> "x-mitre-detection-strategy--01cc085c-7d7d-49fc-9d15-bc5b2226026a" [label="related-to"];
+    "x-mitre-analytic--969bd6a3-b89f-4279-9bd2-3fc461880308" -> "x-mitre-detection-strategy--01cc085c-7d7d-49fc-9d15-bc5b2226026a" [label="related-to"];
+    "x-mitre-detection-strategy--01cc085c-7d7d-49fc-9d15-bc5b2226026a" -> "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="detects"];
+}

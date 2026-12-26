@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--33712883-6871-4147-8272-7cd1c6c64ad6" [label="AN2061: Analytic 2061", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a27b9b6b-b4b9-425c-885b-ab52834f0974" [label="DET0918: Detection of Audio-Visual Content"];
+    }
+    "x-mitre-analytic--33712883-6871-4147-8272-7cd1c6c64ad6" -> "x-mitre-detection-strategy--a27b9b6b-b4b9-425c-885b-ab52834f0974" [label="related-to"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ac692681-2851-41b4-aff9-4b5efc4c40c8" [label="AN0891: Analytic 0891", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="DC0090: Cloud Service Disable"];
+    }
+    "x-mitre-analytic--ac692681-2851-41b4-aff9-4b5efc4c40c8" -> "x-mitre-data-component--ec0612c5-2644-4c50-bcac-82586974fedd" [label="related-to"];
+}

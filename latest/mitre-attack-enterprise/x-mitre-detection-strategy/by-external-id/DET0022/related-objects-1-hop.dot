@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b45310bb-d520-43b3-8758-e9d5a9738429" [label="DET0022: Detect Forced SMB/WebDAV Authentication via lure files and outbound NTLM", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="T1187: Forced Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f2064dd1-8cdb-472e-b187-8d1ef18fb059" [label="AN0065: Analytic 0065"];
+    }
+    "x-mitre-analytic--f2064dd1-8cdb-472e-b187-8d1ef18fb059" -> "x-mitre-detection-strategy--b45310bb-d520-43b3-8758-e9d5a9738429" [label="related-to"];
+    "x-mitre-detection-strategy--b45310bb-d520-43b3-8758-e9d5a9738429" -> "attack-pattern--b77cf5f3-6060-475d-bd60-40ccbf28fdc2" [label="detects"];
+}

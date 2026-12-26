@@ -1,0 +1,65 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="T1036.001: Invalid Code Signature", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" [label="M1045: Code Signing"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c" [label="G0067: APT37"];
+        "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" [label="G0112: Windshift"];
+        "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3" [label="G1058: The Gentlemen"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--4c59cce8-cb48-4141-b9f1-f646edfaadb0" [label="S0019: Regin"];
+        "malware--e9595678-d269-469e-ae6b-75e49259de63" [label="S0128: BADNEWS"];
+        "malware--2a70812b-f1ef-44db-8578-a496a227aef2" [label="S0198: NETWIRE"];
+        "malware--0d1f9f5b-11ea-42c3-b5f4-63cce0122541" [label="S0466: WindTail"];
+        "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b" [label="S0666: Gelsemium"];
+        "malware--f39c6d39-0165-46db-a7ae-43341c428d22" [label="S1234: SplatCloak"];
+        "malware--947119be-4875-49aa-8247-776c34233063" [label="S9050: Vidar"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--3a53b207-aba2-4a2b-9cdb-273d633669e7" [label="S1050: PcShare"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" [label="DET0031: Invalid Code Signature Execution Detection via Metadata and Behavioral Context"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="subtechnique-of"];
+    "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="mitigates"];
+    "intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--4c59cce8-cb48-4141-b9f1-f646edfaadb0" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--e9595678-d269-469e-ae6b-75e49259de63" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--2a70812b-f1ef-44db-8578-a496a227aef2" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--0d1f9f5b-11ea-42c3-b5f4-63cce0122541" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--efa7c4d6-8e30-41d9-a8fd-26dc337f4a1b" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--f39c6d39-0165-46db-a7ae-43341c428d22" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "malware--947119be-4875-49aa-8247-776c34233063" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "tool--3a53b207-aba2-4a2b-9cdb-273d633669e7" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="uses"];
+    "x-mitre-detection-strategy--fbf8f0b2-3587-45c3-be8d-d495384075be" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="detects"];
+}

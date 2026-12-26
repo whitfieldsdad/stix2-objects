@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7ac026eb-9a3b-49fe-b7ec-7261cb6d6191" [label="AN1492: Analytic 1492", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--a5ae90ca-0c4b-481c-959f-0eb18a7ff953" [label="DC0072: Container Creation"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" [label="DET0540: Multi-Platform Behavioral Detection for Compute Hijacking"];
+    }
+    "x-mitre-analytic--7ac026eb-9a3b-49fe-b7ec-7261cb6d6191" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--7ac026eb-9a3b-49fe-b7ec-7261cb6d6191" -> "x-mitre-data-component--a5ae90ca-0c4b-481c-959f-0eb18a7ff953" [label="related-to"];
+    "x-mitre-analytic--7ac026eb-9a3b-49fe-b7ec-7261cb6d6191" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--7ac026eb-9a3b-49fe-b7ec-7261cb6d6191" -> "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" [label="related-to"];
+}

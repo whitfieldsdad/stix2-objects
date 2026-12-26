@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="T1553.001: Gatekeeper Bypass"];
+        "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="T1553.002: Code Signing"];
+        "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" [label="T1553.003: SIP and Trust Provider Hijacking"];
+        "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="T1553.004: Install Root Certificate"];
+        "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="T1553.005: Mark-of-the-Web Bypass"];
+        "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="T1553.006: Code Signing Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" [label="M1024: Restrict Registry Permissions"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" [label="G0001: Axiom"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--de376fb9-1093-4f59-8d13-aed61042701d" [label="S9008: Shai-Hulud"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" [label="DET0452: Detect Subversion of Trust Controls via Certificate, Registry, and Attribute Manipulation"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--543fceb5-cb92-40cb-aacf-6913d4db58bc" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--a2c36a5d-4058-475e-8e77-fff75e50d3b9" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="mitigates"];
+    "intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="uses"];
+    "malware--de376fb9-1093-4f59-8d13-aed61042701d" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="uses"];
+    "x-mitre-detection-strategy--73cde34a-247f-4ebc-87a5-ab6a9c400f40" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="detects"];
+}

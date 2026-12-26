@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c4f5335d-8e85-4b45-86b1-1d5a8cc6523d" [label="DET0578: Detection Strategy for Cloud Storage Object Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="T1619: Cloud Storage Object Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--be55aa59-62b5-40cd-bab2-dbc4de80da0e" [label="AN1594: Analytic 1594"];
+    }
+    "x-mitre-analytic--be55aa59-62b5-40cd-bab2-dbc4de80da0e" -> "x-mitre-detection-strategy--c4f5335d-8e85-4b45-86b1-1d5a8cc6523d" [label="related-to"];
+    "x-mitre-detection-strategy--c4f5335d-8e85-4b45-86b1-1d5a8cc6523d" -> "attack-pattern--8565825b-21c8-4518-b75e-cbc4c717a156" [label="detects"];
+}

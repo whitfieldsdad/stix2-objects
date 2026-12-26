@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--00060b87-7f99-45aa-9553-a4d94139195c" [label="DET0103: Behavioral Detection of Network Share Connection Removal via CLI and SMB Disconnects", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a750a9f6-0bde-4bb3-9aae-1e2786e9780c" [label="T1070.005: Network Share Connection Removal"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5d47e6b2-04fb-45ab-be98-7de1baabf508" [label="AN0286: Analytic 0286"];
+    }
+    "x-mitre-analytic--5d47e6b2-04fb-45ab-be98-7de1baabf508" -> "x-mitre-detection-strategy--00060b87-7f99-45aa-9553-a4d94139195c" [label="related-to"];
+    "x-mitre-detection-strategy--00060b87-7f99-45aa-9553-a4d94139195c" -> "attack-pattern--a750a9f6-0bde-4bb3-9aae-1e2786e9780c" [label="detects"];
+}

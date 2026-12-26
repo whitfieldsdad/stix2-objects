@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" [label="G0008: Carbanak", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="T1036.004: Masquerade Task or Service"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="T1078: Valid Accounts"];
+        "attack-pattern--be055942-6e63-49d7-9fa1-9cb7d8a8f3f4" [label="T1102.002: Bidirectional Communication"];
+        "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" [label="T1218.011: Rundll32"];
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+        "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="T1686: Disable or Modify System Firewall"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--72f54d66-675d-4587-9bd3-4ed09f9522e4" [label="S0030: Carbanak"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="S0029: PsExec"];
+        "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" [label="S0108: netsh"];
+    }
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--be055942-6e63-49d7-9fa1-9cb7d8a8f3f4" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "malware--72f54d66-675d-4587-9bd3-4ed09f9522e4" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="uses"];
+    "intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c" -> "tool--5a63f900-5e7e-4928-a746-dd4558e1df71" [label="uses"];
+}

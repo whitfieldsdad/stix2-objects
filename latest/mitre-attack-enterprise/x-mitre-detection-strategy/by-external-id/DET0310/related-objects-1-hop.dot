@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--13233865-3b73-4065-a056-43fcd6eb6ed5" [label="DET0310: Suspicious Addition to Local or Domain Groups", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3e6831b2-bf4c-4ae6-b328-2e7c6633b291" [label="T1098.007: Additional Local or Domain Groups"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--58bed5f5-6ef5-4558-9ac9-b58f8aa9888c" [label="AN0865: Analytic 0865"];
+        "x-mitre-analytic--ff692121-8bbd-4d22-8192-fe6a7dd94f57" [label="AN0866: Analytic 0866"];
+        "x-mitre-analytic--03b0d93e-955a-49f6-83ad-8cf72b678367" [label="AN0867: Analytic 0867"];
+    }
+    "x-mitre-analytic--58bed5f5-6ef5-4558-9ac9-b58f8aa9888c" -> "x-mitre-detection-strategy--13233865-3b73-4065-a056-43fcd6eb6ed5" [label="related-to"];
+    "x-mitre-analytic--ff692121-8bbd-4d22-8192-fe6a7dd94f57" -> "x-mitre-detection-strategy--13233865-3b73-4065-a056-43fcd6eb6ed5" [label="related-to"];
+    "x-mitre-analytic--03b0d93e-955a-49f6-83ad-8cf72b678367" -> "x-mitre-detection-strategy--13233865-3b73-4065-a056-43fcd6eb6ed5" [label="related-to"];
+    "x-mitre-detection-strategy--13233865-3b73-4065-a056-43fcd6eb6ed5" -> "attack-pattern--3e6831b2-bf4c-4ae6-b328-2e7c6633b291" [label="detects"];
+}

@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" [label="G0038: Stealth Falcon", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="T1012: Query Registry"];
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="T1033: System Owner/User Discovery"];
+        "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="T1041: Exfiltration Over C2 Channel"];
+        "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="T1047: Windows Management Instrumentation"];
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="T1053.005: Scheduled Task"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="T1059.001: PowerShell"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="T1555.003: Credentials from Web Browsers"];
+        "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="T1555.004: Windows Credential Manager"];
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+        "attack-pattern--24bfaeba-cb0d-4525-b3dc-507c77ecec41" [label="T1573.001: Symmetric Cryptography"];
+    }
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="uses"];
+    "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8" -> "attack-pattern--24bfaeba-cb0d-4525-b3dc-507c77ecec41" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b01d212c-112a-47fb-8883-78bb623ee34b" [label="AN1419: Analytic 1419", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="DC0079: Driver Load"];
+        "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="DC0088: Logon Session Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--64fc24f5-0428-4956-a328-2e76e0af984e" [label="DET0514: Detection Strategy for Exploitation for Privilege Escalation"];
+    }
+    "x-mitre-analytic--b01d212c-112a-47fb-8883-78bb623ee34b" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--b01d212c-112a-47fb-8883-78bb623ee34b" -> "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="related-to"];
+    "x-mitre-analytic--b01d212c-112a-47fb-8883-78bb623ee34b" -> "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="related-to"];
+    "x-mitre-analytic--b01d212c-112a-47fb-8883-78bb623ee34b" -> "x-mitre-detection-strategy--64fc24f5-0428-4956-a328-2e76e0af984e" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" [label="AN1138: Analytic 1138", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="DC0088: Logon Session Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="DET0407: Detection of Local Account Abuse for Initial Access and Persistence"];
+    }
+    "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" -> "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b" [label="related-to"];
+    "x-mitre-analytic--269f36b6-77fa-4959-9e63-e30036c991d7" -> "x-mitre-detection-strategy--b045b89e-3095-41c3-a04d-d40075f14cd8" [label="related-to"];
+}

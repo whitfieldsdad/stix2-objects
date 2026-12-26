@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--22fe898e-3b53-468c-b2b2-dd59abc83297" [label="DET0017: Detection Strategy for Application Shimming via sdbinst.exe and Registry Artifacts (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="T1546.011: Application Shimming"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8fcdd234-c8d8-4d95-b381-91c92cb319b6" [label="AN0051: Analytic 0051"];
+    }
+    "x-mitre-analytic--8fcdd234-c8d8-4d95-b381-91c92cb319b6" -> "x-mitre-detection-strategy--22fe898e-3b53-468c-b2b2-dd59abc83297" [label="related-to"];
+    "x-mitre-detection-strategy--22fe898e-3b53-468c-b2b2-dd59abc83297" -> "attack-pattern--42fe883a-21ea-4cfb-b94a-78b6476dcc83" [label="detects"];
+}

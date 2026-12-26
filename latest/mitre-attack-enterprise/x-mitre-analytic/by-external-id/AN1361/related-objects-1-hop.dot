@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" [label="AN1361: Analytic 1361", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="DET0495: Detection Strategy for Financial Theft"];
+    }
+    "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+}

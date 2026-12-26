@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" [label="AN1188: Analytic 1188", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c97d0171-f6e0-4415-85ff-4082fdb8c72a" [label="DC0043: Firewall Disable"];
+        "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="DC0051: Firewall Rule Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1221d0cb-6404-4fe7-837e-6057a96e7acb" [label="DET0424: Detection Strategy for Disable or Modify Cloud Firewall"];
+    }
+    "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" -> "x-mitre-data-component--c97d0171-f6e0-4415-85ff-4082fdb8c72a" [label="related-to"];
+    "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+    "x-mitre-analytic--ee7c904b-144f-4dc4-87af-7eee4655899c" -> "x-mitre-detection-strategy--1221d0cb-6404-4fe7-837e-6057a96e7acb" [label="related-to"];
+}

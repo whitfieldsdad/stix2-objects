@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" [label="AN2027: Analytic 2027", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="DC0096: Passive DNS"];
+        "x-mitre-data-component--ff9b665a-598b-4bcb-8b2a-a87566aa1256" [label="DC0101: Domain Registration"];
+        "x-mitre-data-component--2e521444-7295-4dec-96c1-7595b2df7811" [label="DC0103: Active DNS"];
+        "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="DC0104: Response Content"];
+        "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="DC0106: Response Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--56752265-8647-4ce2-bc6c-c38c2e14685c" [label="DET0895: Detection of Acquire Infrastructure"];
+    }
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--ff9b665a-598b-4bcb-8b2a-a87566aa1256" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--2e521444-7295-4dec-96c1-7595b2df7811" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--0dcbbf4f-929c-489a-b66b-9b820d3f7f0e" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-data-component--1067aa74-5796-4d9b-b4f1-a4c9eb6fd9da" [label="related-to"];
+    "x-mitre-analytic--96e1107e-7fbe-49a2-b425-9d85a6ff46df" -> "x-mitre-detection-strategy--56752265-8647-4ce2-bc6c-c38c2e14685c" [label="related-to"];
+}

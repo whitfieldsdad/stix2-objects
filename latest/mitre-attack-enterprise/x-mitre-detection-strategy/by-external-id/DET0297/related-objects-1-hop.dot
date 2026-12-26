@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="DET0297: Detection Strategy for Disk Structure Wipe via Boot/Partition Overwrite", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="T1561.002: Disk Structure Wipe"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--34560ac3-2e05-4394-8145-0cd6071c1680" [label="AN0827: Analytic 0827"];
+        "x-mitre-analytic--538707d4-df45-489b-97f5-0115802a701f" [label="AN0828: Analytic 0828"];
+        "x-mitre-analytic--575a9c01-6dac-4513-86ca-e80b6e485212" [label="AN0829: Analytic 0829"];
+        "x-mitre-analytic--d970c6c7-82d0-4977-9e2e-4b27af383ca5" [label="AN0830: Analytic 0830"];
+    }
+    "x-mitre-analytic--34560ac3-2e05-4394-8145-0cd6071c1680" -> "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="related-to"];
+    "x-mitre-analytic--538707d4-df45-489b-97f5-0115802a701f" -> "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="related-to"];
+    "x-mitre-analytic--575a9c01-6dac-4513-86ca-e80b6e485212" -> "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="related-to"];
+    "x-mitre-analytic--d970c6c7-82d0-4977-9e2e-4b27af383ca5" -> "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" [label="related-to"];
+    "x-mitre-detection-strategy--1dd8a02b-b447-48ed-a146-ad955c9b2dc1" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="detects"];
+}

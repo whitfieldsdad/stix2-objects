@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="G0088: TEMP.Veles", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack"];
+        "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" [label="C0032: C0032"];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="S0002: Mimikatz"];
+        "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="S0029: PsExec"];
+    }
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" -> "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60" [label="uses"];
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" -> "tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db" [label="uses"];
+}

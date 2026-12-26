@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="DET0087: Encrypted or Encoded File Payload Detection Strategy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="T1027.013: Encrypted/Encoded File"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4f985435-9144-4a8f-aca0-598f788855b7" [label="AN0237: Analytic 0237"];
+        "x-mitre-analytic--e9de9003-46e9-438f-929a-94a33c2eb5bd" [label="AN0238: Analytic 0238"];
+        "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" [label="AN0239: Analytic 0239"];
+    }
+    "x-mitre-analytic--4f985435-9144-4a8f-aca0-598f788855b7" -> "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="related-to"];
+    "x-mitre-analytic--e9de9003-46e9-438f-929a-94a33c2eb5bd" -> "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="related-to"];
+    "x-mitre-analytic--0e832ea1-a261-4bdd-8fc8-ae049468c347" -> "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" [label="related-to"];
+    "x-mitre-detection-strategy--d70b8fdd-de14-4143-a350-56e3b885b37b" -> "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144" [label="detects"];
+}

@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="T1219.001: IDE Tunneling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="T1219: Remote Access Tools"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" [label="C0060: Operation AkaiRyū"];
+        "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" [label="C0061: Operation Digital Eye"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" [label="G0129: Mustang Panda"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3efcd3e4-9238-4686-990b-27ac110dccfd" [label="DET0133: IDE Tunneling Detection via Process, File, and Network Behaviors"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" -> "attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7" [label="subtechnique-of"];
+    "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "campaign--8a7c55ea-f363-4a03-b4c5-fa3fdb132d8f" -> "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="uses"];
+    "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c" -> "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="uses"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="mitigates"];
+    "intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4" -> "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="uses"];
+    "x-mitre-detection-strategy--3efcd3e4-9238-4686-990b-27ac110dccfd" -> "attack-pattern--77e29a47-e263-4f11-8692-e5012f44dbac" [label="detects"];
+}

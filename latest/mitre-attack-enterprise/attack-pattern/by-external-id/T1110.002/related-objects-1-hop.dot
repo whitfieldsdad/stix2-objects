@@ -1,0 +1,61 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="T1110.002: Password Cracking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="T1110: Brute Force"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" [label="C0002: Night Dragon"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" [label="M1027: Password Policies"];
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" [label="G0022: APT3"];
+        "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly"];
+        "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" [label="G0037: FIN6"];
+        "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" [label="G1045: Salt Typhoon"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--fde50aaa-f5de-4cb8-989a-babb57d6a704" [label="S0056: Net Crawler"];
+    }
+    subgraph cluster_5 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" [label="DET0105: Post-Credential Dump Password Cracking Detection via Suspicious File Access and Hash Analysis Tools"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" -> "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="subtechnique-of"];
+    "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "course-of-action--90c218c3-fbf8-4830-98a7-e8cfb7eaa485" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="mitigates"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="mitigates"];
+    "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "malware--fde50aaa-f5de-4cb8-989a-babb57d6a704" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="uses"];
+    "x-mitre-detection-strategy--ee07e9eb-8438-4c7c-8260-88a09fbe98de" -> "attack-pattern--1d24cdee-9ea2-4189-b08e-af110bf2435d" [label="detects"];
+}

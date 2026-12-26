@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" [label="DET0150: Detection Strategy for File Creation or Modification of Boot Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="T1542.003: Bootkit"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" [label="AN0428: Analytic 0428"];
+        "x-mitre-analytic--3d209345-1676-4170-b1d0-d6538bce06c4" [label="AN0429: Analytic 0429"];
+    }
+    "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" -> "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" [label="related-to"];
+    "x-mitre-analytic--3d209345-1676-4170-b1d0-d6538bce06c4" -> "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" [label="related-to"];
+    "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" -> "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="detects"];
+}

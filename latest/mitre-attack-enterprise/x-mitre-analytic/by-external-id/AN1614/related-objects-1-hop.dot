@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--24aa5ee9-ba7f-4991-b32a-27d40ee2d010" [label="AN1614: Analytic 1614", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fdda430c-e4f6-43ce-95d6-0f97253ff6a2" [label="DET0587: Enumeration of User or Account Information Across Platforms"];
+    }
+    "x-mitre-analytic--24aa5ee9-ba7f-4991-b32a-27d40ee2d010" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--24aa5ee9-ba7f-4991-b32a-27d40ee2d010" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--24aa5ee9-ba7f-4991-b32a-27d40ee2d010" -> "x-mitre-detection-strategy--fdda430c-e4f6-43ce-95d6-0f97253ff6a2" [label="related-to"];
+}

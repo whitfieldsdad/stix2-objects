@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0f320fd9-cf15-4fd6-bcb3-c3a52760fe88" [label="DET0584: Detection Strategy for Resource Forking on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" [label="T1564.009: Resource Forking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--619804e7-5ae7-4c6e-b1bb-e1d10a22cc87" [label="AN1609: Analytic 1609"];
+    }
+    "x-mitre-analytic--619804e7-5ae7-4c6e-b1bb-e1d10a22cc87" -> "x-mitre-detection-strategy--0f320fd9-cf15-4fd6-bcb3-c3a52760fe88" [label="related-to"];
+    "x-mitre-detection-strategy--0f320fd9-cf15-4fd6-bcb3-c3a52760fe88" -> "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" [label="detects"];
+}

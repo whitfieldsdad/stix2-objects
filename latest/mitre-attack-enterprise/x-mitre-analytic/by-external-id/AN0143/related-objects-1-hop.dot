@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" [label="AN0143: Analytic 0143", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" [label="DET0052: Behavioral Detection Strategy for Abuse of Sudo and Sudo Caching"];
+    }
+    "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--8825b589-3a6a-483a-9fc0-a4d00b1183ab" -> "x-mitre-detection-strategy--31f41970-898c-4c64-b018-e03eabb81916" [label="related-to"];
+}

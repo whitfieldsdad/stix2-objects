@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" [label="DET0050: Detect Persistence via Malicious Office Add-ins", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="T1137.006: Add-ins"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7263a8a8-a06f-4bdc-a021-3529ad683f9d" [label="AN0137: Analytic 0137"];
+        "x-mitre-analytic--9ad4670e-f336-454f-960e-4f2f611f3657" [label="AN0138: Analytic 0138"];
+    }
+    "x-mitre-analytic--7263a8a8-a06f-4bdc-a021-3529ad683f9d" -> "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" [label="related-to"];
+    "x-mitre-analytic--9ad4670e-f336-454f-960e-4f2f611f3657" -> "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" [label="related-to"];
+    "x-mitre-detection-strategy--53144b02-d6b1-42de-b5cf-e785a59c43bd" -> "attack-pattern--34f1d81d-fe88-4f97-bd3b-a3164536255d" [label="detects"];
+}

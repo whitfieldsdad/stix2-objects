@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" [label="G0054: Sowbug", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+        "attack-pattern--ae676644-d2d2-41b7-af7e-9bed1b55898c" [label="T1039: Data from Network Shared Drive"];
+        "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="T1056.001: Keylogging"];
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="T1135: Network Share Discovery"];
+        "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="T1560.001: Archive via Utility"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1" [label="S0171: Felismus"];
+        "malware--96566860-9f11-4b6f-964d-1c924e4f24a4" [label="S0188: Starloader"];
+    }
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--ae676644-d2d2-41b7-af7e-9bed1b55898c" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1" [label="uses"];
+    "intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e" -> "malware--96566860-9f11-4b6f-964d-1c924e4f24a4" [label="uses"];
+}

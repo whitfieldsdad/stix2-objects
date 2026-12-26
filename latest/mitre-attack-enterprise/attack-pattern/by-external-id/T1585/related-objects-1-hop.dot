@@ -1,0 +1,55 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="T1585: Establish Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" [label="T1585.001: Social Media Accounts"];
+        "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" [label="T1585.002: Email Accounts"];
+        "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" [label="T1585.003: Cloud Accounts"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" [label="C0059: Salesforce Data Exfiltration"];
+        "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" [label="C0064: AI-Assisted Breach of Mexico's Government Infrastructure"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" [label="G0025: APT17"];
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" [label="G0117: Fox Kitten"];
+        "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" [label="G1003: Ember Bear"];
+        "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" [label="G1052: Contagious Interview"];
+        "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3" [label="G1058: The Gentlemen"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--095e0e71-498f-4403-a69f-5a6e4ff50503" [label="DET0873: Detection of Establish Accounts"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="subtechnique-of"];
+    "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="subtechnique-of"];
+    "attack-pattern--926d8cfd-1d0d-4da2-ab49-3ca10ec3f3b5" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="subtechnique-of"];
+    "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--9cea8bec-07c5-422b-84b8-99d3128ce570" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "campaign--199f5568-ca25-4892-b7a5-870503e4d0f4" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="mitigates"];
+    "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--46599a4a-77ee-4697-9474-2683b6464859" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--973abd91-322f-4756-94b6-67381c4089b3" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "x-mitre-detection-strategy--095e0e71-498f-4403-a69f-5a6e4ff50503" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="detects"];
+}

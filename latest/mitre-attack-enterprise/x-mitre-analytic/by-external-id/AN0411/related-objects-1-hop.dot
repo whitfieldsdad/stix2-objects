@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" [label="AN0411: Analytic 0411", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="DET0146: Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns"];
+    }
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--791dfdd4-b04d-498a-accc-ee9e2acc7b14" -> "x-mitre-detection-strategy--c54fdf95-c7ac-4ca4-bd99-273e56da20a5" [label="related-to"];
+}

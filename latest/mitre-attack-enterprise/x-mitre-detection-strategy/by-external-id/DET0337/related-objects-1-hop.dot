@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f5ee584b-bbbd-481a-af63-c49166b8b1a8" [label="DET0337: Detection Strategy for Modify Cloud Compute Infrastructure: Revert Cloud Instance", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0708ae90-d0eb-4938-9a76-d0fc94f6eec1" [label="T1578.004: Revert Cloud Instance"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" [label="AN0953: Analytic 0953"];
+    }
+    "x-mitre-analytic--4eaeffc2-bdfa-427c-a009-daadee39457d" -> "x-mitre-detection-strategy--f5ee584b-bbbd-481a-af63-c49166b8b1a8" [label="related-to"];
+    "x-mitre-detection-strategy--f5ee584b-bbbd-481a-af63-c49166b8b1a8" -> "attack-pattern--0708ae90-d0eb-4938-9a76-d0fc94f6eec1" [label="detects"];
+}

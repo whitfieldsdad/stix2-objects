@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="T1098.005: Device Registration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="T1098: Account Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--808d6b30-df4e-4341-8248-724da4bac650" [label="C0024: SolarWinds Compromise"];
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" [label="C0027: C0027"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" [label="M1032: Multi-factor Authentication"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" [label="S0677: AADInternals"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" [label="DET0036: Suspicious Device Registration via Entra ID or MFA Platform"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" -> "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27" [label="subtechnique-of"];
+    "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "campaign--808d6b30-df4e-4341-8248-724da4bac650" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="uses"];
+    "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="uses"];
+    "course-of-action--b045d015-6bed-4490-bd38-56b41ece59a0" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="uses"];
+    "tool--2c5281dd-b5fd-4531-8aea-c1bf8a0f8756" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="uses"];
+    "x-mitre-detection-strategy--bbeacdc8-c14c-44f1-9ace-fc8282a05c67" -> "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4f95fef5-3b5e-435a-ad00-33d2d9765640" [label="DET0216: Detection Strategy for LC_LOAD_DYLIB Modification in Mach-O Binaries on macOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="T1546.006: LC_LOAD_DYLIB Addition"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7aaf568b-bc31-4fb0-8543-12ee281a0b85" [label="AN0607: Analytic 0607"];
+    }
+    "x-mitre-analytic--7aaf568b-bc31-4fb0-8543-12ee281a0b85" -> "x-mitre-detection-strategy--4f95fef5-3b5e-435a-ad00-33d2d9765640" [label="related-to"];
+    "x-mitre-detection-strategy--4f95fef5-3b5e-435a-ad00-33d2d9765640" -> "attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847" [label="detects"];
+}

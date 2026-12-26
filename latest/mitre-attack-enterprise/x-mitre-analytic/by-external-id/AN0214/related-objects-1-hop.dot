@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5a05483c-fb3b-4240-bf90-c1873b6bd392" [label="AN0214: Analytic 0214", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9280a84d-bf77-4a86-a052-ce6ea0d50e72" [label="DET0077: Detection of Exfiltration Over Alternate Network Interfaces"];
+    }
+    "x-mitre-analytic--5a05483c-fb3b-4240-bf90-c1873b6bd392" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--5a05483c-fb3b-4240-bf90-c1873b6bd392" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--5a05483c-fb3b-4240-bf90-c1873b6bd392" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--5a05483c-fb3b-4240-bf90-c1873b6bd392" -> "x-mitre-detection-strategy--9280a84d-bf77-4a86-a052-ce6ea0d50e72" [label="related-to"];
+}

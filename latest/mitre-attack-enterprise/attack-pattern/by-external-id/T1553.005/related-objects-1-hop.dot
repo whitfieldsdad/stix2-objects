@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="T1553.005: Mark-of-the-Web Bypass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="T1553: Subvert Trust Controls"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" [label="M1038: Execution Prevention"];
+        "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" [label="M1042: Disable or Remove Feature or Program"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" [label="G0092: TA505"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--edc5e045-5401-42bb-ad92-52b5b2ee0de9" [label="S0650: QakBot"];
+        "malware--05318127-5962-444b-b900-a9dcfe0ff6e9" [label="S1025: Amadey"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2556841e-474a-45c0-b827-4f5db6dcca31" [label="DET0257: Detect Mark-of-the-Web (MOTW) Bypass via Container and Disk Image Files"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" -> "attack-pattern--b83e166d-13d7-4b52-8677-dff90c548fd7" [label="subtechnique-of"];
+    "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="mitigates"];
+    "course-of-action--eb88d97c-32f1-40be-80f0-d61a4b0b4b31" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="uses"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="uses"];
+    "intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="uses"];
+    "malware--edc5e045-5401-42bb-ad92-52b5b2ee0de9" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="uses"];
+    "malware--05318127-5962-444b-b900-a9dcfe0ff6e9" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="uses"];
+    "x-mitre-detection-strategy--2556841e-474a-45c0-b827-4f5db6dcca31" -> "attack-pattern--7e7c2fba-7cca-486c-9582-4c1bb2851961" [label="detects"];
+}

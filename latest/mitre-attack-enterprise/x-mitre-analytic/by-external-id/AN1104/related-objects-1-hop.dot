@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" [label="AN1104: Analytic 1104", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="DET0392: Multi-Platform Software Discovery Behavior Chain"];
+    }
+    "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--0119786d-ee1e-4857-b31a-3a43830e28e7" -> "x-mitre-detection-strategy--f18dee58-43be-41e4-85a3-c6820033ac0d" [label="related-to"];
+}

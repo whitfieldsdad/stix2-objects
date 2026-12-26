@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f47f0f6b-9faa-451a-9b6e-04625e92cbf1" [label="DET0942: Retrieved Instruction with Unauthorized Agent Action", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2e45d340-f00b-4bd6-b5c9-c2ef54b8894c" [label="T1698: Indirect Prompt Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c2f8aa5b-8264-492c-ae7e-d0877ed1e9e6" [label="AN2293: Analytic 2293"];
+    }
+    "x-mitre-analytic--c2f8aa5b-8264-492c-ae7e-d0877ed1e9e6" -> "x-mitre-detection-strategy--f47f0f6b-9faa-451a-9b6e-04625e92cbf1" [label="related-to"];
+    "x-mitre-detection-strategy--f47f0f6b-9faa-451a-9b6e-04625e92cbf1" -> "attack-pattern--2e45d340-f00b-4bd6-b5c9-c2ef54b8894c" [label="detects"];
+}

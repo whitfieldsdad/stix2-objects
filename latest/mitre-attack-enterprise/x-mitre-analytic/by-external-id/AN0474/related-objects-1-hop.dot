@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a0ecdd41-a051-4ada-9ec1-c29dc0c4ac61" [label="AN0474: Analytic 0474", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="DC0079: Driver Load"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ab9027fb-3499-474b-845c-50ee113c3be5" [label="DET0167: Firmware Modification via Flash Tool or Corrupted Firmware Upload"];
+    }
+    "x-mitre-analytic--a0ecdd41-a051-4ada-9ec1-c29dc0c4ac61" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--a0ecdd41-a051-4ada-9ec1-c29dc0c4ac61" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--a0ecdd41-a051-4ada-9ec1-c29dc0c4ac61" -> "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="related-to"];
+    "x-mitre-analytic--a0ecdd41-a051-4ada-9ec1-c29dc0c4ac61" -> "x-mitre-detection-strategy--ab9027fb-3499-474b-845c-50ee113c3be5" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2f20791a-0c97-40c1-a09e-7925321f6f66" [label="DET0367: Detect Network Logon Script Abuse via Multi-Event Correlation on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c63a348e-ffc2-486a-b9d9-d7f11ec54d99" [label="T1037.003: Network Logon Script"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--53dd199d-4f38-4f12-83dd-f2d471d58a1b" [label="AN1034: Analytic 1034"];
+    }
+    "x-mitre-analytic--53dd199d-4f38-4f12-83dd-f2d471d58a1b" -> "x-mitre-detection-strategy--2f20791a-0c97-40c1-a09e-7925321f6f66" [label="related-to"];
+    "x-mitre-detection-strategy--2f20791a-0c97-40c1-a09e-7925321f6f66" -> "attack-pattern--c63a348e-ffc2-486a-b9d9-d7f11ec54d99" [label="detects"];
+}

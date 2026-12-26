@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6e5bfc6b-3f07-426b-ac9f-6a8cc6b591c3" [label="AN0746: Analytic 0746", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="DC0069: Cloud Service Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="DET0267: Resource Hijacking Detection Strategy"];
+    }
+    "x-mitre-analytic--6e5bfc6b-3f07-426b-ac9f-6a8cc6b591c3" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--6e5bfc6b-3f07-426b-ac9f-6a8cc6b591c3" -> "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="related-to"];
+    "x-mitre-analytic--6e5bfc6b-3f07-426b-ac9f-6a8cc6b591c3" -> "x-mitre-detection-strategy--440ddaf2-4e80-4699-90d7-0bdccdfeece6" [label="related-to"];
+}

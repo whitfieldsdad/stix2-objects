@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a5600691-be46-424a-b8ef-a2c9159da49a" [label="DET0597: Detect Unauthorized Access to Password Managers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--315f51f0-6b03-4c1e-bfb2-84740afb8e21" [label="T1555.005: Password Managers"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--18ab8a54-68bc-4d43-884d-2b9284eb723e" [label="AN1641: Analytic 1641"];
+        "x-mitre-analytic--93fd8592-d8ce-4b5e-b095-71cd66062298" [label="AN1642: Analytic 1642"];
+        "x-mitre-analytic--de1d4807-fcb5-4112-b310-ea0c4df45af2" [label="AN1643: Analytic 1643"];
+    }
+    "x-mitre-analytic--18ab8a54-68bc-4d43-884d-2b9284eb723e" -> "x-mitre-detection-strategy--a5600691-be46-424a-b8ef-a2c9159da49a" [label="related-to"];
+    "x-mitre-analytic--93fd8592-d8ce-4b5e-b095-71cd66062298" -> "x-mitre-detection-strategy--a5600691-be46-424a-b8ef-a2c9159da49a" [label="related-to"];
+    "x-mitre-analytic--de1d4807-fcb5-4112-b310-ea0c4df45af2" -> "x-mitre-detection-strategy--a5600691-be46-424a-b8ef-a2c9159da49a" [label="related-to"];
+    "x-mitre-detection-strategy--a5600691-be46-424a-b8ef-a2c9159da49a" -> "attack-pattern--315f51f0-6b03-4c1e-bfb2-84740afb8e21" [label="detects"];
+}

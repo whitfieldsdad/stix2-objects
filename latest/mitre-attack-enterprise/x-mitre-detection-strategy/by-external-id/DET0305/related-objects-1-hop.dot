@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" [label="DET0305: Detection of Group Policy Modifications via AD Object Changes and File Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="T1484.001: Group Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" [label="AN0854: Analytic 0854"];
+    }
+    "x-mitre-analytic--ec6e1f3c-e9ff-4944-a426-863eaf9979ea" -> "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" [label="related-to"];
+    "x-mitre-detection-strategy--7aa7d45f-64da-4f16-a905-b4881da82c62" -> "attack-pattern--5d2be8b9-d24c-4e98-83bf-2f5f79477163" [label="detects"];
+}

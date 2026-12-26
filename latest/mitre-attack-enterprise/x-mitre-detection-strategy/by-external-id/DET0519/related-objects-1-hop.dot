@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" [label="DET0519: Detect Persistence via Office Template Macro Injection or Registry Hijack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="T1137.001: Office Template Macros"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--85b4c967-56bc-4990-b3e2-7e40f3ef1852" [label="AN1436: Analytic 1436"];
+        "x-mitre-analytic--17bc7c97-7322-4619-84c5-50e45aa6627d" [label="AN1437: Analytic 1437"];
+    }
+    "x-mitre-analytic--85b4c967-56bc-4990-b3e2-7e40f3ef1852" -> "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" [label="related-to"];
+    "x-mitre-analytic--17bc7c97-7322-4619-84c5-50e45aa6627d" -> "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" [label="related-to"];
+    "x-mitre-detection-strategy--e04f7ddf-6a1e-4731-afd6-5edb74f4c624" -> "attack-pattern--79a47ad0-fc3b-4821-9f01-a026b1ddba21" [label="detects"];
+}

@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="T1565.002: Transmitted Data Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="T1565: Data Manipulation"];
+        "attack-pattern--cc1e737c-236c-4e3b-83ba-32039a626ef8" [label="attack-pattern--cc1e737c-236c-4e3b-83ba-32039a626ef8"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" [label="M1041: Encrypt Sensitive Information"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" [label="S0395: LightNeuron"];
+        "malware--81c57a96-fc8c-4f91-af8e-63e24c2927c2" [label="S0455: Metamorfo"];
+        "malware--d3105fb5-c494-4fd1-a7be-414eab9e0c96" [label="S0530: Melcoz"];
+        "malware--809bc57b-4d4c-43de-b698-448334ed8185" [label="S9010: GlassWorm"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1764bbd5-67d1-4225-9c06-0d5aa74d056f" [label="DET0254: Detection Strategy of Transmitted Data Manipulation"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" -> "attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931" [label="subtechnique-of"];
+    "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "attack-pattern--cc1e737c-236c-4e3b-83ba-32039a626ef8" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="revoked-by"];
+    "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="mitigates"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="uses"];
+    "malware--6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="uses"];
+    "malware--81c57a96-fc8c-4f91-af8e-63e24c2927c2" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="uses"];
+    "malware--d3105fb5-c494-4fd1-a7be-414eab9e0c96" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="uses"];
+    "malware--809bc57b-4d4c-43de-b698-448334ed8185" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="uses"];
+    "x-mitre-detection-strategy--1764bbd5-67d1-4225-9c06-0d5aa74d056f" -> "attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6" [label="detects"];
+}

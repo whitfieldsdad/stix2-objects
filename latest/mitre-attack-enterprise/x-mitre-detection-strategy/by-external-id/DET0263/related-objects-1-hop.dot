@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--574968c5-ca49-4005-958f-c3ea5a78cfbc" [label="DET0263: Detecting Bulk or Anomalous Access to Private Code Repositories via SaaS Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" [label="T1213.003: Code Repositories"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" [label="AN0732: Analytic 0732"];
+    }
+    "x-mitre-analytic--0aa20e10-ec46-4acf-810e-e8ed038d7744" -> "x-mitre-detection-strategy--574968c5-ca49-4005-958f-c3ea5a78cfbc" [label="related-to"];
+    "x-mitre-detection-strategy--574968c5-ca49-4005-958f-c3ea5a78cfbc" -> "attack-pattern--cff94884-3b1c-4987-a70b-6d5643c621c3" [label="detects"];
+}

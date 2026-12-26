@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8373cca7-feb8-44e4-94d0-fc39ea3586d7" [label="DET0544: Detection Strategy for Process Doppelgänging on Windows", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="T1055.013: Process Doppelgänging"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--37d6450b-6c90-48dd-b69d-161099913851" [label="AN1501: Analytic 1501"];
+    }
+    "x-mitre-analytic--37d6450b-6c90-48dd-b69d-161099913851" -> "x-mitre-detection-strategy--8373cca7-feb8-44e4-94d0-fc39ea3586d7" [label="related-to"];
+    "x-mitre-detection-strategy--8373cca7-feb8-44e4-94d0-fc39ea3586d7" -> "attack-pattern--7007935a-a8a7-4c0b-bd98-4e85be8ed197" [label="detects"];
+}

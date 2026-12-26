@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="T1546.012: Image File Execution Options Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--62166220-e498-410f-a90a-19d4339d4e99" [label="attack-pattern--62166220-e498-410f-a90a-19d4339d4e99"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" [label="C0032: C0032"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--92b03a94-7147-4952-9d5a-b4d24da7487c" [label="S0461: SDBbot"];
+        "malware--a8839c95-029f-44cf-8f3d-a3cf2039e927" [label="S0559: SUNBURST"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d65ea5cc-52c6-4ec6-98a8-eef0be23ee72" [label="DET0422: Detection Strategy for IFEO Injection on Windows"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--62166220-e498-410f-a90a-19d4339d4e99" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="revoked-by"];
+    "campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="uses"];
+    "malware--92b03a94-7147-4952-9d5a-b4d24da7487c" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="uses"];
+    "malware--a8839c95-029f-44cf-8f3d-a3cf2039e927" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="uses"];
+    "x-mitre-detection-strategy--d65ea5cc-52c6-4ec6-98a8-eef0be23ee72" -> "attack-pattern--6d4a7fb3-5a24-42be-ae61-6728a2b581f6" [label="detects"];
+}

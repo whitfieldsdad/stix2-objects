@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--167b48f7-76e9-4fcb-9e8d-7121f7bf56c3" [label="DC0011: Malware Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--de93de79-3f24-4022-9b03-7228ffacca6f" [label="AN1977: Analytic 1977"];
+        "x-mitre-analytic--5697a257-0888-4fd5-84fd-756f6fa67690" [label="AN1982: Analytic 1982"];
+        "x-mitre-analytic--97b0c549-88d2-4739-a081-a9113e25cf1a" [label="AN1985: Analytic 1985"];
+        "x-mitre-analytic--2a3b0030-05b4-4b85-a33c-dda07472f31f" [label="AN2004: Analytic 2004"];
+    }
+    "x-mitre-analytic--de93de79-3f24-4022-9b03-7228ffacca6f" -> "x-mitre-data-component--167b48f7-76e9-4fcb-9e8d-7121f7bf56c3" [label="related-to"];
+    "x-mitre-analytic--5697a257-0888-4fd5-84fd-756f6fa67690" -> "x-mitre-data-component--167b48f7-76e9-4fcb-9e8d-7121f7bf56c3" [label="related-to"];
+    "x-mitre-analytic--97b0c549-88d2-4739-a081-a9113e25cf1a" -> "x-mitre-data-component--167b48f7-76e9-4fcb-9e8d-7121f7bf56c3" [label="related-to"];
+    "x-mitre-analytic--2a3b0030-05b4-4b85-a33c-dda07472f31f" -> "x-mitre-data-component--167b48f7-76e9-4fcb-9e8d-7121f7bf56c3" [label="related-to"];
+}

@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="T1586.003: Cloud Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="T1586: Compromise Accounts"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--add4d9de-1256-4166-83b8-57087288dced" [label="C0040: APT41 DUST"];
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" [label="G0016: APT29"];
+        "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38"];
+        "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" [label="G0099: APT-C-36"];
+    }
+    subgraph cluster_4 {
+        label="tool";
+        "tool--707e2275-5f53-43ad-ae23-497043469ff2" [label="S9069: ARTEX"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--df374bac-bd69-4351-be3f-1bd863c429ad" [label="DET0879: Detection of Cloud Accounts"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" -> "attack-pattern--81033c3b-16a4-46e4-8fed-9b030dd03c4a" [label="subtechnique-of"];
+    "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--add4d9de-1256-4166-83b8-57087288dced" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="mitigates"];
+    "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "tool--707e2275-5f53-43ad-ae23-497043469ff2" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="uses"];
+    "x-mitre-detection-strategy--df374bac-bd69-4351-be3f-1bd863c429ad" -> "attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a" [label="detects"];
+}

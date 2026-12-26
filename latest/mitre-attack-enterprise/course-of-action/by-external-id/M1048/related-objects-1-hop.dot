@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" [label="M1048: Application Isolation and Sandboxing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="T1021.003: Distributed Component Object Model"];
+        "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="T1027.006: HTML Smuggling"];
+        "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" [label="T1027.017: SVG Smuggling"];
+        "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="T1068: Exploitation for Privilege Escalation"];
+        "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="T1189: Drive-by Compromise"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="T1203: Exploitation for Client Execution"];
+        "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="T1210: Exploitation of Remote Services"];
+        "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="T1211: Exploitation for Stealth"];
+        "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="T1212: Exploitation for Credential Access"];
+        "attack-pattern--2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64" [label="T1559.001: Component Object Model"];
+        "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="T1559.002: Dynamic Data Exchange"];
+        "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="T1559: Inter-Process Communication"];
+        "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="T1611: Escape to Host"];
+        "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="T1700: AI-Enabled Exfiltration"];
+    }
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--78b9e70d-1605-459c-b23d-e3a25036968c" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--9c306d8d-cde7-4b4c-b6e8-d0bb16caca36" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--232a7e42-cd6e-4902-8fe9-2960f529dd4d" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="mitigates"];
+    "course-of-action--b9f0c069-abbe-4a07-a245-2481219a1463" -> "attack-pattern--c0a6e9ec-9ef1-46b6-8a71-cc73863e8985" [label="mitigates"];
+}

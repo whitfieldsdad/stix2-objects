@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--93918e31-51b1-4d85-8b16-590871c2cc1f" [label="AN0241: Analytic 0241", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a3bdd6e2-92d3-45db-a486-9f051c68672b" [label="DET0088: Backup Software Discovery via CLI, Registry, and Process Inspection (T1518.002)"];
+    }
+    "x-mitre-analytic--93918e31-51b1-4d85-8b16-590871c2cc1f" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--93918e31-51b1-4d85-8b16-590871c2cc1f" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--93918e31-51b1-4d85-8b16-590871c2cc1f" -> "x-mitre-detection-strategy--a3bdd6e2-92d3-45db-a486-9f051c68672b" [label="related-to"];
+}

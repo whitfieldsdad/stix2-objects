@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6182825d-f41f-4d87-ac93-937f7894ab1d" [label="DET0001: Detect Access to Cloud Instance Metadata API (IaaS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="T1552.005: Cloud Instance Metadata API"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f4af0b1b-db51-4266-8b02-2cdfcb191f60" [label="AN0001: Analytic 0001"];
+    }
+    "x-mitre-analytic--f4af0b1b-db51-4266-8b02-2cdfcb191f60" -> "x-mitre-detection-strategy--6182825d-f41f-4d87-ac93-937f7894ab1d" [label="related-to"];
+    "x-mitre-detection-strategy--6182825d-f41f-4d87-ac93-937f7894ab1d" -> "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3" [label="detects"];
+}

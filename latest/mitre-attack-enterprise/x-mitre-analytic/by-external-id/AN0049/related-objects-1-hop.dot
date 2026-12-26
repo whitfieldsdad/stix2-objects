@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--3928ff9c-961e-455c-a2b1-d79ca788591f" [label="AN0049: Analytic 0049", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="DET0016: Security Software Discovery Across Platforms"];
+    }
+    "x-mitre-analytic--3928ff9c-961e-455c-a2b1-d79ca788591f" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--3928ff9c-961e-455c-a2b1-d79ca788591f" -> "x-mitre-detection-strategy--e2409f82-e24c-4bb9-ad44-b20d97fb7a5a" [label="related-to"];
+}

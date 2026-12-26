@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--57595eb2-4d20-4d99-86b3-82064b3566cf" [label="AN1491: Analytic 1491", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" [label="DET0540: Multi-Platform Behavioral Detection for Compute Hijacking"];
+    }
+    "x-mitre-analytic--57595eb2-4d20-4d99-86b3-82064b3566cf" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--57595eb2-4d20-4d99-86b3-82064b3566cf" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--57595eb2-4d20-4d99-86b3-82064b3566cf" -> "x-mitre-detection-strategy--be288974-9b74-41c1-8c43-66aef169255a" [label="related-to"];
+}

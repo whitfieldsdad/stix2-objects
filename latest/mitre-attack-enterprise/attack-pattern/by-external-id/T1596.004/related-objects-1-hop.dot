@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="T1596.004: CDNs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="T1596: Search Open Technical Databases"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eda2c394-d2de-4555-be9d-b4de826441ee" [label="DET0809: Detection of CDNs"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="TA0043: Reconnaissance"];
+    }
+    "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" -> "attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0" [label="subtechnique-of"];
+    "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" -> "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592" [label="related-to"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="mitigates"];
+    "x-mitre-detection-strategy--eda2c394-d2de-4555-be9d-b4de826441ee" -> "attack-pattern--91177e6d-b616-4a03-ba4b-f3b32f7dda75" [label="detects"];
+}

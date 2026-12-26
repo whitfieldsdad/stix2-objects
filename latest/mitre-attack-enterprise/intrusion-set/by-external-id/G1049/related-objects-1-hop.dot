@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c" [label="G1049: AppleJeus", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="T1566: Phishing"];
+        "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="T1657: Financial Theft"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" [label="C0057: 3CX Supply Chain Attack"];
+    }
+    "campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e" -> "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c" [label="attributed-to"];
+    "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="uses"];
+    "intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c" -> "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="uses"];
+}

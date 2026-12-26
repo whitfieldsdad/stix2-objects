@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--058452ee-f484-4e2f-b2ad-d562e34847fb" [label="AN1987: Analytic 1987", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" [label="DET0855: Detection of Business Relationships"];
+    }
+    "x-mitre-analytic--058452ee-f484-4e2f-b2ad-d562e34847fb" -> "x-mitre-detection-strategy--38ea871a-2cae-4274-85a6-c80588166cfb" [label="related-to"];
+}

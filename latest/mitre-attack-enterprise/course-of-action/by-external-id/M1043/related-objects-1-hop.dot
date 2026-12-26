@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" [label="M1043: Credential Access Protection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="T1003.001: LSASS Memory"];
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="T1547.008: LSASS Driver"];
+        "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="T1558.005: Ccache Files"];
+        "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="T1558: Steal or Forge Kerberos Tickets"];
+        "attack-pattern--4ffc1794-ec3b-45be-9e52-42dbcb2af2de" [label="T1599.001: Network Address Translation Traversal"];
+        "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="T1599: Network Boundary Bridging"];
+        "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="T1601.001: Patch System Image"];
+        "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="T1601.002: Downgrade System Image"];
+        "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="T1601: Modify System Image"];
+    }
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--f0589bc3-a6ae-425a-a3d5-5659bfee07f4" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--394220d9-8efc-4252-9040-664f7b115be6" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--3fc01293-ef5e-41c6-86ce-61f10706b64a" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--4ffc1794-ec3b-45be-9e52-42dbcb2af2de" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--49c06d54-9002-491d-9147-8efb537fbd26" -> "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="mitigates"];
+}

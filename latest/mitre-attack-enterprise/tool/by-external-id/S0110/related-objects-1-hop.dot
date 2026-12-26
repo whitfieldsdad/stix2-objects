@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" [label="S0110: at", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" [label="T1053.002: At"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" [label="C0002: Night Dragon"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" [label="G0060: BRONZE BUTLER"];
+        "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" [label="G0065: Leviathan"];
+        "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" [label="G0093: GALLIUM"];
+    }
+    "campaign--ae407e32-87e0-4d92-8705-3ae25d504d8a" -> "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" [label="uses"];
+    "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90" -> "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" [label="uses"];
+    "intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e" -> "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" [label="uses"];
+    "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" -> "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" [label="uses"];
+    "tool--0c8465c0-d0b4-4670-992e-4eee8d7ff952" -> "attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0" [label="uses"];
+}

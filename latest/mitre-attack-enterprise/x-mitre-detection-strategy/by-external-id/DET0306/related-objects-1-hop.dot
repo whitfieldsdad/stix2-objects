@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3a114d11-0850-4c33-b828-359e59b15250" [label="DET0306: Detection of Unauthorized Network Firewall Rule Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a29aa77c-a88d-4f19-bab9-7751941b2e2d" [label="T1686.002: Network Device Firewall"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--17ce541a-23fa-4b33-affc-c6ba906e9956" [label="AN0855: Analytic 0855"];
+    }
+    "x-mitre-analytic--17ce541a-23fa-4b33-affc-c6ba906e9956" -> "x-mitre-detection-strategy--3a114d11-0850-4c33-b828-359e59b15250" [label="related-to"];
+    "x-mitre-detection-strategy--3a114d11-0850-4c33-b828-359e59b15250" -> "attack-pattern--a29aa77c-a88d-4f19-bab9-7751941b2e2d" [label="detects"];
+}

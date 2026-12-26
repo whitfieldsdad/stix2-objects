@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="T1496.003: SMS Pumping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="T1496: Resource Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9c36b7a8-22bb-4420-a8ac-8e46ddef5674" [label="DET0156: Detection Strategy for Resource Hijacking: SMS Pumping via SaaS Application Logs"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+    }
+    "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" -> "attack-pattern--cd25c1b4-935c-4f0e-ba8d-552f28bc4783" [label="subtechnique-of"];
+    "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="mitigates"];
+    "x-mitre-detection-strategy--9c36b7a8-22bb-4420-a8ac-8e46ddef5674" -> "attack-pattern--130d4494-b2d6-4040-bcea-6e59f05222fe" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fdcd77fc-d6da-4692-a978-461a7f7dba61" [label="DET0155: Detection Strategy for Modify Cloud Resource Hierarchy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0ce73446-8722-4086-9d43-514f1d0f669e" [label="T1666: Modify Cloud Resource Hierarchy"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e246212e-aca3-489d-a2d9-7e24f7c3516c" [label="AN0442: Analytic 0442"];
+    }
+    "x-mitre-analytic--e246212e-aca3-489d-a2d9-7e24f7c3516c" -> "x-mitre-detection-strategy--fdcd77fc-d6da-4692-a978-461a7f7dba61" [label="related-to"];
+    "x-mitre-detection-strategy--fdcd77fc-d6da-4692-a978-461a7f7dba61" -> "attack-pattern--0ce73446-8722-4086-9d43-514f1d0f669e" [label="detects"];
+}

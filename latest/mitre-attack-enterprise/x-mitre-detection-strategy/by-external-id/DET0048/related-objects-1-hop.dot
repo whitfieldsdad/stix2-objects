@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" [label="DET0048: Detect Remote Email Collection via Abnormal Login and Programmatic Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="T1114.002: Remote Email Collection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" [label="AN0131: Analytic 0131"];
+        "x-mitre-analytic--3af413c2-5b26-4f43-b198-11b4dce97a0a" [label="AN0132: Analytic 0132"];
+    }
+    "x-mitre-analytic--c42179a8-71c5-41ba-bbfa-d6c1a93e729b" -> "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" [label="related-to"];
+    "x-mitre-analytic--3af413c2-5b26-4f43-b198-11b4dce97a0a" -> "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" [label="related-to"];
+    "x-mitre-detection-strategy--00a515dc-e3be-4349-9c61-65a5c0ce815d" -> "attack-pattern--b4694861-542c-48ea-9eb1-10d356e7140a" [label="detects"];
+}

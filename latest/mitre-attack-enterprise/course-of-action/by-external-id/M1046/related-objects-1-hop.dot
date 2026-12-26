@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+        "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="T1495: Firmware Corruption"];
+        "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="T1505.006: vSphere Installation Bundles"];
+        "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="T1505: Server Software Component"];
+        "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" [label="T1542.001: System Firmware"];
+        "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="T1542.003: Bootkit"];
+        "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" [label="T1542.004: ROMMONkit"];
+        "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="T1542.005: TFTP Boot"];
+        "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot"];
+        "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="T1553.006: Code Signing Policy Modification"];
+        "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="T1601.001: Patch System Image"];
+        "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="T1601.002: Downgrade System Image"];
+        "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="T1601: Modify System Image"];
+    }
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--d456de47-a16f-4e46-8980-e67478a12dcb" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--565275d5-fcc3-4b66-b4e7-928e4cac6b8c" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--d245808a-7086-4310-984a-a84aaaa43f8f" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--ae7f3575-0a5e-427e-991b-fe03ad44c754" [label="mitigates"];
+}

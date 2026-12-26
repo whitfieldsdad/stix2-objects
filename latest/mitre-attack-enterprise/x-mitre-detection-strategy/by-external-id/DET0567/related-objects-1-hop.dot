@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c69d915c-0cbf-479e-b0b5-bebd7eb7e728" [label="DET0567: Detecting Unauthorized Collection from Messaging Applications in SaaS and Office Environments", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="T1213.005: Messaging Applications"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--222cf26f-e5cc-4b60-a7b2-39118b5c20d6" [label="AN1565: Analytic 1565"];
+        "x-mitre-analytic--0c833a56-ca8e-41d8-b79a-3f3c89c63a48" [label="AN1566: Analytic 1566"];
+    }
+    "x-mitre-analytic--222cf26f-e5cc-4b60-a7b2-39118b5c20d6" -> "x-mitre-detection-strategy--c69d915c-0cbf-479e-b0b5-bebd7eb7e728" [label="related-to"];
+    "x-mitre-analytic--0c833a56-ca8e-41d8-b79a-3f3c89c63a48" -> "x-mitre-detection-strategy--c69d915c-0cbf-479e-b0b5-bebd7eb7e728" [label="related-to"];
+    "x-mitre-detection-strategy--c69d915c-0cbf-479e-b0b5-bebd7eb7e728" -> "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e" [label="detects"];
+}

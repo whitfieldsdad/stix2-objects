@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--62d7a748-dee5-46c7-b61c-77f57f371b4f" [label="DET0288: Detect Gatekeeper Bypass via Quarantine Flag and Trust Control Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="T1553.001: Gatekeeper Bypass"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b6516e8b-fd18-4c92-8701-1762d8321168" [label="AN0800: Analytic 0800"];
+    }
+    "x-mitre-analytic--b6516e8b-fd18-4c92-8701-1762d8321168" -> "x-mitre-detection-strategy--62d7a748-dee5-46c7-b61c-77f57f371b4f" [label="related-to"];
+    "x-mitre-detection-strategy--62d7a748-dee5-46c7-b61c-77f57f371b4f" -> "attack-pattern--31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6dd441e4-d264-4f7f-b145-9c122955c532" [label="DET0264: Cross-Platform Detection of JavaScript Execution Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="T1059.007: JavaScript"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3f257014-01d4-487d-980c-77d4d2130315" [label="AN0733: Analytic 0733"];
+        "x-mitre-analytic--af3dff40-40be-40dd-9a0e-a47cf052880b" [label="AN0734: Analytic 0734"];
+        "x-mitre-analytic--26520d1c-1e0a-443b-817e-7ec1846a0476" [label="AN0735: Analytic 0735"];
+    }
+    "x-mitre-analytic--3f257014-01d4-487d-980c-77d4d2130315" -> "x-mitre-detection-strategy--6dd441e4-d264-4f7f-b145-9c122955c532" [label="related-to"];
+    "x-mitre-analytic--af3dff40-40be-40dd-9a0e-a47cf052880b" -> "x-mitre-detection-strategy--6dd441e4-d264-4f7f-b145-9c122955c532" [label="related-to"];
+    "x-mitre-analytic--26520d1c-1e0a-443b-817e-7ec1846a0476" -> "x-mitre-detection-strategy--6dd441e4-d264-4f7f-b145-9c122955c532" [label="related-to"];
+    "x-mitre-detection-strategy--6dd441e4-d264-4f7f-b145-9c122955c532" -> "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d" [label="detects"];
+}

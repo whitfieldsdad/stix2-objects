@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" [label="DET0579: Detection Strategy for Device Driver Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="T1652: Device Driver Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--18e81e76-bae3-44c8-b573-dfd3564a00ad" [label="AN1595: Analytic 1595"];
+        "x-mitre-analytic--b55c3339-2d4c-4392-8d26-c257ea2f1bb9" [label="AN1596: Analytic 1596"];
+        "x-mitre-analytic--d9ee822c-6a91-4c83-9698-779ca0bf8663" [label="AN1597: Analytic 1597"];
+    }
+    "x-mitre-analytic--18e81e76-bae3-44c8-b573-dfd3564a00ad" -> "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" [label="related-to"];
+    "x-mitre-analytic--b55c3339-2d4c-4392-8d26-c257ea2f1bb9" -> "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" [label="related-to"];
+    "x-mitre-analytic--d9ee822c-6a91-4c83-9698-779ca0bf8663" -> "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" [label="related-to"];
+    "x-mitre-detection-strategy--ff6c2db6-cc1b-47e0-89a6-536f83b74906" -> "attack-pattern--215d9700-5881-48b8-8265-6449dbb7195d" [label="detects"];
+}

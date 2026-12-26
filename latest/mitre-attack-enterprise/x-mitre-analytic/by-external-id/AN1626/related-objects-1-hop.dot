@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" [label="AN1626: Analytic 1626", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="DET0591: Cross-Platform Behavioral Detection of File Timestomping via Metadata Tampering"];
+    }
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" -> "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="related-to"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="DET0591: Cross-Platform Behavioral Detection of File Timestomping via Metadata Tampering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611" [label="T1070.006: Timestomp"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" [label="AN1626: Analytic 1626"];
+        "x-mitre-analytic--632f7aef-f848-4147-95fa-2052bd373576" [label="AN1627: Analytic 1627"];
+        "x-mitre-analytic--097ce8cb-9a38-4c8a-836c-cee15ccdf258" [label="AN1628: Analytic 1628"];
+        "x-mitre-analytic--1c3cb010-1c22-40c8-92d3-52e31353ad92" [label="AN1629: Analytic 1629"];
+    }
+    "x-mitre-analytic--475a8817-1ace-4bef-baaa-0f56979eb85a" -> "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="related-to"];
+    "x-mitre-analytic--632f7aef-f848-4147-95fa-2052bd373576" -> "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="related-to"];
+    "x-mitre-analytic--097ce8cb-9a38-4c8a-836c-cee15ccdf258" -> "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="related-to"];
+    "x-mitre-analytic--1c3cb010-1c22-40c8-92d3-52e31353ad92" -> "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" [label="related-to"];
+    "x-mitre-detection-strategy--f9d25557-f87b-4920-a98b-8a3c9df4bfce" -> "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611" [label="detects"];
+}

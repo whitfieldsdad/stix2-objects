@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" [label="AN0391: Analytic 0391", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="DC0016: Module Load"];
+        "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="DC0020: Process Modification"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="DET0139: Detection of Credential Harvesting via API Hooking"];
+    }
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" -> "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1" [label="related-to"];
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" -> "x-mitre-data-component--d5fca4e4-e47a-487b-873f-3d22f8865e96" [label="related-to"];
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--b8141218-1f71-4b65-a611-7c9c55038c4c" -> "x-mitre-detection-strategy--d918611a-9d07-4f8b-b70e-2fe1c2f75faf" [label="related-to"];
+}

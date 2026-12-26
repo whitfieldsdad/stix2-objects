@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="T1548.001: Setuid and Setgid", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+        "attack-pattern--c0df6533-30ee-4a4a-9c6d-17af5abdf0b2" [label="attack-pattern--c0df6533-30ee-4a4a-9c6d-17af5abdf0b2"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" [label="M1028: Operating System Configuration"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--4b072c90-bc7a-432b-940e-016fc1c01761" [label="S0276: Keydnap"];
+        "malware--11194d8b-fdce-45d2-8047-df15bb8f16bd" [label="S0401: Exaramel for Linux"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" [label="DET0110: Setuid/Setgid Privilege Abuse Detection (Linux/macOS)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--c0df6533-30ee-4a4a-9c6d-17af5abdf0b2" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="revoked-by"];
+    "course-of-action--2f316f6c-ae42-44fe-adf8-150989e0f6d3" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="mitigates"];
+    "malware--4b072c90-bc7a-432b-940e-016fc1c01761" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="uses"];
+    "malware--11194d8b-fdce-45d2-8047-df15bb8f16bd" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="uses"];
+    "x-mitre-detection-strategy--bc8cd246-1521-4643-a07e-428d45093b38" -> "attack-pattern--6831414d-bb70-42b7-8030-d4e06b2660c9" [label="detects"];
+}

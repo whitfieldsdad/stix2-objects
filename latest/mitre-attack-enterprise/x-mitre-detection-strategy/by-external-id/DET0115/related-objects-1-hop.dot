@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dd232215-bb7f-461f-ac3f-e7cf5612e396" [label="DET0115: Detection Strategy for Spearphishing via a Service across OS Platforms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="T1566.003: Spearphishing via Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c83f1d8c-ba54-4f2d-91b8-3006a2180497" [label="AN0320: Analytic 0320"];
+        "x-mitre-analytic--eed7a6f2-496d-47c6-bdfd-1b885b58a651" [label="AN0321: Analytic 0321"];
+        "x-mitre-analytic--262ce2a7-2c09-4f6d-8e9f-de57b814a2a2" [label="AN0322: Analytic 0322"];
+    }
+    "x-mitre-analytic--c83f1d8c-ba54-4f2d-91b8-3006a2180497" -> "x-mitre-detection-strategy--dd232215-bb7f-461f-ac3f-e7cf5612e396" [label="related-to"];
+    "x-mitre-analytic--eed7a6f2-496d-47c6-bdfd-1b885b58a651" -> "x-mitre-detection-strategy--dd232215-bb7f-461f-ac3f-e7cf5612e396" [label="related-to"];
+    "x-mitre-analytic--262ce2a7-2c09-4f6d-8e9f-de57b814a2a2" -> "x-mitre-detection-strategy--dd232215-bb7f-461f-ac3f-e7cf5612e396" [label="related-to"];
+    "x-mitre-detection-strategy--dd232215-bb7f-461f-ac3f-e7cf5612e396" -> "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="detects"];
+}

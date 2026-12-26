@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5d244477-26e2-4b3a-b882-fd74e366e07d" [label="DET0079: Detection of Remote Service Session Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" [label="T1563: Remote Service Session Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3c320df0-2a99-4bc4-b0f4-7af1675ccdb9" [label="AN0216: Analytic 0216"];
+        "x-mitre-analytic--fba8a3f5-74d0-47d2-a688-1bdcc99dae6b" [label="AN0217: Analytic 0217"];
+        "x-mitre-analytic--81889314-3404-4cfb-a650-52a5898b6f31" [label="AN0218: Analytic 0218"];
+    }
+    "x-mitre-analytic--3c320df0-2a99-4bc4-b0f4-7af1675ccdb9" -> "x-mitre-detection-strategy--5d244477-26e2-4b3a-b882-fd74e366e07d" [label="related-to"];
+    "x-mitre-analytic--fba8a3f5-74d0-47d2-a688-1bdcc99dae6b" -> "x-mitre-detection-strategy--5d244477-26e2-4b3a-b882-fd74e366e07d" [label="related-to"];
+    "x-mitre-analytic--81889314-3404-4cfb-a650-52a5898b6f31" -> "x-mitre-detection-strategy--5d244477-26e2-4b3a-b882-fd74e366e07d" [label="related-to"];
+    "x-mitre-detection-strategy--5d244477-26e2-4b3a-b882-fd74e366e07d" -> "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" [label="detects"];
+}

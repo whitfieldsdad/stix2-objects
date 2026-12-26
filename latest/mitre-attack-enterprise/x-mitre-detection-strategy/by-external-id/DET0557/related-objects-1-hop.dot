@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6f59bdfc-8352-4e6f-bef1-cc59b4e9b04d" [label="DET0557: Detection Strategy for Event Triggered Execution: AppInit DLLs (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc89ecbd-3d33-4a41-bcca-001e702d18fd" [label="T1546.010: AppInit DLLs"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e886b9c8-2187-4363-9043-1e5c60d75363" [label="AN1536: Analytic 1536"];
+    }
+    "x-mitre-analytic--e886b9c8-2187-4363-9043-1e5c60d75363" -> "x-mitre-detection-strategy--6f59bdfc-8352-4e6f-bef1-cc59b4e9b04d" [label="related-to"];
+    "x-mitre-detection-strategy--6f59bdfc-8352-4e6f-bef1-cc59b4e9b04d" -> "attack-pattern--cc89ecbd-3d33-4a41-bcca-001e702d18fd" [label="detects"];
+}

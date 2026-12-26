@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" [label="AN1374: Analytic 1374", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="DET0497: Detection of Defense Impairment through Disabled or Modified Tools across OS Platforms."];
+    }
+    "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--e542342f-5a08-408d-b292-797bcb2da5eb" -> "x-mitre-detection-strategy--a21019ad-f6d2-4806-be7b-01ba27c63147" [label="related-to"];
+}

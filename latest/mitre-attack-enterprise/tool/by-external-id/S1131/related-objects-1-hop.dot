@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" [label="S1131: NPPSPY", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+        "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="T1112: Modify Registry"];
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+        "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="T1552: Unsecured Credentials"];
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+        "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="T1684.001: Impersonation"];
+    }
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--435dfb86-2697-4867-85b5-2fef496c0517" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="uses"];
+    "tool--0630d1a7-54da-4a48-a6af-eb8a62b13c17" -> "attack-pattern--cd92d2b8-ce43-4666-9472-f1b4b9f4f8be" [label="uses"];
+}

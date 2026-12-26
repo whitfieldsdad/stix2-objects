@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a27b9b6b-b4b9-425c-885b-ab52834f0974" [label="DET0918: Detection of Audio-Visual Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4" [label="T1683.002: Audio-Visual Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--33712883-6871-4147-8272-7cd1c6c64ad6" [label="AN2061: Analytic 2061"];
+    }
+    "x-mitre-analytic--33712883-6871-4147-8272-7cd1c6c64ad6" -> "x-mitre-detection-strategy--a27b9b6b-b4b9-425c-885b-ab52834f0974" [label="related-to"];
+    "x-mitre-detection-strategy--a27b9b6b-b4b9-425c-885b-ab52834f0974" -> "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4" [label="detects"];
+}

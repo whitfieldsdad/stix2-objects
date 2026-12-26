@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1b067cad-c75b-484e-8aaa-4b058c8ec9f7" [label="AN1969: Analytic 1969", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0f7bb8ed-f114-48f6-b57f-d2047d11ca17" [label="DET0837: Detection of Botnet"];
+    }
+    "x-mitre-analytic--1b067cad-c75b-484e-8aaa-4b058c8ec9f7" -> "x-mitre-detection-strategy--0f7bb8ed-f114-48f6-b57f-d2047d11ca17" [label="related-to"];
+}

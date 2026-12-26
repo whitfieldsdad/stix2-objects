@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" [label="AN0882: Analytic 0882", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="DC0013: User Account Metadata"];
+        "x-mitre-data-component--4dcd8ba3-2075-4f8b-941e-39884ffaac08" [label="DC0046: Drive Modification"];
+        "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="DC0079: Driver Load"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="DET0316: Detection Strategy for Disk Content Wipe via Direct Access and Overwrite"];
+    }
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" -> "x-mitre-data-component--b5d0492b-cda4-421c-8e51-ed2b8d85c5d0" [label="related-to"];
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" -> "x-mitre-data-component--4dcd8ba3-2075-4f8b-941e-39884ffaac08" [label="related-to"];
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" -> "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="related-to"];
+    "x-mitre-analytic--d1ad1b0b-0050-4737-8993-73c2da8d143b" -> "x-mitre-detection-strategy--3a016ed2-47e0-414b-b90e-a44d1437354e" [label="related-to"];
+}

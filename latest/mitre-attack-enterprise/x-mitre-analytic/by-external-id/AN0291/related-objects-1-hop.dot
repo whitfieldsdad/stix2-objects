@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" [label="AN0291: Analytic 0291", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="DC0010: User Account Modification"];
+        "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="DC0069: Cloud Service Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="DET0104: Detect Modification of Authentication Processes Across Platforms"];
+    }
+    "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" -> "x-mitre-data-component--d27b0089-2c39-4b6c-84ff-303e48657e77" [label="related-to"];
+    "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" -> "x-mitre-data-component--e52d89f9-1710-4708-88a5-cbef77c4cd5e" [label="related-to"];
+    "x-mitre-analytic--20b6d23a-d1cc-494c-ac67-e7358835c674" -> "x-mitre-detection-strategy--d51dd574-9171-4c46-89bc-0e3bb1178dfe" [label="related-to"];
+}

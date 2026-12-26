@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="DET0529: Behavioral Detection of Native API Invocation via Unusual DLL Loads and Direct Syscalls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--391d824f-0ef1-47a0-b0ee-c59a75e27670" [label="T1106: Native API"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2a23296d-70f2-4e04-9a97-62d093ad1765" [label="AN1465: Analytic 1465"];
+        "x-mitre-analytic--552ff82d-467b-4aeb-a4c3-084ca24dbd3e" [label="AN1466: Analytic 1466"];
+        "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" [label="AN1467: Analytic 1467"];
+    }
+    "x-mitre-analytic--2a23296d-70f2-4e04-9a97-62d093ad1765" -> "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="related-to"];
+    "x-mitre-analytic--552ff82d-467b-4aeb-a4c3-084ca24dbd3e" -> "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="related-to"];
+    "x-mitre-analytic--5e02fe2a-7659-4871-b79e-7ea57373aa37" -> "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" [label="related-to"];
+    "x-mitre-detection-strategy--36654ec6-5019-4e79-b299-1fbf3a03e064" -> "attack-pattern--391d824f-0ef1-47a0-b0ee-c59a75e27670" [label="detects"];
+}

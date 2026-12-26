@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--99e60eb7-f2fa-4423-8c51-29832cd6e7ef" [label="DET0086: Detect WMI Event Subscription for Persistence via WmiPrvSE Process and MOF Compilation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" [label="T1546.003: Windows Management Instrumentation Event Subscription"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1a0640f0-e286-405f-9ab3-507c1abb77da" [label="AN0236: Analytic 0236"];
+    }
+    "x-mitre-analytic--1a0640f0-e286-405f-9ab3-507c1abb77da" -> "x-mitre-detection-strategy--99e60eb7-f2fa-4423-8c51-29832cd6e7ef" [label="related-to"];
+    "x-mitre-detection-strategy--99e60eb7-f2fa-4423-8c51-29832cd6e7ef" -> "attack-pattern--910906dd-8c0a-475a-9cc1-5e029e2fad58" [label="detects"];
+}

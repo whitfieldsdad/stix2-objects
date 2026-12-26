@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="T1056.003: Web Portal Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" [label="C0029: Cutting Edge"];
+        "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+        "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" [label="G1035: Winter Vivern"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--dd889a55-fb2c-4ec7-8e9f-c399939a49e1" [label="S1022: IceApple"];
+        "malware--a5818d36-e9b0-46da-842d-b727a5e36ea6" [label="S1116: WARPWIRE"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" [label="DET0480: Detection of Credential Harvesting via Web Portal Modification"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+    }
+    "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="subtechnique-of"];
+    "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "campaign--4fdd2487-26c1-494e-8702-ec5abe9aa1d9" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="mitigates"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "malware--dd889a55-fb2c-4ec7-8e9f-c399939a49e1" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "malware--a5818d36-e9b0-46da-842d-b727a5e36ea6" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="uses"];
+    "x-mitre-detection-strategy--8b2a91cd-4a15-4b25-9b75-581298f3ef82" -> "attack-pattern--69e5226d-05dc-4f15-95d7-44f5ed78d06e" [label="detects"];
+}

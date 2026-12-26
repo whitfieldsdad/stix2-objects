@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" [label="AN0126: Analytic 0126", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" [label="DET0045: Detection Strategy for Process Argument Spoofing on Windows"];
+    }
+    "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--84ad99e5-4e6e-4d07-93ae-9e55e6f99707" -> "x-mitre-detection-strategy--276ac500-e134-4852-96cd-8aa899ad0c7c" [label="related-to"];
+}

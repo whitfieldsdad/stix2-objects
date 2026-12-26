@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" [label="G0025: APT17", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54" [label="T1583.006: Web Services"];
+        "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="T1585: Establish Accounts"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--d69c8146-ab35-4d50-8382-6fc80e641d43" [label="S0069: BLACKCOFFEE"];
+    }
+    "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" -> "attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54" [label="uses"];
+    "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" -> "attack-pattern--cdfc5f0a-9bb9-4352-b896-553cfa2d8fd8" [label="uses"];
+    "intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae" -> "malware--d69c8146-ab35-4d50-8382-6fc80e641d43" [label="uses"];
+}

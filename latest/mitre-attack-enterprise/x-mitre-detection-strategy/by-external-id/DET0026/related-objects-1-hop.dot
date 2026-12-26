@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b661f959-953f-4329-a43a-f1b060e7626b" [label="DET0026: Windows Detection Strategy for T1547.012 - Print Processor DLL Persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="T1547.012: Print Processors"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ffe7278f-7cd1-402f-a3a7-dcc7a363b031" [label="AN0074: Analytic 0074"];
+    }
+    "x-mitre-analytic--ffe7278f-7cd1-402f-a3a7-dcc7a363b031" -> "x-mitre-detection-strategy--b661f959-953f-4329-a43a-f1b060e7626b" [label="related-to"];
+    "x-mitre-detection-strategy--b661f959-953f-4329-a43a-f1b060e7626b" -> "attack-pattern--2de47683-f398-448f-b947-9abcc3e32fad" [label="detects"];
+}

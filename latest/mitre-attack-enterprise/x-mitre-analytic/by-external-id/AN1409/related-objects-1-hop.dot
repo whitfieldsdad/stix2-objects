@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--fe1cff12-9772-4ba9-92bc-c26eae79da24" [label="AN1409: Analytic 1409", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6c59d987-c339-4743-bdb0-0eb21285deb7" [label="DET0510: Detection Strategy for SVG Smuggling with Script Execution and Delivery Behavior"];
+    }
+    "x-mitre-analytic--fe1cff12-9772-4ba9-92bc-c26eae79da24" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--fe1cff12-9772-4ba9-92bc-c26eae79da24" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--fe1cff12-9772-4ba9-92bc-c26eae79da24" -> "x-mitre-detection-strategy--6c59d987-c339-4743-bdb0-0eb21285deb7" [label="related-to"];
+}

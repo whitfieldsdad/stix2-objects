@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--461e3a2b-2315-4550-abb4-0bd73b0ceaa6" [label="DET0341: Clipboard Data Access with Anomalous Context", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--30973a08-aed9-4edf-8604-9084ce1b5c4f" [label="T1115: Clipboard Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--48e4aceb-38dd-4bf2-8074-9fee8436985b" [label="AN0965: Analytic 0965"];
+        "x-mitre-analytic--38252d77-0b46-4e00-8732-3ce1f8491472" [label="AN0966: Analytic 0966"];
+        "x-mitre-analytic--ab9a4c72-f7ce-4721-8c9f-c5d9c966b600" [label="AN0967: Analytic 0967"];
+    }
+    "x-mitre-analytic--48e4aceb-38dd-4bf2-8074-9fee8436985b" -> "x-mitre-detection-strategy--461e3a2b-2315-4550-abb4-0bd73b0ceaa6" [label="related-to"];
+    "x-mitre-analytic--38252d77-0b46-4e00-8732-3ce1f8491472" -> "x-mitre-detection-strategy--461e3a2b-2315-4550-abb4-0bd73b0ceaa6" [label="related-to"];
+    "x-mitre-analytic--ab9a4c72-f7ce-4721-8c9f-c5d9c966b600" -> "x-mitre-detection-strategy--461e3a2b-2315-4550-abb4-0bd73b0ceaa6" [label="related-to"];
+    "x-mitre-detection-strategy--461e3a2b-2315-4550-abb4-0bd73b0ceaa6" -> "attack-pattern--30973a08-aed9-4edf-8604-9084ce1b5c4f" [label="detects"];
+}

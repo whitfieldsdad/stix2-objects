@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ebd61e14-852c-403b-8b50-7e15a1c32d05" [label="AN1082: Analytic 1082", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4a89bf52-7be1-405d-8d02-462e52553bc5" [label="DET0384: Behavioral Detection of Unix Shell Execution"];
+    }
+    "x-mitre-analytic--ebd61e14-852c-403b-8b50-7e15a1c32d05" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--ebd61e14-852c-403b-8b50-7e15a1c32d05" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ebd61e14-852c-403b-8b50-7e15a1c32d05" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--ebd61e14-852c-403b-8b50-7e15a1c32d05" -> "x-mitre-detection-strategy--4a89bf52-7be1-405d-8d02-462e52553bc5" [label="related-to"];
+}

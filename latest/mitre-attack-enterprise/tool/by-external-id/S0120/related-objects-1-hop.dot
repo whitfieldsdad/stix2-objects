@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--4f45dfeb-fe51-4df0-8db3-edf7dd0513fe" [label="S0120: Fgdump", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="T1003.002: Security Account Manager"];
+    }
+    "tool--4f45dfeb-fe51-4df0-8db3-edf7dd0513fe" -> "attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011" [label="uses"];
+}

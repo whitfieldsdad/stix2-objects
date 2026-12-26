@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3268135a-a73f-4594-95e6-6ea8813a39d3" [label="DET0857: Detection of Employee Names", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="T1589.003: Employee Names"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8a75f571-49f8-4df8-b02c-fad2189273ee" [label="AN1989: Analytic 1989"];
+    }
+    "x-mitre-analytic--8a75f571-49f8-4df8-b02c-fad2189273ee" -> "x-mitre-detection-strategy--3268135a-a73f-4594-95e6-6ea8813a39d3" [label="related-to"];
+    "x-mitre-detection-strategy--3268135a-a73f-4594-95e6-6ea8813a39d3" -> "attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156" [label="detects"];
+}

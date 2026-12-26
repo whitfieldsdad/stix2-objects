@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" [label="DET0178: Behavioral Detection of Unauthorized VNC Remote Control Sessions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="T1021.005: VNC"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7c91d6c7-4591-41b1-9c08-0c0660b07d24" [label="AN0504: Analytic 0504"];
+        "x-mitre-analytic--9032a591-de05-44c2-b1f6-3d711f417cce" [label="AN0505: Analytic 0505"];
+        "x-mitre-analytic--b88251d3-6406-4512-a55f-a6bc3493e2ad" [label="AN0506: Analytic 0506"];
+    }
+    "x-mitre-analytic--7c91d6c7-4591-41b1-9c08-0c0660b07d24" -> "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" [label="related-to"];
+    "x-mitre-analytic--9032a591-de05-44c2-b1f6-3d711f417cce" -> "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" [label="related-to"];
+    "x-mitre-analytic--b88251d3-6406-4512-a55f-a6bc3493e2ad" -> "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" [label="related-to"];
+    "x-mitre-detection-strategy--bb431f45-c3fe-4b98-8dd7-70346b56c880" -> "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="detects"];
+}

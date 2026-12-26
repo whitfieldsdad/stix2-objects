@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" [label="AN0557: Analytic 0557", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="DET0193: Detection Strategy for Stored Data Manipulation across OS Platforms."];
+    }
+    "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--23b6aee9-90fc-46b8-bf8b-36043218f393" -> "x-mitre-detection-strategy--e3776b4e-00b0-44cd-9e77-5df960a979d7" [label="related-to"];
+}

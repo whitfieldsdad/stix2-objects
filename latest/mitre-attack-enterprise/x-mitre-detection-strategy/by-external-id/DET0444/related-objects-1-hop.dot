@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" [label="DET0444: Detection of Command and Control Over Application Layer Protocols", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="T1071: Application Layer Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--908aa2d1-f1c0-456b-9c9f-b984b309e51c" [label="AN1225: Analytic 1225"];
+        "x-mitre-analytic--989a524f-cf9a-4fcc-a21f-ac5aac46f0ed" [label="AN1226: Analytic 1226"];
+        "x-mitre-analytic--c2b959ca-75f4-4291-9812-0b065e7bb395" [label="AN1227: Analytic 1227"];
+        "x-mitre-analytic--c5117811-b262-4920-90d9-001d25b6305b" [label="AN1228: Analytic 1228"];
+    }
+    "x-mitre-analytic--908aa2d1-f1c0-456b-9c9f-b984b309e51c" -> "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" [label="related-to"];
+    "x-mitre-analytic--989a524f-cf9a-4fcc-a21f-ac5aac46f0ed" -> "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" [label="related-to"];
+    "x-mitre-analytic--c2b959ca-75f4-4291-9812-0b065e7bb395" -> "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" [label="related-to"];
+    "x-mitre-analytic--c5117811-b262-4920-90d9-001d25b6305b" -> "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" [label="related-to"];
+    "x-mitre-detection-strategy--155cab5b-c70b-4cfb-ba52-f62a21836b19" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="detects"];
+}

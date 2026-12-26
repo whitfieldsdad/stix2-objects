@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" [label="AN0135: Analytic 0135", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="DET0049: Behavioral Detection of Network History and Configuration Tampering"];
+    }
+    "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" -> "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="related-to"];
+}

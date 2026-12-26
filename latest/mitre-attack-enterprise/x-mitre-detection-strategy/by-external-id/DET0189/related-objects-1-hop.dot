@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6ab338c4-9ed3-4f63-9462-b13cea5a68b0" [label="DET0189: Detection Strategy for Indicator Removal from Tools - Post-AV Evasion Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="T1027.005: Indicator Removal from Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2c94147a-a556-4fa1-92f8-d3c4367f6f2e" [label="AN0540: Analytic 0540"];
+        "x-mitre-analytic--66bab948-9baa-4f5c-b259-333eb2ac08ad" [label="AN0541: Analytic 0541"];
+        "x-mitre-analytic--3ef92295-ecbf-417a-b72a-f6cd189ca3a1" [label="AN0542: Analytic 0542"];
+    }
+    "x-mitre-analytic--2c94147a-a556-4fa1-92f8-d3c4367f6f2e" -> "x-mitre-detection-strategy--6ab338c4-9ed3-4f63-9462-b13cea5a68b0" [label="related-to"];
+    "x-mitre-analytic--66bab948-9baa-4f5c-b259-333eb2ac08ad" -> "x-mitre-detection-strategy--6ab338c4-9ed3-4f63-9462-b13cea5a68b0" [label="related-to"];
+    "x-mitre-analytic--3ef92295-ecbf-417a-b72a-f6cd189ca3a1" -> "x-mitre-detection-strategy--6ab338c4-9ed3-4f63-9462-b13cea5a68b0" [label="related-to"];
+    "x-mitre-detection-strategy--6ab338c4-9ed3-4f63-9462-b13cea5a68b0" -> "attack-pattern--b0533c6e-8fea-4788-874f-b799cacc4b92" [label="detects"];
+}

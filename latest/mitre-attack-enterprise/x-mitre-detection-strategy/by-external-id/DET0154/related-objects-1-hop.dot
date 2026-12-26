@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d3a3919f-2f04-49f4-808e-1f88538ee02b" [label="DET0154: Detect Screensaver-Based Persistence via Registry and Execution Chains", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="T1546.002: Screensaver"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--86dbac4c-1cba-4056-84a1-604eefbb11ac" [label="AN0441: Analytic 0441"];
+    }
+    "x-mitre-analytic--86dbac4c-1cba-4056-84a1-604eefbb11ac" -> "x-mitre-detection-strategy--d3a3919f-2f04-49f4-808e-1f88538ee02b" [label="related-to"];
+    "x-mitre-detection-strategy--d3a3919f-2f04-49f4-808e-1f88538ee02b" -> "attack-pattern--ce4b7013-640e-48a9-b501-d0025a95f4bf" [label="detects"];
+}

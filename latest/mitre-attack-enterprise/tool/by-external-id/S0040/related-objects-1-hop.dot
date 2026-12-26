@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" [label="S0040: HTRAN", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="T1014: Rootkit"];
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb" [label="G0005: APT12"];
+        "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" [label="G0093: GALLIUM"];
+    }
+    "intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb" -> "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" [label="uses"];
+    "intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258" -> "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" [label="uses"];
+    "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" -> "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="uses"];
+    "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="uses"];
+    "tool--d5e96a35-7b0b-4c6a-9533-d63ecbda563e" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="uses"];
+}

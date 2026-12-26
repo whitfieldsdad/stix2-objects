@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--33b9e38f-103c-412d-bdcf-904a91fff1e4" [label="S0227: spwebmember", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="T1213.002: Sharepoint"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+    }
+    "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" -> "tool--33b9e38f-103c-412d-bdcf-904a91fff1e4" [label="uses"];
+    "tool--33b9e38f-103c-412d-bdcf-904a91fff1e4" -> "attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a" [label="uses"];
+}

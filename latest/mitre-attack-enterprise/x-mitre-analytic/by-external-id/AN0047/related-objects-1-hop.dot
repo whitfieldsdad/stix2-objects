@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" [label="AN0047: Analytic 0047", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="DET0015: Detection Strategy for Exclusive Control"];
+    }
+    "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+    "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--f84124d2-8bc6-4dae-a579-f0ddb0338a2f" -> "x-mitre-detection-strategy--1d8154f6-6890-4441-863f-007600867088" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--59354e08-ed82-4b95-99c5-aed3996473e1" [label="AN0174: Analytic 0174", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--195e8d37-dfe6-4dc8-8012-dc80984872aa" [label="DET0063: Cross-Platform Behavioral Detection of Python Execution"];
+    }
+    "x-mitre-analytic--59354e08-ed82-4b95-99c5-aed3996473e1" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--59354e08-ed82-4b95-99c5-aed3996473e1" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--59354e08-ed82-4b95-99c5-aed3996473e1" -> "x-mitre-detection-strategy--195e8d37-dfe6-4dc8-8012-dc80984872aa" [label="related-to"];
+}

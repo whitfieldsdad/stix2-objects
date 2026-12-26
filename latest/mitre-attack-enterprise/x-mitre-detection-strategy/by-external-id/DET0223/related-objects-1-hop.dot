@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="DET0223: Detection of Adversary Abuse of Software Deployment Tools", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--39ec0aa6-935a-44d3-b206-211981dec3bd" [label="AN0623: Analytic 0623"];
+        "x-mitre-analytic--bbb8adb2-434a-483e-af3c-4843241e2158" [label="AN0624: Analytic 0624"];
+        "x-mitre-analytic--94e3c24f-01ee-45bc-89c0-7024ada7cc66" [label="AN0625: Analytic 0625"];
+        "x-mitre-analytic--2e6218d1-1f84-4dc5-8ab5-c24835aafbab" [label="AN0626: Analytic 0626"];
+        "x-mitre-analytic--82acd5d4-70e1-4f3e-b059-15bdc55cf4bf" [label="AN0627: Analytic 0627"];
+    }
+    "x-mitre-analytic--39ec0aa6-935a-44d3-b206-211981dec3bd" -> "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="related-to"];
+    "x-mitre-analytic--bbb8adb2-434a-483e-af3c-4843241e2158" -> "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="related-to"];
+    "x-mitre-analytic--94e3c24f-01ee-45bc-89c0-7024ada7cc66" -> "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="related-to"];
+    "x-mitre-analytic--2e6218d1-1f84-4dc5-8ab5-c24835aafbab" -> "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="related-to"];
+    "x-mitre-analytic--82acd5d4-70e1-4f3e-b059-15bdc55cf4bf" -> "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" [label="related-to"];
+    "x-mitre-detection-strategy--ea1f5423-64b9-44eb-824f-251aa0faccd2" -> "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="detects"];
+}

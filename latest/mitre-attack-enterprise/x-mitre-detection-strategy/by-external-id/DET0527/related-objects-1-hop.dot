@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="DET0527: Right-to-Left Override Masquerading Detection via Filename and Execution Context", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="T1036.002: Right-to-Left Override"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" [label="AN1461: Analytic 1461"];
+        "x-mitre-analytic--667326a7-1f31-4ef1-92c1-6cb5241dadcf" [label="AN1462: Analytic 1462"];
+        "x-mitre-analytic--7a72f91d-9c16-4724-b87d-3e5448f81b51" [label="AN1463: Analytic 1463"];
+    }
+    "x-mitre-analytic--fb330f70-f0f4-4a5b-9b91-37d29a097a4c" -> "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="related-to"];
+    "x-mitre-analytic--667326a7-1f31-4ef1-92c1-6cb5241dadcf" -> "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="related-to"];
+    "x-mitre-analytic--7a72f91d-9c16-4724-b87d-3e5448f81b51" -> "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" [label="related-to"];
+    "x-mitre-detection-strategy--c3c32822-80b2-4399-8e82-15cefaa80333" -> "attack-pattern--77eae145-55db-4519-8ae5-77b0c7215d69" [label="detects"];
+}

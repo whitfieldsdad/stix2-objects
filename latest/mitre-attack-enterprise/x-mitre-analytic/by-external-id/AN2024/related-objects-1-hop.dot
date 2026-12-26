@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" [label="AN2024: Analytic 2024", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="DC0096: Passive DNS"];
+        "x-mitre-data-component--ff9b665a-598b-4bcb-8b2a-a87566aa1256" [label="DC0101: Domain Registration"];
+        "x-mitre-data-component--2e521444-7295-4dec-96c1-7595b2df7811" [label="DC0103: Active DNS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--354dfdf4-9da9-45b5-909c-13f5702fc263" [label="DET0892: Detection of Domains"];
+    }
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" -> "x-mitre-data-component--cc150ad8-ecfa-4340-9aaa-d21165873bd4" [label="related-to"];
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" -> "x-mitre-data-component--ff9b665a-598b-4bcb-8b2a-a87566aa1256" [label="related-to"];
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" -> "x-mitre-data-component--2e521444-7295-4dec-96c1-7595b2df7811" [label="related-to"];
+    "x-mitre-analytic--68a7b414-9864-46c6-b629-bec6f07b5c31" -> "x-mitre-detection-strategy--354dfdf4-9da9-45b5-909c-13f5702fc263" [label="related-to"];
+}

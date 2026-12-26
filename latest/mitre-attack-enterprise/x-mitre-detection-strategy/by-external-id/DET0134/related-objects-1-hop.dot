@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--119f2b00-82ac-41fb-96ac-728bf56a8a29" [label="DET0134: Detect Suspicious Access to Windows Credential Manager", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="T1555.004: Windows Credential Manager"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--207b58a9-7e3b-41ca-bb5a-c66b24210a83" [label="AN0378: Analytic 0378"];
+    }
+    "x-mitre-analytic--207b58a9-7e3b-41ca-bb5a-c66b24210a83" -> "x-mitre-detection-strategy--119f2b00-82ac-41fb-96ac-728bf56a8a29" [label="related-to"];
+    "x-mitre-detection-strategy--119f2b00-82ac-41fb-96ac-728bf56a8a29" -> "attack-pattern--d336b553-5da9-46ca-98a8-0b23f49fb447" [label="detects"];
+}

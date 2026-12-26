@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ce26e75b-f8bf-45d5-b0fd-601e3d8fd800" [label="DET0886: Detection of Spearphishing Voice", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="T1598.004: Spearphishing Voice"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--80e453fd-8191-474a-b577-7a575ef5fe87" [label="AN2018: Analytic 2018"];
+    }
+    "x-mitre-analytic--80e453fd-8191-474a-b577-7a575ef5fe87" -> "x-mitre-detection-strategy--ce26e75b-f8bf-45d5-b0fd-601e3d8fd800" [label="related-to"];
+    "x-mitre-detection-strategy--ce26e75b-f8bf-45d5-b0fd-601e3d8fd800" -> "attack-pattern--6a5d222a-a7e0-4656-b110-782c33098289" [label="detects"];
+}

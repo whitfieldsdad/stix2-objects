@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="DET0385: Detect Access and Parsing of .bash_history Files for Credential Harvesting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="T1552.003: Shell History"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" [label="AN1085: Analytic 1085"];
+        "x-mitre-analytic--ead38dff-ee26-477d-be5a-69b52dc8bd50" [label="AN1086: Analytic 1086"];
+    }
+    "x-mitre-analytic--12be6c5f-213a-464f-b780-ac06f20ab763" -> "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="related-to"];
+    "x-mitre-analytic--ead38dff-ee26-477d-be5a-69b52dc8bd50" -> "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" [label="related-to"];
+    "x-mitre-detection-strategy--653b555a-590f-40e4-9400-f14d0ed92252" -> "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3" [label="detects"];
+}

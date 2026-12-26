@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="T1542: Pre-OS Boot", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" [label="T1542.001: System Firmware"];
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+        "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="T1542.003: Bootkit"];
+        "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" [label="T1542.004: ROMMONkit"];
+        "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" [label="T1542.005: TFTP Boot"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" [label="M1035: Limit Access to Resource Over Network"];
+        "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" [label="M1046: Boot Integrity"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" [label="M1051: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" [label="DET0278: Detection Strategy for T1542 Pre-OS Boot"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--a6557c75-798f-42e4-be70-ab4502e0a3bc" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--28abec6c-4443-4b03-8206-07f2e264a6b4" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="subtechnique-of"];
+    "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--1dcaeb21-9348-42ea-950a-f842aaf1ae1f" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--7da0387c-ba92-4553-b291-b636ee42b2eb" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="mitigates"];
+    "x-mitre-detection-strategy--abf6c96c-09f3-4bea-a5b7-1177f99881bc" -> "attack-pattern--7f0ca133-88c4-40c6-a62f-b3083a7fbc2e" [label="detects"];
+}

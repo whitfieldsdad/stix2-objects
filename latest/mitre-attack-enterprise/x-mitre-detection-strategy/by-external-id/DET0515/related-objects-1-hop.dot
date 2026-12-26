@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="DET0515: Detection Strategy for T1528 - Steal Application Access Token", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="T1528: Steal Application Access Token"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--78821450-c84f-498f-abf2-b43211fa4218" [label="AN1423: Analytic 1423"];
+        "x-mitre-analytic--70f6482e-e93b-45a5-9b8c-ba7fd0c8220a" [label="AN1424: Analytic 1424"];
+        "x-mitre-analytic--a064fdd2-4293-4aff-a91b-e06ac8bf9262" [label="AN1425: Analytic 1425"];
+        "x-mitre-analytic--da365d5b-c955-46f6-99c2-cd57a3560a57" [label="AN1426: Analytic 1426"];
+        "x-mitre-analytic--0677b819-0586-454c-9f4d-c861ccaf1b73" [label="AN1427: Analytic 1427"];
+    }
+    "x-mitre-analytic--78821450-c84f-498f-abf2-b43211fa4218" -> "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="related-to"];
+    "x-mitre-analytic--70f6482e-e93b-45a5-9b8c-ba7fd0c8220a" -> "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="related-to"];
+    "x-mitre-analytic--a064fdd2-4293-4aff-a91b-e06ac8bf9262" -> "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="related-to"];
+    "x-mitre-analytic--da365d5b-c955-46f6-99c2-cd57a3560a57" -> "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="related-to"];
+    "x-mitre-analytic--0677b819-0586-454c-9f4d-c861ccaf1b73" -> "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" [label="related-to"];
+    "x-mitre-detection-strategy--58bdb4c6-510b-4ffc-9703-852614116ac8" -> "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="detects"];
+}

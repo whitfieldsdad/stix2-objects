@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" [label="C0052: SPACEHOP Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="T1090.003: Multi-hop Proxy"];
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="T1583.003: Virtual Private Server"];
+        "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="T1588.002: Tool"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="G0004: Ke3chang"];
+        "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" [label="G1023: APT5"];
+    }
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "attack-pattern--a782ebe2-daba-42c7-bc82-e8e9d923162d" [label="uses"];
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="uses"];
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "attack-pattern--79da0971-3147-4af6-a4f5-e8cd447cd795" [label="uses"];
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0" [label="uses"];
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c" [label="attributed-to"];
+    "campaign--83e1f587-34da-44cc-b65b-a72479cb1616" -> "intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9" [label="attributed-to"];
+}

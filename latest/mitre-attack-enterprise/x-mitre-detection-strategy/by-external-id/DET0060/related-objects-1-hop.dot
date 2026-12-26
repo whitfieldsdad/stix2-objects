@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="DET0060: Detect Ingress Tool Transfers via Behavioral Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="T1105: Ingress Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f20d9241-84cc-4393-b2fb-798241da73fa" [label="AN0165: Analytic 0165"];
+        "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" [label="AN0166: Analytic 0166"];
+        "x-mitre-analytic--56552a3e-9934-4809-97a4-67d62f29478c" [label="AN0167: Analytic 0167"];
+        "x-mitre-analytic--fac5b2df-a58d-424e-a351-7d7ca05260e8" [label="AN0168: Analytic 0168"];
+        "x-mitre-analytic--c93951a7-7f78-40cf-a891-30d6c6a9bee6" [label="AN0169: Analytic 0169"];
+    }
+    "x-mitre-analytic--f20d9241-84cc-4393-b2fb-798241da73fa" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+    "x-mitre-analytic--62d55c57-54a3-4c6f-8d0d-2684fa26c347" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+    "x-mitre-analytic--56552a3e-9934-4809-97a4-67d62f29478c" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+    "x-mitre-analytic--fac5b2df-a58d-424e-a351-7d7ca05260e8" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+    "x-mitre-analytic--c93951a7-7f78-40cf-a891-30d6c6a9bee6" -> "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" [label="related-to"];
+    "x-mitre-detection-strategy--67677c4c-5778-49eb-ae74-1920645b8554" -> "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add" [label="detects"];
+}

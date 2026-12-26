@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" [label="T1027.018: Invisible Unicode", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--809bc57b-4d4c-43de-b698-448334ed8185" [label="S9010: GlassWorm"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" [label="DET0920: Detection Strategy for Invisible Unicode"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="subtechnique-of"];
+    "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "malware--809bc57b-4d4c-43de-b698-448334ed8185" -> "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" [label="uses"];
+    "x-mitre-detection-strategy--ded7322c-64ba-4f6b-9aca-77a537798cab" -> "attack-pattern--e9b75bb0-b5ec-42c8-b728-f4f424d9c39e" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--26a281d7-c49e-4e36-ab51-26a757559cf0" [label="DET0064: Detection Strategy for Hijack Execution Flow through Path Interception by Unquoted Path", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="T1574.009: Path Interception by Unquoted Path"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a972f507-cf1b-4e2f-acdc-877a7891b7cf" [label="AN0176: Analytic 0176"];
+    }
+    "x-mitre-analytic--a972f507-cf1b-4e2f-acdc-877a7891b7cf" -> "x-mitre-detection-strategy--26a281d7-c49e-4e36-ab51-26a757559cf0" [label="related-to"];
+    "x-mitre-detection-strategy--26a281d7-c49e-4e36-ab51-26a757559cf0" -> "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="detects"];
+}

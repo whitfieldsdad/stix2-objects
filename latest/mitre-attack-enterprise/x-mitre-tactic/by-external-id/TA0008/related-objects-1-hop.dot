@@ -1,0 +1,63 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="TA0008: Lateral Movement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" [label="T1021.001: Remote Desktop Protocol"];
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+        "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="T1021.003: Distributed Component Object Model"];
+        "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" [label="T1021.004: SSH"];
+        "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" [label="T1021.005: VNC"];
+        "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" [label="T1021.006: Windows Remote Management"];
+        "attack-pattern--8861073d-d1b8-4941-82ce-dce621d398f0" [label="T1021.007: Cloud Services"];
+        "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" [label="T1021.008: Direct Cloud VM Connections"];
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" [label="T1021: Remote Services"];
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+        "attack-pattern--246fd3c7-f5e3-466d-8787-4c13d9e3b61c" [label="T1080: Taint Shared Content"];
+        "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="T1091: Replication Through Removable Media"];
+        "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="T1210: Exploitation of Remote Services"];
+        "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="T1534: Internal Spearphishing"];
+        "attack-pattern--f005e783-57d4-4837-88ad-dbe7faee1c51" [label="T1550.001: Application Access Token"];
+        "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" [label="T1550.002: Pass the Hash"];
+        "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="T1550.003: Pass the Ticket"];
+        "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="T1550.004: Web Session Cookie"];
+        "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" [label="T1550: Use Alternate Authentication Material"];
+        "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" [label="T1563.001: SSH Hijacking"];
+        "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c" [label="T1563.002: RDP Hijacking"];
+        "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" [label="T1563: Remote Service Session Hijacking"];
+        "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" [label="T1570: Lateral Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--eafc1b4c-5e56-4965-bd4e-66a6a89c88cc" [label="enterprise-attack: Enterprise ATT&CK"];
+    }
+    "attack-pattern--eb062747-2193-45de-8fa2-e62549c37ddf" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--8861073d-d1b8-4941-82ce-dce621d398f0" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--45241b9e-9bbc-4826-a2cc-78855e51ca09" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--246fd3c7-f5e3-466d-8787-4c13d9e3b61c" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--f005e783-57d4-4837-88ad-dbe7faee1c51" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--e624264c-033a-424d-9fd7-fc9c3bbdb03e" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--51a14c76-dd3b-440b-9c20-2bf91d25a814" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+    "x-mitre-matrix--eafc1b4c-5e56-4965-bd4e-66a6a89c88cc" -> "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e" [label="related-to"];
+}

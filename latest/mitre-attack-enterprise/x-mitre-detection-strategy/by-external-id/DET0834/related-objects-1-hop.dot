@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--80d1271b-a18a-469a-a60a-81d8f468b0e6" [label="DET0834: Detection of Upload Tool", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d" [label="T1608.002: Upload Tool"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4403499c-b81c-4d0e-896c-67178547ac18" [label="AN1966: Analytic 1966"];
+    }
+    "x-mitre-analytic--4403499c-b81c-4d0e-896c-67178547ac18" -> "x-mitre-detection-strategy--80d1271b-a18a-469a-a60a-81d8f468b0e6" [label="related-to"];
+    "x-mitre-detection-strategy--80d1271b-a18a-469a-a60a-81d8f468b0e6" -> "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d" [label="detects"];
+}

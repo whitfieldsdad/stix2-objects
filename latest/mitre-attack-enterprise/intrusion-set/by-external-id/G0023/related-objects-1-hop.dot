@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70" [label="G0023: APT16", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" [label="T1584.004: Server"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--3cab1b76-2f40-4cd0-8d2c-7ed16eeb909c" [label="S0064: ELMER"];
+    }
+    "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70" -> "attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5" [label="uses"];
+    "intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70" -> "malware--3cab1b76-2f40-4cd0-8d2c-7ed16eeb909c" [label="uses"];
+}

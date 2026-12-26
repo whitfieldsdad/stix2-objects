@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--d6257b8e-869c-41c0-8731-fdca40858a91" [label="DC0009: User Account Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5882d2ff-289e-454d-9146-81306c154be3" [label="AN0113: Analytic 0113"];
+        "x-mitre-analytic--2c5d3103-2b9c-4b56-b415-c01e055fff64" [label="AN0337: Analytic 0337"];
+        "x-mitre-analytic--ba6c8c55-ee38-4219-a426-a3f1e04c7a8a" [label="AN0338: Analytic 0338"];
+    }
+    "x-mitre-analytic--5882d2ff-289e-454d-9146-81306c154be3" -> "x-mitre-data-component--d6257b8e-869c-41c0-8731-fdca40858a91" [label="related-to"];
+    "x-mitre-analytic--2c5d3103-2b9c-4b56-b415-c01e055fff64" -> "x-mitre-data-component--d6257b8e-869c-41c0-8731-fdca40858a91" [label="related-to"];
+    "x-mitre-analytic--ba6c8c55-ee38-4219-a426-a3f1e04c7a8a" -> "x-mitre-data-component--d6257b8e-869c-41c0-8731-fdca40858a91" [label="related-to"];
+}

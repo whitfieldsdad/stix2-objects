@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="T1546.001: Change Default File Association", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="T1546: Event Triggered Execution"];
+        "attack-pattern--68c96494-1a50-403e-8844-69a6af278c68" [label="attack-pattern--68c96494-1a50-403e-8844-69a6af278c68"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae" [label="S0692: SILENTTRINITY"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--61585647-dcc0-4c46-9333-c59796997826" [label="DET0061: Detect Default File Association Hijack via Registry & Execution Correlation on Windows"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="TA0003: Persistence"];
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" -> "attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db" [label="subtechnique-of"];
+    "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" -> "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92" [label="related-to"];
+    "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "attack-pattern--68c96494-1a50-403e-8844-69a6af278c68" -> "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="revoked-by"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="uses"];
+    "tool--1244e058-fa10-48cb-b484-0bcf671107ae" -> "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="uses"];
+    "x-mitre-detection-strategy--61585647-dcc0-4c46-9333-c59796997826" -> "attack-pattern--98034fef-d9fb-4667-8dc4-2eab6231724c" [label="detects"];
+}

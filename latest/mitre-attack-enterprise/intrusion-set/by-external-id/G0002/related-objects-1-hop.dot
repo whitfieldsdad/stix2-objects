@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f" [label="G0002: Moafee", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="T1027.001: Binary Padding"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--b42378e0-f147-496f-992a-26a49705395b" [label="S0012: PoisonIvy"];
+    }
+    "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f" -> "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="uses"];
+    "intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f" -> "malware--b42378e0-f147-496f-992a-26a49705395b" [label="uses"];
+}

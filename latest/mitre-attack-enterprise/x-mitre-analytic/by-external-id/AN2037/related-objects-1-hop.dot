@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" [label="AN2037: Analytic 2037", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="DET0899: Detect Social Engineering"];
+    }
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--54bb8256-cbe8-4088-9cff-b03711bd7841" -> "x-mitre-detection-strategy--48923678-0fb6-4d14-986b-2f6adeb8c421" [label="related-to"];
+}

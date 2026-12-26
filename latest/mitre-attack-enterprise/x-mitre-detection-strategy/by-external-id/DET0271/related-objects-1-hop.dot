@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3ac249d7-5e15-47b4-a507-18d94b11de4d" [label="DET0271: Detect Domain Controller Authentication Process Modification (Skeleton Key)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="T1556.001: Domain Controller Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--40882c73-344f-4138-894e-049b9bb1f460" [label="AN0757: Analytic 0757"];
+    }
+    "x-mitre-analytic--40882c73-344f-4138-894e-049b9bb1f460" -> "x-mitre-detection-strategy--3ac249d7-5e15-47b4-a507-18d94b11de4d" [label="related-to"];
+    "x-mitre-detection-strategy--3ac249d7-5e15-47b4-a507-18d94b11de4d" -> "attack-pattern--d4b96d2c-1032-4b22-9235-2b5b649d0605" [label="detects"];
+}

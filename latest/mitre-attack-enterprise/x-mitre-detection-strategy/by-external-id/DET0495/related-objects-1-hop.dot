@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="DET0495: Detection Strategy for Financial Theft", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="T1657: Financial Theft"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" [label="AN1361: Analytic 1361"];
+        "x-mitre-analytic--efdca1e1-5a4a-4039-99ab-1cdb7e50e52c" [label="AN1362: Analytic 1362"];
+        "x-mitre-analytic--ce3ebda8-d47e-4730-a1f4-3366d33a98ab" [label="AN1363: Analytic 1363"];
+        "x-mitre-analytic--3bac57c4-1539-4048-b325-88032c78ed08" [label="AN1364: Analytic 1364"];
+        "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" [label="AN1365: Analytic 1365"];
+    }
+    "x-mitre-analytic--f2aef85a-c1ea-4d1a-b359-32692c973cdc" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+    "x-mitre-analytic--efdca1e1-5a4a-4039-99ab-1cdb7e50e52c" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+    "x-mitre-analytic--ce3ebda8-d47e-4730-a1f4-3366d33a98ab" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+    "x-mitre-analytic--3bac57c4-1539-4048-b325-88032c78ed08" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+    "x-mitre-analytic--03364dc1-4b76-4a30-83cf-ae101b960d8e" -> "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" [label="related-to"];
+    "x-mitre-detection-strategy--e767f434-dda3-41fe-a9ea-e7aaae251e61" -> "attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3" [label="detects"];
+}

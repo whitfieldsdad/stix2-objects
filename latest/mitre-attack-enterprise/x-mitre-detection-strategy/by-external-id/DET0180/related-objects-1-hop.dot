@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--300931b1-bd28-4e91-ba6e-585f3563e8e4" [label="DET0180: Detection Strategy for T1547.009 – Shortcut Modification (Windows)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ab929c6-ee2d-4fb5-aab4-b14be2ed7179" [label="T1547.009: Shortcut Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5f9fdff8-55ed-4b1e-8889-46b376ce7149" [label="AN0510: Analytic 0510"];
+    }
+    "x-mitre-analytic--5f9fdff8-55ed-4b1e-8889-46b376ce7149" -> "x-mitre-detection-strategy--300931b1-bd28-4e91-ba6e-585f3563e8e4" [label="related-to"];
+    "x-mitre-detection-strategy--300931b1-bd28-4e91-ba6e-585f3563e8e4" -> "attack-pattern--4ab929c6-ee2d-4fb5-aab4-b14be2ed7179" [label="detects"];
+}

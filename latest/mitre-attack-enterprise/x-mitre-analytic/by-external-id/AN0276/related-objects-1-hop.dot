@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ceb2c722-f9ec-41de-980e-d8848b1cb20c" [label="AN0276: Analytic 0276", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+        "x-mitre-data-component--4dcd8ba3-2075-4f8b-941e-39884ffaac08" [label="DC0046: Drive Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e90ab093-47a3-4c05-80b1-1919d2362ea9" [label="DET0099: Detection Strategy for T1542.001 Pre-OS Boot: System Firmware"];
+    }
+    "x-mitre-analytic--ceb2c722-f9ec-41de-980e-d8848b1cb20c" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--ceb2c722-f9ec-41de-980e-d8848b1cb20c" -> "x-mitre-data-component--4dcd8ba3-2075-4f8b-941e-39884ffaac08" [label="related-to"];
+    "x-mitre-analytic--ceb2c722-f9ec-41de-980e-d8848b1cb20c" -> "x-mitre-detection-strategy--e90ab093-47a3-4c05-80b1-1919d2362ea9" [label="related-to"];
+}

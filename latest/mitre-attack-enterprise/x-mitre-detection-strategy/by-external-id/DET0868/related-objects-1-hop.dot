@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--95d3b171-2fc3-4e58-a5c9-4d98c3691c88" [label="DET0868: Detection of Wordlist Scanning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="T1595.003: Wordlist Scanning"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--56622fce-489a-4ed9-b1fb-e525939667d4" [label="AN2000: Analytic 2000"];
+    }
+    "x-mitre-analytic--56622fce-489a-4ed9-b1fb-e525939667d4" -> "x-mitre-detection-strategy--95d3b171-2fc3-4e58-a5c9-4d98c3691c88" [label="related-to"];
+    "x-mitre-detection-strategy--95d3b171-2fc3-4e58-a5c9-4d98c3691c88" -> "attack-pattern--bed04f7d-e48a-4e76-bd0f-4c57fe31fc46" [label="detects"];
+}

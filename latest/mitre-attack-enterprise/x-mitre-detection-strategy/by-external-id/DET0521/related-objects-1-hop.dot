@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--909c86ca-ddd0-4e96-8464-39f5f80ef20e" [label="DET0521: Behavioral Detection of Spoofed GUI Credential Prompts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d" [label="T1056.002: GUI Input Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ea127140-2f66-4c3d-93ab-215c210ad6c5" [label="AN1440: Analytic 1440"];
+        "x-mitre-analytic--c4ff3b74-bba1-4129-b246-50213e77336d" [label="AN1441: Analytic 1441"];
+        "x-mitre-analytic--3b327a8f-0ea3-4848-b34a-58029e5edf57" [label="AN1442: Analytic 1442"];
+    }
+    "x-mitre-analytic--ea127140-2f66-4c3d-93ab-215c210ad6c5" -> "x-mitre-detection-strategy--909c86ca-ddd0-4e96-8464-39f5f80ef20e" [label="related-to"];
+    "x-mitre-analytic--c4ff3b74-bba1-4129-b246-50213e77336d" -> "x-mitre-detection-strategy--909c86ca-ddd0-4e96-8464-39f5f80ef20e" [label="related-to"];
+    "x-mitre-analytic--3b327a8f-0ea3-4848-b34a-58029e5edf57" -> "x-mitre-detection-strategy--909c86ca-ddd0-4e96-8464-39f5f80ef20e" [label="related-to"];
+    "x-mitre-detection-strategy--909c86ca-ddd0-4e96-8464-39f5f80ef20e" -> "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d" [label="detects"];
+}

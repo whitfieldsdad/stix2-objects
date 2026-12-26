@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--cfdf2a13-7059-4532-9d1c-f9129b0e3f7b" [label="DET0041: Detection of Lifecycle Policy Modifications for Triggered Deletion in IaaS Cloud Storage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="T1485.001: Lifecycle-Triggered Deletion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f6f90ad5-3182-4b1a-a612-51b251a8a34c" [label="AN0117: Analytic 0117"];
+    }
+    "x-mitre-analytic--f6f90ad5-3182-4b1a-a612-51b251a8a34c" -> "x-mitre-detection-strategy--cfdf2a13-7059-4532-9d1c-f9129b0e3f7b" [label="related-to"];
+    "x-mitre-detection-strategy--cfdf2a13-7059-4532-9d1c-f9129b0e3f7b" -> "attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4" [label="detects"];
+}

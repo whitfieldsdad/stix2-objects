@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--78340b60-535e-4f2e-a376-c6fcc53a3c4a" [label="DET0481: Windows COM Hijacking Detection via Registry and DLL Load Correlation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bc0f5e80-91c0-4e04-9fbb-e4e332c85dae" [label="T1546.015: Component Object Model Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cda93955-7500-49dd-9150-94bedae91d22" [label="AN1323: Analytic 1323"];
+    }
+    "x-mitre-analytic--cda93955-7500-49dd-9150-94bedae91d22" -> "x-mitre-detection-strategy--78340b60-535e-4f2e-a376-c6fcc53a3c4a" [label="related-to"];
+    "x-mitre-detection-strategy--78340b60-535e-4f2e-a376-c6fcc53a3c4a" -> "attack-pattern--bc0f5e80-91c0-4e04-9fbb-e4e332c85dae" [label="detects"];
+}

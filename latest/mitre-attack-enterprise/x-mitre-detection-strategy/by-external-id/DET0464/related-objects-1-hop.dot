@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" [label="DET0464: Behavioral Detection of Wi-Fi Discovery Activity", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="T1016.002: Wi-Fi Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8d58973f-7fd7-435e-86b8-58f9b399f89f" [label="AN1280: Analytic 1280"];
+        "x-mitre-analytic--1f3a6d61-9658-4c9b-92af-5c711206e3fa" [label="AN1281: Analytic 1281"];
+        "x-mitre-analytic--ce2233bb-9715-4e7b-8603-7218f8bae326" [label="AN1282: Analytic 1282"];
+    }
+    "x-mitre-analytic--8d58973f-7fd7-435e-86b8-58f9b399f89f" -> "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" [label="related-to"];
+    "x-mitre-analytic--1f3a6d61-9658-4c9b-92af-5c711206e3fa" -> "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" [label="related-to"];
+    "x-mitre-analytic--ce2233bb-9715-4e7b-8603-7218f8bae326" -> "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" [label="related-to"];
+    "x-mitre-detection-strategy--baea10fc-7921-4ae2-bfe6-572c3f107303" -> "attack-pattern--494ab9f0-36e0-4b06-b10d-57285b040a06" [label="detects"];
+}

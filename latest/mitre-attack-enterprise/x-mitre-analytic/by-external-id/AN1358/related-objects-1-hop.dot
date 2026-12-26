@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" [label="AN1358: Analytic 1358", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="DET0493: Detect Abuse of Inter-Process Communication (T1559)"];
+    }
+    "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--ae8e028c-2c3a-4ac0-964f-d0b59533190d" -> "x-mitre-detection-strategy--b38e114c-f00f-4c70-9623-267da801625a" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" [label="AN0428: Analytic 0428", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--73ff2dcc-24b1-4368-b9dc-706dd9e68354" [label="DC0054: Drive Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" [label="DET0150: Detection Strategy for File Creation or Modification of Boot Files"];
+    }
+    "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" -> "x-mitre-data-component--73ff2dcc-24b1-4368-b9dc-706dd9e68354" [label="related-to"];
+    "x-mitre-analytic--7edc8ff6-0616-4fab-a7b7-1bd3d08cc0b1" -> "x-mitre-detection-strategy--74252ca3-585e-466f-8020-ed77ebda3369" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--b52d6583-14a2-4ddc-8527-87fd2142558f" [label="S0231: Invoke-PSImage", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="T1027.003: Steganography"];
+        "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="T1027.009: Embedded Payloads"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "tool--b52d6583-14a2-4ddc-8527-87fd2142558f" [label="uses"];
+    "tool--b52d6583-14a2-4ddc-8527-87fd2142558f" -> "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="uses"];
+    "tool--b52d6583-14a2-4ddc-8527-87fd2142558f" -> "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="uses"];
+}

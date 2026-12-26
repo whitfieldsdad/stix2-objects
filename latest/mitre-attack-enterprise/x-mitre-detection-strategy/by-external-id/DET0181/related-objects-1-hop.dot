@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" [label="DET0181: Detection Strategy for SQL Stored Procedures Abuse via T1505.001", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="T1505.001: SQL Stored Procedures"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f9fb1a46-02f0-4d89-a3d9-6bed04bd47be" [label="AN0511: Analytic 0511"];
+        "x-mitre-analytic--2e039fd4-a1f6-4c4b-b47a-56c257335298" [label="AN0512: Analytic 0512"];
+    }
+    "x-mitre-analytic--f9fb1a46-02f0-4d89-a3d9-6bed04bd47be" -> "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" [label="related-to"];
+    "x-mitre-analytic--2e039fd4-a1f6-4c4b-b47a-56c257335298" -> "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" [label="related-to"];
+    "x-mitre-detection-strategy--101bde37-6150-45c6-bf88-3a8cda39b2f0" -> "attack-pattern--f9e9365a-9ca2-4d9c-8e7c-050d73d1101a" [label="detects"];
+}

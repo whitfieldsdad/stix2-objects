@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4b5df4bb-4903-4c66-9900-30bc046447be" [label="DET0884: Detection of Acquire Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="T1650: Acquire Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a62c45c3-3471-4366-9f7c-738fbd9473bd" [label="AN2016: Analytic 2016"];
+    }
+    "x-mitre-analytic--a62c45c3-3471-4366-9f7c-738fbd9473bd" -> "x-mitre-detection-strategy--4b5df4bb-4903-4c66-9900-30bc046447be" [label="related-to"];
+    "x-mitre-detection-strategy--4b5df4bb-4903-4c66-9900-30bc046447be" -> "attack-pattern--d21bb61f-08ad-4dc1-b001-81ca6cb79954" [label="detects"];
+}

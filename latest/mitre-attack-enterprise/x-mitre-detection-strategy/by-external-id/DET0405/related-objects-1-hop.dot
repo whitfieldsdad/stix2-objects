@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ae3cb4bc-da0a-4e5b-b4ad-96617eccefaf" [label="DET0405: Detection Strategy for LNK Icon Smuggling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc" [label="T1027.012: LNK Icon Smuggling"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--11dd0dbf-e880-43d2-99f7-4b6bf9d821fa" [label="AN1134: Analytic 1134"];
+    }
+    "x-mitre-analytic--11dd0dbf-e880-43d2-99f7-4b6bf9d821fa" -> "x-mitre-detection-strategy--ae3cb4bc-da0a-4e5b-b4ad-96617eccefaf" [label="related-to"];
+    "x-mitre-detection-strategy--ae3cb4bc-da0a-4e5b-b4ad-96617eccefaf" -> "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc" [label="detects"];
+}

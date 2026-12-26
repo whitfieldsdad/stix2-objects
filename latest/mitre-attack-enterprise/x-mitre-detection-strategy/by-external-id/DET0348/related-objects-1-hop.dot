@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" [label="DET0348: Detection Strategy for Exfiltration Over C2 Channel", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="T1041: Exfiltration Over C2 Channel"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--28c16139-9ce1-4dd7-b26a-e257f37e246c" [label="AN0988: Analytic 0988"];
+        "x-mitre-analytic--6914dd62-46a6-4de4-9c0b-afe1cb5b075d" [label="AN0989: Analytic 0989"];
+        "x-mitre-analytic--deb57305-6324-404d-a9d0-00aa0c285920" [label="AN0990: Analytic 0990"];
+        "x-mitre-analytic--f8998263-e55f-428f-b8d0-46d9e31277d2" [label="AN0991: Analytic 0991"];
+    }
+    "x-mitre-analytic--28c16139-9ce1-4dd7-b26a-e257f37e246c" -> "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" [label="related-to"];
+    "x-mitre-analytic--6914dd62-46a6-4de4-9c0b-afe1cb5b075d" -> "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" [label="related-to"];
+    "x-mitre-analytic--deb57305-6324-404d-a9d0-00aa0c285920" -> "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" [label="related-to"];
+    "x-mitre-analytic--f8998263-e55f-428f-b8d0-46d9e31277d2" -> "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" [label="related-to"];
+    "x-mitre-detection-strategy--beb3a98c-f1a4-434a-81e7-29d178b14db2" -> "attack-pattern--92d7da27-2d91-488e-a00c-059dc162766d" [label="detects"];
+}

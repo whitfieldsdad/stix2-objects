@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" [label="M1016: Vulnerability Scanning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="T1190: Exploit Public-Facing Application"];
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+        "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="T1210: Exploitation of Remote Services"];
+    }
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c" [label="mitigates"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="mitigates"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="mitigates"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="mitigates"];
+    "course-of-action--15437c6d-b998-4a36-be41-4ace3d54d266" -> "attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82" [label="mitigates"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" [label="DET0285: Multi-Event Behavioral Detection for DCOM-Based Remote Code Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="T1021.003: Distributed Component Object Model"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" [label="AN0791: Analytic 0791"];
+    }
+    "x-mitre-analytic--0f94823c-ac95-48d8-9716-58f59d39974c" -> "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" [label="related-to"];
+    "x-mitre-detection-strategy--dbaaa57a-ef28-44c0-bc56-25bc20dc8f28" -> "attack-pattern--68a0c5ed-bee2-4513-830d-5b0d650139bd" [label="detects"];
+}

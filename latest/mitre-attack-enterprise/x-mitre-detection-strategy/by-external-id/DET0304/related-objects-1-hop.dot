@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" [label="DET0304: Detection Strategy for Endpoint DoS via Application or System Exploitation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" [label="T1499.004: Application or System Exploitation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6bb68520-c27e-435a-86b5-eb2ce7841cb2" [label="AN0850: Analytic 0850"];
+        "x-mitre-analytic--2f4d199c-4d62-4d7d-8c6e-3ec358c22e76" [label="AN0851: Analytic 0851"];
+        "x-mitre-analytic--e6b92e19-5bc8-414b-b200-96ed6d286388" [label="AN0852: Analytic 0852"];
+        "x-mitre-analytic--f1aae71a-6460-4c08-9aa7-49743f766a71" [label="AN0853: Analytic 0853"];
+    }
+    "x-mitre-analytic--6bb68520-c27e-435a-86b5-eb2ce7841cb2" -> "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" [label="related-to"];
+    "x-mitre-analytic--2f4d199c-4d62-4d7d-8c6e-3ec358c22e76" -> "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" [label="related-to"];
+    "x-mitre-analytic--e6b92e19-5bc8-414b-b200-96ed6d286388" -> "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" [label="related-to"];
+    "x-mitre-analytic--f1aae71a-6460-4c08-9aa7-49743f766a71" -> "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" [label="related-to"];
+    "x-mitre-detection-strategy--28d6ebc3-3b01-45e1-b48e-6491364d23e9" -> "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" [label="detects"];
+}

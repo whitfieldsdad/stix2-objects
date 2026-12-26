@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--96c3e267-9dde-45cb-b700-e27c1a672cf8" [label="DET0224: Detect Abuse of Component Object Model (T1559.001)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64" [label="T1559.001: Component Object Model"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8a7a7e80-c28e-42b2-a222-c1d75932c986" [label="AN0628: Analytic 0628"];
+    }
+    "x-mitre-analytic--8a7a7e80-c28e-42b2-a222-c1d75932c986" -> "x-mitre-detection-strategy--96c3e267-9dde-45cb-b700-e27c1a672cf8" [label="related-to"];
+    "x-mitre-detection-strategy--96c3e267-9dde-45cb-b700-e27c1a672cf8" -> "attack-pattern--2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64" [label="detects"];
+}

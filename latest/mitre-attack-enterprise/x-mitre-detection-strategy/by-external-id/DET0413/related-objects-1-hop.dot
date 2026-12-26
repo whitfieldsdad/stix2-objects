@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="DET0413: Abuse of Information Repositories for Data Collection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7dce56f3-43db-4787-ae13-bd2ce6851088" [label="AN1160: Analytic 1160"];
+        "x-mitre-analytic--59faf79f-831d-436b-9ce3-e5c1d338da6c" [label="AN1161: Analytic 1161"];
+        "x-mitre-analytic--3655f892-ed0d-4b76-9173-ecb7eebacd8a" [label="AN1162: Analytic 1162"];
+        "x-mitre-analytic--eac7b88d-0ee2-4fbf-9e0b-ea73c376ccb3" [label="AN1163: Analytic 1163"];
+    }
+    "x-mitre-analytic--7dce56f3-43db-4787-ae13-bd2ce6851088" -> "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="related-to"];
+    "x-mitre-analytic--59faf79f-831d-436b-9ce3-e5c1d338da6c" -> "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="related-to"];
+    "x-mitre-analytic--3655f892-ed0d-4b76-9173-ecb7eebacd8a" -> "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="related-to"];
+    "x-mitre-analytic--eac7b88d-0ee2-4fbf-9e0b-ea73c376ccb3" -> "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" [label="related-to"];
+    "x-mitre-detection-strategy--48e8d8b1-0117-48bd-a32d-f4e43b665bf3" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="detects"];
+}

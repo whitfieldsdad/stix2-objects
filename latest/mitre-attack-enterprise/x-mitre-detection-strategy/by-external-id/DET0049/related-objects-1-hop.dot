@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="DET0049: Behavioral Detection of Network History and Configuration Tampering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="T1070.007: Clear Network Connection History and Configurations"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d71c4839-8d23-41f4-b59a-8bd2c3517d1e" [label="AN0133: Analytic 0133"];
+        "x-mitre-analytic--0bd02555-3b54-4425-84c8-118b95857df1" [label="AN0134: Analytic 0134"];
+        "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" [label="AN0135: Analytic 0135"];
+        "x-mitre-analytic--5258feec-def7-43e0-bbe9-459ba53d3e28" [label="AN0136: Analytic 0136"];
+    }
+    "x-mitre-analytic--d71c4839-8d23-41f4-b59a-8bd2c3517d1e" -> "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="related-to"];
+    "x-mitre-analytic--0bd02555-3b54-4425-84c8-118b95857df1" -> "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="related-to"];
+    "x-mitre-analytic--d01951d8-aae8-48b6-afd3-68c86fc167b1" -> "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="related-to"];
+    "x-mitre-analytic--5258feec-def7-43e0-bbe9-459ba53d3e28" -> "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" [label="related-to"];
+    "x-mitre-detection-strategy--45ac24cf-b8f4-44d5-97e1-3efe2bf28abc" -> "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc" [label="detects"];
+}

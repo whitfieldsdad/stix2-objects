@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="T1587.002: Code Signing Certificates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="T1587: Develop Capabilities"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" [label="C0022: Operation Dream Job"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" [label="M1056: Pre-compromise"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0" [label="G0040: Patchwork"];
+        "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" [label="G0056: PROMETHIUM"];
+        "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" [label="G1034: Daggerfly"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c8a4587f-6fa1-4a94-844b-ee731f1c33be" [label="DET0833: Detection of Code Signing Certificates"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="TA0042: Resource Development"];
+    }
+    "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" -> "attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf" [label="subtechnique-of"];
+    "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" -> "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400" [label="related-to"];
+    "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="uses"];
+    "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="mitigates"];
+    "intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="uses"];
+    "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="uses"];
+    "intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="uses"];
+    "x-mitre-detection-strategy--c8a4587f-6fa1-4a94-844b-ee731f1c33be" -> "attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf" [label="detects"];
+}

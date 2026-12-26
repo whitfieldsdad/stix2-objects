@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="DET0573: Cross-Platform Detection of Data Transfer to Cloud Account", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="T1537: Transfer Data to Cloud Account"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" [label="AN1580: Analytic 1580"];
+        "x-mitre-analytic--60b2d6f4-1bf0-4c52-8923-ac8e3b8088d4" [label="AN1581: Analytic 1581"];
+        "x-mitre-analytic--d1ef9a86-7781-4b9e-9178-c2e5b1782c1f" [label="AN1582: Analytic 1582"];
+    }
+    "x-mitre-analytic--383dda28-1d76-4605-a53d-07829f3d7ef8" -> "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="related-to"];
+    "x-mitre-analytic--60b2d6f4-1bf0-4c52-8923-ac8e3b8088d4" -> "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="related-to"];
+    "x-mitre-analytic--d1ef9a86-7781-4b9e-9178-c2e5b1782c1f" -> "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" [label="related-to"];
+    "x-mitre-detection-strategy--22a31282-d190-449b-a102-2d562f906b7d" -> "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6" [label="detects"];
+}

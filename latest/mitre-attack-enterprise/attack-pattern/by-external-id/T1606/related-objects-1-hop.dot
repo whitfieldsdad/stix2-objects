@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="T1606: Forge Web Credentials", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="T1606.001: Web Cookies"];
+        "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" [label="T1606.002: SAML Tokens"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" [label="C0068: Hugging Face Agent Intrusion Campaign"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" [label="M1018: User Account Management"];
+        "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" [label="M1026: Privileged Account Management"];
+        "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" [label="M1047: Audit"];
+        "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" [label="M1054: Software Configuration"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--44f32d03-50ce-480f-b531-481bcc6dc0a8" [label="DET0260: Detection Strategy for Forged Web Credentials"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="TA0006: Credential Access"];
+    }
+    "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="subtechnique-of"];
+    "attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="subtechnique-of"];
+    "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" -> "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263" [label="related-to"];
+    "campaign--3171d7bf-38f3-4049-b852-d88a8840c818" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="uses"];
+    "course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="mitigates"];
+    "course-of-action--9bb9e696-bff8-4ae1-9454-961fc7d91d5f" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="mitigates"];
+    "course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="mitigates"];
+    "course-of-action--b5dbb4c5-b0b1-40b1-80b6-e9e84ab90067" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="mitigates"];
+    "x-mitre-detection-strategy--44f32d03-50ce-480f-b531-481bcc6dc0a8" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="detects"];
+}
