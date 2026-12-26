@@ -9,7 +9,7 @@ from pipeline.constants import DATASET_INDEX_FILES, MAPPING_NAME_PREFIX, MAPPING
 from pipeline.files import replace_file_when_complete
 from pipeline.notebooks import render_notebook
 
-NOTEBOOK_FILE = os.path.join(PROJECT_ROOT_DIR, "DATASETS.qmd")
+NOTEBOOK_FILE = os.path.join(PROJECT_ROOT_DIR, "README.qmd")
 
 PUBLISHERS_BY_HOSTNAME = {
     "github.com": "GitHub",
@@ -60,7 +60,7 @@ def get_notebook(latest: list[dict], historical: list[dict]) -> str:
 
     lines = [
         "---",
-        "title: Dataset index",
+        "title: Curated collection of STIX 2 bundles",
         "format:",
         "  gfm:",
         "    toc: true",
@@ -96,8 +96,8 @@ def get_notebook(latest: list[dict], historical: list[dict]) -> str:
 
 class GenerateDatasetsMarkdownFileFlow(FlowSpec):
     """
-    Generate `DATASETS.qmd` from the dataset index files (i.e. `latest-datasets.json` and `historical-datasets.json`), and
-    render it as `DATASETS.md` using Quarto. Every dataset is listed, no matter which ones are in `DATASET_DIRS`.
+    Generate `README.qmd` from the dataset index files (i.e. `latest-datasets.json` and `historical-datasets.json`), and
+    render it as `README.md` using Quarto. Every dataset is listed, no matter which ones are in `DATASET_DIRS`.
     """
     overwrite = Parameter(
         "overwrite",
