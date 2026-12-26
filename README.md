@@ -17,15 +17,11 @@
 
 ## How the datasets are related
 
-> The latest version of each dataset, with the number of objects that it has. On the lines, nodes are objects that are in both datasets, and edges are relationships that are in both datasets or go from one to the other
-
 ### By dataset
 
 ![How each dataset is related](docs/relationships-between-datasets.svg)
 
 ### By dataset and object type
-
-> Types of objects that aren’t related to other datasets are left out
 
 ![How each type of object in each dataset is related](docs/relationships-between-datasets-by-object-type.svg)
 
