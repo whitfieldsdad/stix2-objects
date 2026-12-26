@@ -12,6 +12,7 @@ FLOWS = [
     "summarize_stix_bundles",
     "generate_json_schemas",
     "generate_directed_graphs",
+    "generate_object_graphs",
     "generate_notebooks",
     "render_notebooks",
     "generate_combined_graphs",
