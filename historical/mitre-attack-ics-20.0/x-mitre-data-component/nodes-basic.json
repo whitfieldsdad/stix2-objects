@@ -1,0 +1,326 @@
+[
+    {
+        "id": "x-mitre-data-component--1177a4c5-31c8-400c-8544-9071166afa0e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0045",
+        "name": "Windows Registry Key Deletion",
+        "description": "The removal of a registry key within the Windows operating system.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4658 - Registry Key Handle Closed: Captures when a handle to a registry key is closed, which may indicate deletion.\n    - Event ID 4660 - Object Deleted: Logs when a registry key is deleted.\n- Sysmon (System Monitor) for Windows\n    - Sysmon Event ID 12 - Registry Key Deleted: Logs when a registry key is removed.\n    - Sysmon Event ID 13 - Registry Value Deleted: Captures removal of specific registry values.\n- Endpoint Detection and Response (EDR) Solutions\n    - Monitor registry deletions for suspicious behavior.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0082",
+        "name": "Network Connection Creation",
+        "description": "The initial establishment of a network session, where a system or process initiates a connection to a local or remote endpoint. This typically involves capturing socket information (source/destination IP, ports, protocol) and tracking session metadata. Monitoring these events helps detect lateral movement, exfiltration, and command-and-control (C2) activities.\n\n*Data Collection Measures:*\n\n- Windows:\n    - Event ID 5156 \u2013 Filtering Platform Connection - Logs network connections permitted by Windows Filtering Platform (WFP).\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated - Captures process, source/destination IP, ports, and parent process.\n- Linux/macOS:\n    - Netfilter (iptables), nftables logs - Tracks incoming and outgoing network connections.\n    - AuditD (`connect` syscall) - Logs TCP, UDP, and ICMP connections.\n    - Zeek (`conn.log`) - Captures protocol, duration, and bytes transferred.\n- Cloud & Network Infrastructure:\n    - AWS VPC Flow Logs / Azure NSG Flow Logs - Logs IP traffic at the network level in cloud environments.\n    - Zeek (conn.log) or Suricata (network events) - Captures packet metadata for detection and correlation.\n- Endpoint Detection & Response (EDR):\n    - Detect anomalous network activity such as new C2 connections or data exfiltration attempts.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-10-13T17:43:42.443Z"
+    },
+    {
+        "id": "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0055",
+        "name": "File Access",
+        "description": "To events where a file is opened or accessed, making its contents available to the requester. This includes reading, executing, or interacting with files by authorized or unauthorized entities. Examples include logging file access events (e.g., Windows Event ID 4663), monitoring file reads, and detecting unusual file access patterns. Examples: \n\n- File Read Operations: A user opens a sensitive document (e.g., financial_report.xlsx) on a shared drive.\n- File Execution: A script or executable file is accessed and executed (e.g., malware.exe is run from a temporary directory).\n- Unauthorized File Access: An unauthorized user attempts to access a protected configuration file (e.g., `/etc/passwd` on Linux or `System32` files on Windows).\n- File Access Patterns: Bulk access to multiple files in a short time (e.g., mass access to documents on a file server).\n- File Access via Network: Files on a network share are accessed remotely (e.g., logs of SMB file access).",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:44.861Z"
+    },
+    {
+        "id": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0039",
+        "name": "File Creation",
+        "description": "A new file is created on a system or network storage. This action often signifies an operation such as saving a document, writing data, or deploying a file. Logging these events helps identify legitimate or potentially malicious file creation activities. Examples include logging file creation events (e.g., Sysmon Event ID 11 or Linux auditd logs). ",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:40.408Z"
+    },
+    {
+        "id": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0085",
+        "name": "Network Traffic Content",
+        "description": "The full packet capture (PCAP) or session data that logs both protocol headers and payload content. This allows analysts to inspect command and control (C2) traffic, exfiltration, and other suspicious activity within network communications. Unlike metadata-based logs, full content analysis enables deeper protocol inspection, payload decoding, and forensic investigations.\n\n*Data Collection Measures:*\n\n- Network Packet Capture (Full Content Logging)\n    - Wireshark / tcpdump / tshark\n        - Full packet captures (PCAP files) for manual analysis or IDS correlation. `tcpdump -i eth0 -w capture.pcap`\n    - Zeek (formerly Bro)\n        - Extracts protocol headers and payload details into structured logs. `echo \"redef Log::default_store = Log::ASCII;\" > local.zeek | zeek -Cr capture.pcap local.zeek`\n    - Suricata / Snort (IDS/IPS with PCAP Logging)\n        - Deep packet inspection (DPI) with signature-based and behavioral analysis. `suricata -c /etc/suricata/suricata.yaml -i eth0 -l /var/log/suricata`\n- Host-Based Collection\n    - Sysmon Event ID 22 \u2013 DNS Query Logging, Captures DNS requests made by processes, useful for detecting C2 domains.\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated, Logs process-to-network connection relationships.\n    - AuditD (Linux) \u2013 syscall=connect, Monitors outbound network requests from processes. `auditctl -a always,exit -F arch=b64 -S connect -k network_activity`\n- Cloud & SaaS Traffic Collection\n    - AWS VPC Flow Logs / Azure NSG Flow Logs / Google VPC Flow Logs, Captures metadata about inbound/outbound network traffic.\n    - Cloud IDS (AWS GuardDuty, Azure Sentinel, Google Chronicle), Detects malicious activity in cloud environments by analyzing network traffic patterns.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-10-13T17:43:41.384Z"
+    },
+    {
+        "id": "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0088",
+        "name": "Logon Session Metadata",
+        "description": "Contextual data about a logon session, such as username, logon type, access tokens (security context, user SIDs, logon identifiers, and logon SID), and any activity associated within it",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-10-13T17:43:51.337Z"
+    },
+    {
+        "id": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0032",
+        "name": "Process Creation",
+        "description": "Refers to the event in which a new process (executable) is initialized by an operating system. This can involve parent-child process relationships, process arguments, and environmental variables. Monitoring process creation is crucial for detecting malicious behaviors, such as execution of unauthorized binaries, scripting abuse, or privilege escalation attempts.. ",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:45.184Z"
+    },
+    {
+        "id": "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0042",
+        "name": "Drive Creation",
+        "description": "The activity of assigning a new drive letter or creating a mount point for a data storage device, such as a USB, network share, or external hard drive, enabling access to its content on a host system. Examples: \n\n- USB Drive Insertion: A USB drive is plugged in and automatically assigned the letter `E:\\` on a Windows machine.\n- Network Drive Mapping: A network share `\\\\server\\share` is mapped to the drive `Z:\\`.\n- Virtual Drive Creation: A virtual disk is mounted on `/mnt/virtualdrive` using an ISO image or a virtual hard disk (VHD).\n- Cloud Storage Mounting: Google Drive is mounted as `G:\\` on a Windows machine using a cloud sync tool.\n- External Storage Integration: An external HDD or SSD is connected and assigned `/mnt/external` on a Linux system..",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:56.655Z"
+    },
+    {
+        "id": "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0109",
+        "name": "Process/Event Alarm",
+        "description": "This includes a list of any process alarms or alerts produced to indicate unusual or concerning activity within the operational process (e.g., increased temperature/pressure)",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2026-10-13T17:43:51.984Z"
+    },
+    {
+        "id": "x-mitre-data-component--4dcd8ba3-2075-4f8b-941e-39884ffaac08",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0046",
+        "name": "Drive Modification",
+        "description": "The alteration of a drive letter, mount point, or other attributes of a data storage device, which could involve reassignment, renaming, permissions changes, or other modifications. Examples: \n\n- Drive Letter Reassignment: A USB drive previously assigned `E:\\` is reassigned to `D:\\` on a Windows machine.\n- Mount Point Change: On a Linux system, a mounted storage device at `/mnt/external` is moved to `/mnt/storage`.\n- Drive Permission Changes: A shared drive's permissions are modified to allow write access for unauthorized users or processes.\n- Renaming of a Drive: A network drive labeled \"HR_Share\" is renamed to \"Shared_Resources.\"\n- Modification of Cloud-Integrated Drives: A cloud storage mount such as Google Drive is modified to sync only specific folders.\n\nThis data component can be collected through the following measures:\n\nWindows Event Logs\n\n- Relevant Events:\n    - Event ID 98: Indicates changes to a volume (e.g., drive letter reassignment).\n    - Event ID 1006: Logs permission modifications or changes to removable storage.\n- Configuration: Enable \"Storage Operational Logs\" in the Event Viewer:\n`Applications and Services Logs > Microsoft > Windows > Storage-Tiering > Operational`\n\nLinux System Logs\n\n- Auditd Configuration: Add audit rules to track changes to mounted drives: `auditctl -w /mnt/ -p w -k drive_modification`\n- Command-Line Monitoring: Use `dmesg` or `journalctl` to observe drive modifications.\n\nmacOS System Logs\n\n- Unified Logs: Collect mount or drive modification events: `log show --info | grep \"Volume modified\"`\n- Command-Line Monitoring: Use `diskutil` to track changes:\n\nEndpoint Detection and Response (EDR) Tools\n\n- Configure policies in EDR solutions to monitor and log changes to drive configurations or attributes.\n\nSIEM Tools\n\n- Aggregate logs from multiple systems into a centralized platform like Splunk to correlate events and alert on suspicious drive modification activities.\n",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0060",
+        "name": "Service Creation",
+        "description": "The registration of a new service or daemon on an operating system.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4697 - Captures the creation of a new Windows service.\n    - Event ID 7045 - Captures services installed by administrators or adversaries.\n    - Event ID 7034 - Could indicate malicious service modification or exploitation.\n- Sysmon Logs\n    - Sysmon Event ID 1 - Process Creation (captures service executables).\n    - Sysmon Event ID 4 - Service state changes (detects service installation).\n    - Sysmon Event ID 13 - Registry modifications (captures service persistence changes).\n- PowerShell Logging\n    - Monitor `New-Service` and `Set-Service` PowerShell cmdlets in Event ID 4104 (Script Block Logging).\n- Linux/macOS Collection Methods\n    - AuditD & Syslog Daemon Logs (`/var/log/syslog`, `/var/log/messages`, `/var/log/daemon.log`)\n    - AuditD Rules:\n        - `auditctl -w /etc/systemd/system -p wa -k service_creation`\n        - Detects changes to `systemd` service configurations.\n- Systemd Journals (`journalctl -u <service_name>`)\n    - Captures newly created systemd services.\n- LaunchDaemons & LaunchAgents (macOS)\n    - Monitor `/Library/LaunchDaemons/` and `/Library/LaunchAgents/` for new plist files.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:53.579Z"
+    },
+    {
+        "id": "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0033",
+        "name": "Process Termination",
+        "description": "The exit or termination of a running process on a system. This can occur due to normal operations, user-initiated commands, or malicious actions such as process termination by malware to disable security controls.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:45.560Z"
+    },
+    {
+        "id": "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0059",
+        "name": "File Metadata",
+        "description": "contextual information about a file, including attributes such as the file's name, size, type, content (e.g., signatures, headers, media), user/owner, permissions, timestamps, and other related properties. File metadata provides insights into a file's characteristics and can be used to detect malicious activity, unauthorized modifications, or other anomalies. Examples: \n\n- File Ownership and Permissions: Checking the owner and permissions of a critical configuration file like /etc/passwd on Linux or C:\\Windows\\System32\\config\\SAM on Windows.\n- Timestamps: Analyzing the creation, modification, and access timestamps of a file.\n- File Content and Signatures: Extracting the headers of an executable file to verify its signature or detect packing/obfuscation.\n- File Attributes: Analyzing attributes like hidden, system, or read-only flags in Windows.\n- File Hashes: Generating MD5, SHA-1, or SHA-256 hashes of files to compare against threat intelligence feeds.\n- File Location: Monitoring files located in unusual directories or paths, such as temporary or user folders.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:44.279Z"
+    },
+    {
+        "id": "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0065",
+        "name": "Service Modification",
+        "description": "Changes made to an existing service or daemon, such as modifying the service name, start type, execution parameters, or security configurations.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-05-12T15:12:00.774Z"
+    },
+    {
+        "id": "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0064",
+        "name": "Command Execution",
+        "description": "Command Execution involves monitoring and capturing the execution of textual commands (including shell commands, cmdlets, and scripts) within an operating system or application. These commands may include arguments or parameters and are typically executed through interpreters such as `cmd.exe`, `bash`, `zsh`, `PowerShell`, or programmatic execution. Examples: \n\n- Windows Command Prompt\n    - dir \u2013 Lists directory contents.\n    - net user \u2013 Queries or manipulates user accounts.\n    - tasklist \u2013 Lists running processes.\n- PowerShell\n    - Get-Process \u2013 Retrieves processes running on a system.\n    - Set-ExecutionPolicy \u2013 Changes PowerShell script execution policies.\n    - Invoke-WebRequest \u2013 Downloads remote resources.\n- Linux Shell\n    - ls \u2013 Lists files in a directory.\n    - cat /etc/passwd \u2013 Reads the user accounts file.\n    - curl http://malicious-site.com \u2013 Retrieves content from a malicious URL.\n- Container Environments\n    - docker exec \u2013 Executes a command inside a running container.\n    - kubectl exec \u2013 Runs commands in Kubernetes pods.\n- macOS Terminal\n    - open \u2013 Opens files or URLs.\n    - dscl . -list /Users \u2013 Lists all users on the system.\n    - osascript -e \u2013 Executes AppleScript commands.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:48.219Z"
+    },
+    {
+        "id": "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0041",
+        "name": "Service Metadata",
+        "description": "Contextual data about a service/daemon, which may include information such as name, service executable, start type, etc.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:56.009Z"
+    },
+    {
+        "id": "x-mitre-data-component--7b375092-3a61-448d-900a-77c9a4bde4dc",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0005",
+        "name": "Scheduled Job Metadata",
+        "description": "Contextual data about a scheduled job, which may include information such as name, timing, command(s), etc.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0061",
+        "name": "File Modification",
+        "description": "Changes made to a file, including updates to its contents, metadata, access permissions, or attributes. These modifications may indicate legitimate activity (e.g., software updates) or unauthorized changes (e.g., tampering, ransomware, or adversarial modifications). Examples: \n\n- Content Modifications: Changes to the content of a configuration file, such as modifying `/etc/ssh/sshd_config` on Linux or `C:\\Windows\\System32\\drivers\\etc\\hosts` on Windows.\n- Permission Changes: Altering file permissions to allow broader access, such as changing a file from `644` to `777` on Linux or modifying NTFS permissions on Windows.\n- Attribute Modifications: Changing a file's attributes to hidden, read-only, or system on Windows.\n- Timestamp Manipulation: Adjusting a file's creation or modification timestamp using tools like `touch` in Linux or timestomping tools on Windows.\n- Software or System File Changes: Modifying system files such as `boot.ini`, kernel modules, or application binaries.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:40.092Z"
+    },
+    {
+        "id": "x-mitre-data-component--8ed4e6d0-56d7-4e6b-8fa6-41f41631f30d",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0111",
+        "name": "Software",
+        "description": "This includes sources of current and expected software or application programs deployed to a device, along with information on the version and patch level for vendor products, full source code for any application programs, and unique identifiers (e.g., hashes, signatures).",
+        "created": "2022-09-23T16:36:08.632Z",
+        "modified": "2026-10-13T17:43:43.366Z"
+    },
+    {
+        "id": "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0107",
+        "name": "Process History/Live Data",
+        "description": "This includes any data stores that maintain historical or real-time events and telemetry recorded from various sensors or devices",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2026-10-13T17:43:50.698Z"
+    },
+    {
+        "id": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0021",
+        "name": "OS API Execution",
+        "description": "Calls made by a process to operating system-provided Application Programming Interfaces (APIs). These calls are essential for interacting with system resources such as memory, files, and hardware, or for performing system-level tasks. Monitoring these calls can provide insight into a process's intent, especially if the process is malicious.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:47.873Z"
+    },
+    {
+        "id": "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0038",
+        "name": "Application Log Content",
+        "description": "Application Log Content refers to logs generated by applications or services, providing a record of their activity. These logs may include metrics, errors, performance data, and operational alerts from web, mail, or other applications. These logs are vital for monitoring application behavior and detecting malicious activities or anomalies. Examples: \n\n- Web Application Logs: These logs include information about requests, responses, errors, and security events (e.g., unauthorized access attempts).\n- Email Application Logs: Logs contain metadata about emails sent, received, or blocked (e.g., sender/receiver addresses, message IDs).\n- SaaS Application Logs: Activity logs include user logins, configuration changes, and access to sensitive resources.\n- Cloud Application Logs: Logs detail control plane activities, including API calls, instance modifications, and network changes.\n- System/Application Monitoring Logs: Logs provide insights into application performance, errors, and anomalies.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:41.733Z"
+    },
+    {
+        "id": "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0067",
+        "name": "Logon Session Creation",
+        "description": "The successful establishment of a new user session following a successful authentication attempt. This typically signifies that a user has provided valid credentials or authentication tokens, and the system has initiated a session associated with that user account. This data is crucial for tracking authentication events and identifying potential unauthorized access. Examples: \n\n- Windows Systems\n    - Event ID: 4624\n        - Logon Type: 2 (Interactive) or 10 (Remote Interactive via RDP).\n        - Account Name: JohnDoe\n        - Source Network Address: 192.168.1.100\n        - Authentication Package: NTLM\n- Linux Systems\n    - /var/log/utmp or /var/log/wtmp:\n        - Log format: login user [tty] from [source_ip]\n        - User: jane\n        - IP: 10.0.0.5\n        - Timestamp: 2024-12-28 08:30:00\n- macOS Systems\n    - /var/log/asl.log or unified logging framework:\n        - Log: com.apple.securityd: Authentication succeeded for user 'admin'\n- Cloud Environments\n    - Azure Sign-In Logs:\n        - Activity: Sign-in successful\n        - Client App: Browser\n        - Location: Unknown (Country: X)\n- Google Workspace\n    - Activity: Login\n        - Event Type: successful_login\n        - Source IP: 203.0.113.55",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-10-13T17:43:46.287Z"
+    },
+    {
+        "id": "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0108",
+        "name": "Device Alarm",
+        "description": "This includes alarms associated with unexpected device functions, such as shutdowns, restarts, failures, or configuration changes",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2026-10-13T17:43:39.111Z"
+    },
+    {
+        "id": "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0029",
+        "name": "Script Execution",
+        "description": "The execution of a text file that contains code via the interpreter.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:47.221Z"
+    },
+    {
+        "id": "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0078",
+        "name": "Network Traffic Flow",
+        "description": "Summarized network packet data that captures session-level details such as source/destination IPs, ports, protocol types, timestamps, and data volume, without storing full packet payloads. This is commonly used for traffic analysis, anomaly detection, and network performance monitoring.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-10-13T17:43:50.375Z"
+    },
+    {
+        "id": "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0002",
+        "name": "User Account Authentication",
+        "description": "An attempt (successful and failed login attempts) by a user, service, or application to gain access to a network, system, or cloud-based resource. This typically involves credentials such as passwords, tokens, multi-factor authentication (MFA), or biometric validation.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2026-10-13T17:43:46.928Z"
+    },
+    {
+        "id": "x-mitre-data-component--b05a614b-033c-4578-b4f2-c63a9feee706",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0110",
+        "name": "Asset Inventory",
+        "description": "This includes sources of current and expected devices on the network, including the manufacturer, model, and necessary identifiers (e.g., IP and hardware addresses)",
+        "created": "2022-09-23T16:34:00.912Z",
+        "modified": "2026-10-13T17:43:42.721Z"
+    },
+    {
+        "id": "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0004",
+        "name": "Firmware Modification",
+        "description": "Changes made to firmware, which may include its settings, configurations, or underlying data. This can encompass alterations to the Master Boot Record (MBR), Volume Boot Record (VBR), or other firmware components critical to system boot and functionality. Such modifications are often indicators of adversary activity, including malware persistence and system compromise. Examples: \n\n- Changes to Master Boot Record (MBR): Modifying the MBR to load malicious code during the boot process.\n- Changes to Volume Boot Record (VBR): Altering the VBR to redirect boot processes to malicious locations.\n- Firmware Configuration Changes: Modifying BIOS/UEFI settings such as disabling Secure Boot.\n- Firmware Image Tampering: Updating firmware with a malicious or unauthorized image.\n- Logs or Errors Indicating Firmware Changes: Logs showing unauthorized firmware updates or checksum mismatches.\n\nThis data component can be collected through the following measures:\n\n- BIOS/UEFI Logs: Enable and monitor BIOS/UEFI logs to capture settings changes or firmware updates.\n- Firmware Integrity Monitoring: Use tools or firmware security features to detect changes to firmware components.\n- Endpoint Detection and Response (EDR) Solutions: Many EDR platforms can detect abnormal firmware activity, such as changes to MBR/VBR or unauthorized firmware updates.\n- File System Monitoring: Monitor changes to MBR/VBR-related files using tools like Sysmon or auditd.\n    - Windows Example (Sysmon): Monitor Event ID 7 (Raw disk access).\n    - Linux Example (auditd): `auditctl -w /dev/sda -p wa -k firmware_modification`\n- Network Traffic Analysis: Capture firmware updates downloaded over the network, particularly from untrusted sources. Use network monitoring tools like Zeek or Wireshark to analyze firmware-related traffic.\n- Secure Boot Logs: Collect and analyze Secure Boot logs for signs of tampering or unauthorized configurations. Example: Use PowerShell to retrieve Secure Boot settings on Windows: `Confirm-SecureBootUEFI`\n- Vendor-Specific Firmware Tools: Many hardware vendors provide tools for firmware integrity checks.Examples:\n    - Intel Platform Firmware Resilience (PFR).\n    - Lenovo UEFI diagnostics.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2026-10-13T17:43:40.707Z"
+    },
+    {
+        "id": "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0016",
+        "name": "Module Load",
+        "description": "When a process or program dynamically attaches a shared library, module, or plugin into its memory space. This action is typically performed to extend the functionality of an application, access shared system resources, or interact with kernel-mode components.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:48.544Z"
+    },
+    {
+        "id": "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0063",
+        "name": "Windows Registry Key Modification",
+        "description": "Changes made to an existing registry key or its values. These modifications can include altering permissions, modifying stored data, or updating configuration settings.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4657 - Registry Value Modified: Logs changes to registry values, including modifications to startup entries, security settings, or system configurations.\n- Sysmon (System Monitor) for Windows\n    - Sysmon Event ID 13 - Registry Value Set: Captures changes to specific registry values.\n    - Sysmon Event ID 14 - Registry Key & Value Renamed: Logs renaming of registry keys, which may indicate evasion attempts.\n- Endpoint Detection and Response (EDR) Solutions\n    - Monitor registry modifications for suspicious behavior.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:52.610Z"
+    },
+    {
+        "id": "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0040",
+        "name": "File Deletion",
+        "description": "Refers to events where files are removed from a system or storage device. These events can indicate legitimate housekeeping activities or malicious actions such as attackers attempting to cover their tracks. Monitoring file deletions helps organizations identify unauthorized or suspicious activities.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-10-13T17:43:44.580Z"
+    },
+    {
+        "id": "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0034",
+        "name": "Process Metadata",
+        "description": "Contextual data about a running process, which may include information such as environment variables, image name, user/owner, etc.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-10-13T17:43:44.003Z"
+    },
+    {
+        "id": "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0001",
+        "name": "Scheduled Job Creation",
+        "description": "The establishment of a task or job that will execute at a predefined time or based on specific triggers.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2026-10-13T17:43:53.278Z"
+    },
+    {
+        "id": "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0102",
+        "name": "Network Share Access",
+        "description": "Opening a network share, which makes the contents available to the requestor (ex: Windows EID 5140 or 5145)",
+        "created": "2021-10-20T15:05:19.275Z",
+        "modified": "2026-10-13T17:43:49.731Z"
+    },
+    {
+        "id": "x-mitre-data-component--faa34cf6-cf32-4dc9-bd6a-8f7a606ff65b",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0012",
+        "name": "Scheduled Job Modification",
+        "description": "Changes made to an existing scheduled job, including modifications to its execution parameters, command payload, or execution timing.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2025-10-21T15:14:38.292Z"
+    }
+]

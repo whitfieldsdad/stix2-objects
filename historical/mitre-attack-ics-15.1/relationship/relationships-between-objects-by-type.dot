@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    node [shape=box];
+    edge [color=blue];
+    "attack-pattern" [label="attack-pattern (83)"];
+    "campaign" [label="campaign (6)"];
+    "course-of-action" [label="course-of-action (51)"];
+    "intrusion-set" [label="intrusion-set (15)"];
+    "malware" [label="malware (21)"];
+    "x-mitre-asset" [label="x-mitre-asset (14)"];
+    "x-mitre-data-component" [label="x-mitre-data-component (34)"];
+    "attack-pattern" -> "x-mitre-asset" [label="targets (524)"];
+    "campaign" -> "attack-pattern" [label="uses (59)"];
+    "campaign" -> "intrusion-set" [label="attributed-to (5)"];
+    "campaign" -> "malware" [label="uses (4)"];
+    "course-of-action" -> "attack-pattern" [label="mitigates (331)"];
+    "intrusion-set" -> "attack-pattern" [label="uses (20)"];
+    "intrusion-set" -> "intrusion-set" [label="revoked-by (2)"];
+    "intrusion-set" -> "malware" [label="uses (15)"];
+    "malware" -> "attack-pattern" [label="uses (152)"];
+    "x-mitre-data-component" -> "attack-pattern" [label="detects (238)"];
+}

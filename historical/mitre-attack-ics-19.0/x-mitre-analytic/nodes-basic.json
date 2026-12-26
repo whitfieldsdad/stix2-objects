@@ -1,0 +1,1172 @@
+[
+    {
+        "id": "x-mitre-analytic--0099659c-6a20-4331-9d47-b1c0c380fd6b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1881",
+        "name": "Analytic 1881",
+        "description": "Monitor for unexpected/abnormal access to files that may be malicious collection of local data, such as user files (e.g., .pdf, .docx, .jpg, .dwg   ) or local databases.\nMonitor for newly executed processes that may search local system sources, such as file systems or local databases, to find files of interest and sensitive data.\nMonitor for any suspicious attempts to enable scripts running on a system. If scripts are not commonly used on a system, but enabled, scripts running out of cycle from patching or other administrator functions are suspicious. Scripts should be captured from the file system when possible to determine their actions and intent. Data may also be acquired through Windows system management tools such as [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).\nMonitor for API calls that may search local system sources, such as file systems or local databases, to find files of interest and sensitive data. \nMonitor executed commands and arguments that may search and collect local system sources, such as file systems or local databases, to find files of interest and sensitive data. Remote access tools with built-in features may interact directly with the Windows API to gather data. Data may also be acquired through Windows system management tools such as [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--058d856a-6356-402f-b3ff-a7c1b6186921",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1936",
+        "name": "Analytic 1936",
+        "description": "Monitor network data for uncommon  data flows (e.g., time of day, unusual source/destination address) that may be related to abuse of [Valid Accounts](https://attack.mitre.org/techniques/T0859) to log into a service specifically designed to accept remote connections, such as RDP, Telnet, SSH, and VNC.\nMonitor DLL file events, specifically creation of these files as well as the loading of DLLs into processes specifically designed to accept remote connections, such as RDP, Telnet, SSH, and VNC.\nMonitor for user accounts logged into systems they would not normally access or abnormal access patterns, such as multiple systems over a relatively short period of time. Correlate use of login activity related to remote services with unusual behavior or other malicious or suspicious activity. Adversaries will likely need to learn about an environment and the relationships between systems through Discovery techniques prior to attempting Lateral Movement. For added context on adversary procedures and background see [Remote Services](https://attack.mitre.org/techniques/T1021) and applicable sub-techniques.\nMonitor for newly executed processes related to services specifically designed to accept remote connections, such as RDP, Telnet, SSH, and VNC. The adversary may use [Valid Accounts](https://attack.mitre.org/techniques/T0859) to login and may perform follow-on actions that spawn additional processes as the user.\nMonitor executed commands and arguments to services specifically designed to accept remote connections, such as RDP, Telnet, SSH, and VNC. The adversary may then perform these actions using [Valid Accounts](https://attack.mitre.org/techniques/T0859).\nMonitor for newly constructed network connections into a service specifically designed to accept remote connections, such as RDP, Telnet, SSH, and VNC. Monitor network connections involving common remote management protocols, such as ports tcp:3283 and tcp:5900, as well as ports tcp:3389 and tcp:22 for remote logins. The adversary may use [Valid Accounts](https://attack.mitre.org/techniques/T0859) to enable remote logins.\nMonitor interactions with network shares, such as reads or file transfers, using remote services such as Server Message Block (SMB). For added context on adversary procedures and background see [Remote Services](https://attack.mitre.org/techniques/T1021) and applicable sub-techniques.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--05ca4f07-df4f-4e88-b216-f40ca6ce39b8",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1855",
+        "name": "Analytic 1855",
+        "description": "Monitor for API calls that can be used to install a hook procedure, such as the SetWindowsHookEx and SetWinEventHook functions.(Citation: Microsoft Hook Overview)(Citation: Volatility Detecting Hooks Sept 2012) Also consider analyzing hook chains (which hold pointers to hook procedures for each type of hook) using tools(Citation: Volatility Detecting Hooks Sept 2012)(Citation: PreKageo Winhook Jul 2011)(Citation: Jay GetHooks Sept 2011) or by programmatically examining internal kernel structures.(Citation: Zairon Hooking Dec 2006)(Citation: EyeofRa Detecting Hooking June 2017)\nVerify integrity of live processes by comparing code in memory to that of corresponding static binaries, specifically checking for jumps and other instructions that redirect code flow.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--0b4e7cfa-9f9d-49b0-b5bf-afdf62058c5a",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2055",
+        "name": "Analytic 2055",
+        "description": "Monitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist, alarms may still be visible even if Wi-Fi messages are blocked.\n\nMonitor for a loss of network communications, which may indicate this technique is being used.\n\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\n\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\n\nMonitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\n",
+        "created": "2026-04-22T22:55:44.526Z",
+        "modified": "2026-04-24T20:33:52.139Z"
+    },
+    {
+        "id": "x-mitre-analytic--1017530e-423d-4857-80b6-99891bf82d28",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2048",
+        "name": "Analytic 2048",
+        "description": "Monitor network traffic for insecure credential use in protocols that allow unencrypted authentication.\n\nMonitor logon sessions for insecure credential use, when feasible.\n",
+        "created": "2026-04-22T16:28:31.400Z",
+        "modified": "2026-04-24T20:33:52.442Z"
+    },
+    {
+        "id": "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1916",
+        "name": "Analytic 1916",
+        "description": "Monitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\nMonitor for a loss of network communications, which may indicate this technique is being used.\nMonitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist alarms may still be visible even if command messages are blocked.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--1672d2e3-8756-4380-b22c-517aa9f1cce0",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1886",
+        "name": "Analytic 1886",
+        "description": "Monitor for newly constructed logon behavior within Microsoft's SharePoint can be configured to report access to certain pages and documents.(Citation: Microsoft SharePoint Logging) Sharepoint audit logging can also be configured to report when a user shares a resource.(Citation: Sharepoint Sharing Events) The user access logging within Atlassian's Confluence can also be configured to report access to certain pages and documents through AccessLogFilter.(Citation: Atlassian Confluence Logging) Additional log storage and analysis infrastructure will likely be required for more robust detection capabilities. \nIn the case of detecting collection from shared network drives monitor for unexpected and abnormal accesses to network shares. \nMonitor for third-party application logging, messaging, and/or other artifacts that may leverage information repositories to mine valuable information. Information repositories generally have a considerably large user base, detection of malicious use can be non-trivial. At minimum, access to information repositories performed by privileged users (for example, Active Directory Domain, Enterprise, or Schema Administrators) should be closely monitored and alerted upon, as these types of accounts should generally not be used to access information repositories. If the capability exists, it may be of value to monitor and alert on users that are retrieving and viewing a large number of documents and pages; this behavior may be indicative of programmatic means being used to retrieve all data within the repository. In environments with high-maturity, it may be possible to leverage User-Behavioral Analytics (UBA) platforms to detect and alert on user-based anomalies.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--1be515a0-2656-4b35-a561-e8157169350d",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1860",
+        "name": "Analytic 1860",
+        "description": "Monitor ICS automation network protocols for functions related to reading an operational process state (e.g., \u201cRead\u201d function codes in protocols like DNP3 or Modbus). In some cases, there may be multiple ways to monitor an operational process\u2019 state, one of which is typically used in the operational environment. Monitor for the operating mode being checked in unexpected ways.\nMonitor applications logs for any access attempts to operational databases (e.g., historians) or other sources of operational data within the ICS environment. These devices should be monitored for adversary collection using techniques relevant to the underlying technologies (e.g., Windows, Linux).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--1e9c5d46-14e2-4efc-8861-e6dc942b3b9c",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1895",
+        "name": "Analytic 1895",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--2195ec67-7cea-4b0d-a678-18384089bf2c",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1874",
+        "name": "Analytic 1874",
+        "description": "Monitor asset application logs for information that indicate task parameters have changed.\nMonitor device alarms that indicate controller task parameters have changed, although not all devices produce such alarms.\n \n[Program Download](https://attack.mitre.org/techniques/T0843) may be used to enable this technique. Monitor for program downloads which may be noticeable via operational alarms. Asset management systems should be consulted to understand expected program versions.\nEngineering and asset management software will often maintain a copy of the expected program loaded on a controller and may also record any changes made to controller programs and tasks. Data from these platforms can be used to identify modified controller tasking.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--22b202f2-d4dd-44dd-b5e1-791ff2aef8ed",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2058",
+        "name": "Analytic 2058",
+        "description": "Monitor device alarms for program downloads, although not all devices produce such alarms.\n\nMonitor for protocol functions related to program download or modification. Program downloads may be observable in ICS automation protocols and remote management protocols.\n\nConsult asset management systems to understand expected program versions.\n\nMonitor devices configuration logs which may contain alerts that indicate whether a program download has occurred. Devices may maintain application logs that indicate whether a full program download, online edit, or program append function has occurred.\n",
+        "created": "2026-04-23T00:42:36.732Z",
+        "modified": "2026-04-24T20:33:53.216Z"
+    },
+    {
+        "id": "x-mitre-analytic--2388dc31-ba9a-4c12-b4b9-28bbc981c73e",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1859",
+        "name": "Analytic 1859",
+        "description": "Monitor login sessions for new or unexpected devices or sessions on wireless networks.\nMonitor application logs for new or unexpected devices or sessions on wireless networks.\nNew or irregular network traffic flows may indicate potentially unwanted devices or sessions on wireless networks. In Wi-Fi networks monitor for changes such as rogue access points or low signal strength, indicating a device is further away from the access point then expected and changes in the physical layer signal.(Citation: Nzyme Alerts Intro) (Citation: Wireless Intrusion Detection) Network traffic content will provide important context, such as hardware (e.g., MAC) addresses, user accounts, and types of messages sent.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--23ce0ac3-6afe-4647-be72-e1e9bcd1490e",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1925",
+        "name": "Analytic 1925",
+        "description": "Monitor for any suspicious attempts to enable script execution on a system. If scripts are not commonly used on a system, but enabled, scripts running out of cycle from patching or other administrator functions are suspicious. Scripts should be captured from the file system when possible to determine their actions and intent.\nMonitor executed commands and associated arguments for application programs which support executing custom code, scripts, commands, or executables. \nMonitor for unusual processes execution, especially for processes that allow the proxy execution of malicious files.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--23eb2bc3-735d-4425-96e1-f9d3a1453bfa",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1926",
+        "name": "Analytic 1926",
+        "description": "Monitor industrial process history data for events that correspond with command message functions, such as setpoint modification or changes to system status for key devices. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor for anomalous or unexpected commands that may result in changes to the process operation (e.g., discrete write, logic and device configuration, mode changes) observable via asset application logs.\nMonitor for new or unexpected connections to controllers, which could indicate an Unauthorized Command Message being sent via [Rogue Master](https://attack.mitre.org/techniques/T0848).\nMonitor for anomalous or unexpected commands that may result in changes to the process operation (e.g., discrete write, logic and device configuration, mode changes) observable via asset application logs.\nMonitor for unexpected ICS protocol command functions to controllers from existing master devices (including from new processes) or from new devices. The latter is like detection for [Rogue Master](https://attack.mitre.org/techniques/T0848) but requires ICS function level insight to determine if an unauthorized device is issuing commands (e.g., a historian).\n\nMonitoring for unexpected or problematic values below the function level will provide better insights into potentially malicious activity but at the cost of additional false positives depending on the underlying operational process.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--28eb77c1-1834-4b7a-a06f-afebb7f2e756",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1932",
+        "name": "Analytic 1932",
+        "description": "Monitor for newly executed processes that can aid in sniffing network traffic to capture information about an environment.\nMonitor executed commands and arguments for actions that aid in sniffing network traffic to capture information about an environment.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--29b6e4b8-878c-4139-aa56-7e1513714d34",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1907",
+        "name": "Analytic 1907",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--302a5327-70cf-44b5-b592-ce9a62014dcc",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1868",
+        "name": "Analytic 1868",
+        "description": "Monitor command-line arguments for script execution and subsequent behavior. Actions may be related to network and system information Discovery, Collection, or other scriptable post-compromise behaviors and could be used as indicators of detection leading back to the source script. Scripts are likely to perform actions with various effects on a system that may generate events, depending on the types of monitoring used. \nMonitor log files for process execution through command-line and scripting activities. This information can be useful in gaining additional insight to adversaries' actions through how they use native processes or custom tools. Also monitor for loading of modules associated with specific languages.\nMonitor contextual data about a running process, which may include information such as environment variables, image name, user/owner, or other information that may reveal abuse of system features. \nMonitor for events associated with scripting execution, such as the loading of modules associated with scripting languages (e.g., JScript.dll, vbscript.dll).\nMonitor for any attempts to enable scripts running on a system would be considered suspicious. If scripts are not commonly used on a system, but enabled, scripts running out of cycle from patching or other administrator functions are suspicious. Scripts should be captured from the file system when possible to determine their actions and intent.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--322ac45b-d540-4d2a-84a1-cde200238b95",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1872",
+        "name": "Analytic 1872",
+        "description": "Monitor for files (such as /etc/hosts) being accessed that may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.\nMonitor for newly executed processes that can be used to discover remote systems, such as ping.exe and tracert.exe  , especially when executed in quick succession.(Citation: Elastic - Koadiac Detection with EQL) Consider monitoring for new processes engaging in scanning activity or connecting to multiple systems by correlating process creation network data.\nMonitor for anomalies related to discovery related ICS functions, including devices that have not previously used these functions or for functions being sent to many outstations. Note that some ICS protocols use broadcast or multicast functionality, which may produce false positives. Also monitor for hosts enumerating network connected resources using non-ICS enterprise protocols.\nMonitor for new ICS protocol connections to existing assets or for device scanning (i.e., a host connecting to many devices) over ICS and enterprise protocols (e.g., ICMP, DCOM, WinRM). For added context on adversary enterprise procedures and background see [Remote System Discovery](https://attack.mitre.org/techniques/T1018).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--32bfb2ab-2ad1-4c00-8428-96bc626c34f3",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1879",
+        "name": "Analytic 1879",
+        "description": "Various techniques enable spoofing a reporting message. Consider monitoring for [Rogue Master](https://attack.mitre.org/techniques/T0848) and [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T0830) activity which may precede this technique.\nMonitor asset logs for alarms or other information the adversary is unable to directly suppress. Relevant alarms include those from a loss of communications due to [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T0830) activity.\nVarious techniques enable spoofing a reporting message. Monitor for LLMNR/NBT-NS poisoning via new services/daemons which may be used to enable this technique. For added context on adversary procedures and background see [Name Resolution Poisoning and SMB Relay](https://attack.mitre.org/techniques/T1557/001).\nSpoofed reporting messages may be detected by reviewing the content of automation protocols, either through detecting based on expected values or comparing to other out of band process data sources. Spoofed messages may not precisely match legitimate messages which may lead to malformed traffic, although traffic may be malformed for many benign reasons. Monitor reporting messages for changes in how they are constructed.\n\nVarious techniques enable spoofing a reporting message. Consider monitoring for [Rogue Master](https://attack.mitre.org/techniques/T0848) and [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T0830) activity.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--32db74f9-d46d-4728-891a-113a8b8e2b07",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1914",
+        "name": "Analytic 1914",
+        "description": "Monitor for unusual network traffic that may indicate additional tools transferred to the system. Use network intrusion detection systems, sometimes with SSL/TLS inspection, to look for known malicious scripts (recon, heap spray, and browser identification scripts have been frequently reused), common script obfuscation, and exploit code.\nFirewalls and proxies can inspect URLs for potentially known-bad domains or parameters. They can also do reputation-based analytics on websites and their requested resources such as how old a domain is, who it's registered to, if it's on a known bad list, or how many other users have connected to it before.\nMonitor for behaviors on the endpoint system that might indicate successful compromise, such as abnormal behaviors of browser processes. This could include suspicious files written to disk.\nMonitor for newly constructed files written to disk through a user visiting a website over the normal course of browsing.\nMonitor for newly constructed network connections to untrusted hosts that are used to send or receive data.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--330166da-bc80-4aca-bd41-cbd6b1742812",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1909",
+        "name": "Analytic 1909",
+        "description": "Monitor ICS asset application logs that indicate alarm settings have changed, although not all assets will produce such logs.\nConsult asset management systems to understand expected alarm settings.\nData about the industrial process may indicate it is operating outside of expected bounds and could help indicate that that an alarm setting has changed. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor for alarm setting changes observable in automation or management network protocols.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1929",
+        "name": "Analytic 1929",
+        "description": "Monitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist alarms may still be visible even if messages over serial COM ports are blocked.\nMonitor for a loss of network communications, which may indicate this technique is being used.\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\nMonitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1924",
+        "name": "Analytic 1924",
+        "description": "Consult asset management systems which may help with the detection of computer systems or network devices that should not exist on a network.\nMonitor for network traffic originating from unknown/unexpected devices or addresses.  Local network traffic metadata could be used to identify unexpected connections, including unknown/unexpected source MAC addresses connecting to ports associated with operational protocols. Also, network management protocols such as DHCP and ARP may be helpful in identifying unexpected devices. \nMonitor for new master devices communicating with outstations, which may be visible in alarms within the ICS environment.\nMonitor for unexpected ICS protocol functions from new and existing devices. Monitoring known devices requires ICS function level insight to determine if an unauthorized device is issuing commands (e.g., a historian).\nMonitor for new master devices communicating with outstation assets, which may be visible in asset application logs.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--383a1a1c-8ecf-4909-9237-14a1f4fc4179",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1880",
+        "name": "Analytic 1880",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--393d7e7b-0790-49e7-9bcd-87ab4662b05e",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1921",
+        "name": "Analytic 1921",
+        "description": "Monitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist alarms may still be visible even if reporting messages are blocked.  \nMonitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\nMonitor for a loss of network communications, which may indicate this technique is being used.\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--3c6a21cb-8643-41bc-94a1-e860b02a1cad",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1893",
+        "name": "Analytic 1893",
+        "description": "Program uploads may be observable in ICS management protocols or file transfer protocols. Note when protocol functions related to program uploads occur. In cases where the ICS protocols is not well understood, one option is to examine network traffic for the program files themselves using signature-based tools.\nMonitor device communication patterns to identify irregular bulk transfers of data between the embedded ICS asset and other nodes within the network. Note these indicators are dependent on the profile of normal operations and the capabilities of the industrial automation protocols involved (e.g., partial program uploads).\nMonitor for device alarms produced when program uploads occur, although not all devices will produce such alarms.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--3c6aa6f7-29e9-41d9-8500-30b6d0533d64",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2057",
+        "name": "Analytic 2057",
+        "description": "Monitor device alarms for program downloads, although not all devices produce such alarms.\n\nMonitor for protocol functions related to program download or modification. Program downloads may be observable in ICS automation protocols and remote management protocols.\n\nConsult asset management systems to understand expected program versions.\n\nMonitor devices configuration logs which may contain alerts that indicate whether a program download has occurred. Devices may maintain application logs that indicate whether a full program download, online edit, or program append function has occurred.\n",
+        "created": "2026-04-23T00:31:46.350Z",
+        "modified": "2026-04-24T20:33:55.025Z"
+    },
+    {
+        "id": "x-mitre-analytic--3e456d4d-397d-4e04-9261-9399960c9633",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1899",
+        "name": "Analytic 1899",
+        "description": "Detecting software exploitation may be difficult depending on the tools available. Software exploits may not always succeed or may cause the exploited process to become unstable or crash, which may be recorded in the application log.\nUse deep packet inspection to look for artifacts of common exploit traffic, such as known payloads.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--3f052beb-d384-4ebe-b942-2c4ddeb95833",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2053",
+        "name": "Analytic 2053",
+        "description": "Monitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist, alarms may still be visible even if messages are blocked.\n\nMonitor for a loss of network communications, which may indicate this technique is being used.\n\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution but instead may provide additional evidence that the technique has been used and may complement other detections.\n\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\n\nMonitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\n",
+        "created": "2026-04-22T21:47:06.445Z",
+        "modified": "2026-04-24T20:33:55.408Z"
+    },
+    {
+        "id": "x-mitre-analytic--3f10ffe9-fa73-4aeb-bf98-322831bf757f",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1864",
+        "name": "Analytic 1864",
+        "description": "Monitor for firmware changes which may be observable via operational alarms from devices.\nMonitor device application logs for firmware changes, although not all devices will produce such logs.\nMonitor firmware for unexpected changes. Asset management systems should be consulted to understand known-good firmware versions. Dump and inspect BIOS images on vulnerable systems and compare against known good images.(Citation: MITRE Copernicus) Analyze differences to determine if malicious changes have occurred. Log attempts to read/write to BIOS and compare against known patching behavior. Likewise, EFI modules can be collected and compared against a known-clean list of EFI executable binaries to detect potentially malicious modules. The CHIPSEC framework can be used for analysis to determine if firmware modifications have been performed.(Citation: McAfee CHIPSEC Blog)(Citation: Github CHIPSEC)(Citation: Intel HackingTeam UEFI Rootkit)\nMonitor ICS management protocols / file transfer protocols for protocol functions related to firmware changes.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2026-04-24T20:33:55.812Z"
+    },
+    {
+        "id": "x-mitre-analytic--484023ea-6fea-4f91-b40d-c6d87188cbfe",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1920",
+        "name": "Analytic 1920",
+        "description": "Monitor ICS automation protocols for anomalies related to reading point or tag data, such as new assets using these functions, changes in volume or timing, or unusual information being queried. Many protocols provide multiple ways to achieve the same result (e.g., functions with/without an acknowledgment or functions that operate on a single point vs. multiple points). Monitor for changes in the functions used.\nMonitor asset application logs which may provide information about requests for points or tags. Look for anomalies related to reading point or tag data, such as new assets using these functions, changes in volume or timing, or unusual information being queried. Many devices provide multiple ways to achieve the same result (e.g., functions with/without an acknowledgment or functions that operate on a single point vs. multiple points). Monitor for changes in the functions used.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--48d2023b-469d-4f9f-a4e6-010be72436b9",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1908",
+        "name": "Analytic 1908",
+        "description": "Monitor asset management systems for device configuration changes which can be used to understand expected parameter settings.\nMonitor device application logs parameter changes, although not all devices will produce such logs.\nMonitor for device alarms produced when parameters are changed, although not all devices will produce such alarms.\nMonitor ICS management protocols for parameter changes, including for unexpected values, changes far exceeding standard values, or for parameters being changed in an unexpected way (e.g., via a new function, at an unusual time).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--51a094bf-b7eb-452a-9b7a-ffac16fce1ac",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2050",
+        "name": "Analytic 2050",
+        "description": "Monitor for new processes engaging in scanning activity or connecting to multiple systems by correlating process creation network data.\n\nMonitor for hosts enumerating network connected resources using non-ICS enterprise protocols.  \n",
+        "created": "2026-04-22T18:49:31.209Z",
+        "modified": "2026-04-24T20:33:56.263Z"
+    },
+    {
+        "id": "x-mitre-analytic--55544bb8-440f-4b67-aa35-7e7af5952aca",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1882",
+        "name": "Analytic 1882",
+        "description": "Monitor executed commands and arguments that may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.\nMonitor for API calls that may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.\nMonitor for changes made to Windows Registry keys or values that may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware. For added context on adversary procedures and background see [Indicator Removal](https://attack.mitre.org/techniques/T1070) and applicable sub-techniques.\nMonitor for contextual file data that may show signs of deletion or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.\nMonitor Windows registry keys that may be deleted or alter generated artifacts on a host system, including logs or captured files such as quarantined malware. For added context on adversary procedures and background see [Indicator Removal](https://attack.mitre.org/techniques/T1070) and applicable sub-techniques.\nMonitor for a file that may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.\nMonitor for changes made to a file may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.\nMonitor for newly executed processes that may delete or alter generated artifacts on a host system, including logs or captured files such as quarantined malware.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--5610211c-1458-4333-8640-384189d9318e",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1913",
+        "name": "Analytic 1913",
+        "description": "Monitor for suspicious descendant process spawning from Microsoft Office and other productivity software.(Citation: Elastic - Koadiac Detection with EQL) For added context on adversary procedures and background see [Spearphishing Attachment](https://attack.mitre.org/techniques/T1566/001).\nMonitor for newly constructed files from a spearphishing emails with a malicious attachment in an attempt to gain access to victim systems.\nMonitor network traffic for suspicious email attachments. Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments associated to traffic patterns (e.g., monitor anomalies in use of files that do not normally initiate connections for respective protocol(s)). Use web proxies to review content of emails including sender information, headers, and attachments for potentially malicious content.\nMonitor mail server and proxy logs for evidence of messages originating from spoofed addresses, including records indicating failed DKIM+SPF validation or mismatched message headers.(Citation: Microsoft Anti Spoofing)(Citation: ACSC Email Spoofing) Anti-virus can potentially detect malicious documents and attachments as they're scanned to be stored on the email server or on the user's computer.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--613b28ef-88dd-4008-8d7e-206ce55a7cde",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2045",
+        "name": "Analytic 2045",
+        "description": "Unauthorized messages may be detected by reviewing the content of automation protocols, either through detecting based on expected values or comparing to other out of band process data sources. Unauthorized messages may not precisely match legitimate messages which may lead to malformed traffic, although traffic may be malformed for benign reasons. Monitor messages for changes in how they are constructed.\n\nMonitor for anomalous or unexpected messages that may result in changes to the process operation observable via asset application logs (e.g., discrete write, logic and device configuration, mode changes, safety triggers).\n\nConsider monitoring for [Rogue Master](https://attack.mitre.org/techniques/T0848) and [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T0830) activity which may precede this technique.\n",
+        "created": "2026-04-22T14:53:50.597Z",
+        "modified": "2026-04-24T20:33:56.808Z"
+    },
+    {
+        "id": "x-mitre-analytic--636e612f-0b63-44e8-bf2c-31b62d20508b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1894",
+        "name": "Analytic 1894",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--66070162-d51e-46e7-8d32-2140fd5e7086",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1883",
+        "name": "Analytic 1883",
+        "description": "Monitor executed commands and arguments that may attempt to take screen captures of the desktop to gather information over the course of an operation.\nMonitoring for screen capture behavior will depend on the method used to obtain data from the operating system and write output files. Detection methods could include collecting information from unusual processes using API calls used to obtain image data, and monitoring for image files written to disk, such as CopyFromScreen, xwd, or screencapture.(Citation: CopyFromScreen .NET)(Citation: Antiquated Mac Malware) The data may need to be correlated with other events to identify malicious activity, depending on the legitimacy of this behavior within a given network environment.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--67861309-0ba7-4713-843e-3def87e396ec",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2052",
+        "name": "Analytic 2052",
+        "description": "Monitor for anomalies related to discovery related ICS functions, including devices that have not previously used these functions or for functions being sent to many outstations.\n\nMonitor for new ICS protocol connections to existing assets or for device scanning (i.e., a host connecting to many devices) over ICS and enterprise protocols (e.g., ICMP, DCOM, WinRM). For added context on adversary enterprise procedures and background see [Remote System Discovery](https://attack.mitre.org/techniques/T1018).\n",
+        "created": "2026-04-22T20:45:49.233Z",
+        "modified": "2026-04-24T20:33:57.256Z"
+    },
+    {
+        "id": "x-mitre-analytic--68073351-4e4f-40e4-9394-a9166bb346d7",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1901",
+        "name": "Analytic 1901",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2049",
+        "name": "Analytic 2049",
+        "description": "Monitor for unexpected changes to project files, although if the malicious modification occurs in tandem with legitimate changes it will be difficult to isolate the unintended changes by analyzing only file systems modifications.",
+        "created": "2026-04-22T17:53:18.908Z",
+        "modified": "2026-04-24T20:33:57.629Z"
+    },
+    {
+        "id": "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1897",
+        "name": "Analytic 1897",
+        "description": "Monitor for changes made to files that may stop or disable services on a system to render those services unavailable to legitimate users.\nMonitor executed commands and arguments that may stop or disable services on a system to render those services unavailable to legitimate users.\nRemote access tools with built-in features may interact directly with the Windows API to perform these functions outside of typical system utilities. For example, ChangeServiceConfigW may be used by an adversary to prevent services from starting. For added context on adversary procedures and background see [Service Stop](https://attack.mitre.org/techniques/T1489).\nMonitor processes and command-line arguments to see if critical processes are terminated or stop running. For added context on adversary procedures and background see [Service Stop](https://attack.mitre.org/techniques/T1489).\nAlterations to the service binary path or the service startup type changed to disabled may be suspicious.\nMonitor for changes made to Windows registry keys and/or values that may stop or disable services on a system to render those services unavailable to legitimate users.\nMonitor for newly executed processes that may stop or disable services on a system to render those services unavailable to legitimate users.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--6e046c4c-6c93-4fdf-a69e-5d81b52d1e9c",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1898",
+        "name": "Analytic 1898",
+        "description": "Monitor for unexpected changes to project files, although if the malicious modification occurs in tandem with legitimate changes it will be difficult to isolate the unintended changes by analyzing only file systems modifications.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--7107739b-92d2-41fa-9fc8-ebe72f6086ee",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1892",
+        "name": "Analytic 1892",
+        "description": "On Windows and Unix systems monitor executed commands and arguments that may use shell commands for execution. Shells may be common on administrator, developer, or power user systems depending on job function.\n\nOn network device and embedded system CLIs consider reviewing command history if unauthorized or suspicious commands were used to modify device configuration.\nMonitor logs from installed applications (e.g., historian logs) for unexpected commands or abuse of system features.\nMonitor for processes spawning from known command shell applications (e.g., PowerShell, Bash). Benign activity will need to be allow-listed. This information can be useful in gaining additional insight to adversaries' actions through how they use native processes or custom tools.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--77857bc3-6a38-4826-8109-30facf6c23ec",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1870",
+        "name": "Analytic 1870",
+        "description": "Monitor operational process data for write commands for an excessive number of I/O points or manipulating a single value an excessive number of times. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nSome asset application logs may provide information on I/O points related to write commands. Monitor for write commands for an excessive number of I/O points or manipulating a single value an excessive number of times.\nMonitor network traffic for ICS functions related to write commands for an excessive number of I/O points or manipulating a single value an excessive number of times.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--7841eb6b-8a05-4754-b738-a475bfbb89fb",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1905",
+        "name": "Analytic 1905",
+        "description": "A manipulated I/O image requires analyzing the application program running on the PLC for specific data block writes. Detecting this requires obtaining and analyzing a PLC\u2019s application program, either directly from the device or from asset management platforms.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--78615cd7-6a14-4921-aaa9-2aae0774f0f1",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1887",
+        "name": "Analytic 1887",
+        "description": "Monitor ICS management protocols for functions that change an asset\u2019s operating mode.\nMonitor device application logs which may contain information related to operating mode changes, although not all devices produce such logs.\nMonitor alarms for information about when an operating mode is changed, although not all devices produce such logs.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--791310ad-7db5-41df-9fa5-fa4097d8a51d",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1858",
+        "name": "Analytic 1858",
+        "description": "Monitor for newly constructed services/daemons that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.\nMonitor for changes made to files outside of an update or patch that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.\nMonitor for file names that are mismatched between the file name on disk and that of the binary's metadata. This is a likely indicator that a binary was renamed after it was compiled. For added context on adversary procedures and background see [Masquerading](https://attack.mitre.org/techniques/T1036) and applicable sub-techniques.\nMonitor executed commands and arguments that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.(Citation: Twitter ItsReallyNick Masquerading Update)\nMonitor for changes made to scheduled jobs that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.\nMonitor for changes made to services that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.\nCollect file hashes. Monitor for file names that do not match their expected hash. Perform file monitoring. Files with known names but in unusual locations are suspect.  Look for indications of common characters that may indicate an attempt to trick users into misidentifying the file type, such as a space as the last character of a file name or the right-to-left override characters\"\\u202E\", \"[U+202E]\", and \"%E2%80%AE\". For added context on adversary procedures and background see [Masquerading](https://attack.mitre.org/techniques/T1036) and applicable sub-techniques.\nMonitor for newly constructed scheduled jobs that may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--7aa60595-5a1c-4de2-be60-cc1f9fea2313",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1902",
+        "name": "Analytic 1902",
+        "description": "Monitor executed commands and arguments that may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Also monitor executed commands and arguments that may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network. Information may also be acquired through Windows system management tools such as [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).\nMonitor for executed processes (such as ipconfig/ifconfig and arp) with arguments that may look for details about the network configuration and settings, such as IP and/or MAC addresses. Also monitor for executed processes that may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.\nMonitor for any suspicious attempts to enable script execution on a system. If scripts are not commonly used on a system, but enabled, scripts running out of cycle from patching or other administrator functions are suspicious. Scripts should be captured from the file system when possible to determine their actions and intent.\nMonitor for API calls (such as GetAdaptersInfo() and GetIpNetTable()) that may gather details about the network configuration and settings, such as IP and/or MAC addresses. Also monitor for API calls that may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network. For added context on adversary procedures and background see [System Network Configuration Discovery](https://attack.mitre.org/techniques/T1016) and [System Network Connections Discovery](https://attack.mitre.org/techniques/T1049).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--7ec4b791-7054-442f-8967-6d6fa5e8678b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1918",
+        "name": "Analytic 1918",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--8428e0cd-009e-41c1-8292-88651d4486c9",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1862",
+        "name": "Analytic 1862",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--87f5d864-d79b-474a-a3b4-43673dcb9f90",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1928",
+        "name": "Analytic 1928",
+        "description": "Monitor logon activity for unexpected or unusual access to devices from the Internet.\nMonitor for unexpected protocols to/from the Internet. While network traffic content and logon session metadata may directly identify a login event, new Internet-based network flows may also be a reliable indicator of this technique.\nMonitor for unusual logins to Internet connected devices or unexpected protocols to/from the Internet. Network traffic content will provide valuable context and details about the content of network flows.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--880a1133-6639-42f0-96a8-3e914426d38b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1922",
+        "name": "Analytic 1922",
+        "description": "Monitor for firmware changes which may be observable via operational alarms from devices.\nMonitor device application logs for firmware changes, although not all devices will produce such logs.\nMonitor ICS management protocols / file transfer protocols for protocol functions related to firmware changes.\nMonitor firmware for unexpected changes. Asset management systems should be consulted to understand known-good firmware versions. Dump and inspect BIOS images on vulnerable systems and compare against known good images.(Citation: MITRE Copernicus) Analyze differences to determine if malicious changes have occurred. Log attempts to read/write to BIOS and compare against known patching behavior. Likewise, EFI modules can be collected and compared against a known-clean list of EFI executable binaries to detect potentially malicious modules. The CHIPSEC framework can be used for analysis to determine if firmware modifications have been performed.(Citation: McAfee CHIPSEC Blog)(Citation: Github CHIPSEC)(Citation: Intel HackingTeam UEFI Rootkit)",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2026-04-24T20:33:58.916Z"
+    },
+    {
+        "id": "x-mitre-analytic--882f2365-4c14-4c48-8eef-2a7c293c8569",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1915",
+        "name": "Analytic 1915",
+        "description": "Monitor device management protocols for functions that modify programs such as online edit and program append events.\nMonitor device alarms that indicate the program has changed, although not all devices produce such alarms.\nEngineering and asset management software will often maintain a copy of the expected program loaded on a controller and may also record any changes made to controller programs. Data from these platforms can be used to identify modified controller programs.\nMonitor device application logs that indicate the program has changed, although not all devices produce such logs.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--899d0dce-64f7-4924-93a1-8e3c83dd510f",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1863",
+        "name": "Analytic 1863",
+        "description": "Use verification of distributed binaries through hash checking or other integrity checking mechanisms. Scan downloads for malicious signatures.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--899d41e8-8d02-45f9-ab8a-3a06f4cc4189",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1900",
+        "name": "Analytic 1900",
+        "description": "Monitor ICS automation network protocols for functions related to reading an asset\u2019s operating mode. In some cases, there may be multiple ways to detect a device\u2019s operating mode, one of which is typically used in the operational environment. Monitor for the operating mode being checked in unexpected ways.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--89ca8617-20fd-404b-9afb-dcfd2684a791",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1889",
+        "name": "Analytic 1889",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--8c77f31f-c6f4-491c-965a-e25c506b0c68",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1911",
+        "name": "Analytic 1911",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--908fe88b-d8e2-47d1-b6a4-7a42b3bbe09b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1935",
+        "name": "Analytic 1935",
+        "description": "Monitor for network traffic originating from unknown/unexpected systems.\nMonitor authentication logs and analyze for unusual access patterns, windows of activity, and access outside of normal business hours, including use of [Valid Accounts](https://attack.mitre.org/techniques/T0859).\nWhen authentication is not required to access an exposed remote service, monitor for follow-on activities such as anomalous external use of the exposed API or application.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--9127dd4e-0994-442f-8d73-b6b2dfb1f9ac",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1877",
+        "name": "Analytic 1877",
+        "description": "Monitor for network traffic originating from unknown/unexpected hardware devices. Local network traffic metadata (such as source MAC addressing) may be helpful in identifying transient assets.\nNetworking devices such as switches may log when new client devices connect (e.g., SNMP notifications). Monitor for any logs documenting changes to network connection status to determine when a new connection has occurred, including the resulting addresses (e.g., IP, MAC) of devices on that network.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--930aae7c-e8f0-4594-8e3f-f0e71d7e1640",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1878",
+        "name": "Analytic 1878",
+        "description": "Monitor for unexpected network share access, such as files transferred between shares within a network using protocols such as Server Message Block (SMB).\nMonitor for alike file hashes or characteristics (ex: filename) that are created on multiple hosts. \nMonitor for file creation in conjunction with other techniques (e.g., file transfers using [Remote Services](https://attack.mitre.org/techniques/T0886)).\nMonitor for unusual processes with internal network connections creating files on-system which may be suspicious. \nMonitor executed commands and arguments for abnormal usage of utilities and command-line arguments that may be used in support of remote transfer of files.\nMonitor newly constructed processes that assist in lateral tool transfers, such as file transfer programs.\nMonitor for network traffic originating from unknown/unexpected hosts. Local network traffic metadata (such as source MAC addressing) as well as usage of network management protocols such as DHCP may be helpful in identifying hardware.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--96e7b86f-b960-489c-882b-9dcdb1c44aa9",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1934",
+        "name": "Analytic 1934",
+        "description": "Monitor ICS automation network protocols for information that an asset has been placed into Firmware Update Mode.\nMonitor device alarms that indicate the devices has been placed into Firmware Update Mode, although not all devices produce such alarms.\nMonitor asset log which may provide information that an asset has been placed into Firmware Update Mode. Some assets may log firmware updates themselves without logging that the device has been placed into update mode.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--981b659b-992a-4d71-9404-0e1b2b598e50",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1869",
+        "name": "Analytic 1869",
+        "description": "Analyze network data for uncommon data flows (e.g., new protocols in use between hosts, unexpected ports in use). Processes utilizing the network that do not normally have network communication or have never been seen before are suspicious. \nMonitor for mismatches between protocols and their expected ports (e.g., non-HTTP traffic on tcp:80). Analyze packet contents to detect communications that do not follow the expected protocol behavior for the port that is being used.(Citation: University of Birmingham C2)",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--9ad83be0-5c88-4fb6-b59d-19db21176923",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1866",
+        "name": "Analytic 1866",
+        "description": "Monitor for newly executed processes that execute from removable media after it is mounted or when initiated by a user. If a remote access tool is used in this manner to move laterally, then additional actions are likely to occur after execution, such as opening network connections for Command and Control and system and network information Discovery. \nMonitor for newly constructed files copied to or from removable media.\nMonitor for newly constructed drive letters or mount points to removable media.\nMonitor for files accessed on removable media, particularly those with executable content.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--aebd2848-98db-46f1-8e22-627e2ec3c280",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1885",
+        "name": "Analytic 1885",
+        "description": "Devices that provide user access to the underlying operating system may allow the installation of custom software to monitor OS API execution. Monitoring API calls may generate a significant amount of data and may not be useful for defense unless collected under specific circumstances, since benign use of API functions are common and may be difficult to distinguish from malicious behavior. Correlation of other events with behavior surrounding API function calls using API monitoring will provide additional context to an event that may assist in determining if it is due to malicious behavior.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--afc9e394-147e-49db-81df-953d2d3ea93e",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1896",
+        "name": "Analytic 1896",
+        "description": "Monitor HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient for changes to the \"EnableMulticast\" DWORD value. A value of \"0\" indicates LLMNR is disabled.\nHost-based implementations of this technique may utilize networking-based system calls or network utility commands (e.g., iptables) to locally intercept traffic. Monitor for relevant process creation events.\nMonitor for network traffic originating from unknown/unexpected hosts. Local network traffic metadata (such as source MAC addressing) as well as usage of network management protocols such as DHCP may be helpful in identifying hardware. For added context on adversary procedures and background see [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557) and applicable sub-techniques.\nMonitor for newly constructed services/daemons through Windows event logs for event IDs 4697 and 7045.\nMonitor network traffic for anomalies associated with known AiTM behavior. For Collection activity where transmitted data is not manipulated, anomalies may be present in network management protocols (e.g., ARP, DHCP).\nMonitor application logs for changes to settings and other events associated with network protocols and other services commonly abused for AiTM.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--b337bf06-d69b-41e0-8e60-8f24cb718998",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1930",
+        "name": "Analytic 1930",
+        "description": "Monitor network traffic for hardcoded credential use in protocols that allow unencrypted authentication.\nMonitor logon sessions for hardcoded credential use, when feasible.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--b6fb91d0-28f6-447d-ba25-e7b26116ebfe",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1871",
+        "name": "Analytic 1871",
+        "description": "Detecting software exploitation may be difficult depending on the tools available. Software exploits may not always succeed or may cause the exploited process to become unstable or crash.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--b74100d1-0085-468a-834a-2bf10924a3b7",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1884",
+        "name": "Analytic 1884",
+        "description": "Monitor device alarms for program downloads, although not all devices produce such alarms.\nMonitor for protocol functions related to program download or modification. Program downloads may be observable in ICS automation protocols and remote management protocols.\nConsult asset management systems to understand expected program versions.\nMonitor devices configuration logs which may contain alerts that indicate whether a program download has occurred. Devices may maintain application logs that indicate whether a full program download, online edit, or program append function has occurred.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--c14544a4-5ca1-4523-97eb-4a9840d74c6d",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1876",
+        "name": "Analytic 1876",
+        "description": "Purely passive network sniffing cannot be detected effectively. In cases where the adversary interacts with the wireless network (e.g., joining a Wi-Fi network) detection may be possible. Monitor for new or irregular network traffic flows which may indicate potentially unwanted devices or sessions on wireless networks.  In Wi-Fi networks monitor for changes such as rogue access points or low signal strength, indicating a device is further away from the access point then expected and changes in the physical layer signal.(Citation: Nzyme Alerts Intro) (Citation: Wireless Intrusion Detection)  Network traffic content will provide important context, such as hardware (e.g., MAC) addresses, user accounts, and types of messages sent.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--c40ddd75-f2fc-4899-bda1-bff164c96622",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1906",
+        "name": "Analytic 1906",
+        "description": "Collecting information from the I/O image requires analyzing the application program running on the PLC for specific data block reads. Detecting this requires obtaining and analyzing a PLC\u2019s application program, either directly from the device or from asset management platforms.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--c556c91d-64a0-401c-9c41-18971eeca0f2",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2046",
+        "name": "Analytic 2046",
+        "description": "Monitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\n\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\n\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\n\nMonitor for a loss of network communications, which may indicate this technique is being used.\n\nMonitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist alarms may still be visible even if messages are blocked.\n\n",
+        "created": "2026-04-22T15:07:57.495Z",
+        "modified": "2026-04-24T20:34:00.942Z"
+    },
+    {
+        "id": "x-mitre-analytic--cbf791b4-5186-4205-ac5a-a56042aaebec",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1910",
+        "name": "Analytic 1910",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--cd4c92f9-3107-45c7-9d95-19a44d7dc92c",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1865",
+        "name": "Analytic 1865",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--cff25f71-859e-48bf-88d6-852d05e22b33",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1856",
+        "name": "Analytic 1856",
+        "description": "Monitor and analyze traffic patterns and packet inspection associated to protocol(s) that do not follow the expected protocol standards and traffic flows (e.g., extraneous packets that do not belong to established flows, gratuitous or anomalous traffic patterns, anomalous syntax, or structure). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments associated to traffic patterns (e.g., monitor anomalies in use of files that do not normally initiate connections for respective protocol(s)).\nMonitor network data for uncommon data flows. Processes utilizing the network that do not normally have network communication or have never been seen before are suspicious.\nMonitor for application logging, messaging, and/or other artifacts that may result from  Denial of Service (DoS) attacks which degrade or block the availability of services to users. In addition to network level detections, endpoint logging and instrumentation can be useful for detection.\nMonitor operational data for indicators of temporary data loss which may indicate a Denial of Service. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--d271c7fc-d76a-4fb0-a645-5db2c1223a32",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1931",
+        "name": "Analytic 1931",
+        "description": "Monitor and analyze traffic flows that do not follow the expected protocol standards and traffic flows (e.g., extraneous packets that do not belong to established flows    , or gratuitous or anomalous traffic patterns). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments associated to traffic patterns (e.g., monitor anomalies in use of files that do not normally initiate connections for respective protocol(s)).\nMonitor and analyze traffic patterns and packet inspection associated to protocol(s), leveraging SSL/TLS inspection for encrypted traffic, that do not follow the expected protocol standards and traffic flows (e.g., extraneous packets that do not belong to established flows, gratuitous or anomalous traffic patterns, anomalous syntax, or structure). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments associated to traffic patterns  (e.g., monitor anomalies in use of files that do not normally initiate connections for respective protocol(s)).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--d3023733-5874-4746-a947-65925514e382",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1903",
+        "name": "Analytic 1903",
+        "description": "Monitor for device alarms produced when device management passwords are changed, although not all devices will produce such alarms.\nMonitor for device credential changes observable in automation or management network protocols.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--d71e98fa-64d1-4ddb-acb1-bba1e4af6a73",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1917",
+        "name": "Analytic 1917",
+        "description": "No standard detection method currently exists for this technique.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--d937e4b8-20f2-44c1-9940-48c74318c715",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1923",
+        "name": "Analytic 1923",
+        "description": "Monitor for newly executed processes that depend on user interaction, especially for applications that can embed programmatic capabilities (e.g., Microsoft Office products with scripts, installers, zip files). This includes compression applications, such as those for zip files, that can be used to [Deobfuscate/Decode Files or Information](https://attack.mitre.org/techniques/T1140) in payloads. For added context on adversary procedures and background see [User Execution](https://attack.mitre.org/techniques/T1204) and applicable sub-techniques.\nMonitor for application logging, messaging, and/or other artifacts that may rely upon specific actions by a user in order to gain execution.\nMonitor for newly constructed web-based network connections that are sent to malicious or suspicious destinations (e.g., destinations attributed to phishing campaigns). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments (e.g., monitor anomalies in use of files that do not normally initiate network connections or unusual connections initiated by regsvr32.exe, rundll.exe, SCF, HTA, MSI, DLLs, or msiexec.exe). \nAnti-virus can potentially detect malicious documents and files that are downloaded and executed on the user's computer. Endpoint sensing or network sensing can potentially detect malicious events once the file is opened (such as a Microsoft Word document or PDF reaching out to the internet or spawning PowerShell).\nMonitor for newly executed processes that depend on user interaction, especially for applications that can embed programmatic capabilities (e.g., Microsoft Office products with scripts, installers, zip files). This includes compression applications, such as those for zip files, that can be used to [Deobfuscate/Decode Files or Information](https://attack.mitre.org/techniques/T1140) in payloads.\nMonitor and analyze traffic patterns and packet inspection associated with web-based network connections that are sent to malicious or suspicious destinations (e.g., destinations attributed to phishing campaigns). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments (e.g., monitor anomalies in use of files that do not normally initiate network connections or unusual connections initiated by regsvr32.exe, rundll.exe, SCF, HTA, MSI, DLLs, or msiexec.exe).",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--dc014060-5116-4a2f-bac5-35ac1db8fabb",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1904",
+        "name": "Analytic 1904",
+        "description": "Monitor for newly executed processes related to services specifically designed to accept remote graphical connections, such as RDP and VNC. [Remote Services](https://attack.mitre.org/techniques/T0886) and [Valid Accounts](https://attack.mitre.org/techniques/T0859) may be used to access a host\u2019s GUI.\nMonitor executed commands and arguments related to services specifically designed to accept remote graphical connections, such as RDP and VNC. [Remote Services](https://attack.mitre.org/techniques/T0886) and [Valid Accounts](https://attack.mitre.org/techniques/T0859) may be used to access a host\u2019s GUI.\nMonitor DLL file events, specifically creation of these binary files as well as the loading of DLLs into processes associated with remote graphical connections, such as RDP and VNC. [Remote Services](https://attack.mitre.org/techniques/T0886) may be used to access a host\u2019s GUI.\nMonitor for user accounts logged into systems they would not normally access or abnormal access patterns, such as multiple systems over a relatively short period of time. Correlate use of login activity related to remote services with unusual behavior or other malicious or suspicious activity. [Remote Services](https://attack.mitre.org/techniques/T0886) may be used to access a host\u2019s GUI.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--dd25b818-ceb0-4518-9384-dcf895d4956b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1873",
+        "name": "Analytic 1873",
+        "description": "Detecting software exploitation may be difficult depending on the tools available. Software exploits may not always succeed or may cause the exploited process to become unstable or crash. Web Application Firewalls may detect improper inputs attempting exploitation.\nUse deep packet inspection to look for artifacts of common exploit traffic, such as known payloads.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--ddfcd948-3526-4241-a12f-d7bf63468e40",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1857",
+        "name": "Analytic 1857",
+        "description": "Monitor for an authentication attempt by a user that may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.\nMonitor for logon behavior that may abuse credentials of existing accounts as a means of gaining Lateral Movement or Persistence. Correlate other security systems with login information (e.g., a user has an active login session but has not entered the building or does not have VPN access). \nMonitor for suspicious account behavior across systems that share accounts, either user, admin, or service accounts. Examples: one account logged into multiple systems simultaneously; multiple accounts logged into the same machine simultaneously; accounts logged in at odd times or outside of business hours. Activity may be from interactive login sessions or process ownership from accounts being used to execute binaries on a remote system as a particular account.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--df7f8849-56a7-4e83-9fd7-a4f25227d960",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2054",
+        "name": "Analytic 2054",
+        "description": "Monitor asset alarms which may help identify a loss of communications. Consider correlating alarms with other data sources that indicate traffic has been blocked, such as network traffic. In cases where alternative methods of communicating with outstations exist, alarms may still be visible even if Ethernet messages are blocked.\n\nMonitor for a loss of network communications, which may indicate this technique is being used.\n\nMonitor for lack of operational process data which may help identify a loss of communications. This will not directly detect the technique\u2019s execution but instead may provide additional evidence that the technique has been used and may complement other detections.\n\nMonitor application logs for changes to settings and other events associated with network protocols that may be used to block communications.\n\nMonitor for the termination of processes or services associated with ICS automation protocols and application software which could help detect blocked communications.\n",
+        "created": "2026-04-22T22:41:28.415Z",
+        "modified": "2026-04-24T20:34:02.593Z"
+    },
+    {
+        "id": "x-mitre-analytic--e25ef816-bbfd-4656-8ecb-c7eebcba31d4",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1867",
+        "name": "Analytic 1867",
+        "description": "Monitor for any suspicious attempts to enable script execution on a system. If scripts are not commonly used on a system, but enabled, scripts running out of cycle from patching or other administrator functions are suspicious. Scripts should be captured from the file system when possible, to determine their actions and intent.\nMonitor executed commands and arguments for actions that could be taken to collect internal data.\nMonitor for unexpected files (e.g., .pdf, .docx, .jpg) viewed for collecting internal data.\nMonitor for information collection on assets that may indicate deviations from standard operational tools. Examples include unexpected industrial automation protocol functions, new high volume communication sessions, or broad collection across many hosts within the network. ",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--e379be82-39d7-4ae4-8557-f846ba19cd4b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2056",
+        "name": "Analytic 2056",
+        "description": "Monitor device alarms for program downloads, although not all devices produce such alarms.\n\nMonitor for protocol functions related to program download or modification. Program downloads may be observable in ICS automation protocols and remote management protocols.\n\nConsult asset management systems to understand expected program versions.\n\nMonitor devices configuration logs which may contain alerts that indicate whether a program download has occurred. Devices may maintain application logs that indicate whether a full program download, online edit, or program append function has occurred.\n",
+        "created": "2026-04-23T00:08:52.524Z",
+        "modified": "2026-04-24T20:34:02.964Z"
+    },
+    {
+        "id": "x-mitre-analytic--e8f51c53-fc55-441b-a45f-ba7709ccbce2",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1875",
+        "name": "Analytic 1875",
+        "description": "Devices that provide user access to the underlying operating system may allow the installation of custom software to monitor OS API execution. Monitoring API calls may generate a significant amount of data and may not be useful for defense unless collected under specific circumstances, since benign use of API functions are common and may be difficult to distinguish from malicious behavior. Correlation of other events with behavior surrounding API function calls using API monitoring will provide additional context to an event that may assist in determining if it is due to malicious behavior.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--ec695157-8c3c-439b-9925-459c9d4172f0",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1912",
+        "name": "Analytic 1912",
+        "description": "Monitor for changes made to firmware for unexpected modifications to settings and/or data that may be used by rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components. Asset management systems should be consulted to understand known-good firmware versions and configurations.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--ece52da2-ac60-4b0e-863f-ebbc95118a8c",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1891",
+        "name": "Analytic 1891",
+        "description": "Monitor and analyze traffic patterns and packet inspection associated to protocol(s) that do not follow the expected protocol standards and traffic flows (e.g., extraneous packets that do not belong to established flows, gratuitous or anomalous traffic patterns, anomalous syntax, or structure). Consider correlation with process monitoring and command line to detect anomalous processes execution and command line arguments associated to traffic patterns (e.g., monitor anomalies in use of files that do not normally initiate connections for respective protocol(s)).\nMonitor for known proxy protocols (e.g., SOCKS, Tor, peer-to-peer protocols) and tool usage (e.g., Squid,  peer-to-peer software) on the network that are not part of normal operations. Also monitor network data for uncommon data flows. Processes utilizing the network that do not normally have network communication or have never been seen before are suspicious.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--edd8297d-ec63-4b54-8d28-106f228dd535",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1861",
+        "name": "Analytic 1861",
+        "description": "Monitor for loss of network traffic which could indicate alarms are being suppressed. A loss of expected communications associated with network protocols used to communicate alarm events or process data could indicate this technique is being used. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor for loss of operational process data which could indicate alarms are being suppressed. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor for loss of expected device alarms which could indicate alarms are being suppressed. As noted in the technique description, there may be multiple sources of alarms in an ICS environment. Discrepancies between alarms may indicate the adversary is suppressing some but not all the alarms in the environment. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nMonitor for loss of expected operational process alarms which could indicate alarms are being suppressed. As noted in the technique description, there may be multiple sources of alarms in an ICS environment. Discrepancies between alarms may indicate the adversary is suppressing some but not all the alarms in the environment.  This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--f123f13f-b6f4-4e86-96cd-14df0e855e0f",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1919",
+        "name": "Analytic 1919",
+        "description": "Monitor for new ICS protocol connections to existing assets or for device scanning (i.e., a host connecting to many devices) over ICS and enterprise protocols (e.g., ICMP, DCOM, WinRM).\nMonitor for anomalies related to discovery related ICS functions, including devices that have not previously used these functions or for functions being sent to many outstations. Note that some ICS protocols use broadcast or multicast functionality, which may produce false positives. Also monitor for hosts enumerating network connected resources using non-ICS enterprise protocols.\nMonitor for files (such as /etc/hosts) being accessed that may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.\nMonitor for newly executed processes that can be used to discover remote systems, such as ping.exe and tracert.exe, especially when executed in quick succession.(Citation: Elastic - Koadiac Detection with EQL) Consider monitoring for new processes engaging in scanning activity or connecting to multiple systems by correlating process creation network data.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--f12aa823-91cc-40e1-93b7-eaa5f5fa9c4d",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1888",
+        "name": "Analytic 1888",
+        "description": "Monitor network traffic for default credential use in protocols that allow unencrypted authentication.\nMonitor logon sessions for default credential use.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--f6324642-d17d-49d4-90b2-bab9d229d6fa",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2051",
+        "name": "Analytic 2051",
+        "description": "Monitor for anomalies related to discovery related ICS functions, including devices that have not previously used these functions or for functions being sent to many outstations.\nMonitor for new ICS protocol connections to existing assets or for device scanning (i.e., a host connecting to many devices) over ICS and enterprise protocols (e.g., ICMP, DCOM, WinRM). For added context on adversary enterprise procedures and background see [Remote System Discovery](https://attack.mitre.org/techniques/T1018).\n",
+        "created": "2026-04-22T20:31:39.088Z",
+        "modified": "2026-04-24T20:34:03.863Z"
+    },
+    {
+        "id": "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1890",
+        "name": "Analytic 1890",
+        "description": "Monitor for changes made to a large quantity of files for unexpected modifications in both user directories and directories used to store programs and OS components (e.g., C:\\Windows\\System32). \nMonitor for newly executed processes of binaries that could be involved in data destruction activity, such as SDelete.\nMonitor for unexpected deletion of files.\nMonitor executed commands and arguments for binaries that could be involved in data destruction activity, such as SDelete.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--fbd4686e-f637-459b-ad48-c6fd7840acfa",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1927",
+        "name": "Analytic 1927",
+        "description": "Detecting software exploitation may be difficult depending on the tools available. Software exploits may not always succeed or may cause the exploited process to become unstable or crash.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-analytic--fc6641ac-5748-4498-89e9-d4ada2b6f88a",
+        "type": "x-mitre-analytic",
+        "external_id": "AN2047",
+        "name": "Analytic 2047",
+        "description": "Monitor for firmware changes which may be observable via operational alarms from devices.\n\nMonitor device application logs for firmware changes, although not all devices will produce such logs.\n\nMonitor ICS management protocols / file transfer protocols for protocol functions related to firmware changes.\n\nMonitor firmware for unexpected changes. Asset management systems should be consulted to understand known-good firmware versions. Dump and inspect BIOS images on vulnerable systems and compare against known good images.(Citation: MITRE Copernicus) Analyze differences to determine if malicious changes have occurred. Log attempts to read/write to BIOS and compare against known patching behavior. Likewise, EFI modules can be collected and compared against a known-clean list of EFI executable binaries to detect potentially malicious modules. The CHIPSEC framework can be used for analysis to determine if firmware modifications have been performed.(Citation: McAfee CHIPSEC Blog)(Citation: Github CHIPSEC)(Citation: Intel HackingTeam UEFI Rootkit)\n",
+        "created": "2026-04-22T15:53:18.404Z",
+        "modified": "2026-04-24T20:34:04.333Z"
+    },
+    {
+        "id": "x-mitre-analytic--fcfe9c48-3a5a-49c8-96c3-be79414a8419",
+        "type": "x-mitre-analytic",
+        "external_id": "AN1933",
+        "name": "Analytic 1933",
+        "description": "Monitor for a loss of network communications, which may indicate a device has been shutdown or restarted. This will not directly detect the technique\u2019s execution, but instead may provide additional evidence that the technique has been used and may complement other detections.\nDevice restarts and shutdowns may be observable in device application logs. Monitor for unexpected device restarts or shutdowns.\nDevices may produce alarms about restarts or shutdowns. Monitor for unexpected device restarts or shutdowns.\nMonitor ICS automation protocols for functions that restart or shutdown a device. Commands to restart or shutdown devices may also be observable in traditional IT management protocols.",
+        "created": "2025-10-21T15:10:28.402Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--1177a4c5-31c8-400c-8544-9071166afa0e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0045",
+        "name": "Windows Registry Key Deletion",
+        "description": "The removal of a registry key within the Windows operating system.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4658 - Registry Key Handle Closed: Captures when a handle to a registry key is closed, which may indicate deletion.\n    - Event ID 4660 - Object Deleted: Logs when a registry key is deleted.\n- Sysmon (System Monitor) for Windows\n    - Sysmon Event ID 12 - Registry Key Deleted: Logs when a registry key is removed.\n    - Sysmon Event ID 13 - Registry Value Deleted: Captures removal of specific registry values.\n- Endpoint Detection and Response (EDR) Solutions\n    - Monitor registry deletions for suspicious behavior.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0082",
+        "name": "Network Connection Creation",
+        "description": "The initial establishment of a network session, where a system or process initiates a connection to a local or remote endpoint. This typically involves capturing socket information (source/destination IP, ports, protocol) and tracking session metadata. Monitoring these events helps detect lateral movement, exfiltration, and command-and-control (C2) activities.\n\n*Data Collection Measures:*\n\n- Windows:\n    - Event ID 5156 \u2013 Filtering Platform Connection - Logs network connections permitted by Windows Filtering Platform (WFP).\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated - Captures process, source/destination IP, ports, and parent process.\n- Linux/macOS:\n    - Netfilter (iptables), nftables logs - Tracks incoming and outgoing network connections.\n    - AuditD (`connect` syscall) - Logs TCP, UDP, and ICMP connections.\n    - Zeek (`conn.log`) - Captures protocol, duration, and bytes transferred.\n- Cloud & Network Infrastructure:\n    - AWS VPC Flow Logs / Azure NSG Flow Logs - Logs IP traffic at the network level in cloud environments.\n    - Zeek (conn.log) or Suricata (network events) - Captures packet metadata for detection and correlation.\n- Endpoint Detection & Response (EDR):\n    - Detect anomalous network activity such as new C2 connections or data exfiltration attempts.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-04-23T18:37:33.992Z"
+    },
+    {
+        "id": "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0055",
+        "name": "File Access",
+        "description": "To events where a file is opened or accessed, making its contents available to the requester. This includes reading, executing, or interacting with files by authorized or unauthorized entities. Examples include logging file access events (e.g., Windows Event ID 4663), monitoring file reads, and detecting unusual file access patterns. Examples: \n\n- File Read Operations: A user opens a sensitive document (e.g., financial_report.xlsx) on a shared drive.\n- File Execution: A script or executable file is accessed and executed (e.g., malware.exe is run from a temporary directory).\n- Unauthorized File Access: An unauthorized user attempts to access a protected configuration file (e.g., `/etc/passwd` on Linux or `System32` files on Windows).\n- File Access Patterns: Bulk access to multiple files in a short time (e.g., mass access to documents on a file server).\n- File Access via Network: Files on a network share are accessed remotely (e.g., logs of SMB file access).",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-23T18:39:07.536Z"
+    },
+    {
+        "id": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0039",
+        "name": "File Creation",
+        "description": "A new file is created on a system or network storage. This action often signifies an operation such as saving a document, writing data, or deploying a file. Logging these events helps identify legitimate or potentially malicious file creation activities. Examples include logging file creation events (e.g., Sysmon Event ID 11 or Linux auditd logs). ",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-23T17:17:05.280Z"
+    },
+    {
+        "id": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0085",
+        "name": "Network Traffic Content",
+        "description": "The full packet capture (PCAP) or session data that logs both protocol headers and payload content. This allows analysts to inspect command and control (C2) traffic, exfiltration, and other suspicious activity within network communications. Unlike metadata-based logs, full content analysis enables deeper protocol inspection, payload decoding, and forensic investigations.\n\n*Data Collection Measures:*\n\n- Network Packet Capture (Full Content Logging)\n    - Wireshark / tcpdump / tshark\n        - Full packet captures (PCAP files) for manual analysis or IDS correlation. `tcpdump -i eth0 -w capture.pcap`\n    - Zeek (formerly Bro)\n        - Extracts protocol headers and payload details into structured logs. `echo \"redef Log::default_store = Log::ASCII;\" > local.zeek | zeek -Cr capture.pcap local.zeek`\n    - Suricata / Snort (IDS/IPS with PCAP Logging)\n        - Deep packet inspection (DPI) with signature-based and behavioral analysis. `suricata -c /etc/suricata/suricata.yaml -i eth0 -l /var/log/suricata`\n- Host-Based Collection\n    - Sysmon Event ID 22 \u2013 DNS Query Logging, Captures DNS requests made by processes, useful for detecting C2 domains.\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated, Logs process-to-network connection relationships.\n    - AuditD (Linux) \u2013 syscall=connect, Monitors outbound network requests from processes. `auditctl -a always,exit -F arch=b64 -S connect -k network_activity`\n- Cloud & SaaS Traffic Collection\n    - AWS VPC Flow Logs / Azure NSG Flow Logs / Google VPC Flow Logs, Captures metadata about inbound/outbound network traffic.\n    - Cloud IDS (AWS GuardDuty, Azure Sentinel, Google Chronicle), Detects malicious activity in cloud environments by analyzing network traffic patterns.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-04-22T14:48:50.367Z"
+    },
+    {
+        "id": "x-mitre-data-component--39b9db72-8b48-4595-a18d-db5bbba3091b",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0088",
+        "name": "Logon Session Metadata",
+        "description": "Contextual data about a logon session, such as username, logon type, access tokens (security context, user SIDs, logon identifiers, and logon SID), and any activity associated within it",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0032",
+        "name": "Process Creation",
+        "description": "Refers to the event in which a new process (executable) is initialized by an operating system. This can involve parent-child process relationships, process arguments, and environmental variables. Monitoring process creation is crucial for detecting malicious behaviors, such as execution of unauthorized binaries, scripting abuse, or privilege escalation attempts.. ",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-04-13T15:49:16.424Z"
+    },
+    {
+        "id": "x-mitre-data-component--3d6e6b3b-4aa8-40e1-8c47-91db0f313d9f",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0042",
+        "name": "Drive Creation",
+        "description": "The activity of assigning a new drive letter or creating a mount point for a data storage device, such as a USB, network share, or external hard drive, enabling access to its content on a host system. Examples: \n\n- USB Drive Insertion: A USB drive is plugged in and automatically assigned the letter `E:\\` on a Windows machine.\n- Network Drive Mapping: A network share `\\\\server\\share` is mapped to the drive `Z:\\`.\n- Virtual Drive Creation: A virtual disk is mounted on `/mnt/virtualdrive` using an ISO image or a virtual hard disk (VHD).\n- Cloud Storage Mounting: Google Drive is mounted as `G:\\` on a Windows machine using a cloud sync tool.\n- External Storage Integration: An external HDD or SSD is connected and assigned `/mnt/external` on a Linux system..",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0109",
+        "name": "Process/Event Alarm",
+        "description": "This includes a list of any process alarms or alerts produced to indicate unusual or concerning activity within the operational process (e.g., increased temperature/pressure)",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2026-04-22T15:07:16.930Z"
+    },
+    {
+        "id": "x-mitre-data-component--5297a638-1382-4f0c-8472-0d21830bf705",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0060",
+        "name": "Service Creation",
+        "description": "The registration of a new service or daemon on an operating system.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4697 - Captures the creation of a new Windows service.\n    - Event ID 7045 - Captures services installed by administrators or adversaries.\n    - Event ID 7034 - Could indicate malicious service modification or exploitation.\n- Sysmon Logs\n    - Sysmon Event ID 1 - Process Creation (captures service executables).\n    - Sysmon Event ID 4 - Service state changes (detects service installation).\n    - Sysmon Event ID 13 - Registry modifications (captures service persistence changes).\n- PowerShell Logging\n    - Monitor `New-Service` and `Set-Service` PowerShell cmdlets in Event ID 4104 (Script Block Logging).\n- Linux/macOS Collection Methods\n    - AuditD & Syslog Daemon Logs (`/var/log/syslog`, `/var/log/messages`, `/var/log/daemon.log`)\n    - AuditD Rules:\n        - `auditctl -w /etc/systemd/system -p wa -k service_creation`\n        - Detects changes to `systemd` service configurations.\n- Systemd Journals (`journalctl -u <service_name>`)\n    - Captures newly created systemd services.\n- LaunchDaemons & LaunchAgents (macOS)\n    - Monitor `/Library/LaunchDaemons/` and `/Library/LaunchAgents/` for new plist files.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0033",
+        "name": "Process Termination",
+        "description": "The exit or termination of a running process on a system. This can occur due to normal operations, user-initiated commands, or malicious actions such as process termination by malware to disable security controls.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0059",
+        "name": "File Metadata",
+        "description": "contextual information about a file, including attributes such as the file's name, size, type, content (e.g., signatures, headers, media), user/owner, permissions, timestamps, and other related properties. File metadata provides insights into a file's characteristics and can be used to detect malicious activity, unauthorized modifications, or other anomalies. Examples: \n\n- File Ownership and Permissions: Checking the owner and permissions of a critical configuration file like /etc/passwd on Linux or C:\\Windows\\System32\\config\\SAM on Windows.\n- Timestamps: Analyzing the creation, modification, and access timestamps of a file.\n- File Content and Signatures: Extracting the headers of an executable file to verify its signature or detect packing/obfuscation.\n- File Attributes: Analyzing attributes like hidden, system, or read-only flags in Windows.\n- File Hashes: Generating MD5, SHA-1, or SHA-256 hashes of files to compare against threat intelligence feeds.\n- File Location: Monitoring files located in unusual directories or paths, such as temporary or user folders.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-23T18:33:47.956Z"
+    },
+    {
+        "id": "x-mitre-data-component--66531bc6-a509-4868-8314-4d599e91d222",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0065",
+        "name": "Service Modification",
+        "description": "Changes made to an existing service or daemon, such as modifying the service name, start type, execution parameters, or security configurations.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-20T18:21:23.994Z"
+    },
+    {
+        "id": "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0064",
+        "name": "Command Execution",
+        "description": "Command Execution involves monitoring and capturing the execution of textual commands (including shell commands, cmdlets, and scripts) within an operating system or application. These commands may include arguments or parameters and are typically executed through interpreters such as `cmd.exe`, `bash`, `zsh`, `PowerShell`, or programmatic execution. Examples: \n\n- Windows Command Prompt\n    - dir \u2013 Lists directory contents.\n    - net user \u2013 Queries or manipulates user accounts.\n    - tasklist \u2013 Lists running processes.\n- PowerShell\n    - Get-Process \u2013 Retrieves processes running on a system.\n    - Set-ExecutionPolicy \u2013 Changes PowerShell script execution policies.\n    - Invoke-WebRequest \u2013 Downloads remote resources.\n- Linux Shell\n    - ls \u2013 Lists files in a directory.\n    - cat /etc/passwd \u2013 Reads the user accounts file.\n    - curl http://malicious-site.com \u2013 Retrieves content from a malicious URL.\n- Container Environments\n    - docker exec \u2013 Executes a command inside a running container.\n    - kubectl exec \u2013 Runs commands in Kubernetes pods.\n- macOS Terminal\n    - open \u2013 Opens files or URLs.\n    - dscl . -list /Users \u2013 Lists all users on the system.\n    - osascript -e \u2013 Executes AppleScript commands.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-24T19:47:16.123Z"
+    },
+    {
+        "id": "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0041",
+        "name": "Service Metadata",
+        "description": "Contextual data about a service/daemon, which may include information such as name, service executable, start type, etc.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-16T16:59:19.254Z"
+    },
+    {
+        "id": "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0061",
+        "name": "File Modification",
+        "description": "Changes made to a file, including updates to its contents, metadata, access permissions, or attributes. These modifications may indicate legitimate activity (e.g., software updates) or unauthorized changes (e.g., tampering, ransomware, or adversarial modifications). Examples: \n\n- Content Modifications: Changes to the content of a configuration file, such as modifying `/etc/ssh/sshd_config` on Linux or `C:\\Windows\\System32\\drivers\\etc\\hosts` on Windows.\n- Permission Changes: Altering file permissions to allow broader access, such as changing a file from `644` to `777` on Linux or modifying NTFS permissions on Windows.\n- Attribute Modifications: Changing a file's attributes to hidden, read-only, or system on Windows.\n- Timestamp Manipulation: Adjusting a file's creation or modification timestamp using tools like `touch` in Linux or timestomping tools on Windows.\n- Software or System File Changes: Modifying system files such as `boot.ini`, kernel modules, or application binaries.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-16T16:41:53.549Z"
+    },
+    {
+        "id": "x-mitre-data-component--8ed4e6d0-56d7-4e6b-8fa6-41f41631f30d",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0111",
+        "name": "Software",
+        "description": "This includes sources of current and expected software or application programs deployed to a device, along with information on the version and patch level for vendor products, full source code for any application programs, and unique identifiers (e.g., hashes, signatures).",
+        "created": "2022-09-23T16:36:08.632Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0107",
+        "name": "Process History/Live Data",
+        "description": "This includes any data stores that maintain historical or real-time events and telemetry recorded from various sensors or devices",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2026-04-22T14:51:44.669Z"
+    },
+    {
+        "id": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0021",
+        "name": "OS API Execution",
+        "description": "Calls made by a process to operating system-provided Application Programming Interfaces (APIs). These calls are essential for interacting with system resources such as memory, files, and hardware, or for performing system-level tasks. Monitoring these calls can provide insight into a process's intent, especially if the process is malicious.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-04-23T18:22:40.476Z"
+    },
+    {
+        "id": "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0038",
+        "name": "Application Log Content",
+        "description": "Application Log Content refers to logs generated by applications or services, providing a record of their activity. These logs may include metrics, errors, performance data, and operational alerts from web, mail, or other applications. These logs are vital for monitoring application behavior and detecting malicious activities or anomalies. Examples: \n\n- Web Application Logs: These logs include information about requests, responses, errors, and security events (e.g., unauthorized access attempts).\n- Email Application Logs: Logs contain metadata about emails sent, received, or blocked (e.g., sender/receiver addresses, message IDs).\n- SaaS Application Logs: Activity logs include user logins, configuration changes, and access to sensitive resources.\n- Cloud Application Logs: Logs detail control plane activities, including API calls, instance modifications, and network changes.\n- System/Application Monitoring Logs: Logs provide insights into application performance, errors, and anomalies.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-04-24T19:46:47.171Z"
+    },
+    {
+        "id": "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0067",
+        "name": "Logon Session Creation",
+        "description": "The successful establishment of a new user session following a successful authentication attempt. This typically signifies that a user has provided valid credentials or authentication tokens, and the system has initiated a session associated with that user account. This data is crucial for tracking authentication events and identifying potential unauthorized access. Examples: \n\n- Windows Systems\n    - Event ID: 4624\n        - Logon Type: 2 (Interactive) or 10 (Remote Interactive via RDP).\n        - Account Name: JohnDoe\n        - Source Network Address: 192.168.1.100\n        - Authentication Package: NTLM\n- Linux Systems\n    - /var/log/utmp or /var/log/wtmp:\n        - Log format: login user [tty] from [source_ip]\n        - User: jane\n        - IP: 10.0.0.5\n        - Timestamp: 2024-12-28 08:30:00\n- macOS Systems\n    - /var/log/asl.log or unified logging framework:\n        - Log: com.apple.securityd: Authentication succeeded for user 'admin'\n- Cloud Environments\n    - Azure Sign-In Logs:\n        - Activity: Sign-in successful\n        - Client App: Browser\n        - Location: Unknown (Country: X)\n- Google Workspace\n    - Activity: Login\n        - Event Type: successful_login\n        - Source IP: 203.0.113.55",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0108",
+        "name": "Device Alarm",
+        "description": "This includes alarms associated with unexpected device functions, such as shutdowns, restarts, failures, or configuration changes",
+        "created": "2022-05-11T16:22:58.802Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0029",
+        "name": "Script Execution",
+        "description": "The execution of a text file that contains code via the interpreter.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0078",
+        "name": "Network Traffic Flow",
+        "description": "Summarized network packet data that captures session-level details such as source/destination IPs, ports, protocol types, timestamps, and data volume, without storing full packet payloads. This is commonly used for traffic analysis, anomaly detection, and network performance monitoring.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2026-04-09T17:32:30.362Z"
+    },
+    {
+        "id": "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0002",
+        "name": "User Account Authentication",
+        "description": "An attempt (successful and failed login attempts) by a user, service, or application to gain access to a network, system, or cloud-based resource. This typically involves credentials such as passwords, tokens, multi-factor authentication (MFA), or biometric validation.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2026-04-24T19:47:33.610Z"
+    },
+    {
+        "id": "x-mitre-data-component--b05a614b-033c-4578-b4f2-c63a9feee706",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0110",
+        "name": "Asset Inventory",
+        "description": "This includes sources of current and expected devices on the network, including the manufacturer, model, and necessary identifiers (e.g., IP and hardware addresses)",
+        "created": "2022-09-23T16:34:00.912Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0004",
+        "name": "Firmware Modification",
+        "description": "Changes made to firmware, which may include its settings, configurations, or underlying data. This can encompass alterations to the Master Boot Record (MBR), Volume Boot Record (VBR), or other firmware components critical to system boot and functionality. Such modifications are often indicators of adversary activity, including malware persistence and system compromise. Examples: \n\n- Changes to Master Boot Record (MBR): Modifying the MBR to load malicious code during the boot process.\n- Changes to Volume Boot Record (VBR): Altering the VBR to redirect boot processes to malicious locations.\n- Firmware Configuration Changes: Modifying BIOS/UEFI settings such as disabling Secure Boot.\n- Firmware Image Tampering: Updating firmware with a malicious or unauthorized image.\n- Logs or Errors Indicating Firmware Changes: Logs showing unauthorized firmware updates or checksum mismatches.\n\nThis data component can be collected through the following measures:\n\n- BIOS/UEFI Logs: Enable and monitor BIOS/UEFI logs to capture settings changes or firmware updates.\n- Firmware Integrity Monitoring: Use tools or firmware security features to detect changes to firmware components.\n- Endpoint Detection and Response (EDR) Solutions: Many EDR platforms can detect abnormal firmware activity, such as changes to MBR/VBR or unauthorized firmware updates.\n- File System Monitoring: Monitor changes to MBR/VBR-related files using tools like Sysmon or auditd.\n    - Windows Example (Sysmon): Monitor Event ID 7 (Raw disk access).\n    - Linux Example (auditd): `auditctl -w /dev/sda -p wa -k firmware_modification`\n- Network Traffic Analysis: Capture firmware updates downloaded over the network, particularly from untrusted sources. Use network monitoring tools like Zeek or Wireshark to analyze firmware-related traffic.\n- Secure Boot Logs: Collect and analyze Secure Boot logs for signs of tampering or unauthorized configurations. Example: Use PowerShell to retrieve Secure Boot settings on Windows: `Confirm-SecureBootUEFI`\n- Vendor-Specific Firmware Tools: Many hardware vendors provide tools for firmware integrity checks.Examples:\n    - Intel Platform Firmware Resilience (PFR).\n    - Lenovo UEFI diagnostics.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2025-10-21T15:14:38.020Z"
+    },
+    {
+        "id": "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0016",
+        "name": "Module Load",
+        "description": "When a process or program dynamically attaches a shared library, module, or plugin into its memory space. This action is typically performed to extend the functionality of an application, access shared system resources, or interact with kernel-mode components.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-01-29T17:21:27.873Z"
+    },
+    {
+        "id": "x-mitre-data-component--da85d358-741a-410d-9433-20d6269a6170",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0063",
+        "name": "Windows Registry Key Modification",
+        "description": "Changes made to an existing registry key or its values. These modifications can include altering permissions, modifying stored data, or updating configuration settings.\n\n*Data Collection Measures:*\n\n- Windows Event Logs\n    - Event ID 4657 - Registry Value Modified: Logs changes to registry values, including modifications to startup entries, security settings, or system configurations.\n- Sysmon (System Monitor) for Windows\n    - Sysmon Event ID 13 - Registry Value Set: Captures changes to specific registry values.\n    - Sysmon Event ID 14 - Registry Key & Value Renamed: Logs renaming of registry keys, which may indicate evasion attempts.\n- Endpoint Detection and Response (EDR) Solutions\n    - Monitor registry modifications for suspicious behavior.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-03-13T23:12:09.029Z"
+    },
+    {
+        "id": "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0040",
+        "name": "File Deletion",
+        "description": "Refers to events where files are removed from a system or storage device. These events can indicate legitimate housekeeping activities or malicious actions such as attackers attempting to cover their tracks. Monitoring file deletions helps organizations identify unauthorized or suspicious activities.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2026-04-23T18:19:16.114Z"
+    },
+    {
+        "id": "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0034",
+        "name": "Process Metadata",
+        "description": "Contextual data about a running process, which may include information such as environment variables, image name, user/owner, etc.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2026-04-16T17:01:33.771Z"
+    },
+    {
+        "id": "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0001",
+        "name": "Scheduled Job Creation",
+        "description": "The establishment of a task or job that will execute at a predefined time or based on specific triggers.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2026-04-09T17:05:23.355Z"
+    },
+    {
+        "id": "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0102",
+        "name": "Network Share Access",
+        "description": "Opening a network share, which makes the contents available to the requestor (ex: Windows EID 5140 or 5145)",
+        "created": "2021-10-20T15:05:19.275Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--faa34cf6-cf32-4dc9-bd6a-8f7a606ff65b",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0012",
+        "name": "Scheduled Job Modification",
+        "description": "Changes made to an existing scheduled job, including modifications to its execution parameters, command payload, or execution timing.",
+        "created": "2021-10-20T15:05:19.271Z",
+        "modified": "2025-10-21T15:14:38.292Z"
+    }
+]

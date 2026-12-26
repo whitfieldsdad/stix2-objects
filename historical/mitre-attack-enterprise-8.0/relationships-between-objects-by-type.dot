@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    node [shape=box];
+    edge [color=blue];
+    "attack-pattern" [label="attack-pattern (665)"];
+    "course-of-action" [label="course-of-action (267)"];
+    "intrusion-set" [label="intrusion-set (111)"];
+    "malware" [label="malware (377)"];
+    "tool" [label="tool (63)"];
+    "x-mitre-collection" [label="x-mitre-collection (1)"];
+    "x-mitre-matrix" [label="x-mitre-matrix (1)"];
+    "x-mitre-tactic" [label="x-mitre-tactic (14)"];
+    "attack-pattern" -> "attack-pattern" [label="revoked-by (129)"];
+    "attack-pattern" -> "attack-pattern" [label="subtechnique-of (348)"];
+    "attack-pattern" -> "x-mitre-tactic" [label="related-to (679)"];
+    "course-of-action" -> "attack-pattern" [label="mitigates (1,228)"];
+    "intrusion-set" -> "attack-pattern" [label="uses (1,844)"];
+    "intrusion-set" -> "intrusion-set" [label="revoked-by (2)"];
+    "intrusion-set" -> "malware" [label="uses (316)"];
+    "intrusion-set" -> "tool" [label="uses (248)"];
+    "malware" -> "attack-pattern" [label="uses (4,401)"];
+    "malware" -> "malware" [label="revoked-by (1)"];
+    "tool" -> "attack-pattern" [label="uses (469)"];
+    "x-mitre-matrix" -> "x-mitre-tactic" [label="related-to (14)"];
+}

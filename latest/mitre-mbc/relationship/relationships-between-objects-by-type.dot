@@ -1,0 +1,15 @@
+digraph G {
+    rankdir=LR;
+    node [shape=box];
+    edge [color=blue];
+    "attack-pattern" [label="attack-pattern (67)"];
+    "indicator" [label="indicator (183)"];
+    "malware" [label="malware (70)"];
+    "malware-behavior" [label="malware-behavior (94)"];
+    "malware-method" [label="malware-method (54)"];
+    "indicator" -> "malware" [label="indicates (183)"];
+    "malware" -> "attack-pattern" [label="uses (149)"];
+    "malware" -> "malware" [label="related-to (20)"];
+    "malware" -> "malware-behavior" [label="uses (396)"];
+    "malware" -> "malware-method" [label="uses (205)"];
+}

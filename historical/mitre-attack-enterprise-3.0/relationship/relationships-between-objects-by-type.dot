@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    node [shape=box];
+    edge [color=blue];
+    "attack-pattern" [label="attack-pattern (223)"];
+    "course-of-action" [label="course-of-action (222)"];
+    "intrusion-set" [label="intrusion-set (80)"];
+    "malware" [label="malware (237)"];
+    "tool" [label="tool (47)"];
+    "course-of-action" -> "attack-pattern" [label="mitigates (222)"];
+    "intrusion-set" -> "attack-pattern" [label="uses (884)"];
+    "intrusion-set" -> "intrusion-set" [label="revoked-by (2)"];
+    "intrusion-set" -> "malware" [label="uses (199)"];
+    "intrusion-set" -> "tool" [label="uses (144)"];
+    "malware" -> "attack-pattern" [label="uses (2,065)"];
+    "malware" -> "malware" [label="revoked-by (1)"];
+    "tool" -> "attack-pattern" [label="uses (208)"];
+}

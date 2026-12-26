@@ -1,0 +1,155 @@
+[
+    {
+        "id": "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0082",
+        "name": "Network Connection Creation",
+        "description": "The initial establishment of a network session, where a system or process initiates a connection to a local or remote endpoint. This typically involves capturing socket information (source/destination IP, ports, protocol) and tracking session metadata. Monitoring these events helps detect lateral movement, exfiltration, and command-and-control (C2) activities.\n\n*Data Collection Measures:*\n\n- Windows:\n    - Event ID 5156 \u2013 Filtering Platform Connection - Logs network connections permitted by Windows Filtering Platform (WFP).\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated - Captures process, source/destination IP, ports, and parent process.\n- Linux/macOS:\n    - Netfilter (iptables), nftables logs - Tracks incoming and outgoing network connections.\n    - AuditD (`connect` syscall) - Logs TCP, UDP, and ICMP connections.\n    - Zeek (`conn.log`) - Captures protocol, duration, and bytes transferred.\n- Cloud & Network Infrastructure:\n    - AWS VPC Flow Logs / Azure NSG Flow Logs - Logs IP traffic at the network level in cloud environments.\n    - Zeek (conn.log) or Suricata (network events) - Captures packet metadata for detection and correlation.\n- Endpoint Detection & Response (EDR):\n    - Detect anomalous network activity such as new C2 connections or data exfiltration attempts.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0085",
+        "name": "Network Traffic Content",
+        "description": "The full packet capture (PCAP) or session data that logs both protocol headers and payload content. This allows analysts to inspect command and control (C2) traffic, exfiltration, and other suspicious activity within network communications. Unlike metadata-based logs, full content analysis enables deeper protocol inspection, payload decoding, and forensic investigations.\n\n*Data Collection Measures:*\n\n- Network Packet Capture (Full Content Logging)\n    - Wireshark / tcpdump / tshark\n        - Full packet captures (PCAP files) for manual analysis or IDS correlation. `tcpdump -i eth0 -w capture.pcap`\n    - Zeek (formerly Bro)\n        - Extracts protocol headers and payload details into structured logs. `echo \"redef Log::default_store = Log::ASCII;\" > local.zeek | zeek -Cr capture.pcap local.zeek`\n    - Suricata / Snort (IDS/IPS with PCAP Logging)\n        - Deep packet inspection (DPI) with signature-based and behavioral analysis. `suricata -c /etc/suricata/suricata.yaml -i eth0 -l /var/log/suricata`\n- Host-Based Collection\n    - Sysmon Event ID 22 \u2013 DNS Query Logging, Captures DNS requests made by processes, useful for detecting C2 domains.\n    - Sysmon Event ID 3 \u2013 Network Connection Initiated, Logs process-to-network connection relationships.\n    - AuditD (Linux) \u2013 syscall=connect, Monitors outbound network requests from processes. `auditctl -a always,exit -F arch=b64 -S connect -k network_activity`\n- Cloud & SaaS Traffic Collection\n    - AWS VPC Flow Logs / Azure NSG Flow Logs / Google VPC Flow Logs, Captures metadata about inbound/outbound network traffic.\n    - Cloud IDS (AWS GuardDuty, Azure Sentinel, Google Chronicle), Detects malicious activity in cloud environments by analyzing network traffic patterns.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2025-10-21T15:14:34.343Z"
+    },
+    {
+        "id": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0032",
+        "name": "Process Creation",
+        "description": "Refers to the event in which a new process (executable) is initialized by an operating system. This can involve parent-child process relationships, process arguments, and environmental variables. Monitoring process creation is crucial for detecting malicious behaviors, such as execution of unauthorized binaries, scripting abuse, or privilege escalation attempts.. ",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0118",
+        "name": "System Settings",
+        "description": "Settings visible to the user on the device",
+        "created": "2023-03-13T20:48:14.540Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0112",
+        "name": "API Calls",
+        "description": "API calls utilized by an application that could indicate malicious activity",
+        "created": "2023-03-13T19:59:14.491Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--613788f2-ad72-43f5-b5f7-a93e2adc70fa",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0119",
+        "name": "Application Assets",
+        "description": "Additional assets included with an application",
+        "created": "2024-03-29T14:59:30.164Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0033",
+        "name": "Process Termination",
+        "description": "The exit or termination of a running process on a system. This can occur due to normal operations, user-initiated commands, or malicious actions such as process termination by malware to disable security controls.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0064",
+        "name": "Command Execution",
+        "description": "Command Execution involves monitoring and capturing the execution of textual commands (including shell commands, cmdlets, and scripts) within an operating system or application. These commands may include arguments or parameters and are typically executed through interpreters such as `cmd.exe`, `bash`, `zsh`, `PowerShell`, or programmatic execution. Examples: \n\n- Windows Command Prompt\n    - dir \u2013 Lists directory contents.\n    - net user \u2013 Queries or manipulates user accounts.\n    - tasklist \u2013 Lists running processes.\n- PowerShell\n    - Get-Process \u2013 Retrieves processes running on a system.\n    - Set-ExecutionPolicy \u2013 Changes PowerShell script execution policies.\n    - Invoke-WebRequest \u2013 Downloads remote resources.\n- Linux Shell\n    - ls \u2013 Lists files in a directory.\n    - cat /etc/passwd \u2013 Reads the user accounts file.\n    - curl http://malicious-site.com \u2013 Retrieves content from a malicious URL.\n- Container Environments\n    - docker exec \u2013 Executes a command inside a running container.\n    - kubectl exec \u2013 Runs commands in Kubernetes pods.\n- macOS Terminal\n    - open \u2013 Opens files or URLs.\n    - dscl . -list /Users \u2013 Lists all users on the system.\n    - osascript -e \u2013 Executes AppleScript commands.",
+        "created": "2021-10-20T15:05:19.273Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0115",
+        "name": "Protected Configuration",
+        "description": "Device configuration options that are not typically utilized by benign applications",
+        "created": "2023-03-13T20:00:38.029Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--764ee29e-48d6-4934-8e6b-7a606aaaafc0",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0113",
+        "name": "Network Communication",
+        "description": "Network requests made by an application or domains contacted",
+        "created": "2023-03-13T19:59:42.141Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0018",
+        "name": "Host Status",
+        "description": "Logging, messaging, and other artifacts that highlight the health and operational state of host-based security sensors, such as Endpoint Detection and Response (EDR) agents, antivirus software, logging services, and system monitoring tools. Monitoring sensor health is essential for detecting misconfigurations, sensor failures, tampering, or deliberate security control evasion by adversaries.\n\n*Data Collection Measures:*\n\n- Windows Event Logs:\n    - Event ID 1074 (System Shutdown): Detects unexpected system reboots/shutdowns.\n    - Event ID 6006 (Event Log Stopped): Logs when Windows event logging is stopped.\n    - Event ID 16 (Sysmon): Detects configuration state changes that may indicate log tampering.\n    - Event ID 12 (Windows Defender Status Change) \u2013 Detects changes in Windows Defender state.\n- Linux/macOS Monitoring:\n    - `/var/log/syslog`, `/var/log/auth.log`, `/var/log/kern.log`\n    - Journald (journalctl) for kernel and system alerts.\n- Endpoint Detection and Response (EDR) Tools:\n    - Monitor agent health status, detect sensor tampering, and alert on missing telemetry.\n- Mobile Threat Intelligence Logs:\n    - Samsung Knox, SafetyNet, iOS Secure Enclave provide sensor health status for mobile endpoints.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0021",
+        "name": "OS API Execution",
+        "description": "Calls made by a process to operating system-provided Application Programming Interfaces (APIs). These calls are essential for interacting with system resources such as memory, files, and hardware, or for performing system-level tasks. Monitoring these calls can provide insight into a process's intent, especially if the process is malicious.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0078",
+        "name": "Network Traffic Flow",
+        "description": "Summarized network packet data that captures session-level details such as source/destination IPs, ports, protocol types, timestamps, and data volume, without storing full packet payloads. This is commonly used for traffic analysis, anomaly detection, and network performance monitoring.",
+        "created": "2021-10-20T15:05:19.274Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    },
+    {
+        "id": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0114",
+        "name": "Permissions Requests",
+        "description": "Permissions declared in an application's manifest or property list file",
+        "created": "2023-03-13T20:00:08.487Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--bf0ff551-a5a7-40e5-bff9-f9405011b1f4",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0117",
+        "name": "System Notifications",
+        "description": "Notifications generated by the OS",
+        "created": "2023-03-13T20:47:52.557Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0116",
+        "name": "Permissions Request",
+        "description": "System prompts triggered when an application requests new or additional permissions",
+        "created": "2023-03-13T20:47:24.038Z",
+        "modified": "2025-10-21T15:10:28.402Z"
+    },
+    {
+        "id": "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1",
+        "type": "x-mitre-data-component",
+        "external_id": "DC0034",
+        "name": "Process Metadata",
+        "description": "Contextual data about a running process, which may include information such as environment variables, image name, user/owner, etc.",
+        "created": "2021-10-20T15:05:19.272Z",
+        "modified": "2025-11-12T22:03:39.105Z"
+    }
+]
