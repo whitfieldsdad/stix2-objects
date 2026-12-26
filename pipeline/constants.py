@@ -9,7 +9,14 @@ DATASET_DIRS = [os.path.join(PROJECT_ROOT_DIR, name) for name in ("latest", "his
 #    for name in ("mitre-attack-enterprise", "mitre-attack-enterprise-to-cisa-kev")
 #]
 
-DATASET_INDEX_FILES = [os.path.join(PROJECT_ROOT_DIR, f"{name}-datasets.json") for name in ("latest", "historical")]
+LATEST_DATASET_INDEX_FILE = os.path.join(PROJECT_ROOT_DIR, "latest-datasets.json")
+HISTORICAL_DATASET_INDEX_FILE = os.path.join(PROJECT_ROOT_DIR, "historical-datasets.json")
+DATASET_INDEX_FILES = [LATEST_DATASET_INDEX_FILE, HISTORICAL_DATASET_INDEX_FILE]
+
+# Graphs of how every dataset is related
+DOCS_DIR = os.path.join(PROJECT_ROOT_DIR, "docs")
+DATASET_GRAPH_NAME = "relationships-between-datasets"
+DATASET_OBJECT_TYPE_GRAPH_NAME = "relationships-between-datasets-by-object-type"
 
 STIX_BUNDLE_FILENAME = "stix2-bundle.json"
 
