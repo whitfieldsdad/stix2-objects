@@ -15,10 +15,17 @@ DATASET_INDEX_FILES = [LATEST_DATASET_INDEX_FILE, HISTORICAL_DATASET_INDEX_FILE]
 
 # Graphs of how every dataset is related
 DOCS_DIR = os.path.join(PROJECT_ROOT_DIR, "docs")
+METRICS_FILE = os.path.join(DOCS_DIR, "metrics.json")
+FRAMEWORKS_CHART_NAME = "nodes-and-edges-by-framework"
+MAPPINGS_CHART_NAME = "nodes-and-edges-by-mapping"
+EXTRACTED_DATASETS_CHART_NAME = "nodes-by-extracted-dataset"
 DATASET_GRAPH_NAME = "relationships-between-datasets"
 DATASET_OBJECT_TYPE_GRAPH_NAME = "relationships-between-datasets-by-object-type"
 
 STIX_BUNDLE_FILENAME = "stix2-bundle.json"
+
+# These types of objects aren't nodes in graphs
+IGNORED_NODE_TYPES = {"relationship", "identity", "marking-definition", "extension-definition"}
 
 MITRE_ATTACK_ENTERPRISE_BUNDLE = os.path.join(PROJECT_ROOT_DIR, "latest", "mitre-attack-enterprise", STIX_BUNDLE_FILENAME)
 

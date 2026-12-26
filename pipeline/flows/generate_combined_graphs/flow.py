@@ -15,6 +15,7 @@ from pipeline.constants import (
     DATASET_GRAPH_NAME,
     DATASET_OBJECT_TYPE_GRAPH_NAME,
     DOCS_DIR,
+    IGNORED_NODE_TYPES,
     LATEST_DATASET_INDEX_FILE,
     MAPPING_NAME_PREFIX,
     MAPPING_SHORT_NAME_PREFIX,
@@ -23,9 +24,6 @@ from pipeline.constants import (
 )
 from pipeline.files import replace_file_when_complete
 from pipeline.revocations import get_revocation_context, read_revoked_techniques
-
-# These aren't nodes in the graphs of each bundle either
-IGNORED_TYPES = {"relationship", "identity", "marking-definition", "extension-definition"}
 
 # Colors are easier to see on lines that are a bit thicker than usual
 EDGE_WIDTH = 1.5
@@ -51,7 +49,7 @@ def read_objects(directory: str) -> list[dict]:
 
 
 def get_types_by_id(objects: Iterable[dict]) -> dict[str, str]:
-    return {o["id"]: o["type"] for o in objects if o["type"] not in IGNORED_TYPES}
+    return {o["id"]: o["type"] for o in objects if o["type"] not in IGNORED_NODE_TYPES}
 
 
 def count_edges_between_datasets(

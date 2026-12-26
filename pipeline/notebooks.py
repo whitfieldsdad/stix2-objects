@@ -5,6 +5,8 @@ import subprocess
 from pipeline.constants import DATASET_DIRS, STIX_BUNDLE_FILENAME
 from pipeline.files import replace_file_when_complete
 
+FILE_EXTENSIONS = {"gfm": ".md", "html": ".html"}
+
 
 def get_dataset_bundle_paths() -> list[str]:
     """
@@ -28,18 +30,18 @@ def get_notebook_path(bundle_path: str) -> str:
     return os.path.splitext(bundle_path)[0] + ".qmd"
 
 
-def render_notebook(notebook_path: str) -> str:
+def render_notebook(notebook_path: str, output_format: str = "gfm") -> str:
     """
-    Render a Quarto notebook as Markdown next to it, so that it can be read while browsing the repository on GitHub (which
-    only shows the source of Quarto notebooks).
+    Render a Quarto notebook next to it as either Markdown (`gfm`) or HTML (`html`). Markdown can be read while browsing the
+    repository on GitHub, which only shows the source of Quarto notebooks.
     """
-    output_file = get_markdown_path(notebook_path)
+    output_file = get_output_path(notebook_path, output_format)
     with replace_file_when_complete(output_file) as path:
         # Quarto only accepts a filename here: the output is always written next to the notebook
         result = subprocess.run(
             [
                 "quarto", "render", os.path.basename(notebook_path),
-                "--to", "gfm",
+                "--to", output_format,
                 "--output", os.path.basename(path),
             ],
             cwd=os.path.dirname(notebook_path),
@@ -53,5 +55,9 @@ def render_notebook(notebook_path: str) -> str:
     return output_file
 
 
+def get_output_path(notebook_path: str, output_format: str) -> str:
+    return os.path.splitext(notebook_path)[0] + FILE_EXTENSIONS[output_format]
+
+
 def get_markdown_path(notebook_path: str) -> str:
-    return os.path.splitext(notebook_path)[0] + ".md"
+    return get_output_path(notebook_path, "gfm")

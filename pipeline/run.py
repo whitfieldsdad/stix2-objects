@@ -15,6 +15,8 @@ FLOWS = [
     "generate_notebooks",
     "render_notebooks",
     "generate_combined_graphs",
+    "count_nodes_and_edges",
+    "generate_charts",
     "generate_datasets_markdown_file",
 ]
 
