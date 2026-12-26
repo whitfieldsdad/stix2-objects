@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0d03e753-a278-4a32-a33f-6199967220de" [label="DET0693: Detection of Disable or Modify Tools", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" [label="T1629.003: Disable or Modify Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--75eaee42-f7b5-4792-9611-74626bd98838" [label="AN1806: Analytic 1806"];
+    }
+    "x-mitre-analytic--75eaee42-f7b5-4792-9611-74626bd98838" -> "x-mitre-detection-strategy--0d03e753-a278-4a32-a33f-6199967220de" [label="related-to"];
+    "x-mitre-detection-strategy--0d03e753-a278-4a32-a33f-6199967220de" -> "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" [label="detects"];
+}

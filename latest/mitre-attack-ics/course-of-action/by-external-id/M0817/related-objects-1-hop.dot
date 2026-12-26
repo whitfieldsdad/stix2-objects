@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--ac8f3492-7fbb-4a0a-b0b4-b75ec676136c" [label="M0817: Supply Chain Management", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+    }
+    "course-of-action--ac8f3492-7fbb-4a0a-b0b4-b75ec676136c" -> "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="mitigates"];
+}

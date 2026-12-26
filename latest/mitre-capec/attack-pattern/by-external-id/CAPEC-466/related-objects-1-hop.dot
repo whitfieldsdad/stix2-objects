@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" [label="CAPEC-466: Leveraging Active Adversary in the Middle Attacks to Bypass Same Origin Policy", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d80b15df-ac31-4f96-a44b-854eae42d178" [label="coa-466-0"];
+        "course-of-action--b3cd2e0b-e09e-426b-b06b-018ee62ab500" [label="coa-466-1"];
+    }
+    "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "course-of-action--d80b15df-ac31-4f96-a44b-854eae42d178" -> "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" [label="mitigates"];
+    "course-of-action--b3cd2e0b-e09e-426b-b06b-018ee62ab500" -> "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" [label="mitigates"];
+}

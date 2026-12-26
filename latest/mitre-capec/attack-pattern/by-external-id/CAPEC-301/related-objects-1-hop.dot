@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f07a5f59-d27b-4cb4-8c85-43cacef3cbed" [label="CAPEC-301: TCP Connect Scan", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="CAPEC-300: Port Scanning"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--45891892-3784-447c-a5f7-49b6f3b6a8b1" [label="coa-301-0"];
+    }
+    "attack-pattern--f07a5f59-d27b-4cb4-8c85-43cacef3cbed" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "course-of-action--45891892-3784-447c-a5f7-49b6f3b6a8b1" -> "attack-pattern--f07a5f59-d27b-4cb4-8c85-43cacef3cbed" [label="mitigates"];
+}

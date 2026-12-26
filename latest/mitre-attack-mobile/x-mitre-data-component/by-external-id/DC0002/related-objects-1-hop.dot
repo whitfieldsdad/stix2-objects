@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" [label="AN1747: Analytic 1747"];
+        "x-mitre-analytic--4ce71d01-ba3b-4ed2-a615-766daa0ff144" [label="AN1748: Analytic 1748"];
+        "x-mitre-analytic--40066e48-f70c-4fbb-a2cf-d7a385171edb" [label="AN1820: Analytic 1820"];
+        "x-mitre-analytic--6e3a93db-d2a6-43b7-9aa6-4dcf972f5e53" [label="AN1821: Analytic 1821"];
+    }
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--4ce71d01-ba3b-4ed2-a615-766daa0ff144" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--40066e48-f70c-4fbb-a2cf-d7a385171edb" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--6e3a93db-d2a6-43b7-9aa6-4dcf972f5e53" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+}

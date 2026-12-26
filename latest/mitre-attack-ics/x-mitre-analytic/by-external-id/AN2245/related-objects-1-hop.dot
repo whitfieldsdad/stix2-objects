@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--482edcb0-46cd-45b6-a373-2e9bbe2ffad2" [label="AN2245: Analytic 2245", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e8b537e6-04eb-4168-a206-88cc041edf50" [label="DET0750: Detection of Indicator Removal on Host"];
+    }
+    "x-mitre-analytic--482edcb0-46cd-45b6-a373-2e9bbe2ffad2" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--482edcb0-46cd-45b6-a373-2e9bbe2ffad2" -> "x-mitre-detection-strategy--e8b537e6-04eb-4168-a206-88cc041edf50" [label="related-to"];
+}

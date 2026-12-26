@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2b6e94c6-26d0-489c-989c-9f4307348c42" [label="CAPEC-465: Transparent Proxy Abuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="CAPEC-554: Functionality Bypass"];
+        "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="T1090.001: Internal Proxy"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d939e9ad-f3d3-4c25-8ec4-fd98a3ffed73" [label="coa-465-0"];
+        "course-of-action--e6df32f5-31e9-467d-bbd7-4146d1870ef4" [label="coa-465-1"];
+    }
+    "attack-pattern--2b6e94c6-26d0-489c-989c-9f4307348c42" -> "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="child-of"];
+    "attack-pattern--2b6e94c6-26d0-489c-989c-9f4307348c42" -> "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="related-to"];
+    "course-of-action--d939e9ad-f3d3-4c25-8ec4-fd98a3ffed73" -> "attack-pattern--2b6e94c6-26d0-489c-989c-9f4307348c42" [label="mitigates"];
+    "course-of-action--e6df32f5-31e9-467d-bbd7-4146d1870ef4" -> "attack-pattern--2b6e94c6-26d0-489c-989c-9f4307348c42" [label="mitigates"];
+}

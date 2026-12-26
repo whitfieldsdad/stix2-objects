@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" [label="AN2089: Analytic 2089", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="DET0931: Behavioral Detection of Unix Shell Execution in ICS"];
+    }
+    "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" -> "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="related-to"];
+}

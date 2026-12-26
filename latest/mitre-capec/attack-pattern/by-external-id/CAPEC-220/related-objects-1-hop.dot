@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="CAPEC-220: Client-Server Protocol Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" [label="CAPEC-105: HTTP Request Splitting"];
+        "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="CAPEC-272: Protocol Manipulation"];
+        "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" [label="CAPEC-273: HTTP Response Smuggling"];
+        "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" [label="CAPEC-274: HTTP Verb Tampering"];
+        "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" [label="CAPEC-33: HTTP Request Smuggling"];
+        "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" [label="CAPEC-34: HTTP Response Splitting"];
+    }
+    "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+    "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" -> "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="child-of"];
+    "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+    "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+    "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+    "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+}

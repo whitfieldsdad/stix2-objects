@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e8f51c53-fc55-441b-a45f-ba7709ccbce2" [label="AN1875: Analytic 1875"];
+        "x-mitre-analytic--aebd2848-98db-46f1-8e22-627e2ec3c280" [label="AN1885: Analytic 1885"];
+        "x-mitre-analytic--b4b66413-59b9-45bb-93d4-a0a99da9e9a4" [label="AN2138: Analytic 2138"];
+    }
+    "x-mitre-analytic--e8f51c53-fc55-441b-a45f-ba7709ccbce2" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--aebd2848-98db-46f1-8e22-627e2ec3c280" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--b4b66413-59b9-45bb-93d4-a0a99da9e9a4" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a0c69c57-549d-4cdd-82eb-0654d8df364e" [label="AN2229: Analytic 2229", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--62587e44-0623-4b14-bd45-126430eaed4a" [label="DET0745: Detection of Lateral Tool Transfer"];
+    }
+    "x-mitre-analytic--a0c69c57-549d-4cdd-82eb-0654d8df364e" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--a0c69c57-549d-4cdd-82eb-0654d8df364e" -> "x-mitre-detection-strategy--62587e44-0623-4b14-bd45-126430eaed4a" [label="related-to"];
+}

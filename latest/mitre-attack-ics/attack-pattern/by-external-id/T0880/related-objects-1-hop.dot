@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="T0880: Loss of Safety", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" [label="M0805: Mechanical Protection Layers"];
+        "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" [label="M0812: Safety Instrumented Systems"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="S1009: Triton"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fb0931d5-8eb9-4db2-a2a4-447c32b29bd4" [label="DET0779: Detection of Loss of Safety"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="mitigates"];
+    "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="mitigates"];
+    "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="uses"];
+    "x-mitre-detection-strategy--fb0931d5-8eb9-4db2-a2a4-447c32b29bd4" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="detects"];
+}

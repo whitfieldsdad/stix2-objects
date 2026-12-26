@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bfdeb5d3-c9da-44eb-bfd3-d3db719acfb3" [label="CAPEC-88: OS Command Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="CAPEC-248: Command Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ca12abfd-929e-4a4d-9bc0-c87d1daf98db" [label="coa-88-0"];
+        "course-of-action--23d88ce3-abfc-4664-b193-3c5a020033f6" [label="coa-88-1"];
+        "course-of-action--9edf924d-3f02-40cd-81ef-fd883a496feb" [label="coa-88-2"];
+    }
+    "attack-pattern--bfdeb5d3-c9da-44eb-bfd3-d3db719acfb3" -> "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="child-of"];
+    "course-of-action--ca12abfd-929e-4a4d-9bc0-c87d1daf98db" -> "attack-pattern--bfdeb5d3-c9da-44eb-bfd3-d3db719acfb3" [label="mitigates"];
+    "course-of-action--23d88ce3-abfc-4664-b193-3c5a020033f6" -> "attack-pattern--bfdeb5d3-c9da-44eb-bfd3-d3db719acfb3" [label="mitigates"];
+    "course-of-action--9edf924d-3f02-40cd-81ef-fd883a496feb" -> "attack-pattern--bfdeb5d3-c9da-44eb-bfd3-d3db719acfb3" [label="mitigates"];
+}

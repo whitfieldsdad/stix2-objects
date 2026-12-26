@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--05ca4f07-df4f-4e88-b216-f40ca6ce39b8" [label="AN1855: Analytic 1855"];
+        "x-mitre-analytic--3e456d4d-397d-4e04-9261-9399960c9633" [label="AN1899: Analytic 1899"];
+        "x-mitre-analytic--33c51048-bfa2-431a-a1d9-40fb60248de4" [label="AN2154: Analytic 2154"];
+        "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" [label="AN2279: Analytic 2279"];
+    }
+    "x-mitre-analytic--05ca4f07-df4f-4e88-b216-f40ca6ce39b8" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--3e456d4d-397d-4e04-9261-9399960c9633" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--33c51048-bfa2-431a-a1d9-40fb60248de4" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+}

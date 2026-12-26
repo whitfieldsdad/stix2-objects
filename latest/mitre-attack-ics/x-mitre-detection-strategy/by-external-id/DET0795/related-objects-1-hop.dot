@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="DET0795: Detection of Exploitation for Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="T0820: Exploitation for Evasion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fbd4686e-f637-459b-ad48-c6fd7840acfa" [label="AN1927: Analytic 1927"];
+        "x-mitre-analytic--33c51048-bfa2-431a-a1d9-40fb60248de4" [label="AN2154: Analytic 2154"];
+        "x-mitre-analytic--fe1b5de5-3919-480b-80b6-8914b6b1d098" [label="AN2199: Analytic 2199"];
+        "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" [label="AN2279: Analytic 2279"];
+    }
+    "x-mitre-analytic--fbd4686e-f637-459b-ad48-c6fd7840acfa" -> "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="related-to"];
+    "x-mitre-analytic--33c51048-bfa2-431a-a1d9-40fb60248de4" -> "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="related-to"];
+    "x-mitre-analytic--fe1b5de5-3919-480b-80b6-8914b6b1d098" -> "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="related-to"];
+    "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" -> "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="related-to"];
+    "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" -> "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="detects"];
+}

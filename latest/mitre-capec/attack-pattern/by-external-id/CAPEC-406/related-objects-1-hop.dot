@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" [label="CAPEC-406: Dumpster Diving", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations"];
+        "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="CAPEC-163: Spear Phishing"];
+        "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="CAPEC-675: Retrieve Data from Decommissioned Devices"];
+    }
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="can-precede"];
+}

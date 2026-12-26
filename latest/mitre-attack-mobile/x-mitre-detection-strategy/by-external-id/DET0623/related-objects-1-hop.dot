@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" [label="DET0623: Detection of Adversary-in-the-Middle", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--08e22979-d320-48ed-8711-e7bf94aabb13" [label="T1638: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--384bbe3f-bb48-4bf3-927e-3a95d13eae82" [label="AN1687: Analytic 1687"];
+        "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" [label="AN1688: Analytic 1688"];
+    }
+    "x-mitre-analytic--384bbe3f-bb48-4bf3-927e-3a95d13eae82" -> "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" [label="related-to"];
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" -> "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" [label="related-to"];
+    "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" -> "attack-pattern--08e22979-d320-48ed-8711-e7bf94aabb13" [label="detects"];
+}

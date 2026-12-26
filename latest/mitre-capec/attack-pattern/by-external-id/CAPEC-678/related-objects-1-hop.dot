@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="CAPEC-678: System Build Data Maliciously Altered", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d984401e-2a31-4aab-af29-a41a5cbc9c1c" [label="coa-678-0"];
+        "course-of-action--167812bc-7a9b-4800-ae3e-5bb696d54905" [label="coa-678-1"];
+        "course-of-action--d5f02498-2cb3-41af-9a58-79e54dfd1108" [label="coa-678-2"];
+        "course-of-action--177c82cf-28a6-4bec-ad88-7f539639ef51" [label="coa-678-3"];
+        "course-of-action--8933af3c-bb36-4306-b04a-c9d575f6ceae" [label="coa-678-4"];
+        "course-of-action--71fca30c-ceb8-451f-9299-3c9b1b83d9ae" [label="coa-678-5"];
+    }
+    "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="related-to"];
+    "course-of-action--d984401e-2a31-4aab-af29-a41a5cbc9c1c" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+    "course-of-action--167812bc-7a9b-4800-ae3e-5bb696d54905" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+    "course-of-action--d5f02498-2cb3-41af-9a58-79e54dfd1108" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+    "course-of-action--177c82cf-28a6-4bec-ad88-7f539639ef51" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+    "course-of-action--8933af3c-bb36-4306-b04a-c9d575f6ceae" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+    "course-of-action--71fca30c-ceb8-451f-9299-3c9b1b83d9ae" -> "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="mitigates"];
+}

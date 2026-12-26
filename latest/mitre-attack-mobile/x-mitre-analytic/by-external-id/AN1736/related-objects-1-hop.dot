@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" [label="AN1736: Analytic 1736", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="DET0652: Detection of Application Versioning"];
+    }
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" -> "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="related-to"];
+}

@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="G0035: Dragonfly", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="T0817: Drive-by Compromise"];
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71" [label="intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--083bb47b-02c8-4423-81a2-f9ef58572974" [label="S0093: Backdoor.Oldrea"];
+    }
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="uses"];
+    "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" -> "malware--083bb47b-02c8-4423-81a2-f9ef58572974" [label="uses"];
+    "intrusion-set--76d59913-1d24-4992-a8ac-05a3eb093f71" -> "intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1" [label="revoked-by"];
+}

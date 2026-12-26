@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e6c6d5fb-33e8-43ec-bff5-c0ade9d51304" [label="CAPEC-290: Enumerate Mail Exchange (MX) Records", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="CAPEC-309: Network Topology Mapping"];
+    }
+    "attack-pattern--e6c6d5fb-33e8-43ec-bff5-c0ade9d51304" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+}

@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+        "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="TA0028: Persistence"];
+        "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="TA0029: Privilege Escalation"];
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+        "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="TA0031: Credential Access"];
+        "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="TA0032: Discovery"];
+        "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="TA0033: Lateral Movement"];
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+        "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="TA0035: Collection"];
+        "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="TA0036: Exfiltration"];
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+        "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="TA0041: Execution"];
+    }
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+}

@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+        "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="T0815: Denial of View"];
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+        "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="T0831: Manipulation of Control"];
+        "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="T0832: Manipulation of View"];
+        "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="T0837: Loss of Protection"];
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+        "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="T0880: Loss of Safety"];
+        "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+}

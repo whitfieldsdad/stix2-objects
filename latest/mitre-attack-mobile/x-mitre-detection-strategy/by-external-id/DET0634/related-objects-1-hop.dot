@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--538bc808-b0f5-4f86-81f2-63be2cf63e80" [label="DET0634: Detection of System Network Configuration Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d4536441-1bcc-49fa-80ae-a596ed3f7ffd" [label="T1422: System Network Configuration Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f44bab9b-554c-4dc7-b57f-4011ce609c2b" [label="AN1706: Analytic 1706"];
+        "x-mitre-analytic--cb4c4b76-3f6d-4387-ab20-74b461bbb211" [label="AN1707: Analytic 1707"];
+    }
+    "x-mitre-analytic--f44bab9b-554c-4dc7-b57f-4011ce609c2b" -> "x-mitre-detection-strategy--538bc808-b0f5-4f86-81f2-63be2cf63e80" [label="related-to"];
+    "x-mitre-analytic--cb4c4b76-3f6d-4387-ab20-74b461bbb211" -> "x-mitre-detection-strategy--538bc808-b0f5-4f86-81f2-63be2cf63e80" [label="related-to"];
+    "x-mitre-detection-strategy--538bc808-b0f5-4f86-81f2-63be2cf63e80" -> "attack-pattern--d4536441-1bcc-49fa-80ae-a596ed3f7ffd" [label="detects"];
+}

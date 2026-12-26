@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="T1430.002: Impersonate SS7 Nodes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+        "attack-pattern--52651225-0b3a-482d-aa7e-10618fd063b5" [label="attack-pattern--52651225-0b3a-482d-aa7e-10618fd063b5"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e829ee51-1caf-4665-ba15-7f8979634124" [label="M1014: Interconnection Filtering"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--c6a07c89-a24c-4c7e-9e3e-6153cc595e24" [label="S0602: Circles"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a7e4704b-4286-4928-88df-d0c151432495" [label="DET0662: Detection of Impersonate SS7 Nodes"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="TA0032: Discovery"];
+        "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="TA0035: Collection"];
+    }
+    "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="subtechnique-of"];
+    "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" -> "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="related-to"];
+    "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" -> "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="related-to"];
+    "attack-pattern--52651225-0b3a-482d-aa7e-10618fd063b5" -> "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="revoked-by"];
+    "course-of-action--e829ee51-1caf-4665-ba15-7f8979634124" -> "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="mitigates"];
+    "malware--c6a07c89-a24c-4c7e-9e3e-6153cc595e24" -> "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="uses"];
+    "x-mitre-detection-strategy--a7e4704b-4286-4928-88df-d0c151432495" -> "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" [label="CAPEC-463: Padding Oracle Crypto Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="CAPEC-97: Cryptanalysis"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e62691da-d711-47e8-8c82-b97dcb9b3a05" [label="coa-463-0"];
+        "course-of-action--330dc21b-bad8-4391-98c9-c29f84c83208" [label="coa-463-1"];
+    }
+    "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" -> "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="child-of"];
+    "course-of-action--e62691da-d711-47e8-8c82-b97dcb9b3a05" -> "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" [label="mitigates"];
+    "course-of-action--330dc21b-bad8-4391-98c9-c29f84c83208" -> "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" [label="mitigates"];
+}

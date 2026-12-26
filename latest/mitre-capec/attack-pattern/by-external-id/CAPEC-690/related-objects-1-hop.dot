@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0e5c8f31-5099-41ae-a6b8-f6d0434970fe" [label="CAPEC-690: Metadata Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bbb351b8-c841-43ed-a1b2-3c013423cbcb" [label="coa-690-0"];
+        "course-of-action--2c911ba7-6886-495c-ad24-be76d469d0c4" [label="coa-690-1"];
+        "course-of-action--159fff7f-a612-4bd7-8053-34885f345613" [label="coa-690-2"];
+    }
+    "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" -> "attack-pattern--0e5c8f31-5099-41ae-a6b8-f6d0434970fe" [label="child-of"];
+    "course-of-action--bbb351b8-c841-43ed-a1b2-3c013423cbcb" -> "attack-pattern--0e5c8f31-5099-41ae-a6b8-f6d0434970fe" [label="mitigates"];
+    "course-of-action--2c911ba7-6886-495c-ad24-be76d469d0c4" -> "attack-pattern--0e5c8f31-5099-41ae-a6b8-f6d0434970fe" [label="mitigates"];
+    "course-of-action--159fff7f-a612-4bd7-8053-34885f345613" -> "attack-pattern--0e5c8f31-5099-41ae-a6b8-f6d0434970fe" [label="mitigates"];
+}

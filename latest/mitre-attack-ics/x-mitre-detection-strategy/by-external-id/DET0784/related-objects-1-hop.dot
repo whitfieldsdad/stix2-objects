@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="DET0784: Detection of Block Command Message", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="T1691.001: Command Message"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" [label="AN1916: Analytic 1916"];
+        "x-mitre-analytic--b4eeeacf-6d03-4350-ae75-b87e28b697bc" [label="AN2118: Analytic 2118"];
+        "x-mitre-analytic--a318c729-65ad-424b-a67b-c6b38fb0a708" [label="AN2263: Analytic 2263"];
+    }
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" -> "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="related-to"];
+    "x-mitre-analytic--b4eeeacf-6d03-4350-ae75-b87e28b697bc" -> "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="related-to"];
+    "x-mitre-analytic--a318c729-65ad-424b-a67b-c6b38fb0a708" -> "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="related-to"];
+    "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" -> "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="detects"];
+}

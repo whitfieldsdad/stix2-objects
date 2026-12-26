@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" [label="M0938: Execution Prevention", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b52870cc-83f3-473c-b895-72d91751030b" [label="T0834: Native API"];
+        "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="T0849: Masquerading"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" [label="T0871: Execution through API"];
+        "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="T0894: System Binary Proxy Execution"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell"];
+        "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="T1701.003: Unix Shell"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+        "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" [label="T1701.005: Python"];
+        "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="T1701.006: JavaScript"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--b52870cc-83f3-473c-b895-72d91751030b" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="mitigates"];
+}

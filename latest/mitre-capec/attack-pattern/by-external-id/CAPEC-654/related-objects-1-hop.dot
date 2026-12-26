@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" [label="CAPEC-654: Credential Prompt Impersonation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="CAPEC-504: Task Impersonation"];
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+        "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="T1548.004: Elevated Execution with Prompt"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c40d7d86-ab26-4e1a-9b9b-e3496f0f36fc" [label="coa-504-0"];
+    }
+    "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" -> "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="child-of"];
+    "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="related-to"];
+    "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" -> "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0" [label="related-to"];
+    "course-of-action--c40d7d86-ab26-4e1a-9b9b-e3496f0f36fc" -> "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" [label="mitigates"];
+}

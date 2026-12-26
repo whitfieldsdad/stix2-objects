@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4f206bf0-ddaa-49e3-8dd8-6f578082c8e0" [label="CAPEC-294: ICMP Address Mask Request", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+    }
+    "attack-pattern--4f206bf0-ddaa-49e3-8dd8-6f578082c8e0" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+}

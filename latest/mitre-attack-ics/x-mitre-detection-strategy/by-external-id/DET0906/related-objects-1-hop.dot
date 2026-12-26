@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="DET0906: Detection of Siemens Project File Format Infection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="T0873.001: Siemens Project File Format"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" [label="AN2049: Analytic 2049"];
+        "x-mitre-analytic--c5204537-15c5-42ff-baee-f7d029157ca9" [label="AN2120: Analytic 2120"];
+    }
+    "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" -> "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="related-to"];
+    "x-mitre-analytic--c5204537-15c5-42ff-baee-f7d029157ca9" -> "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="related-to"];
+    "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="detects"];
+}

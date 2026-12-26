@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c4777f1a-1481-4e8a-a3f4-0da57418c808" [label="DET0775: Detection of Loss of Protection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="T0837: Loss of Protection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--29b6e4b8-878c-4139-aa56-7e1513714d34" [label="AN1907: Analytic 1907"];
+    }
+    "x-mitre-analytic--29b6e4b8-878c-4139-aa56-7e1513714d34" -> "x-mitre-detection-strategy--c4777f1a-1481-4e8a-a3f4-0da57418c808" [label="related-to"];
+    "x-mitre-detection-strategy--c4777f1a-1481-4e8a-a3f4-0da57418c808" -> "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="detects"];
+}

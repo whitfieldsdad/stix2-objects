@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--e90f1c0c-f2c5-4fe1-942f-411574df043f" [label="DET0914: Detection of Program Append", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="T0843.003: Program Append"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3c6aa6f7-29e9-41d9-8500-30b6d0533d64" [label="AN2057: Analytic 2057"];
+    }
+    "x-mitre-analytic--3c6aa6f7-29e9-41d9-8500-30b6d0533d64" -> "x-mitre-detection-strategy--e90f1c0c-f2c5-4fe1-942f-411574df043f" [label="related-to"];
+    "x-mitre-detection-strategy--e90f1c0c-f2c5-4fe1-942f-411574df043f" -> "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="detects"];
+}

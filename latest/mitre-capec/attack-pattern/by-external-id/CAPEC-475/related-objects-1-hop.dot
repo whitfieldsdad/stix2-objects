@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" [label="CAPEC-475: Signature Spoofing by Improper Validation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c68612c7-a3bf-4a0e-8416-0cc58982766d" [label="coa-475-0"];
+    }
+    "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" -> "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="can-precede"];
+    "course-of-action--c68612c7-a3bf-4a0e-8416-0cc58982766d" -> "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" [label="mitigates"];
+}

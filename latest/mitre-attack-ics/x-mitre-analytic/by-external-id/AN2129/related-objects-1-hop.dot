@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8aac97f9-602a-440f-b846-7a11e6a157ca" [label="AN2129: Analytic 2129", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="DET0736: Detection of Commonly Used Port"];
+    }
+    "x-mitre-analytic--8aac97f9-602a-440f-b846-7a11e6a157ca" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--8aac97f9-602a-440f-b846-7a11e6a157ca" -> "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="related-to"];
+}

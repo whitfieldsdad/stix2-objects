@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--9c520f01-d8ec-425f-90ef-41422cfe083e" [label="CAPEC-285: ICMP Echo Request Ping"];
+        "attack-pattern--4f206bf0-ddaa-49e3-8dd8-6f578082c8e0" [label="CAPEC-294: ICMP Address Mask Request"];
+        "attack-pattern--25aafa9d-84f2-4f9d-a19e-280e20bcd16c" [label="CAPEC-295: Timestamp Request"];
+        "attack-pattern--47585668-9506-49fb-a465-3c0d72a60e1b" [label="CAPEC-296: ICMP Information Request"];
+        "attack-pattern--49fd3a48-37db-4154-8068-deea00e3160b" [label="CAPEC-297: TCP ACK Ping"];
+        "attack-pattern--80e3e5dc-fc3c-46d0-910a-4aa1d9a5f18a" [label="CAPEC-298: UDP Ping"];
+        "attack-pattern--bd8c61f4-92e7-496c-8d88-e3274d9165c4" [label="CAPEC-299: TCP SYN Ping"];
+        "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" [label="CAPEC-612: WiFi MAC Address Tracking"];
+        "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" [label="CAPEC-613: WiFi SSID Tracking"];
+        "attack-pattern--3b775ca7-4c1d-4078-bc7b-29907b9596f7" [label="CAPEC-618: Cellular Broadcast Message Request"];
+        "attack-pattern--d900a0ea-7dd6-4ed8-a1bf-ac498e68d9e5" [label="CAPEC-619: Signal Strength Tracking"];
+        "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="T1018: Remote System Discovery"];
+    }
+    "attack-pattern--9c520f01-d8ec-425f-90ef-41422cfe083e" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" -> "attack-pattern--e358d692-23c0-4a31-9eb6-ecc13a8d7735" [label="related-to"];
+    "attack-pattern--4f206bf0-ddaa-49e3-8dd8-6f578082c8e0" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--25aafa9d-84f2-4f9d-a19e-280e20bcd16c" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--47585668-9506-49fb-a465-3c0d72a60e1b" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--49fd3a48-37db-4154-8068-deea00e3160b" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--80e3e5dc-fc3c-46d0-910a-4aa1d9a5f18a" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--bd8c61f4-92e7-496c-8d88-e3274d9165c4" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--3b775ca7-4c1d-4078-bc7b-29907b9596f7" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--d900a0ea-7dd6-4ed8-a1bf-ac498e68d9e5" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+}

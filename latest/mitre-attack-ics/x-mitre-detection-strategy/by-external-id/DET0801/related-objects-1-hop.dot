@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" [label="DET0801: Detection of Device Restart/Shutdown", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fcfe9c48-3a5a-49c8-96c3-be79414a8419" [label="AN1933: Analytic 1933"];
+        "x-mitre-analytic--5db2235a-aa06-47b7-a89e-953a5afb6555" [label="AN2157: Analytic 2157"];
+        "x-mitre-analytic--17713d7e-3d88-47b0-b5b0-fd60cd90bf86" [label="AN2187: Analytic 2187"];
+        "x-mitre-analytic--b15aa5f3-acb3-4de6-831b-3f2a259baf63" [label="AN2260: Analytic 2260"];
+    }
+    "x-mitre-analytic--fcfe9c48-3a5a-49c8-96c3-be79414a8419" -> "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" [label="related-to"];
+    "x-mitre-analytic--5db2235a-aa06-47b7-a89e-953a5afb6555" -> "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" [label="related-to"];
+    "x-mitre-analytic--17713d7e-3d88-47b0-b5b0-fd60cd90bf86" -> "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" [label="related-to"];
+    "x-mitre-analytic--b15aa5f3-acb3-4de6-831b-3f2a259baf63" -> "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" [label="related-to"];
+    "x-mitre-detection-strategy--194cb4dd-81ca-4e64-94e2-911fab1219f9" -> "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="detects"];
+}

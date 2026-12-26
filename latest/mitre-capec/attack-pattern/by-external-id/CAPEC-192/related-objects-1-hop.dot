@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--30b081a0-bf20-432b-8211-a340bbd04731" [label="CAPEC-192: Protocol Analysis", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="CAPEC-97: Cryptanalysis"];
+    }
+    "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" -> "attack-pattern--30b081a0-bf20-432b-8211-a340bbd04731" [label="child-of"];
+}

@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="T1676: Linked Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+        "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" [label="G1033: Star Blizzard"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" [label="DET0716: Detection of Linked Devices"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="TA0028: Persistence"];
+        "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="TA0035: Collection"];
+    }
+    "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" -> "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="related-to"];
+    "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" -> "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="uses"];
+    "intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="uses"];
+    "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="detects"];
+}

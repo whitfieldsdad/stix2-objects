@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--46d818a5-67fa-4585-a7fc-ecf15376c8d5" [label="T1398: Boot or Logon Initialization Scripts"];
+        "attack-pattern--351c0927-2fc1-4a2c-ad84-cbbee7eb8172" [label="T1404: Exploitation for Privilege Escalation"];
+        "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="T1456: Drive-By Compromise"];
+        "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="T1458: Replication Through Removable Media"];
+        "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="T1461: Lockscreen Bypass"];
+        "attack-pattern--c08366bb-8d11-4921-853f-f0a3b6a2a1da" [label="T1474.002: Compromise Hardware Supply Chain"];
+        "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" [label="T1474.003: Compromise Software Supply Chain"];
+        "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="T1474: Supply Chain Compromise"];
+        "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="T1577: Compromise Application Executable"];
+        "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" [label="T1629.003: Disable or Modify Tools"];
+        "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="T1629: Impair Defenses"];
+        "attack-pattern--0cdd66ad-26ac-4338-a764-4972a1e17ee3" [label="T1630.001: Uninstall Malicious Application"];
+        "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="T1630: Indicator Removal on Host"];
+        "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain"];
+        "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="T1634: Credentials from Password Store"];
+        "attack-pattern--4f14e30b-8b57-4a7b-9093-2c0778ea99cf" [label="T1645: Compromise Client Software Binary"];
+        "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" [label="T1658: Exploitation for Client Execution"];
+        "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="T1664: Exploitation for Initial Access"];
+    }
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--46d818a5-67fa-4585-a7fc-ecf15376c8d5" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--351c0927-2fc1-4a2c-ad84-cbbee7eb8172" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--c08366bb-8d11-4921-853f-f0a3b6a2a1da" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--0cdd66ad-26ac-4338-a764-4972a1e17ee3" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--4f14e30b-8b57-4a7b-9093-2c0778ea99cf" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" [label="mitigates"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="mitigates"];
+}

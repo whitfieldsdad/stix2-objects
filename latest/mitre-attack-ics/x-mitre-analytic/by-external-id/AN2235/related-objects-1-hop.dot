@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f91f4654-219f-47a4-aa5a-7c1597f23908" [label="AN2235: Analytic 2235", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ab3f0926-58e2-485e-987c-66b541d9de97" [label="DET0740: Detection of Exploit Public-Facing Application"];
+    }
+    "x-mitre-analytic--f91f4654-219f-47a4-aa5a-7c1597f23908" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--f91f4654-219f-47a4-aa5a-7c1597f23908" -> "x-mitre-detection-strategy--ab3f0926-58e2-485e-987c-66b541d9de97" [label="related-to"];
+}

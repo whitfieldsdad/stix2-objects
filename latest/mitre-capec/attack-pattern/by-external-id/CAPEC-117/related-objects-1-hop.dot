@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="CAPEC-117: Interception", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks"];
+        "attack-pattern--48f21dcd-2490-49c6-9690-1cb586b201f4" [label="CAPEC-499: Android Intent Intercept"];
+        "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="CAPEC-651: Eavesdropping"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2e4a2bce-d5ab-429d-91d4-b26c22f7f02b" [label="coa-117-0"];
+    }
+    "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="child-of"];
+    "attack-pattern--48f21dcd-2490-49c6-9690-1cb586b201f4" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="child-of"];
+    "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="child-of"];
+    "course-of-action--2e4a2bce-d5ab-429d-91d4-b26c22f7f02b" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="mitigates"];
+}

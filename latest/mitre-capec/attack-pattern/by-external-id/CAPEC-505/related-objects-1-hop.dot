@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ef205569-ee34-491a-b773-5c023e2c1680" [label="CAPEC-505: Scheme Squatting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f74b7999-9f3c-4cda-82d5-a40b0620f072" [label="coa-505-0"];
+    }
+    "attack-pattern--ef205569-ee34-491a-b773-5c023e2c1680" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "course-of-action--f74b7999-9f3c-4cda-82d5-a40b0620f072" -> "attack-pattern--ef205569-ee34-491a-b773-5c023e2c1680" [label="mitigates"];
+}

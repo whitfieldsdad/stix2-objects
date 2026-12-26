@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" [label="C0034: 2022 Ukraine Electric Power Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="T0894: System Binary Proxy Execution"];
+        "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="T0895: Autorun Image"];
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="attributed-to"];
+}

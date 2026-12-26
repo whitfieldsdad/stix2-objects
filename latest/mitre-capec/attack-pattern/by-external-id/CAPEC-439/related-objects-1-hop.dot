@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="CAPEC-439: Manipulation During Distribution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" [label="CAPEC-522: Malicious Hardware Component Replacement"];
+        "attack-pattern--02570621-96aa-4525-b782-8e3939affac3" [label="CAPEC-523: Malicious Software Implanted"];
+        "attack-pattern--f17dd173-6fcf-4f43-8f72-0f274dde5fc5" [label="CAPEC-524: Rogue Integration Procedures"];
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+    }
+    "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="related-to"];
+    "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" -> "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="child-of"];
+    "attack-pattern--02570621-96aa-4525-b782-8e3939affac3" -> "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="child-of"];
+    "attack-pattern--f17dd173-6fcf-4f43-8f72-0f274dde5fc5" -> "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="child-of"];
+}

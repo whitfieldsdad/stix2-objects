@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b337bf06-d69b-41e0-8e60-8f24cb718998" [label="AN1930: Analytic 1930", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--de675cf4-144e-485c-a761-c72ebcb9e2bc" [label="DET0798: Detection of Hardcoded Credentials"];
+    }
+    "x-mitre-analytic--b337bf06-d69b-41e0-8e60-8f24cb718998" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--b337bf06-d69b-41e0-8e60-8f24cb718998" -> "x-mitre-detection-strategy--de675cf4-144e-485c-a761-c72ebcb9e2bc" [label="related-to"];
+}

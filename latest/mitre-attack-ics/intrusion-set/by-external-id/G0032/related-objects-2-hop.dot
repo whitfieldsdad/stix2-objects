@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" [label="G0032: Lazarus Group", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+        "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="T0866: Exploitation of Remote Services"];
+        "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="T0867: Lateral Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--75ecdbf1-c2bb-4afc-a3f9-c8da4de8c661" [label="S0366: WannaCry"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="A0012: Jump Host"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="TA0108: Initial Access"];
+    }
+    "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" -> "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="targets"];
+    "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="uses"];
+    "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a" -> "malware--75ecdbf1-c2bb-4afc-a3f9-c8da4de8c661" [label="uses"];
+    "malware--75ecdbf1-c2bb-4afc-a3f9-c8da4de8c661" -> "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="uses"];
+    "malware--75ecdbf1-c2bb-4afc-a3f9-c8da4de8c661" -> "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="uses"];
+}

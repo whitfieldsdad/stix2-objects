@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="CAPEC-243: XSS Targeting HTML Attributes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="CAPEC-588: DOM-Based XSS"];
+        "attack-pattern--61b17787-fe92-427c-9e6a-6311997d7b2a" [label="CAPEC-591: Reflected XSS"];
+        "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="CAPEC-592: Stored XSS"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--89b4089f-8b0c-4e66-9b1b-8d05f8cbaaf5" [label="coa-198-0"];
+        "course-of-action--7a8e75aa-0acc-4307-99ae-181fbe26a03d" [label="coa-198-2"];
+        "course-of-action--3647060a-91b9-4ee7-bbf8-78c5d4f20adf" [label="coa-243-1"];
+    }
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" -> "attack-pattern--61b17787-fe92-427c-9e6a-6311997d7b2a" [label="child-of"];
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "course-of-action--89b4089f-8b0c-4e66-9b1b-8d05f8cbaaf5" -> "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="mitigates"];
+    "course-of-action--7a8e75aa-0acc-4307-99ae-181fbe26a03d" -> "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="mitigates"];
+    "course-of-action--3647060a-91b9-4ee7-bbf8-78c5d4f20adf" -> "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="mitigates"];
+}

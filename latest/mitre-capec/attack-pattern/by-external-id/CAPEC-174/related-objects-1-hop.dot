@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" [label="CAPEC-174: Flash Parameter Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ce65b20-6d2c-4217-b08a-e87b36c22353" [label="CAPEC-178: Cross-Site Flashing"];
+        "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="CAPEC-182: Flash Injection"];
+        "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="CAPEC-63: Cross-Site Scripting (XSS)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5db7f1b6-6a8f-4518-a1eb-077bf84451c1" [label="coa-174-0"];
+    }
+    "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" -> "attack-pattern--4ce65b20-6d2c-4217-b08a-e87b36c22353" [label="can-precede"];
+    "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="child-of"];
+    "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" -> "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="can-precede"];
+    "course-of-action--5db7f1b6-6a8f-4518-a1eb-077bf84451c1" -> "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" [label="mitigates"];
+}

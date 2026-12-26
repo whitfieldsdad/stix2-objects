@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue"];
+        "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="T0831: Manipulation of Control"];
+        "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter"];
+        "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="T0838: Modify Alarm Settings"];
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+        "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="T0883: Internet Accessible Device"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+    }
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="uses"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4b856ceb-8bf7-4f0e-b423-89a420455b1d" [label="CAPEC-256: SOAP Array Overflow", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1c59e967-7e95-43bd-b1fc-90c37ebb35fc" [label="coa-256-0"];
+    }
+    "attack-pattern--4b856ceb-8bf7-4f0e-b423-89a420455b1d" -> "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="child-of"];
+    "course-of-action--1c59e967-7e95-43bd-b1fc-90c37ebb35fc" -> "attack-pattern--4b856ceb-8bf7-4f0e-b423-89a420455b1d" [label="mitigates"];
+}

@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="A0014: Routers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="T0809: Data Destruction"];
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+        "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="T0820: Exploitation for Evasion"];
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="T0846.001: Port Scan"];
+        "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="T0846.002: Broadcast Discovery"];
+        "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" [label="T0846.003: Multicast Discovery"];
+        "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="T0866: Exploitation of Remote Services"];
+        "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="T0869.001: DNS"];
+        "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" [label="T0869.002: Publish/Subscribe Protocols"];
+        "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" [label="T0874: Hooking"];
+        "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="T0884: Connection Proxy"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+        "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" [label="T0890: Exploitation for Privilege Escalation"];
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+        "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" [label="T1694: Insecure Credentials"];
+        "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="T1695.002: Ethernet"];
+        "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" [label="T1695.003: Wi-Fi"];
+        "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" [label="T1695: Block Communications"];
+        "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="T1701.003: Unix Shell"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+    "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" -> "x-mitre-asset--dcb1d1c1-b195-45bf-b4cf-5b98c5b859a5" [label="targets"];
+}

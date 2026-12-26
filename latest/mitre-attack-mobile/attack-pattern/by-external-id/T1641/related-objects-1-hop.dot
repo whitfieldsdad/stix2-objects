@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" [label="T1641: Data Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" [label="T1641.001: Transmitted Data Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6c1d15de-c055-4514-ac16-9cdd8e9b2764" [label="DET0660: Detection of Data Manipulation"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+    }
+    "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" -> "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" [label="subtechnique-of"];
+    "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" [label="mitigates"];
+    "x-mitre-detection-strategy--6c1d15de-c055-4514-ac16-9cdd8e9b2764" -> "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" [label="detects"];
+}

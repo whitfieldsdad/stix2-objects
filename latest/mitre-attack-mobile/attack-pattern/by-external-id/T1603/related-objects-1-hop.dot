@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="T1603: Scheduled Task/Job", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--a993495c-9813-4372-b9ec-d168c7f7ec0a" [label="S0536: GPlayed"];
+        "malware--e296b110-46d3-4f7a-894c-cc71ea50168c" [label="S0545: TERRACOTTA"];
+        "malware--c6abcaf8-1765-41f8-9fe5-03d42fd0f6c0" [label="S0558: Tiktok Pro"];
+        "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" [label="S1083: Chameleon"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ea1efe01-98ef-4a49-a30d-72fde6750985" [label="DET0707: Detection of Scheduled Task/Job"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="TA0028: Persistence"];
+        "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="TA0041: Execution"];
+    }
+    "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" -> "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="related-to"];
+    "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "malware--a993495c-9813-4372-b9ec-d168c7f7ec0a" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="uses"];
+    "malware--e296b110-46d3-4f7a-894c-cc71ea50168c" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="uses"];
+    "malware--c6abcaf8-1765-41f8-9fe5-03d42fd0f6c0" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="uses"];
+    "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="uses"];
+    "x-mitre-detection-strategy--ea1efe01-98ef-4a49-a30d-72fde6750985" -> "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="detects"];
+}

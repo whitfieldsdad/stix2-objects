@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2282a98b-5049-4f61-9381-55baca7c1add" [label="T1437.001: Web Protocols"];
+        "attack-pattern--6a3f6490-9c44-40de-b059-e5940f246673" [label="T1437: Application Layer Protocol"];
+        "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="T1481.001: Dead Drop Resolver"];
+        "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="T1481.002: Bidirectional Communication"];
+        "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" [label="T1481.003: One-Way Communication"];
+        "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="T1481: Web Service"];
+        "attack-pattern--948a447c-d783-4ba0-8516-a64140fcacd5" [label="T1509: Non-Standard Port"];
+        "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="T1521.001: Symmetric Cryptography"];
+        "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" [label="T1521.002: Asymmetric Cryptography"];
+        "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="T1521.003: SSL Pinning"];
+        "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="T1521: Encrypted Channel"];
+        "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" [label="T1544: Ingress Tool Transfer"];
+        "attack-pattern--351ddf79-2d3a-41b4-9bef-82ea5d3ccd69" [label="T1616: Call Control"];
+        "attack-pattern--fd211238-f767-4599-8c0d-9dca36624626" [label="T1637.001: Domain Generation Algorithms"];
+        "attack-pattern--2ccc3d39-9598-4d32-9657-42e1c7095d26" [label="T1637: Dynamic Resolution"];
+        "attack-pattern--ec4c4baa-026f-43e8-8f56-58c36f3162dd" [label="T1644: Out of Band Data"];
+        "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="T1663: Remote Access Software"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK"];
+    }
+    "attack-pattern--2282a98b-5049-4f61-9381-55baca7c1add" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--6a3f6490-9c44-40de-b059-e5940f246673" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--948a447c-d783-4ba0-8516-a64140fcacd5" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--351ddf79-2d3a-41b4-9bef-82ea5d3ccd69" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--fd211238-f767-4599-8c0d-9dca36624626" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--2ccc3d39-9598-4d32-9657-42e1c7095d26" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--ec4c4baa-026f-43e8-8f56-58c36f3162dd" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+}

@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2231936f-0dda-4736-a089-9e734231907c" [label="CAPEC-191: Read Sensitive Constants Within an Executable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="CAPEC-167: White Box Reverse Engineering"];
+        "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="T1552.001: Credentials In Files"];
+    }
+    "attack-pattern--2231936f-0dda-4736-a089-9e734231907c" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+    "attack-pattern--2231936f-0dda-4736-a089-9e734231907c" -> "attack-pattern--837f9164-50af-4ac0-8219-379d8a74cefc" [label="related-to"];
+}

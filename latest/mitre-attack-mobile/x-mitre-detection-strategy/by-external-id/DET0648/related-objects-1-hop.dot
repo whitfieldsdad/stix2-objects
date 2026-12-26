@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" [label="DET0648: Detection of Geofencing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e422b6fa-4739-46b9-992e-82f1b350c780" [label="T1627.001: Geofencing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9b4be141-9743-4113-a5f6-2d1a019b0eeb" [label="AN1728: Analytic 1728"];
+        "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" [label="AN1729: Analytic 1729"];
+    }
+    "x-mitre-analytic--9b4be141-9743-4113-a5f6-2d1a019b0eeb" -> "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" [label="related-to"];
+    "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" -> "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" [label="related-to"];
+    "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" -> "attack-pattern--e422b6fa-4739-46b9-992e-82f1b350c780" [label="detects"];
+}

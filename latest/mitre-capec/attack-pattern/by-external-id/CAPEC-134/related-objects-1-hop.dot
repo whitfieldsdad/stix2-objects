@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3e3f4570-827b-4e0e-859b-00a4b13a1a65" [label="CAPEC-134: Email Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="CAPEC-137: Parameter Injection"];
+        "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" [label="CAPEC-41: Using Meta-characters in E-mail Headers to Inject Malicious Payloads"];
+    }
+    "attack-pattern--3e3f4570-827b-4e0e-859b-00a4b13a1a65" -> "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="child-of"];
+    "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" -> "attack-pattern--3e3f4570-827b-4e0e-859b-00a4b13a1a65" [label="child-of"];
+}

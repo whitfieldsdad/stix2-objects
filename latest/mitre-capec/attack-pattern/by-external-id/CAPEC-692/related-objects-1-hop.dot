@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="CAPEC-692: Spoof Version Control System Commit Metadata", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5c736e80-28c8-4d55-b991-897bf3b192ba" [label="coa-691-0"];
+        "course-of-action--a204dbb2-3715-4055-8ac3-8f999c400a40" [label="coa-691-2"];
+        "course-of-action--c80df8f5-a98b-488d-8935-509df5316146" [label="coa-691-3"];
+        "course-of-action--6766b25b-c346-4b4b-8542-35002e050f31" [label="coa-691-4"];
+        "course-of-action--760cd567-fe77-43b8-bd40-b612331562da" [label="coa-691-5"];
+        "course-of-action--4c1ee87f-e7db-4b4b-a3ab-a9bf2ef24557" [label="coa-691-6"];
+    }
+    "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" -> "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="child-of"];
+    "course-of-action--5c736e80-28c8-4d55-b991-897bf3b192ba" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+    "course-of-action--a204dbb2-3715-4055-8ac3-8f999c400a40" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+    "course-of-action--c80df8f5-a98b-488d-8935-509df5316146" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+    "course-of-action--6766b25b-c346-4b4b-8542-35002e050f31" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+    "course-of-action--760cd567-fe77-43b8-bd40-b612331562da" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+    "course-of-action--4c1ee87f-e7db-4b4b-a3ab-a9bf2ef24557" -> "attack-pattern--e6eccd63-6c72-4500-830e-22c937a2bd4b" [label="mitigates"];
+}

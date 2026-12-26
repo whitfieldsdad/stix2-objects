@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="T1630: Indicator Removal on Host", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0cdd66ad-26ac-4338-a764-4972a1e17ee3" [label="T1630.001: Uninstall Malicious Application"];
+        "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" [label="T1630.002: File Deletion"];
+        "attack-pattern--a91262d5-b9ff-463f-b8d2-12e4ea1eb3c9" [label="T1630.003: Disguise Root/Jailbreak Indicators"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" [label="C0054: Operation Triangulation"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" [label="M1002: Attestation"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" [label="S1083: Chameleon"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" [label="DET0651: Detection of Indicator Removal on Host"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--0cdd66ad-26ac-4338-a764-4972a1e17ee3" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="subtechnique-of"];
+    "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="subtechnique-of"];
+    "attack-pattern--a91262d5-b9ff-463f-b8d2-12e4ea1eb3c9" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="subtechnique-of"];
+    "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="uses"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="mitigates"];
+    "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="mitigates"];
+    "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="uses"];
+    "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="detects"];
+}

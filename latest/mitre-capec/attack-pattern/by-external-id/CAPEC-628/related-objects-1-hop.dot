@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3b7a108f-f42f-42c7-99be-a16ec15ca0ff" [label="CAPEC-628: Carry-Off GPS Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2e1be870-6442-4978-9a30-46d518aa1f74" [label="CAPEC-627: Counterfeit GPS Signals"];
+    }
+    "attack-pattern--3b7a108f-f42f-42c7-99be-a16ec15ca0ff" -> "attack-pattern--2e1be870-6442-4978-9a30-46d518aa1f74" [label="child-of"];
+}

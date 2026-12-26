@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--84e15e6c-ddc1-40a0-8e46-ba5605b6345b" [label="DET0611: Detection of Access Notifications", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--39dd7871-f59b-495f-a9a5-3cb8cc50c9b2" [label="T1517: Access Notifications"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--462f9ed4-5b6b-4426-b383-cd331f2984c0" [label="AN1665: Analytic 1665"];
+    }
+    "x-mitre-analytic--462f9ed4-5b6b-4426-b383-cd331f2984c0" -> "x-mitre-detection-strategy--84e15e6c-ddc1-40a0-8e46-ba5605b6345b" [label="related-to"];
+    "x-mitre-detection-strategy--84e15e6c-ddc1-40a0-8e46-ba5605b6345b" -> "attack-pattern--39dd7871-f59b-495f-a9a5-3cb8cc50c9b2" [label="detects"];
+}

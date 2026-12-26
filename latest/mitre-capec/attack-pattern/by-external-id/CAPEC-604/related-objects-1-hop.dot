@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bac3d2d8-864c-4519-8e16-6d4e4fee6031" [label="CAPEC-604: Wi-Fi Jamming", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7534fc4c-f683-4918-8f62-005e0402d18a" [label="CAPEC-601: Jamming"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--60934a01-b877-4253-9984-be3bf3629ab7" [label="coa-604-0"];
+    }
+    "attack-pattern--bac3d2d8-864c-4519-8e16-6d4e4fee6031" -> "attack-pattern--7534fc4c-f683-4918-8f62-005e0402d18a" [label="child-of"];
+    "course-of-action--60934a01-b877-4253-9984-be3bf3629ab7" -> "attack-pattern--bac3d2d8-864c-4519-8e16-6d4e4fee6031" [label="mitigates"];
+}

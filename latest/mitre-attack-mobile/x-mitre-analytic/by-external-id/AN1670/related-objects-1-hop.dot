@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" [label="AN1670: Analytic 1670", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="DET0614: Detection of Drive-By Compromise"];
+    }
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" -> "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b974175d-c76a-4168-af55-ea0cb0695286" [label="CAPEC-614: Rooting SIM Cards", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="CAPEC-186: Malicious Software Update"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--49c4d0f1-127a-4f39-943e-6ee56dcac7d2" [label="coa-614-0"];
+    }
+    "attack-pattern--b974175d-c76a-4168-af55-ea0cb0695286" -> "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="child-of"];
+    "course-of-action--49c4d0f1-127a-4f39-943e-6ee56dcac7d2" -> "attack-pattern--b974175d-c76a-4168-af55-ea0cb0695286" [label="mitigates"];
+}

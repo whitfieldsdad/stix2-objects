@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="TA0102: Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" [label="T0840: Network Connection Enumeration"];
+        "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="T0842: Network Sniffing"];
+        "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="T0846.001: Port Scan"];
+        "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="T0846.002: Broadcast Discovery"];
+        "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" [label="T0846.003: Multicast Discovery"];
+        "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" [label="T0846: Remote System Discovery"];
+        "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing"];
+        "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="T0888: Remote System Information Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+}

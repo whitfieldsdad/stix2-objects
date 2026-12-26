@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="DC0102: Network Share Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--930aae7c-e8f0-4594-8e3f-f0e71d7e1640" [label="AN1878: Analytic 1878"];
+        "x-mitre-analytic--1672d2e3-8756-4380-b22c-517aa9f1cce0" [label="AN1886: Analytic 1886"];
+    }
+    "x-mitre-analytic--930aae7c-e8f0-4594-8e3f-f0e71d7e1640" -> "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="related-to"];
+    "x-mitre-analytic--1672d2e3-8756-4380-b22c-517aa9f1cce0" -> "x-mitre-data-component--f5468e67-51c7-4756-9b4f-65707708e7fa" [label="related-to"];
+}

@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="CAPEC-141: Cache Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" [label="CAPEC-105: HTTP Request Splitting"];
+        "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" [label="CAPEC-142: DNS Cache Poisoning"];
+        "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="CAPEC-161: Infrastructure Manipulation"];
+        "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" [label="CAPEC-273: HTTP Response Smuggling"];
+        "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" [label="CAPEC-33: HTTP Request Smuggling"];
+        "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" [label="CAPEC-34: HTTP Response Splitting"];
+        "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution"];
+        "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="T1557.002: ARP Cache Poisoning"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b3bb35f0-3493-4d4b-bdb9-7d820a64f6e7" [label="coa-141-0"];
+        "course-of-action--f60e0fe1-d821-4df9-817e-4d2a91308464" [label="coa-141-1"];
+    }
+    "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" -> "attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213" [label="related-to"];
+    "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="child-of"];
+    "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "course-of-action--b3bb35f0-3493-4d4b-bdb9-7d820a64f6e7" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="mitigates"];
+    "course-of-action--f60e0fe1-d821-4df9-817e-4d2a91308464" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="mitigates"];
+}

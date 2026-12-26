@@ -1,0 +1,59 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" [label="C0054: Operation Triangulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--351c0927-2fc1-4a2c-ad84-cbbee7eb8172" [label="T1404: Exploitation for Privilege Escalation"];
+        "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="T1409: Stored Application Data"];
+        "attack-pattern--198ce408-1470-45ee-b47f-7056050d4fc2" [label="T1418: Software Discovery"];
+        "attack-pattern--cf28ca46-1fd3-46b4-b1f6-ec0b72361848" [label="T1420: File and Directory Discovery"];
+        "attack-pattern--d4536441-1bcc-49fa-80ae-a596ed3f7ffd" [label="T1422: System Network Configuration Discovery"];
+        "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="T1424: Process Discovery"];
+        "attack-pattern--e2ea7f6b-8d4f-49c3-819d-660530d12b77" [label="T1426: System Information Discovery"];
+        "attack-pattern--6683aa0c-d98a-4f5b-ac57-ca7e9934a760" [label="T1429: Audio Capture"];
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+        "attack-pattern--6a3f6490-9c44-40de-b059-e5940f246673" [label="T1437: Application Layer Protocol"];
+        "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="T1521.001: Symmetric Cryptography"];
+        "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" [label="T1521.002: Asymmetric Cryptography"];
+        "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="T1533: Data from Local System"];
+        "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" [label="T1544: Ingress Tool Transfer"];
+        "attack-pattern--52eff1c7-dd30-4121-b762-24ae6fa61bbb" [label="T1575: Native API"];
+        "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" [label="T1630.002: File Deletion"];
+        "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="T1630: Indicator Removal on Host"];
+        "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain"];
+        "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="T1636.004: SMS Messages"];
+        "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" [label="T1658: Exploitation for Client Execution"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--b0a243dd-8075-42f9-86f6-64989600ed20" [label="S1215: Binary Validator"];
+        "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" [label="S1216: TriangleDB"];
+    }
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--351c0927-2fc1-4a2c-ad84-cbbee7eb8172" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--198ce408-1470-45ee-b47f-7056050d4fc2" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--cf28ca46-1fd3-46b4-b1f6-ec0b72361848" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--d4536441-1bcc-49fa-80ae-a596ed3f7ffd" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--e2ea7f6b-8d4f-49c3-819d-660530d12b77" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--6683aa0c-d98a-4f5b-ac57-ca7e9934a760" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--6a3f6490-9c44-40de-b059-e5940f246673" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--52eff1c7-dd30-4121-b762-24ae6fa61bbb" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "malware--b0a243dd-8075-42f9-86f6-64989600ed20" [label="uses"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" [label="uses"];
+}

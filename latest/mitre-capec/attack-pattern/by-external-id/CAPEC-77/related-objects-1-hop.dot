@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="CAPEC-77: Manipulating User-Controlled Variables", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f190e1b3-e8d6-4aef-817c-b3e7782e2aed" [label="CAPEC-13: Subverting Environment Variable Values"];
+        "attack-pattern--a506984b-0870-42d9-8bcd-0787f13b8c2e" [label="CAPEC-162: Manipulating Hidden Fields"];
+        "attack-pattern--1fa1539d-4a13-4453-bf43-ad0987b2fbf5" [label="CAPEC-22: Exploiting Trust in Client"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--01f15bc6-e25d-4388-8a84-c6f82d7a7378" [label="coa-77-0"];
+        "course-of-action--35ecc67f-d191-49d1-b51d-512ab4874d6b" [label="coa-77-1"];
+        "course-of-action--fdbec66f-5081-4d39-9732-af19bf458d7d" [label="coa-77-2"];
+        "course-of-action--9fa19f3a-821e-4faa-b728-a6d30e37b6c2" [label="coa-77-3"];
+        "course-of-action--3869586b-ef26-4f47-b6bf-e4aee5ac7dea" [label="coa-77-4"];
+    }
+    "attack-pattern--f190e1b3-e8d6-4aef-817c-b3e7782e2aed" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="child-of"];
+    "attack-pattern--a506984b-0870-42d9-8bcd-0787f13b8c2e" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="child-of"];
+    "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" -> "attack-pattern--1fa1539d-4a13-4453-bf43-ad0987b2fbf5" [label="child-of"];
+    "course-of-action--01f15bc6-e25d-4388-8a84-c6f82d7a7378" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="mitigates"];
+    "course-of-action--35ecc67f-d191-49d1-b51d-512ab4874d6b" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="mitigates"];
+    "course-of-action--fdbec66f-5081-4d39-9732-af19bf458d7d" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="mitigates"];
+    "course-of-action--9fa19f3a-821e-4faa-b728-a6d30e37b6c2" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="mitigates"];
+    "course-of-action--3869586b-ef26-4f47-b6bf-e4aee5ac7dea" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="mitigates"];
+}

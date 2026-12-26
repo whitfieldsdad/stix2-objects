@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--68073351-4e4f-40e4-9394-a9166bb346d7" [label="AN1901: Analytic 1901", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--13412b71-b94e-4aef-912a-44853f8bff05" [label="DET0769: Detection of Denial of View"];
+    }
+    "x-mitre-analytic--68073351-4e4f-40e4-9394-a9166bb346d7" -> "x-mitre-detection-strategy--13412b71-b94e-4aef-912a-44853f8bff05" [label="related-to"];
+}

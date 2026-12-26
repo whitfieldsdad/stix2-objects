@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="TA0106: Impair Process Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8e7089d3-fba2-44f8-94a8-9a79c53920c4" [label="T0806: Brute Force I/O"];
+        "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter"];
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" [label="T1692.002: Reporting Message"];
+        "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="T1692: Unauthorized Message"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--8e7089d3-fba2-44f8-94a8-9a79c53920c4" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+}

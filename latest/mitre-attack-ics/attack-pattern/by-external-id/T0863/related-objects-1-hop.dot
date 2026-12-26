@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" [label="M0917: User Training"];
+        "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" [label="M0921: Restrict Web-Based Content"];
+        "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" [label="M0931: Network Intrusion Prevention"];
+        "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" [label="M0938: Execution Prevention"];
+        "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" [label="M0945: Code Signing"];
+        "course-of-action--faf2b40e-5981-433f-aa46-17458e0026f7" [label="M0949: Antivirus/Antimalware"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--083bb47b-02c8-4423-81a2-f9ef58572974" [label="S0093: Backdoor.Oldrea"];
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" [label="S0606: Bad Rabbit"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="A0012: Jump Host"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--eabde43f-1872-499d-9642-85a6959c4d28" [label="DET0791: Detection of User Execution"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="TA0104: Execution"];
+    }
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" -> "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="targets"];
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--faf2b40e-5981-433f-aa46-17458e0026f7" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "malware--083bb47b-02c8-4423-81a2-f9ef58572974" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="uses"];
+    "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="uses"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="uses"];
+    "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="uses"];
+    "x-mitre-detection-strategy--eabde43f-1872-499d-9642-85a6959c4d28" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="detects"];
+}

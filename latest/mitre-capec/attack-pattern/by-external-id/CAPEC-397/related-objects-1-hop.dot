@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--19015961-475c-438b-887b-e3d66a9143de" [label="CAPEC-397: Cloning Magnetic Strip Cards", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5e808864-44b1-478c-8cb0-75c55cd51e2b" [label="CAPEC-395: Bypassing Electronic Locks and Access Controls"];
+    }
+    "attack-pattern--19015961-475c-438b-887b-e3d66a9143de" -> "attack-pattern--5e808864-44b1-478c-8cb0-75c55cd51e2b" [label="child-of"];
+}

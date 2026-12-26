@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="CAPEC-534: Malicious Hardware Update", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="CAPEC-440: Hardware Integrity Attack"];
+        "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" [label="CAPEC-531: Hardware Component Substitution"];
+        "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="CAPEC-677: Server Motherboard Compromise"];
+    }
+    "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" -> "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="child-of"];
+    "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" -> "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="child-of"];
+    "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" -> "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="child-of"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="CAPEC-271: Schema Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebf4bdc7-73dd-47c4-96e1-1ff471efbcd2" [label="CAPEC-146: XML Schema Poisoning"];
+        "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c36e13c8-5f07-493b-9093-bc3656142e52" [label="coa-146-0"];
+        "course-of-action--64ccbe5a-017d-44f3-9f60-79e90c24af52" [label="coa-146-2"];
+        "course-of-action--af461e43-cd9e-4d41-a575-58c7fd815935" [label="coa-271-1"];
+    }
+    "attack-pattern--ebf4bdc7-73dd-47c4-96e1-1ff471efbcd2" -> "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="child-of"];
+    "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "course-of-action--c36e13c8-5f07-493b-9093-bc3656142e52" -> "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="mitigates"];
+    "course-of-action--64ccbe5a-017d-44f3-9f60-79e90c24af52" -> "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="mitigates"];
+    "course-of-action--af461e43-cd9e-4d41-a575-58c7fd815935" -> "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="mitigates"];
+}

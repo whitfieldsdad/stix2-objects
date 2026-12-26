@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fff5e678-9e98-4e12-b054-119ff429e214" [label="CAPEC-617: Cellular Rogue Base Station", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b183808c-b043-46e6-a10a-acb7644ea511" [label="coa-617-0"];
+    }
+    "attack-pattern--fff5e678-9e98-4e12-b054-119ff429e214" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "course-of-action--b183808c-b043-46e6-a10a-acb7644ea511" -> "attack-pattern--fff5e678-9e98-4e12-b054-119ff429e214" [label="mitigates"];
+}

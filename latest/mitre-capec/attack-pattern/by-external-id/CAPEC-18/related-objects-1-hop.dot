@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" [label="CAPEC-18: XSS Targeting Non-Script Elements", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="CAPEC-588: DOM-Based XSS"];
+        "attack-pattern--61b17787-fe92-427c-9e6a-6311997d7b2a" [label="CAPEC-591: Reflected XSS"];
+        "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="CAPEC-592: Stored XSS"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--88954829-38f4-4174-8053-339b014dcaef" [label="coa-18-0"];
+        "course-of-action--8166e860-b3f9-488d-afe1-c04b4df7dbcc" [label="coa-18-1"];
+    }
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" -> "attack-pattern--61b17787-fe92-427c-9e6a-6311997d7b2a" [label="child-of"];
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "course-of-action--88954829-38f4-4174-8053-339b014dcaef" -> "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" [label="mitigates"];
+    "course-of-action--8166e860-b3f9-488d-afe1-c04b4df7dbcc" -> "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" [label="mitigates"];
+}

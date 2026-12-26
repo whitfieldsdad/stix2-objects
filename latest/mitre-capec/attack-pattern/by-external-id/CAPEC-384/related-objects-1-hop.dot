@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="CAPEC-384: Application API Message Manipulation via Man-in-the-Middle", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="CAPEC-196: Session Credential Falsification through Forging"];
+        "attack-pattern--0a899aed-6271-4cc9-8ffc-5c9575776731" [label="CAPEC-385: Transaction or Event Tampering via Application API Manipulation"];
+        "attack-pattern--33370ee8-a290-42cc-b85d-5fd13f1f6fed" [label="CAPEC-389: Content Spoofing Via Application API Manipulation"];
+        "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)"];
+    }
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="can-precede"];
+    "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--0a899aed-6271-4cc9-8ffc-5c9575776731" -> "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="child-of"];
+    "attack-pattern--33370ee8-a290-42cc-b85d-5fd13f1f6fed" -> "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="child-of"];
+}

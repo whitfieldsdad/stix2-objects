@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="CAPEC-651: Eavesdropping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="CAPEC-117: Interception"];
+        "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" [label="CAPEC-508: Shoulder Surfing"];
+        "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" [label="CAPEC-634: Probe Audio and Video Peripherals"];
+        "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="CAPEC-699: Eavesdropping on a Monitor"];
+        "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--80199435-cd0f-4050-b9c4-faae49a620cd" [label="coa-651-0"];
+        "course-of-action--99574627-4dd1-42b3-8b6b-775ff7f38e6a" [label="coa-651-1"];
+        "course-of-action--69dcf49f-4e67-4936-8ee7-6328a342fcf3" [label="coa-651-2"];
+    }
+    "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="child-of"];
+    "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="related-to"];
+    "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "course-of-action--80199435-cd0f-4050-b9c4-faae49a620cd" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="mitigates"];
+    "course-of-action--99574627-4dd1-42b3-8b6b-775ff7f38e6a" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="mitigates"];
+    "course-of-action--69dcf49f-4e67-4936-8ee7-6328a342fcf3" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="mitigates"];
+}

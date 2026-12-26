@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="CAPEC-203: Manipulate Registry Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation"];
+        "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" [label="CAPEC-270: Modification of Registry Run Keys"];
+        "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" [label="CAPEC-478: Modification of Windows Service Configuration"];
+        "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" [label="CAPEC-51: Poison Web Service Registry"];
+        "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="T1112: Modify Registry"];
+        "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="T1647: Plist File Modification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ffb43c3c-114d-4da2-b797-b8e458ebd6fa" [label="coa-203-0"];
+        "course-of-action--9c745fa6-97fd-4aa7-830c-2522e1df5ea6" [label="coa-203-1"];
+        "course-of-action--2966a770-a439-475c-8cc1-418b64736efe" [label="coa-203-2"];
+    }
+    "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" -> "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4" [label="related-to"];
+    "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" -> "attack-pattern--7d20fff9-8751-404e-badd-ccd71bda0236" [label="related-to"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "course-of-action--ffb43c3c-114d-4da2-b797-b8e458ebd6fa" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="mitigates"];
+    "course-of-action--9c745fa6-97fd-4aa7-830c-2522e1df5ea6" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="mitigates"];
+    "course-of-action--2966a770-a439-475c-8cc1-418b64736efe" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="mitigates"];
+}

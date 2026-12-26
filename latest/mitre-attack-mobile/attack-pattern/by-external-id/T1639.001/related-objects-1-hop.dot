@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="T1639.001: Exfiltration Over Unencrypted Non-C2 Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="T1639: Exfiltration Over Alternative Protocol"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--366c800f-97a8-48d5-b0a6-79d00198252a" [label="S0425: Corona Updates"];
+        "malware--e110f94a-e2c5-4f5f-ba78-9c2ab6d2d9e4" [label="S0655: BusyGasper"];
+        "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" [label="S9006: VajraSpy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="DET0701: Detection of Exfiltration Over Unencrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="TA0036: Exfiltration"];
+    }
+    "attack-pattern--37047267-3e56-453c-833e-d92b68118120" -> "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="subtechnique-of"];
+    "attack-pattern--37047267-3e56-453c-833e-d92b68118120" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "malware--366c800f-97a8-48d5-b0a6-79d00198252a" -> "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="uses"];
+    "malware--e110f94a-e2c5-4f5f-ba78-9c2ab6d2d9e4" -> "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="uses"];
+    "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" -> "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="uses"];
+    "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" -> "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="detects"];
+}

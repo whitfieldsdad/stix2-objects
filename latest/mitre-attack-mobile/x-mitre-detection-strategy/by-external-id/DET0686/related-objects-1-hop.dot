@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" [label="DET0686: Detection of SMS Messages", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="T1636.004: SMS Messages"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" [label="AN1795: Analytic 1795"];
+        "x-mitre-analytic--b1674dca-753f-45d9-b0de-4c68e459f046" [label="AN1796: Analytic 1796"];
+    }
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" -> "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" [label="related-to"];
+    "x-mitre-analytic--b1674dca-753f-45d9-b0de-4c68e459f046" -> "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" [label="related-to"];
+    "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" -> "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="detects"];
+}

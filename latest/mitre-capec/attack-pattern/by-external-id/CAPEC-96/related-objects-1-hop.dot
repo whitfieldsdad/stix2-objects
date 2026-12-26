@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--807e5b36-9da9-4be8-9f6e-5d8c7258cff5" [label="CAPEC-96: Block Access to Libraries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="CAPEC-603: Blockage"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e537380d-e149-4eca-9d47-bb2f507a166b" [label="coa-96-0"];
+    }
+    "attack-pattern--807e5b36-9da9-4be8-9f6e-5d8c7258cff5" -> "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="child-of"];
+    "course-of-action--e537380d-e149-4eca-9d47-bb2f507a166b" -> "attack-pattern--807e5b36-9da9-4be8-9f6e-5d8c7258cff5" [label="mitigates"];
+}

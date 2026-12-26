@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9f1d96c7-fcc8-4708-b98d-23f1fd86e07b" [label="CAPEC-234: Hijacking a privileged process", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="CAPEC-233: Privilege Escalation"];
+    }
+    "attack-pattern--9f1d96c7-fcc8-4708-b98d-23f1fd86e07b" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+}

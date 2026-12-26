@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--142329a9-ff29-4bc2-af36-7294afc5fee4" [label="DET0599: Detection of SMS Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b327a9c0-e709-495c-aa6e-00b042136e2b" [label="T1582: SMS Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a69604d3-2909-46bf-afd3-39b47ac5e5fd" [label="AN1645: Analytic 1645"];
+    }
+    "x-mitre-analytic--a69604d3-2909-46bf-afd3-39b47ac5e5fd" -> "x-mitre-detection-strategy--142329a9-ff29-4bc2-af36-7294afc5fee4" [label="related-to"];
+    "x-mitre-detection-strategy--142329a9-ff29-4bc2-af36-7294afc5fee4" -> "attack-pattern--b327a9c0-e709-495c-aa6e-00b042136e2b" [label="detects"];
+}

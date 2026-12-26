@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="CAPEC-693: StarJacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a204dbb2-3715-4055-8ac3-8f999c400a40" [label="coa-691-2"];
+        "course-of-action--e7cd94ea-7540-46fe-9c3d-b733cc6c99a4" [label="coa-693-0"];
+        "course-of-action--7c548f97-7bf6-4c36-a45b-b398c4d12510" [label="coa-693-1"];
+        "course-of-action--8a83580e-2107-4544-96a2-1fa66d034fd0" [label="coa-693-3"];
+        "course-of-action--7a44241f-74a4-48d1-ac7c-13697e53cdc7" [label="coa-693-4"];
+        "course-of-action--4b83b151-8ca4-439e-bd2a-a39d24160e2f" [label="coa-693-5"];
+    }
+    "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" -> "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="child-of"];
+    "course-of-action--a204dbb2-3715-4055-8ac3-8f999c400a40" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+    "course-of-action--e7cd94ea-7540-46fe-9c3d-b733cc6c99a4" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+    "course-of-action--7c548f97-7bf6-4c36-a45b-b398c4d12510" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+    "course-of-action--8a83580e-2107-4544-96a2-1fa66d034fd0" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+    "course-of-action--7a44241f-74a4-48d1-ac7c-13697e53cdc7" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+    "course-of-action--4b83b151-8ca4-439e-bd2a-a39d24160e2f" -> "attack-pattern--1c976e18-0d56-40b0-9168-90402604c16d" [label="mitigates"];
+}

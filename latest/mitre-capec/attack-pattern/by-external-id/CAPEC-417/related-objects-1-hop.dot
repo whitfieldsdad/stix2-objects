@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="CAPEC-417: Influence Perception", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="CAPEC-416: Manipulate Human Behavior"];
+        "attack-pattern--180aa01f-65a0-4400-a174-7b0f1605db0c" [label="CAPEC-418: Influence Perception of Reciprocation"];
+        "attack-pattern--490d66db-ab96-48b4-ad40-8625319530eb" [label="CAPEC-420: Influence Perception of Scarcity"];
+        "attack-pattern--effcb600-1cb5-4601-baa6-cb8fc02d586c" [label="CAPEC-421: Influence Perception of Authority"];
+        "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" [label="CAPEC-422: Influence Perception of Commitment and Consistency"];
+        "attack-pattern--57a56016-e387-456e-badf-a60523e58277" [label="CAPEC-423: Influence Perception of Liking"];
+        "attack-pattern--d8a0c0f1-dc07-49d4-9d4a-e96e526a4c69" [label="CAPEC-424: Influence Perception of Consensus or Social Proof"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" [label="coa-417-0"];
+    }
+    "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--180aa01f-65a0-4400-a174-7b0f1605db0c" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "attack-pattern--490d66db-ab96-48b4-ad40-8625319530eb" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "attack-pattern--effcb600-1cb5-4601-baa6-cb8fc02d586c" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "attack-pattern--57a56016-e387-456e-badf-a60523e58277" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "attack-pattern--d8a0c0f1-dc07-49d4-9d4a-e96e526a4c69" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="mitigates"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" [label="DET0650: Detection of Symmetric Cryptography", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="T1521.001: Symmetric Cryptography"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d5926b94-833c-4b29-b611-059f72fcda84" [label="AN1731: Analytic 1731"];
+        "x-mitre-analytic--6c776c7a-0e2f-4963-9485-aa90149ae68e" [label="AN1732: Analytic 1732"];
+    }
+    "x-mitre-analytic--d5926b94-833c-4b29-b611-059f72fcda84" -> "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" [label="related-to"];
+    "x-mitre-analytic--6c776c7a-0e2f-4963-9485-aa90149ae68e" -> "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" [label="related-to"];
+    "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" -> "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="detects"];
+}

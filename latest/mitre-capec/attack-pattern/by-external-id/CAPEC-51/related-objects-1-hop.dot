@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" [label="CAPEC-51: Poison Web Service Registry", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="CAPEC-203: Manipulate Registry Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--cb6669ba-434f-4a26-8a80-93eacd1b68f0" [label="coa-51-1"];
+        "course-of-action--6bfceaeb-b87d-430f-aa56-ddb8fa9e9e6f" [label="coa-51-2"];
+    }
+    "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" [label="mitigates"];
+    "course-of-action--cb6669ba-434f-4a26-8a80-93eacd1b68f0" -> "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" [label="mitigates"];
+    "course-of-action--6bfceaeb-b87d-430f-aa56-ddb8fa9e9e6f" -> "attack-pattern--943fa8f4-b777-4f3c-984b-9f620e50c70b" [label="mitigates"];
+}

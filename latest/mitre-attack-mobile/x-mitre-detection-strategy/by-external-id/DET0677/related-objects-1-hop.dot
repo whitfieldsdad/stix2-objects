@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--545bde30-2b8c-47d3-bd34-fa188348b967" [label="DET0677: Detection of Steganography", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" [label="T1406.001: Steganography"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cda313bc-214f-4bf8-9aa2-b3fb495379c3" [label="AN1780: Analytic 1780"];
+    }
+    "x-mitre-analytic--cda313bc-214f-4bf8-9aa2-b3fb495379c3" -> "x-mitre-detection-strategy--545bde30-2b8c-47d3-bd34-fa188348b967" [label="related-to"];
+    "x-mitre-detection-strategy--545bde30-2b8c-47d3-bd34-fa188348b967" -> "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" [label="detects"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="CAPEC-112: Brute Force", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="CAPEC-20: Encryption Brute Forcing"];
+        "attack-pattern--8d88a81c-bde9-4fb3-acbe-901c783d6427" [label="CAPEC-49: Password Brute Forcing"];
+        "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="T1110: Brute Force"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--6863b358-1e48-48e0-b084-56c5cc603fb4" [label="coa-112-0"];
+        "course-of-action--aaaca7bd-c8e3-477f-8457-0dd2fa58b41c" [label="coa-112-1"];
+        "course-of-action--4cce5adb-bd38-46a1-b756-9c85290ad8e7" [label="coa-112-2"];
+    }
+    "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" -> "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd" [label="related-to"];
+    "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="child-of"];
+    "attack-pattern--8d88a81c-bde9-4fb3-acbe-901c783d6427" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="child-of"];
+    "course-of-action--6863b358-1e48-48e0-b084-56c5cc603fb4" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="mitigates"];
+    "course-of-action--aaaca7bd-c8e3-477f-8457-0dd2fa58b41c" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="mitigates"];
+    "course-of-action--4cce5adb-bd38-46a1-b756-9c85290ad8e7" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="mitigates"];
+}

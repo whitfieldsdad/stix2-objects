@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="CAPEC-115: Authentication Bypass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" [label="CAPEC-105: HTTP Request Splitting"];
+        "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" [label="CAPEC-273: HTTP Response Smuggling"];
+        "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" [label="CAPEC-33: HTTP Request Smuggling"];
+        "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" [label="CAPEC-34: HTTP Response Splitting"];
+        "attack-pattern--1bc4fd64-65a6-41d4-ac68-8e3692eabe29" [label="CAPEC-461: Web Services API Signature Forgery Leveraging Hash Function Extension Weakness"];
+        "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" [label="CAPEC-480: Escaping Virtualization"];
+        "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" [label="CAPEC-664: Server Side Request Forgery"];
+        "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="CAPEC-668: Key Negotiation of Bluetooth Attack (KNOB)"];
+        "attack-pattern--00268a75-3243-477d-9166-8c78fddf6df6" [label="CAPEC-87: Forceful Browsing"];
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="can-precede"];
+    "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="related-to"];
+    "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="can-precede"];
+    "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="can-precede"];
+    "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="can-precede"];
+    "attack-pattern--1bc4fd64-65a6-41d4-ac68-8e3692eabe29" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "attack-pattern--00268a75-3243-477d-9166-8c78fddf6df6" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+}

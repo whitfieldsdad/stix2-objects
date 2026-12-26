@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b289975f-c5e0-4d27-bf50-5937bfd02cfd" [label="CAPEC-121: Exploit Non-Production Interfaces", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="CAPEC-113: Interface Manipulation"];
+        "attack-pattern--80649f3c-d2f3-4703-9e78-e096673a7517" [label="CAPEC-661: Root/Jailbreak Detection Evasion via Debugging"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--36f8b35a-423d-47cf-85a2-766434c723ab" [label="coa-121-0"];
+    }
+    "attack-pattern--b289975f-c5e0-4d27-bf50-5937bfd02cfd" -> "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="child-of"];
+    "attack-pattern--80649f3c-d2f3-4703-9e78-e096673a7517" -> "attack-pattern--b289975f-c5e0-4d27-bf50-5937bfd02cfd" [label="child-of"];
+    "course-of-action--36f8b35a-423d-47cf-85a2-766434c723ab" -> "attack-pattern--b289975f-c5e0-4d27-bf50-5937bfd02cfd" [label="mitigates"];
+}

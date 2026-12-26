@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--326dfb79-2d81-406a-9977-79e67d8de6e2" [label="CAPEC-40: Manipulating Writeable Terminal Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="CAPEC-248: Command Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--022f6443-4421-4a54-beb6-d471aad577cb" [label="coa-40-0"];
+    }
+    "attack-pattern--326dfb79-2d81-406a-9977-79e67d8de6e2" -> "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="child-of"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--326dfb79-2d81-406a-9977-79e67d8de6e2" [label="mitigates"];
+    "course-of-action--022f6443-4421-4a54-beb6-d471aad577cb" -> "attack-pattern--326dfb79-2d81-406a-9977-79e67d8de6e2" [label="mitigates"];
+}

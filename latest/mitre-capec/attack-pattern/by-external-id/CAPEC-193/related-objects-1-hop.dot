@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" [label="CAPEC-193: PHP Remote File Inclusion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="CAPEC-253: Remote Code Inclusion"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--26850710-b983-423b-962a-5fd4b550fa0e" [label="coa-193-0"];
+        "course-of-action--5f830ee1-2df0-423a-a566-4e75e0436eb5" [label="coa-193-1"];
+        "course-of-action--69b6bab3-0a47-402a-b11e-6f7897b75465" [label="coa-193-2"];
+        "course-of-action--187ffc19-5bd4-4620-9436-c6d93ed9d537" [label="coa-193-3"];
+    }
+    "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" -> "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="child-of"];
+    "course-of-action--26850710-b983-423b-962a-5fd4b550fa0e" -> "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" [label="mitigates"];
+    "course-of-action--5f830ee1-2df0-423a-a566-4e75e0436eb5" -> "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" [label="mitigates"];
+    "course-of-action--69b6bab3-0a47-402a-b11e-6f7897b75465" -> "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" [label="mitigates"];
+    "course-of-action--187ffc19-5bd4-4620-9436-c6d93ed9d537" -> "attack-pattern--51cf3883-1993-49d1-a6c6-169cabf71adb" [label="mitigates"];
+}

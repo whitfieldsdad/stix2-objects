@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1809fa36-f249-4e55-80ab-26570fd24cab" [label="CAPEC-277: Data Interchange Protocol Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="CAPEC-272: Protocol Manipulation"];
+    }
+    "attack-pattern--1809fa36-f249-4e55-80ab-26570fd24cab" -> "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="child-of"];
+}

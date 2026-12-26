@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7f0ec88f-b057-4a73-93d8-8a30cfdbcf77" [label="CAPEC-28: Fuzzing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b5618a54-4646-423d-8676-b2eb56dd4328" [label="CAPEC-215: Fuzzing for application mapping"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ad600a81-b2ed-4d33-816c-125a95a90b1e" [label="coa-28-0"];
+        "course-of-action--d89a47f0-62a6-4bbd-aa11-783d91276969" [label="coa-28-1"];
+    }
+    "attack-pattern--b5618a54-4646-423d-8676-b2eb56dd4328" -> "attack-pattern--7f0ec88f-b057-4a73-93d8-8a30cfdbcf77" [label="child-of"];
+    "course-of-action--ad600a81-b2ed-4d33-816c-125a95a90b1e" -> "attack-pattern--7f0ec88f-b057-4a73-93d8-8a30cfdbcf77" [label="mitigates"];
+    "course-of-action--d89a47f0-62a6-4bbd-aa11-783d91276969" -> "attack-pattern--7f0ec88f-b057-4a73-93d8-8a30cfdbcf77" [label="mitigates"];
+}

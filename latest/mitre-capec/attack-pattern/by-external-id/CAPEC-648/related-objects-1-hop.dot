@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" [label="CAPEC-648: Collect Data from Screen Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations"];
+        "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="T1113: Screen Capture"];
+        "attack-pattern--73c26732-6422-4081-8b63-6d0ae93d449e" [label="T1513: Screen Capture"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c4331607-533f-4210-910b-2ce3a63f070a" [label="coa-648-0"];
+        "course-of-action--ec0a0b82-9297-4d4b-8a03-975dc1cdd2e7" [label="coa-648-1"];
+    }
+    "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" -> "attack-pattern--0259baeb-9f63-4c69-bf10-eb038c390688" [label="related-to"];
+    "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" -> "attack-pattern--73c26732-6422-4081-8b63-6d0ae93d449e" [label="related-to"];
+    "course-of-action--c4331607-533f-4210-910b-2ce3a63f070a" -> "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" [label="mitigates"];
+    "course-of-action--ec0a0b82-9297-4d4b-8a03-975dc1cdd2e7" -> "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" [label="mitigates"];
+}

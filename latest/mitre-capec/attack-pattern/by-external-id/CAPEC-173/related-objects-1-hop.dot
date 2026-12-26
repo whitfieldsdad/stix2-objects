@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="CAPEC-173: Action Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" [label="CAPEC-103: Clickjacking"];
+        "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" [label="CAPEC-501: Android Activity Hijack"];
+        "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="CAPEC-504: Task Impersonation"];
+        "attack-pattern--79309efd-dd13-41d2-81c6-ec382bced2b4" [label="CAPEC-506: Tapjacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--815967c3-b769-44d7-bcc2-1cd921a46358" [label="coa-173-0"];
+        "course-of-action--ab494b4e-bfaa-4bfe-8f89-5610170fdc53" [label="coa-173-1"];
+    }
+    "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "attack-pattern--79309efd-dd13-41d2-81c6-ec382bced2b4" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "course-of-action--815967c3-b769-44d7-bcc2-1cd921a46358" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="mitigates"];
+    "course-of-action--ab494b4e-bfaa-4bfe-8f89-5610170fdc53" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="mitigates"];
+}

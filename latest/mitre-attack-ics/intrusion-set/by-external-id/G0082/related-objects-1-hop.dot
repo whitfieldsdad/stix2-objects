@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" [label="G0082: APT38", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" [label="S0607: KillDisk"];
+    }
+    "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340" -> "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" [label="uses"];
+}

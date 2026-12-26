@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--08ea902d-ecb5-47ed-a453-2798057bb2d3" [label="T1626: Abuse Elevation Control Mechanism", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c049d7b-c92a-4733-9381-27e2bd2ccadc" [label="T1626.001: Device Administrator Permissions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9bfe6e65-c691-44fa-9d00-bf7fd5e6479f" [label="DET0642: Detection of Abuse Elevation Control Mechanism"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="TA0029: Privilege Escalation"];
+    }
+    "attack-pattern--9c049d7b-c92a-4733-9381-27e2bd2ccadc" -> "attack-pattern--08ea902d-ecb5-47ed-a453-2798057bb2d3" [label="subtechnique-of"];
+    "attack-pattern--08ea902d-ecb5-47ed-a453-2798057bb2d3" -> "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="related-to"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--08ea902d-ecb5-47ed-a453-2798057bb2d3" [label="mitigates"];
+    "x-mitre-detection-strategy--9bfe6e65-c691-44fa-9d00-bf7fd5e6479f" -> "attack-pattern--08ea902d-ecb5-47ed-a453-2798057bb2d3" [label="detects"];
+}

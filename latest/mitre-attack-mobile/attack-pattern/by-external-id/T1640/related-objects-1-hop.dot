@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" [label="T1640: Account Access Removal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--6a7aaab1-3e0a-48bb-ba66-bbf7665c0a65" [label="S0407: Monokle"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--78eb87ae-c606-41cc-b133-b02eb35fb54d" [label="DET0605: Detection of Account Access Removal"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+    }
+    "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" [label="mitigates"];
+    "malware--6a7aaab1-3e0a-48bb-ba66-bbf7665c0a65" -> "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" [label="uses"];
+    "x-mitre-detection-strategy--78eb87ae-c606-41cc-b133-b02eb35fb54d" -> "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" [label="detects"];
+}

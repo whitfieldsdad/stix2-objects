@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4343b267-a4f4-4adb-aa1c-48c79c992210" [label="CAPEC-387: Navigation Remapping To Propagate Malicious Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9df3addd-7bea-44e5-be63-4cc46d64fbea" [label="CAPEC-386: Application API Navigation Remapping"];
+    }
+    "attack-pattern--4343b267-a4f4-4adb-aa1c-48c79c992210" -> "attack-pattern--9df3addd-7bea-44e5-be63-4cc46d64fbea" [label="child-of"];
+}

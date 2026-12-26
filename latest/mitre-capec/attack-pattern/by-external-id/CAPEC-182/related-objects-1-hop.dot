@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="CAPEC-182: Flash Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="CAPEC-137: Parameter Injection"];
+        "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" [label="CAPEC-174: Flash Parameter Injection"];
+        "attack-pattern--4ce65b20-6d2c-4217-b08a-e87b36c22353" [label="CAPEC-178: Cross-Site Flashing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e0c90395-50ff-4fff-ae58-a357eb7af9f0" [label="coa-182-0"];
+        "course-of-action--a1f65809-af95-4549-8285-b7bac44a07b3" [label="coa-182-1"];
+        "course-of-action--450a82fa-648e-44a9-9325-01969094f6b9" [label="coa-182-2"];
+        "course-of-action--4fda6035-1b6c-4303-bf60-10a373187549" [label="coa-182-3"];
+        "course-of-action--9f82b8c5-4628-4347-b790-2e60e5fc15a0" [label="coa-182-4"];
+    }
+    "attack-pattern--8bd0c718-f126-4397-9754-c5225da7b696" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="child-of"];
+    "attack-pattern--4ce65b20-6d2c-4217-b08a-e87b36c22353" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="child-of"];
+    "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" -> "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="child-of"];
+    "course-of-action--e0c90395-50ff-4fff-ae58-a357eb7af9f0" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="mitigates"];
+    "course-of-action--a1f65809-af95-4549-8285-b7bac44a07b3" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="mitigates"];
+    "course-of-action--450a82fa-648e-44a9-9325-01969094f6b9" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="mitigates"];
+    "course-of-action--4fda6035-1b6c-4303-bf60-10a373187549" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="mitigates"];
+    "course-of-action--9f82b8c5-4628-4347-b790-2e60e5fc15a0" -> "attack-pattern--2a8824eb-4fd0-45a4-9c3c-af3fd7c5e0ca" [label="mitigates"];
+}

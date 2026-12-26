@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" [label="AN1916: Analytic 1916", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95" [label="DC0107: Process History/Live Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="DET0784: Detection of Block Command Message"];
+    }
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" -> "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95" [label="related-to"];
+    "x-mitre-analytic--11a350cf-1ea0-4065-877b-c3bb410bf3a0" -> "x-mitre-detection-strategy--2a1619a7-dd27-48e4-b56f-806cb3d2e405" [label="related-to"];
+}

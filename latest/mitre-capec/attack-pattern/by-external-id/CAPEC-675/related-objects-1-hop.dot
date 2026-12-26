@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="CAPEC-675: Retrieve Data from Decommissioned Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="CAPEC-116: Excavation"];
+        "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="CAPEC-37: Retrieve Embedded Sensitive Data"];
+        "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" [label="CAPEC-406: Dumpster Diving"];
+        "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="T1052: Exfiltration Over Physical Medium"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--768de10a-6dae-46e1-88e8-fac5a8033e51" [label="coa-675-0"];
+        "course-of-action--818359f4-4568-4bf9-ad3f-7eb90981e184" [label="coa-675-1"];
+        "course-of-action--bf22f1fa-b5cb-4733-a825-810c681f76aa" [label="coa-675-2"];
+        "course-of-action--4b4bbf38-311c-44cf-b12d-6b86aa64c42f" [label="coa-675-3"];
+        "course-of-action--388e0698-f2f5-4a1e-9c92-8446aeb9bf7a" [label="coa-675-4"];
+        "course-of-action--c28595a5-c39f-414b-9c5d-1907e7202d7d" [label="coa-675-5"];
+    }
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="can-precede"];
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" -> "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="can-precede"];
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" -> "attack-pattern--e6415f09-df0e-48de-9aba-928c902b7549" [label="related-to"];
+    "course-of-action--768de10a-6dae-46e1-88e8-fac5a8033e51" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+    "course-of-action--818359f4-4568-4bf9-ad3f-7eb90981e184" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+    "course-of-action--bf22f1fa-b5cb-4733-a825-810c681f76aa" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+    "course-of-action--4b4bbf38-311c-44cf-b12d-6b86aa64c42f" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+    "course-of-action--388e0698-f2f5-4a1e-9c92-8446aeb9bf7a" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+    "course-of-action--c28595a5-c39f-414b-9c5d-1907e7202d7d" -> "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="mitigates"];
+}

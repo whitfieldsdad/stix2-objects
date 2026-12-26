@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" [label="CAPEC-274: HTTP Verb Tampering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="CAPEC-220: Client-Server Protocol Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4c6d054f-8dd5-4c15-a07c-8bd0a0213c3e" [label="coa-274-0"];
+        "course-of-action--7aa99b3f-371f-4c13-bd93-ff7ab16a6b89" [label="coa-274-1"];
+    }
+    "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" -> "attack-pattern--9c983530-1927-43ca-addd-63d149cda4a7" [label="child-of"];
+    "course-of-action--4c6d054f-8dd5-4c15-a07c-8bd0a0213c3e" -> "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" [label="mitigates"];
+    "course-of-action--7aa99b3f-371f-4c13-bd93-ff7ab16a6b89" -> "attack-pattern--13d1d169-0023-41e2-952f-7d794844733b" [label="mitigates"];
+}

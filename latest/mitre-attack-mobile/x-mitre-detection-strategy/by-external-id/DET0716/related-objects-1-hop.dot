@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" [label="DET0716: Detection of Linked Devices", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="T1676: Linked Devices"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--42ce5243-8859-49dc-b221-2674536063ff" [label="AN1845: Analytic 1845"];
+        "x-mitre-analytic--758e4b0e-3564-4696-8d57-9e3d81198d52" [label="AN1846: Analytic 1846"];
+    }
+    "x-mitre-analytic--42ce5243-8859-49dc-b221-2674536063ff" -> "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" [label="related-to"];
+    "x-mitre-analytic--758e4b0e-3564-4696-8d57-9e3d81198d52" -> "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" [label="related-to"];
+    "x-mitre-detection-strategy--effced27-7981-400b-9f22-e3c28144258f" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="detects"];
+}

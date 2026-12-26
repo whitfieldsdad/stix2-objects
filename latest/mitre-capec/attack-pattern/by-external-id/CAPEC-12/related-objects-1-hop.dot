@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" [label="CAPEC-12: Choosing Message Identifier", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="CAPEC-216: Communication Channel Manipulation"];
+        "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="CAPEC-21: Exploitation of Trusted Identifiers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a9ab8b72-4e44-4c81-bf44-e366ff5503d4" [label="coa-12-0"];
+        "course-of-action--dcc7f9fa-ae3e-4b43-ae71-e3c7a72ea187" [label="coa-12-1"];
+    }
+    "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="child-of"];
+    "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="peer-of"];
+    "course-of-action--a9ab8b72-4e44-4c81-bf44-e366ff5503d4" -> "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" [label="mitigates"];
+    "course-of-action--dcc7f9fa-ae3e-4b43-ae71-e3c7a72ea187" -> "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" [label="mitigates"];
+}

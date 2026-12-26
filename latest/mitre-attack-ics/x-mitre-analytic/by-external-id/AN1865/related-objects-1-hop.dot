@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--cd4c92f9-3107-45c7-9d95-19a44d7dc92c" [label="AN1865: Analytic 1865", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" [label="DET0732: Detection of Theft of Operational Information"];
+    }
+    "x-mitre-analytic--cd4c92f9-3107-45c7-9d95-19a44d7dc92c" -> "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" [label="related-to"];
+}

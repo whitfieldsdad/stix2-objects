@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="T1471: Data Encrypted for Impact", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" [label="S0422: Anubis"];
+        "malware--4b53eb01-57d7-47b4-b078-22766b002b36" [label="S1062: S.O.V.A."];
+    }
+    subgraph cluster_1 {
+        label="tool";
+        "tool--da21929e-40c0-443d-bdf4-6b60d15448b4" [label="S0298: Xbot"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--132ead25-5d93-4616-9847-a4c37d33d3e6" [label="DET0678: Detection of Data Encrypted for Impact"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+    }
+    "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" -> "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="uses"];
+    "malware--4b53eb01-57d7-47b4-b078-22766b002b36" -> "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="uses"];
+    "tool--da21929e-40c0-443d-bdf4-6b60d15448b4" -> "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="uses"];
+    "x-mitre-detection-strategy--132ead25-5d93-4616-9847-a4c37d33d3e6" -> "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="detects"];
+}

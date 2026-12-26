@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="CAPEC-62: Cross Site Request Forgery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="CAPEC-21: Exploitation of Trusted Identifiers"];
+        "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" [label="CAPEC-467: Cross Site Identification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--97c0cee2-43b4-4e35-a822-c2af1fda128d" [label="coa-62-0"];
+        "course-of-action--f8e25c6a-17e6-4418-8da8-1a56576657f3" [label="coa-62-1"];
+        "course-of-action--d48ac0ea-9821-4d1d-b819-78cf36562e97" [label="coa-62-2"];
+        "course-of-action--77756b2a-ad30-4992-acdb-13c8dae467d8" [label="coa-62-3"];
+    }
+    "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="child-of"];
+    "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "course-of-action--97c0cee2-43b4-4e35-a822-c2af1fda128d" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="mitigates"];
+    "course-of-action--f8e25c6a-17e6-4418-8da8-1a56576657f3" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="mitigates"];
+    "course-of-action--d48ac0ea-9821-4d1d-b819-78cf36562e97" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="mitigates"];
+    "course-of-action--77756b2a-ad30-4992-acdb-13c8dae467d8" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="mitigates"];
+}

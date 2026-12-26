@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--ddf3e568-f065-49e2-9106-42029a28ddbd" [label="M0932: Multi-factor Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="T0842: Network Sniffing"];
+        "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="T0859: Valid Accounts"];
+    }
+    "course-of-action--ddf3e568-f065-49e2-9106-42029a28ddbd" -> "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="mitigates"];
+    "course-of-action--ddf3e568-f065-49e2-9106-42029a28ddbd" -> "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="mitigates"];
+    "course-of-action--ddf3e568-f065-49e2-9106-42029a28ddbd" -> "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="mitigates"];
+}

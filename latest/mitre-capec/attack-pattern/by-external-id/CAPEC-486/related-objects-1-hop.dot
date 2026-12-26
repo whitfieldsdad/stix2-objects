@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bb4d350b-c500-45d6-97c2-c0adccbe6bad" [label="CAPEC-486: UDP Flood", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7547eca0-e697-4517-a5ea-a7cf9a8da506" [label="coa-486-0"];
+    }
+    "attack-pattern--bb4d350b-c500-45d6-97c2-c0adccbe6bad" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "course-of-action--7547eca0-e697-4517-a5ea-a7cf9a8da506" -> "attack-pattern--bb4d350b-c500-45d6-97c2-c0adccbe6bad" [label="mitigates"];
+}

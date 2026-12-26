@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--76a32151-5233-465f-a607-7e576c62c932" [label="M1059: Do Not Mitigate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="T1628.003: Conceal Multimedia Files"];
+    }
+    "course-of-action--76a32151-5233-465f-a607-7e576c62c932" -> "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="mitigates"];
+}

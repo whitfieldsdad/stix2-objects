@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--111bf5b3-ce1c-4f60-b1b0-deef85fc6a0a" [label="AN1819: Analytic 1819", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="DET0701: Detection of Exfiltration Over Unencrypted Non-C2 Protocol"];
+    }
+    "x-mitre-analytic--111bf5b3-ce1c-4f60-b1b0-deef85fc6a0a" -> "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="related-to"];
+}

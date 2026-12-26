@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" [label="CAPEC-701: Browser in the Middle (BiTM)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="CAPEC-148: Content Spoofing"];
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f44bc993-82a0-449a-9b98-04b0c109d981" [label="coa-701-0"];
+    }
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="can-precede"];
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "course-of-action--f44bc993-82a0-449a-9b98-04b0c109d981" -> "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" [label="mitigates"];
+}

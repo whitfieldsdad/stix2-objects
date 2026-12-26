@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0d570cdf-f503-43b1-a3be-5ee485379576" [label="AN2082: Analytic 2082", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="DET0928: Behavioral Detection of Command and Scripting Abuse in ICS"];
+    }
+    "x-mitre-analytic--0d570cdf-f503-43b1-a3be-5ee485379576" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0d570cdf-f503-43b1-a3be-5ee485379576" -> "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="related-to"];
+}

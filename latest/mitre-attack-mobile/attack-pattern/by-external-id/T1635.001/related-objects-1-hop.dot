@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="T1635.001: URI Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" [label="T1635: Steal Application Access Token"];
+        "attack-pattern--77e30eee-fd48-40b4-99ec-73e97c158b58" [label="attack-pattern--77e30eee-fd48-40b4-99ec-73e97c158b58"];
+        "attack-pattern--8f142a25-f6c3-4520-bd50-2ae3ab50ed3e" [label="attack-pattern--8f142a25-f6c3-4520-bd50-2ae3ab50ed3e"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" [label="DET0626: Detection of URI Hijacking"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="TA0031: Credential Access"];
+    }
+    "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" -> "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" [label="subtechnique-of"];
+    "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--77e30eee-fd48-40b4-99ec-73e97c158b58" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="revoked-by"];
+    "attack-pattern--8f142a25-f6c3-4520-bd50-2ae3ab50ed3e" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="revoked-by"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="mitigates"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="mitigates"];
+    "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f14acee3-770c-4154-a9b2-9eda908c6a9f" [label="CAPEC-107: Cross Site Tracing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="CAPEC-593: Session Hijacking"];
+        "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="CAPEC-63: Cross-Site Scripting (XSS)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--16cc4cf6-75a8-41a1-bbc7-eff92929bc02" [label="coa-107-0"];
+        "course-of-action--db00ffba-8edb-4b26-be69-98de08e8b45c" [label="coa-107-1"];
+    }
+    "attack-pattern--f14acee3-770c-4154-a9b2-9eda908c6a9f" -> "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="child-of"];
+    "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" -> "attack-pattern--f14acee3-770c-4154-a9b2-9eda908c6a9f" [label="can-precede"];
+    "course-of-action--16cc4cf6-75a8-41a1-bbc7-eff92929bc02" -> "attack-pattern--f14acee3-770c-4154-a9b2-9eda908c6a9f" [label="mitigates"];
+    "course-of-action--db00ffba-8edb-4b26-be69-98de08e8b45c" -> "attack-pattern--f14acee3-770c-4154-a9b2-9eda908c6a9f" [label="mitigates"];
+}

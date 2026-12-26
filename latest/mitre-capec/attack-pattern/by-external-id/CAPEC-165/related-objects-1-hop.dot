@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="CAPEC-165: File Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="CAPEC-561: Windows Admin Shares with Stolen Credentials"];
+        "attack-pattern--31b90554-68d8-4950-ac45-89c915a30716" [label="CAPEC-572: Artificially Inflate File Sizes"];
+        "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="CAPEC-635: Alternative Execution Due to Deceptive Filenames"];
+        "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="CAPEC-636: Hiding Malicious Data or Code within Files"];
+        "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" [label="CAPEC-643: Identify Shared Files/Directories on System"];
+        "attack-pattern--056a463d-6303-438e-a43f-992cee52fb95" [label="CAPEC-644: Use of Captured Hashes (Pass The Hash)"];
+        "attack-pattern--f156c3d0-eeb3-4e12-b075-8995c009de55" [label="CAPEC-73: User-Controlled Filename"];
+        "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b" [label="T1036.003: Rename Legitimate Utilities"];
+    }
+    "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" -> "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b" [label="related-to"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="can-precede"];
+    "attack-pattern--31b90554-68d8-4950-ac45-89c915a30716" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+    "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="can-precede"];
+    "attack-pattern--056a463d-6303-438e-a43f-992cee52fb95" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="can-precede"];
+    "attack-pattern--f156c3d0-eeb3-4e12-b075-8995c009de55" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+}

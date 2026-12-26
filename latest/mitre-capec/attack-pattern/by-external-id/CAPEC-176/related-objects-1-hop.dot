@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="CAPEC-203: Manipulate Registry Information"];
+        "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" [label="CAPEC-271: Schema Poisoning"];
+        "attack-pattern--be032a5f-7575-4e82-86d8-6c5cabb3d9dd" [label="CAPEC-536: Data Injected During Configuration"];
+        "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" [label="CAPEC-578: Disable Security Software"];
+        "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="CAPEC-75: Manipulating Writeable Configuration Files"];
+    }
+    "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--41cfbb50-1b96-4004-a42e-6e8d21dd6f87" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--be032a5f-7575-4e82-86d8-6c5cabb3d9dd" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+}

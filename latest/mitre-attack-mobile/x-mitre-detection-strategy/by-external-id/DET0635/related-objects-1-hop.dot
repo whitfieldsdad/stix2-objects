@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--98f14414-883e-4da3-930a-19a8faa1be41" [label="DET0635: Detection of Accounts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--337e1136-a6d3-4465-a5c5-fdc658117747" [label="T1636.005: Accounts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6bd50b74-5852-4800-b459-1c54d95348e3" [label="AN1708: Analytic 1708"];
+        "x-mitre-analytic--cbb3d486-b7a3-44f0-a7c7-e2fbf668f6fa" [label="AN1709: Analytic 1709"];
+    }
+    "x-mitre-analytic--6bd50b74-5852-4800-b459-1c54d95348e3" -> "x-mitre-detection-strategy--98f14414-883e-4da3-930a-19a8faa1be41" [label="related-to"];
+    "x-mitre-analytic--cbb3d486-b7a3-44f0-a7c7-e2fbf668f6fa" -> "x-mitre-detection-strategy--98f14414-883e-4da3-930a-19a8faa1be41" [label="related-to"];
+    "x-mitre-detection-strategy--98f14414-883e-4da3-930a-19a8faa1be41" -> "attack-pattern--337e1136-a6d3-4465-a5c5-fdc658117747" [label="detects"];
+}

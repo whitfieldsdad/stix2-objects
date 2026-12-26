@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f181f7e1-f70c-4ab3-b8c5-5c0a08ea98d1" [label="DET0671: Detection of Data Destruction", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="T1662: Data Destruction"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--44d378d8-575b-41c8-b75c-375abcf3e2db" [label="AN1769: Analytic 1769"];
+    }
+    "x-mitre-analytic--44d378d8-575b-41c8-b75c-375abcf3e2db" -> "x-mitre-detection-strategy--f181f7e1-f70c-4ab3-b8c5-5c0a08ea98d1" [label="related-to"];
+    "x-mitre-detection-strategy--f181f7e1-f70c-4ab3-b8c5-5c0a08ea98d1" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="detects"];
+}

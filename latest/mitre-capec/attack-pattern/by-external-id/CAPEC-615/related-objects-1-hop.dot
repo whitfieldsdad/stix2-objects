@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bc008240-e0e0-4b97-9dbd-ffaba4c519b5" [label="CAPEC-615: Evil Twin Wi-Fi Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3cd5d16f-646e-42e0-b22d-2a14d4bec7b1" [label="coa-615-0"];
+    }
+    "attack-pattern--bc008240-e0e0-4b97-9dbd-ffaba4c519b5" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "course-of-action--3cd5d16f-646e-42e0-b22d-2a14d4bec7b1" -> "attack-pattern--bc008240-e0e0-4b97-9dbd-ffaba4c519b5" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ed57f38c-2f0c-47ad-a6e2-16932fde978f" [label="CAPEC-464: Evercookie", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="CAPEC-554: Functionality Bypass"];
+        "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="T1606.001: Web Cookies"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--613f9459-29ce-43e4-91dd-68f4e6148ef6" [label="coa-464-0"];
+        "course-of-action--252ad1a2-1f99-45a1-a6b1-8ed47af8a5c5" [label="coa-464-1"];
+    }
+    "attack-pattern--ed57f38c-2f0c-47ad-a6e2-16932fde978f" -> "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="child-of"];
+    "attack-pattern--ed57f38c-2f0c-47ad-a6e2-16932fde978f" -> "attack-pattern--861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a" [label="related-to"];
+    "course-of-action--613f9459-29ce-43e4-91dd-68f4e6148ef6" -> "attack-pattern--ed57f38c-2f0c-47ad-a6e2-16932fde978f" [label="mitigates"];
+    "course-of-action--252ad1a2-1f99-45a1-a6b1-8ed47af8a5c5" -> "attack-pattern--ed57f38c-2f0c-47ad-a6e2-16932fde978f" [label="mitigates"];
+}

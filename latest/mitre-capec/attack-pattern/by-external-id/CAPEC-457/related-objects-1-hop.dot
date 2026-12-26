@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" [label="CAPEC-457: USB Memory Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dc05cb9b-00ae-4fd0-8743-b1fb507ea1d3" [label="CAPEC-456: Infected Memory"];
+        "attack-pattern--6f7f4589-3abb-4aa8-ac80-1a6715d75a8b" [label="CAPEC-529: Malware-Directed Internal Reconnaissance"];
+        "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="T1091: Replication Through Removable Media"];
+        "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="T1092: Communication Through Removable Media"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--28a045ca-1d19-4806-8fe8-289661aa8f3d" [label="coa-457-0"];
+        "course-of-action--23616f83-6ea1-4f30-a9f5-65259313e80b" [label="coa-457-1"];
+        "course-of-action--c295b380-bcd9-4e87-88dc-341fc0ad6922" [label="coa-457-2"];
+    }
+    "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" -> "attack-pattern--dc05cb9b-00ae-4fd0-8743-b1fb507ea1d3" [label="child-of"];
+    "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" -> "attack-pattern--6f7f4589-3abb-4aa8-ac80-1a6715d75a8b" [label="can-precede"];
+    "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" -> "attack-pattern--3b744087-9945-4a6f-91e8-9dbceda417a4" [label="related-to"];
+    "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" -> "attack-pattern--64196062-5210-42c3-9a02-563a0d1797ef" [label="related-to"];
+    "course-of-action--28a045ca-1d19-4806-8fe8-289661aa8f3d" -> "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" [label="mitigates"];
+    "course-of-action--23616f83-6ea1-4f30-a9f5-65259313e80b" -> "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" [label="mitigates"];
+    "course-of-action--c295b380-bcd9-4e87-88dc-341fc0ad6922" -> "attack-pattern--a55491b8-b521-44f4-a905-a6ed82b8e7e8" [label="mitigates"];
+}

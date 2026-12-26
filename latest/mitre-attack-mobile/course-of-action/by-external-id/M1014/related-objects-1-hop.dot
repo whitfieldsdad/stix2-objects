@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--e829ee51-1caf-4665-ba15-7f8979634124" [label="M1014: Interconnection Filtering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="T1430.002: Impersonate SS7 Nodes"];
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+    }
+    "course-of-action--e829ee51-1caf-4665-ba15-7f8979634124" -> "attack-pattern--0f4fb01b-d57a-4375-b7a2-342c9d3248f7" [label="mitigates"];
+    "course-of-action--e829ee51-1caf-4665-ba15-7f8979634124" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="mitigates"];
+}

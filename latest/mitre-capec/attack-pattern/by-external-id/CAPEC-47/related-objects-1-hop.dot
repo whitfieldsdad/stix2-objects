@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e61f5dd9-d26e-454f-ab07-171f3dea6e73" [label="CAPEC-47: Buffer Overflow via Parameter Expansion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f3dcafa1-68b1-4610-a489-f68adb1fcaed" [label="coa-47-0"];
+    }
+    "attack-pattern--e61f5dd9-d26e-454f-ab07-171f3dea6e73" -> "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="child-of"];
+    "course-of-action--f3dcafa1-68b1-4610-a489-f68adb1fcaed" -> "attack-pattern--e61f5dd9-d26e-454f-ab07-171f3dea6e73" [label="mitigates"];
+}

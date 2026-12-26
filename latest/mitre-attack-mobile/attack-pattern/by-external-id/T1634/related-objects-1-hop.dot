@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="T1634: Credentials from Password Store", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" [label="M1002: Attestation"];
+        "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" [label="M1010: Deploy Compromised Device Detection Method"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b18a1df7-1b2b-4294-963a-e7c9b6489c34" [label="DET0633: Detection of Credentials from Password Store"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="TA0031: Credential Access"];
+    }
+    "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="subtechnique-of"];
+    "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="mitigates"];
+    "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="mitigates"];
+    "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="mitigates"];
+    "x-mitre-detection-strategy--b18a1df7-1b2b-4294-963a-e7c9b6489c34" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="detects"];
+}

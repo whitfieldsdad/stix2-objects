@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--12414f0e-85ca-4403-873a-6d415c2020f4" [label="DET0608: Detection of Generate Traffic from Victim", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a8e971b8-8dc7-4514-8249-ae95427ec467" [label="T1643: Generate Traffic from Victim"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5c280910-f7cf-4e7a-9b99-a592115dbc8b" [label="AN1659: Analytic 1659"];
+        "x-mitre-analytic--ccb42e9d-557f-4dc5-b313-75fb6b212821" [label="AN1660: Analytic 1660"];
+    }
+    "x-mitre-analytic--5c280910-f7cf-4e7a-9b99-a592115dbc8b" -> "x-mitre-detection-strategy--12414f0e-85ca-4403-873a-6d415c2020f4" [label="related-to"];
+    "x-mitre-analytic--ccb42e9d-557f-4dc5-b313-75fb6b212821" -> "x-mitre-detection-strategy--12414f0e-85ca-4403-873a-6d415c2020f4" [label="related-to"];
+    "x-mitre-detection-strategy--12414f0e-85ca-4403-873a-6d415c2020f4" -> "attack-pattern--a8e971b8-8dc7-4514-8249-ae95427ec467" [label="detects"];
+}

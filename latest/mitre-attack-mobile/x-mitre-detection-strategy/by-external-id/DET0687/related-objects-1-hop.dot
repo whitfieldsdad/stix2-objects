@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5560747b-ad67-478e-b3f2-14e55864e532" [label="DET0687: Detection of Impair Defenses", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="T1629: Impair Defenses"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e13d662d-a496-4997-b26a-39e71eb17fc2" [label="AN1797: Analytic 1797"];
+    }
+    "x-mitre-analytic--e13d662d-a496-4997-b26a-39e71eb17fc2" -> "x-mitre-detection-strategy--5560747b-ad67-478e-b3f2-14e55864e532" [label="related-to"];
+    "x-mitre-detection-strategy--5560747b-ad67-478e-b3f2-14e55864e532" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="detects"];
+}

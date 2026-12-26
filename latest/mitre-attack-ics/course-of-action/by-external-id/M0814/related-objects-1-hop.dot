@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" [label="M0814: Static Network Configuration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="T0842: Network Sniffing"];
+        "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="T0846.001: Port Scan"];
+        "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="T0846.002: Broadcast Discovery"];
+        "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" [label="T0846.003: Multicast Discovery"];
+        "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" [label="T0846: Remote System Discovery"];
+        "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression"];
+        "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="T0888: Remote System Information Discovery"];
+        "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="T1691.001: Command Message"];
+        "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" [label="T1691.002: Reporting Message"];
+        "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="T1691: Block Operational Technology Message"];
+    }
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--64bbc1b2-101f-4322-af1d-0c9cc25cef91" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="mitigates"];
+}

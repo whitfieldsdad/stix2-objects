@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b26ae113-36e8-4ff4-94bb-bf058788979c" [label="AN2113: Analytic 2113", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e8b537e6-04eb-4168-a206-88cc041edf50" [label="DET0750: Detection of Indicator Removal on Host"];
+    }
+    "x-mitre-analytic--b26ae113-36e8-4ff4-94bb-bf058788979c" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--b26ae113-36e8-4ff4-94bb-bf058788979c" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--b26ae113-36e8-4ff4-94bb-bf058788979c" -> "x-mitre-detection-strategy--e8b537e6-04eb-4168-a206-88cc041edf50" [label="related-to"];
+}

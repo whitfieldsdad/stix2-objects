@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="T1639: Exfiltration Over Alternative Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="T1639.001: Exfiltration Over Unencrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--fd6d56b2-d84e-4d2a-b37d-d4678d3e08a6" [label="S1056: TianySpy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" [label="DET0698: Detection of Exfiltration Over Alternative Protocol"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="TA0036: Exfiltration"];
+    }
+    "attack-pattern--37047267-3e56-453c-833e-d92b68118120" -> "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="subtechnique-of"];
+    "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "malware--fd6d56b2-d84e-4d2a-b37d-d4678d3e08a6" -> "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="uses"];
+    "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" -> "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="detects"];
+}

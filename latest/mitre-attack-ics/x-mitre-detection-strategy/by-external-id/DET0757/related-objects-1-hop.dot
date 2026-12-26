@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c7737640-99e8-4efb-90ee-39332b623b33" [label="DET0757: Detection of Loss of Productivity and Revenue", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--89ca8617-20fd-404b-9afb-dcfd2684a791" [label="AN1889: Analytic 1889"];
+    }
+    "x-mitre-analytic--89ca8617-20fd-404b-9afb-dcfd2684a791" -> "x-mitre-detection-strategy--c7737640-99e8-4efb-90ee-39332b623b33" [label="related-to"];
+    "x-mitre-detection-strategy--c7737640-99e8-4efb-90ee-39332b623b33" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="detects"];
+}

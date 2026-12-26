@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="CAPEC-278: Web Services Protocol Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" [label="CAPEC-201: Serialized Data External Linking"];
+        "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" [label="CAPEC-221: Data Serialization External Entities Blowup"];
+        "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="CAPEC-272: Protocol Manipulation"];
+        "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" [label="CAPEC-279: SOAP Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d1252268-f175-4c92-a7f8-ebb27ef3b1ba" [label="coa-278-0"];
+        "course-of-action--20c4fc53-28a5-4eaa-b3c6-8483b33a3c4d" [label="coa-278-1"];
+    }
+    "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+    "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+    "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" -> "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="child-of"];
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+    "course-of-action--d1252268-f175-4c92-a7f8-ebb27ef3b1ba" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="mitigates"];
+    "course-of-action--20c4fc53-28a5-4eaa-b3c6-8483b33a3c4d" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="mitigates"];
+}

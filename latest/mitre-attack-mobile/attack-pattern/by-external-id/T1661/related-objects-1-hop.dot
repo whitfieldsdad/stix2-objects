@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="T1661: Application Versioning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--9cd72f5c-bec0-4f7e-bb6d-296937116291" [label="S1055: SharkBot"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="DET0652: Detection of Application Versioning"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="mitigates"];
+    "malware--9cd72f5c-bec0-4f7e-bb6d-296937116291" -> "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="uses"];
+    "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" -> "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="detects"];
+}

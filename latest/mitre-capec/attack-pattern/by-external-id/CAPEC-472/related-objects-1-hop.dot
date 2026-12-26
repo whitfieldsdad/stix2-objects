@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--29e8786c-a791-44c6-b1de-950cf0604643" [label="CAPEC-472: Browser Fingerprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="CAPEC-541: Application Fingerprinting"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4f6e0e7b-25c7-423b-bb3e-a652a1fe9285" [label="coa-472-0"];
+    }
+    "attack-pattern--29e8786c-a791-44c6-b1de-950cf0604643" -> "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="child-of"];
+    "course-of-action--4f6e0e7b-25c7-423b-bb3e-a652a1fe9285" -> "attack-pattern--29e8786c-a791-44c6-b1de-950cf0604643" [label="mitigates"];
+}

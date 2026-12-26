@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1532258f-43d7-41e9-ad80-aac5abdfcdc3" [label="AN2103: Analytic 2103", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6c7f2661-c4c3-40d6-ac41-2997bc069de9" [label="DET0935: Behavioral Detection of Publish/Subscribe Protocol Misuse for Command and Control"];
+    }
+    "x-mitre-analytic--1532258f-43d7-41e9-ad80-aac5abdfcdc3" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--1532258f-43d7-41e9-ad80-aac5abdfcdc3" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--1532258f-43d7-41e9-ad80-aac5abdfcdc3" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--1532258f-43d7-41e9-ad80-aac5abdfcdc3" -> "x-mitre-detection-strategy--6c7f2661-c4c3-40d6-ac41-2997bc069de9" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1bc4fd64-65a6-41d4-ac68-8e3692eabe29" [label="CAPEC-461: Web Services API Signature Forgery Leveraging Hash Function Extension Weakness", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="CAPEC-115: Authentication Bypass"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4f8988fb-2aec-4c9c-bd03-a3c8ca7fed94" [label="coa-461-0"];
+    }
+    "attack-pattern--1bc4fd64-65a6-41d4-ac68-8e3692eabe29" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "course-of-action--4f8988fb-2aec-4c9c-bd03-a3c8ca7fed94" -> "attack-pattern--1bc4fd64-65a6-41d4-ac68-8e3692eabe29" [label="mitigates"];
+}

@@ -1,0 +1,71 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" [label="C0025: 2016 Ukraine Electric Power Attack"];
+        "campaign--df8eb785-70f8-4300-b444-277ba849083d" [label="C0034: 2022 Ukraine Electric Power Attack"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" [label="M0938: Execution Prevention"];
+    }
+    subgraph cluster_3 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    subgraph cluster_4 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="A0006: Data Historian"];
+        "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="A0007: Control Server"];
+        "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="A0008: Application Server"];
+        "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="A0009: Data Gateway"];
+        "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="A0011: Virtual Private Network (VPN) Server"];
+        "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="A0012: Jump Host"];
+        "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="A0016: Firewall"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4a2e4d0b-dd28-4b0d-8b83-8c9e66826c62" [label="DET0930: Behavioral Detection of Windows Command Shell Execution in ICS"];
+    }
+    subgraph cluster_7 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="TA0104: Execution"];
+    }
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="subtechnique-of"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="targets"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "x-mitre-detection-strategy--4a2e4d0b-dd28-4b0d-8b83-8c9e66826c62" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" [label="CAPEC-448: Embed Virus into DLL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" [label="CAPEC-442: Infected Software"];
+        "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="T1027.009: Embedded Payloads"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f021edf5-f2c1-49c5-b1b9-a07bd11d1aec" [label="coa-442-0"];
+    }
+    "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" -> "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" [label="child-of"];
+    "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" -> "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="related-to"];
+    "course-of-action--f021edf5-f2c1-49c5-b1b9-a07bd11d1aec" -> "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" [label="mitigates"];
+}

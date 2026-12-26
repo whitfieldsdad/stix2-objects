@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="TA0103: Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="T0820: Exploitation for Evasion"];
+        "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="T0849: Masquerading"];
+        "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="T0851: Rootkit"];
+        "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="T0858: Change Operating Mode"];
+        "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" [label="T0872: Indicator Removal on Host"];
+        "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="T0894: System Binary Proxy Execution"];
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" [label="T1692.002: Reporting Message"];
+        "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="T1692: Unauthorized Message"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+}

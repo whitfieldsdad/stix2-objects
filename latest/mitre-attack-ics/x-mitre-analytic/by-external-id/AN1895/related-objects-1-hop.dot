@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--1e9c5d46-14e2-4efc-8861-e6dc942b3b9c" [label="AN1895: Analytic 1895", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a995ba7c-c2c2-4d74-a3da-74e5a192099b" [label="DET0763: Detection of Loss of View"];
+    }
+    "x-mitre-analytic--1e9c5d46-14e2-4efc-8861-e6dc942b3b9c" -> "x-mitre-detection-strategy--a995ba7c-c2c2-4d74-a3da-74e5a192099b" [label="related-to"];
+}

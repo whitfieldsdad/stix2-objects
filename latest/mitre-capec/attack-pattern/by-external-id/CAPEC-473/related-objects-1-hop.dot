@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--138c8405-1295-44b9-b2ed-3b4cd15c2a55" [label="CAPEC-459: Creating a Rogue Certification Authority Certificate"];
+        "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="CAPEC-474: Signature Spoofing by Key Theft"];
+        "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" [label="CAPEC-475: Signature Spoofing by Improper Validation"];
+        "attack-pattern--72a45548-61df-47c1-a7a0-12e07ec71f37" [label="CAPEC-476: Signature Spoofing by Misrepresentation"];
+        "attack-pattern--929e7d9a-b34c-43ad-b58b-b8df918c4f62" [label="CAPEC-477: Signature Spoofing by Mixing Signed and Unsigned Content"];
+        "attack-pattern--a35eb10e-1168-4c77-8f46-87fa6ee40ef7" [label="CAPEC-479: Malicious Root Certificate"];
+        "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" [label="CAPEC-485: Signature Spoofing by Key Recreation"];
+        "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="T1036.001: Invalid Code Signature"];
+        "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="T1553.002: Code Signing"];
+    }
+    "attack-pattern--138c8405-1295-44b9-b2ed-3b4cd15c2a55" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="child-of"];
+    "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" -> "attack-pattern--b4b7458f-81f2-4d38-84be-1c5ba0167a52" [label="related-to"];
+    "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" -> "attack-pattern--32901740-b42c-4fdd-bc02-345b5dc57082" [label="related-to"];
+    "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--9250f041-d55b-4610-aff0-979b5800dc18" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--72a45548-61df-47c1-a7a0-12e07ec71f37" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--929e7d9a-b34c-43ad-b58b-b8df918c4f62" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--a35eb10e-1168-4c77-8f46-87fa6ee40ef7" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+}

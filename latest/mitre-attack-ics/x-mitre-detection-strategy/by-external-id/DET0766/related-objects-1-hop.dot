@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--09754c36-7be2-4536-aad2-a6c3568ba0e5" [label="DET0766: Detection of Project File Infection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="T0873: Project File Infection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6e046c4c-6c93-4fdf-a69e-5d81b52d1e9c" [label="AN1898: Analytic 1898"];
+        "x-mitre-analytic--aef5883b-f520-4309-aacc-d233b31ec860" [label="AN2116: Analytic 2116"];
+    }
+    "x-mitre-analytic--6e046c4c-6c93-4fdf-a69e-5d81b52d1e9c" -> "x-mitre-detection-strategy--09754c36-7be2-4536-aad2-a6c3568ba0e5" [label="related-to"];
+    "x-mitre-analytic--aef5883b-f520-4309-aacc-d233b31ec860" -> "x-mitre-detection-strategy--09754c36-7be2-4536-aad2-a6c3568ba0e5" [label="related-to"];
+    "x-mitre-detection-strategy--09754c36-7be2-4536-aad2-a6c3568ba0e5" -> "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="detects"];
+}

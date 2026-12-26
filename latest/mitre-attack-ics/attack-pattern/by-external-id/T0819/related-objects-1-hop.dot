@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="T0819: Exploit Public-Facing Application", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--de0bc375-50e1-4e26-a342-a8ff8c9d3037" [label="M0916: Vulnerability Scanning"];
+        "course-of-action--622fe4d4-0e8e-4d17-9c25-6c9cef1f15d5" [label="M0926: Privileged Account Management"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" [label="M0948: Application Isolation and Sandboxing"];
+        "course-of-action--49363b74-d506-4342-bd63-320586ebadb9" [label="M0950: Exploit Protection"];
+        "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" [label="M0951: Update Software"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="A0008: Application Server"];
+        "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="A0011: Virtual Private Network (VPN) Server"];
+        "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="A0016: Firewall"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ab3f0926-58e2-485e-987c-66b541d9de97" [label="DET0740: Detection of Exploit Public-Facing Application"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="TA0108: Initial Access"];
+    }
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="targets"];
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="targets"];
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="targets"];
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "course-of-action--de0bc375-50e1-4e26-a342-a8ff8c9d3037" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--622fe4d4-0e8e-4d17-9c25-6c9cef1f15d5" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--49363b74-d506-4342-bd63-320586ebadb9" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="uses"];
+    "x-mitre-detection-strategy--ab3f0926-58e2-485e-987c-66b541d9de97" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="detects"];
+}

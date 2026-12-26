@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="DET0794: Detection of Unauthorized Command Message", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--23eb2bc3-735d-4425-96e1-f9d3a1453bfa" [label="AN1926: Analytic 1926"];
+        "x-mitre-analytic--bef23fc2-f276-4dc4-9e09-c3c546c431a1" [label="AN2153: Analytic 2153"];
+        "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" [label="AN2212: Analytic 2212"];
+    }
+    "x-mitre-analytic--23eb2bc3-735d-4425-96e1-f9d3a1453bfa" -> "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="related-to"];
+    "x-mitre-analytic--bef23fc2-f276-4dc4-9e09-c3c546c431a1" -> "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="related-to"];
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" -> "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="related-to"];
+    "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" -> "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="detects"];
+}

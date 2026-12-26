@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5cf9cf41-4419-4d04-afcd-991dff638faf" [label="AN2114: Analytic 2114", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a366d027-d797-4957-949a-870aed0766dd" [label="DET0754: Detection of Data from Information Repositories"];
+    }
+    "x-mitre-analytic--5cf9cf41-4419-4d04-afcd-991dff638faf" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--5cf9cf41-4419-4d04-afcd-991dff638faf" -> "x-mitre-detection-strategy--a366d027-d797-4957-949a-870aed0766dd" [label="related-to"];
+}

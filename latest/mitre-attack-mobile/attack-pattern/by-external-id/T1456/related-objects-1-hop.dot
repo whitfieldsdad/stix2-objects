@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="T1456: Drive-By Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a9cab8f6-4c94-4c9b-9e7d-9d863ff53431" [label="attack-pattern--a9cab8f6-4c94-4c9b-9e7d-9d863ff53431"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4" [label="C0033: C0033"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--33d9d91d-aad9-49d5-a516-220ce101ac8a" [label="S0289: Pegasus for iOS"];
+        "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" [label="S0311: YiSpecter"];
+        "malware--085eb36d-697d-4d9a-bac3-96eb879fe73c" [label="S0328: Stealth Mango"];
+        "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" [label="S0463: INSOMNIA"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="DET0614: Detection of Drive-By Compromise"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "attack-pattern--a9cab8f6-4c94-4c9b-9e7d-9d863ff53431" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="revoked-by"];
+    "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="mitigates"];
+    "malware--33d9d91d-aad9-49d5-a516-220ce101ac8a" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "malware--085eb36d-697d-4d9a-bac3-96eb879fe73c" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="uses"];
+    "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="detects"];
+}

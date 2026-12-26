@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" [label="AN1729: Analytic 1729", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" [label="DET0648: Detection of Geofencing"];
+    }
+    "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--2f2ed160-9093-4b1f-b781-8660552bf1e5" -> "x-mitre-detection-strategy--19bf9f62-3909-4d68-b287-bb9ccd826fe5" [label="related-to"];
+}

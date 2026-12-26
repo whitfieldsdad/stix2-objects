@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4015afd1-0f49-4727-83f0-1855533c7de2" [label="CAPEC-305: TCP ACK Scan", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="CAPEC-300: Port Scanning"];
+    }
+    "attack-pattern--4015afd1-0f49-4727-83f0-1855533c7de2" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+}

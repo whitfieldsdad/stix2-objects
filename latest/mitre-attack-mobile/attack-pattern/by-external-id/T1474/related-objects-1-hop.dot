@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="T1474: Supply Chain Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7827ced0-95e7-4d05-bdcf-0d8f2d37a3d3" [label="T1474.001: Compromise Software Dependencies and Development Tools"];
+        "attack-pattern--c08366bb-8d11-4921-853f-f0a3b6a2a1da" [label="T1474.002: Compromise Hardware Supply Chain"];
+        "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" [label="T1474.003: Compromise Software Supply Chain"];
+        "attack-pattern--11bd699b-f2c2-4e48-bf46-fb3f8acd9799" [label="attack-pattern--11bd699b-f2c2-4e48-bf46-fb3f8acd9799"];
+        "attack-pattern--b928b94a-4966-4e2a-9e61-36505b896ebc" [label="attack-pattern--b928b94a-4966-4e2a-9e61-36505b896ebc"];
+        "attack-pattern--f9e4f526-ac9d-4df5-8949-833a82a1d2df" [label="attack-pattern--f9e4f526-ac9d-4df5-8949-833a82a1d2df"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" [label="M1013: Application Developer Guidance"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8d518627-1df4-4bf8-b1fb-0828fb9f6d31" [label="DET0628: Detection of Supply Chain Compromise"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--7827ced0-95e7-4d05-bdcf-0d8f2d37a3d3" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="subtechnique-of"];
+    "attack-pattern--c08366bb-8d11-4921-853f-f0a3b6a2a1da" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="subtechnique-of"];
+    "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="subtechnique-of"];
+    "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "attack-pattern--11bd699b-f2c2-4e48-bf46-fb3f8acd9799" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="revoked-by"];
+    "attack-pattern--b928b94a-4966-4e2a-9e61-36505b896ebc" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="revoked-by"];
+    "attack-pattern--f9e4f526-ac9d-4df5-8949-833a82a1d2df" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="revoked-by"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="mitigates"];
+    "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="mitigates"];
+    "x-mitre-detection-strategy--8d518627-1df4-4bf8-b1fb-0828fb9f6d31" -> "attack-pattern--0d95940f-9583-4e0f-824c-a42c1be47fad" [label="detects"];
+}

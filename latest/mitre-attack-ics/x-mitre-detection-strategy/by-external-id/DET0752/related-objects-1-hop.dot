@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--709e05b2-6400-43a2-9bbf-b64f6017b023" [label="DET0752: Detection of Program Download", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="T0843: Program Download"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b74100d1-0085-468a-834a-2bf10924a3b7" [label="AN1884: Analytic 1884"];
+    }
+    "x-mitre-analytic--b74100d1-0085-468a-834a-2bf10924a3b7" -> "x-mitre-detection-strategy--709e05b2-6400-43a2-9bbf-b64f6017b023" [label="related-to"];
+    "x-mitre-detection-strategy--709e05b2-6400-43a2-9bbf-b64f6017b023" -> "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="detects"];
+}

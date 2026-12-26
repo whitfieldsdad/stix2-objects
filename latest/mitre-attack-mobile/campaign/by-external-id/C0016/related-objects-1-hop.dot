@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f" [label="C0016: Operation Dust Storm", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cf28ca46-1fd3-46b4-b1f6-ec0b72361848" [label="T1420: File and Directory Discovery"];
+        "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="T1533: Data from Local System"];
+        "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="T1636.004: SMS Messages"];
+        "attack-pattern--32063d7f-0a39-440d-a4a3-2694488f96cc" [label="T1646: Exfiltration Over C2 Channel"];
+    }
+    "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f" -> "attack-pattern--cf28ca46-1fd3-46b4-b1f6-ec0b72361848" [label="uses"];
+    "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f" -> "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="uses"];
+    "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f" -> "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="uses"];
+    "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f" -> "attack-pattern--32063d7f-0a39-440d-a4a3-2694488f96cc" [label="uses"];
+}

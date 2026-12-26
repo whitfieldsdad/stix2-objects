@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--138c8405-1295-44b9-b2ed-3b4cd15c2a55" [label="CAPEC-459: Creating a Rogue Certification Authority Certificate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--aef26c23-42e4-46ac-a6ce-61224191c8a3" [label="coa-459-0"];
+    }
+    "attack-pattern--138c8405-1295-44b9-b2ed-3b4cd15c2a55" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "course-of-action--aef26c23-42e4-46ac-a6ce-61224191c8a3" -> "attack-pattern--138c8405-1295-44b9-b2ed-3b4cd15c2a55" [label="mitigates"];
+}

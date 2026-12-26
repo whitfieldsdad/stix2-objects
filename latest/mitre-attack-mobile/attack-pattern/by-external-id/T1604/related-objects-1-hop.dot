@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="T1604: Proxy Through Victim", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--c91cec55-634c-4670-ba10-2dc7ceb28e98" [label="S0522: Exobot"];
+        "malware--f5ff006c-702f-4ded-8e60-ca6c540d91bc" [label="S1067: FluBot"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--973a4da0-af9c-4d57-ab62-21fbc308f8b3" [label="DET0631: Detection of Proxy Through Victim"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "malware--c91cec55-634c-4670-ba10-2dc7ceb28e98" -> "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="uses"];
+    "malware--f5ff006c-702f-4ded-8e60-ca6c540d91bc" -> "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="uses"];
+    "x-mitre-detection-strategy--973a4da0-af9c-4d57-ab62-21fbc308f8b3" -> "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="detects"];
+}

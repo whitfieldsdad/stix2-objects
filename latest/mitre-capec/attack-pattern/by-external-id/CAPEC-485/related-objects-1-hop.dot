@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" [label="CAPEC-485: Signature Spoofing by Key Recreation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+        "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="T1552.004: Private Keys"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7bbe40a9-49b0-4520-838f-075ba95e1ab6" [label="coa-485-0"];
+    }
+    "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" -> "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="related-to"];
+    "course-of-action--7bbe40a9-49b0-4520-838f-075ba95e1ab6" -> "attack-pattern--5b01885b-ebb8-4b72-8314-6fb4729eda47" [label="mitigates"];
+}

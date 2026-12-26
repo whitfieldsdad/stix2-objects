@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ffbbeee2-1138-4743-905d-e2d605d00ecb" [label="DET0647: Detection of Event Triggered Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d446b9f0-06a9-4a8d-97ee-298cfee84f14" [label="T1624: Event Triggered Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0d22c60c-fd0b-47f8-abe4-2d661a73c653" [label="AN1727: Analytic 1727"];
+    }
+    "x-mitre-analytic--0d22c60c-fd0b-47f8-abe4-2d661a73c653" -> "x-mitre-detection-strategy--ffbbeee2-1138-4743-905d-e2d605d00ecb" [label="related-to"];
+    "x-mitre-detection-strategy--ffbbeee2-1138-4743-905d-e2d605d00ecb" -> "attack-pattern--d446b9f0-06a9-4a8d-97ee-298cfee84f14" [label="detects"];
+}

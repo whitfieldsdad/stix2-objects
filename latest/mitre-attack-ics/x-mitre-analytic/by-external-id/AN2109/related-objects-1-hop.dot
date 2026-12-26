@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c5bd7cb8-0223-4cc6-a390-80178e24e48d" [label="AN2109: Analytic 2109", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="DET0730: Detection of Supply Chain Compromise"];
+    }
+    "x-mitre-analytic--c5bd7cb8-0223-4cc6-a390-80178e24e48d" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--c5bd7cb8-0223-4cc6-a390-80178e24e48d" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+}

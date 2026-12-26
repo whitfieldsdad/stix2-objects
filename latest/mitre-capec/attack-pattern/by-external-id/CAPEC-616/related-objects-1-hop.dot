@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ce92f5b9-6228-4354-8a1b-72ad7ad3bb84" [label="CAPEC-154: Resource Location Spoofing"];
+        "attack-pattern--ef205569-ee34-491a-b773-5c023e2c1680" [label="CAPEC-505: Scheme Squatting"];
+        "attack-pattern--a69b641a-dff7-4dad-b9b1-e00f80b083a2" [label="CAPEC-611: BitSquatting"];
+        "attack-pattern--bc008240-e0e0-4b97-9dbd-ffaba4c519b5" [label="CAPEC-615: Evil Twin Wi-Fi Attack"];
+        "attack-pattern--fff5e678-9e98-4e12-b054-119ff429e214" [label="CAPEC-617: Cellular Rogue Base Station"];
+        "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="CAPEC-630: TypoSquatting"];
+        "attack-pattern--a2cad567-3a04-4ef3-8b62-25924c93b53f" [label="CAPEC-631: SoundSquatting"];
+        "attack-pattern--c4e18b3f-0445-49e8-9bf1-d47a23082501" [label="CAPEC-632: Homograph Attack via Homoglyphs"];
+        "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="CAPEC-667: Bluetooth Impersonation AttackS (BIAS)"];
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+        "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="CAPEC-695: Repo Jacking"];
+        "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="T1036.005: Match Legitimate Resource Name or Location"];
+    }
+    "attack-pattern--ef205569-ee34-491a-b773-5c023e2c1680" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--a69b641a-dff7-4dad-b9b1-e00f80b083a2" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--bc008240-e0e0-4b97-9dbd-ffaba4c519b5" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" -> "attack-pattern--ce92f5b9-6228-4354-8a1b-72ad7ad3bb84" [label="child-of"];
+    "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" -> "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="can-precede"];
+    "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" -> "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2" [label="related-to"];
+    "attack-pattern--fff5e678-9e98-4e12-b054-119ff429e214" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--a2cad567-3a04-4ef3-8b62-25924c93b53f" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--c4e18b3f-0445-49e8-9bf1-d47a23082501" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+}

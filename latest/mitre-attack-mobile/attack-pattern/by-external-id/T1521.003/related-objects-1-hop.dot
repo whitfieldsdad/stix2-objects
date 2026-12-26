@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="T1521.003: SSL Pinning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="T1521: Encrypted Channel"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--680f680c-eef9-4f8a-b5f5-f451bf47e403" [label="S0507: eSurv"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c1b65a72-9f74-4849-9797-1a9c655d9a04" [label="DET0646: Detection of SSL Pinning"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="subtechnique-of"];
+    "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="mitigates"];
+    "malware--680f680c-eef9-4f8a-b5f5-f451bf47e403" -> "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="uses"];
+    "x-mitre-detection-strategy--c1b65a72-9f74-4849-9797-1a9c655d9a04" -> "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="detects"];
+}

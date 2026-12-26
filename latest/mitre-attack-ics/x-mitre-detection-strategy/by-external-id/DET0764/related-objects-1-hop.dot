@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" [label="DET0764: Detection of Adversary-in-the-Middle", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--afc9e394-147e-49db-81df-953d2d3ea93e" [label="AN1896: Analytic 1896"];
+        "x-mitre-analytic--46604667-aba2-403a-b41b-6e5a9f1494da" [label="AN2115: Analytic 2115"];
+        "x-mitre-analytic--a24f00d8-2d62-465a-a63c-5604058d195e" [label="AN2176: Analytic 2176"];
+        "x-mitre-analytic--7b5121f9-506c-40bf-81b2-df1042aa48b7" [label="AN2238: Analytic 2238"];
+    }
+    "x-mitre-analytic--afc9e394-147e-49db-81df-953d2d3ea93e" -> "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" [label="related-to"];
+    "x-mitre-analytic--46604667-aba2-403a-b41b-6e5a9f1494da" -> "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" [label="related-to"];
+    "x-mitre-analytic--a24f00d8-2d62-465a-a63c-5604058d195e" -> "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" [label="related-to"];
+    "x-mitre-analytic--7b5121f9-506c-40bf-81b2-df1042aa48b7" -> "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" [label="related-to"];
+    "x-mitre-detection-strategy--b6a6d95c-e3b5-438d-a095-3fb0859c8f45" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="detects"];
+}

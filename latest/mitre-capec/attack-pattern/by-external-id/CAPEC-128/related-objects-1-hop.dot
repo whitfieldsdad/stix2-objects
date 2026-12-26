@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" [label="CAPEC-128: Integer Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="CAPEC-153: Input Data Manipulation"];
+        "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="CAPEC-92: Forced Integer Overflow"];
+    }
+    "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" -> "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="child-of"];
+    "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" -> "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" [label="child-of"];
+}

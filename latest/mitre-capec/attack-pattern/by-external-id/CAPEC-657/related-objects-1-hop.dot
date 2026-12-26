@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" [label="CAPEC-657: Malicious Automated Software Update via Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="CAPEC-186: Malicious Software Update"];
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+    }
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" -> "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" [label="can-precede"];
+    "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" -> "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="child-of"];
+    "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" -> "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="related-to"];
+}

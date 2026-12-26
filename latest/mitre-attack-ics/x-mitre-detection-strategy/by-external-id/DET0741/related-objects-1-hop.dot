@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fe11c904-752f-40e2-b269-c53bbb29541a" [label="DET0741: Detection of Modify Controller Tasking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="T0821: Modify Controller Tasking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2195ec67-7cea-4b0d-a678-18384089bf2c" [label="AN1874: Analytic 1874"];
+    }
+    "x-mitre-analytic--2195ec67-7cea-4b0d-a678-18384089bf2c" -> "x-mitre-detection-strategy--fe11c904-752f-40e2-b269-c53bbb29541a" [label="related-to"];
+    "x-mitre-detection-strategy--fe11c904-752f-40e2-b269-c53bbb29541a" -> "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="detects"];
+}

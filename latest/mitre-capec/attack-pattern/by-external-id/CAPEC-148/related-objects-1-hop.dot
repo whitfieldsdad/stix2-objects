@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="CAPEC-148: Content Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" [label="CAPEC-105: HTTP Request Splitting"];
+        "attack-pattern--9d8a9dc3-5115-43c3-a5ec-8003e7b97b2e" [label="CAPEC-145: Checksum Spoofing"];
+        "attack-pattern--e7c0cce1-203e-454d-8a9a-76fa7ca120f8" [label="CAPEC-218: Spoofing of UDDI/ebXML Messages"];
+        "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" [label="CAPEC-273: HTTP Response Smuggling"];
+        "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" [label="CAPEC-33: HTTP Request Smuggling"];
+        "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" [label="CAPEC-34: HTTP Response Splitting"];
+        "attack-pattern--b2e8de4b-6757-4e7e-9c5c-210c44100577" [label="CAPEC-502: Intent Spoof"];
+        "attack-pattern--2e1be870-6442-4978-9a30-46d518aa1f74" [label="CAPEC-627: Counterfeit GPS Signals"];
+        "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="CAPEC-665: Exploitation of Thunderbolt Protection Flaws"];
+        "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="CAPEC-668: Key Negotiation of Bluetooth Attack (KNOB)"];
+        "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" [label="CAPEC-701: Browser in the Middle (BiTM)"];
+        "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="T1491: Defacement"];
+    }
+    "attack-pattern--b89511b6-f0fb-4c1d-a884-a0d5a0d82b4e" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--9d8a9dc3-5115-43c3-a5ec-8003e7b97b2e" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" -> "attack-pattern--5909f20f-3c39-4795-be06-ef1ea40d350b" [label="related-to"];
+    "attack-pattern--e7c0cce1-203e-454d-8a9a-76fa7ca120f8" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "attack-pattern--ae3f2c33-9018-442e-9cc3-24d65c7f4974" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--d845a25b-b140-438c-91d7-30b709bb6e18" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--ba694895-a0cf-494e-ace2-bf3488330b80" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--b2e8de4b-6757-4e7e-9c5c-210c44100577" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "attack-pattern--2e1be870-6442-4978-9a30-46d518aa1f74" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="peer-of"];
+    "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="can-precede"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3cedbb3a-e97f-4bc7-ac36-2c1f0c360d08" [label="CAPEC-585: DNS Domain Seizure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="CAPEC-582: Route Disabling"];
+    }
+    "attack-pattern--3cedbb3a-e97f-4bc7-ac36-2c1f0c360d08" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+}

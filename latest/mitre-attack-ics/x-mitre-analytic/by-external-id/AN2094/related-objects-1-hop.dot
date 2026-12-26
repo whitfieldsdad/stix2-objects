@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" [label="AN2094: Analytic 2094", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="DC0082: Network Connection Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" [label="DET0933: Behavioral Detection of Python Execution in ICS"];
+    }
+    "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" -> "x-mitre-data-component--181a9f8c-c780-4f1f-91a8-edb770e904ba" [label="related-to"];
+    "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" -> "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" [label="related-to"];
+}

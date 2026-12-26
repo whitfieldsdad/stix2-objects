@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="CAPEC-71: Using Unicode Encoding to Bypass Validation Logic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+        "attack-pattern--2f463f26-84b9-4ab2-9b98-63c817fb3497" [label="CAPEC-80: Using UTF-8 Encoding to Bypass Validation Logic"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" [label="coa-13-2"];
+        "course-of-action--9a5363ad-5ca7-45b1-a710-9ee89914b20d" [label="coa-71-0"];
+        "course-of-action--3b44d922-39ec-42cc-ae93-00b251aa514e" [label="coa-71-1"];
+    }
+    "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--2f463f26-84b9-4ab2-9b98-63c817fb3497" -> "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="peer-of"];
+    "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" -> "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="mitigates"];
+    "course-of-action--9a5363ad-5ca7-45b1-a710-9ee89914b20d" -> "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="mitigates"];
+    "course-of-action--3b44d922-39ec-42cc-ae93-00b251aa514e" -> "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="mitigates"];
+}

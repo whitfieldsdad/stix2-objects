@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b2e8de4b-6757-4e7e-9c5c-210c44100577" [label="CAPEC-502: Intent Spoof", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="CAPEC-148: Content Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ba152037-676b-4900-8500-9e40f8772742" [label="coa-502-0"];
+    }
+    "attack-pattern--b2e8de4b-6757-4e7e-9c5c-210c44100577" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "course-of-action--ba152037-676b-4900-8500-9e40f8772742" -> "attack-pattern--b2e8de4b-6757-4e7e-9c5c-210c44100577" [label="mitigates"];
+}

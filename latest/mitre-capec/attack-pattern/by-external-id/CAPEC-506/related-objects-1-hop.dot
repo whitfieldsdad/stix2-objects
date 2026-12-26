@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--79309efd-dd13-41d2-81c6-ec382bced2b4" [label="CAPEC-506: Tapjacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="CAPEC-173: Action Spoofing"];
+    }
+    "attack-pattern--79309efd-dd13-41d2-81c6-ec382bced2b4" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+}

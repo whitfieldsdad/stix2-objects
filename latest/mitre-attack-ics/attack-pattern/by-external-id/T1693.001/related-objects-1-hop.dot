@@ -1,0 +1,96 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+        "attack-pattern--b9160e77-ea9e-4ba9-b1c8-53a3c466b13d" [label="attack-pattern--b9160e77-ea9e-4ba9-b1c8-53a3c466b13d"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--46421788-b6e1-4256-b351-f8beffd1afba" [label="C0028: 2015 Ukraine Electric Power Attack"];
+        "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" [label="C0041: FrostyGoop Incident"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" [label="M0801: Access Management"];
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" [label="M0808: Encrypt Network Traffic"];
+        "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" [label="M0813: Software Process and Device Authentication"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" [label="M0937: Filter Network Traffic"];
+        "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" [label="M0941: Encrypt Sensitive Information"];
+        "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" [label="M0945: Code Signing"];
+        "course-of-action--8ac1d6e1-b07f-476a-9732-84984ebc2405" [label="M0946: Boot Integrity"];
+        "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" [label="M0947: Audit"];
+        "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" [label="M0951: Update Software"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="S1009: Triton"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-asset";
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="A0009: Data Gateway"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="A0011: Virtual Private Network (VPN) Server"];
+        "x-mitre-asset--bb553fda-8355-40bc-87c6-5ae25124fa95" [label="A0015: Switch"];
+        "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="A0016: Firewall"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="DET0731: Detection of System Firmware"];
+    }
+    subgraph cluster_6 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="TA0106: Impair Process Control"];
+        "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function"];
+        "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="TA0110: Persistence"];
+    }
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="subtechnique-of"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--bb553fda-8355-40bc-87c6-5ae25124fa95" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--b9160e77-ea9e-4ba9-b1c8-53a3c466b13d" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="revoked-by"];
+    "campaign--46421788-b6e1-4256-b351-f8beffd1afba" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="uses"];
+    "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--8ac1d6e1-b07f-476a-9732-84984ebc2405" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="uses"];
+    "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" [label="AN2212: Analytic 2212", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95" [label="DC0107: Process History/Live Data"];
+        "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e" [label="DC0109: Process/Event Alarm"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="DET0794: Detection of Unauthorized Command Message"];
+    }
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" -> "x-mitre-data-component--931b3fc6-ad68-42a8-9018-e98515eedc95" [label="related-to"];
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" -> "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e" [label="related-to"];
+    "x-mitre-analytic--392fc0ea-dcf5-40cd-81ce-df2a9b90f8cc" -> "x-mitre-detection-strategy--d8cb1dd3-8bf2-48e7-99db-473481b823a8" [label="related-to"];
+}

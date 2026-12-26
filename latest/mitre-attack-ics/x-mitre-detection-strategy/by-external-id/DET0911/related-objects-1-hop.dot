@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="DET0911: Detection of Block Ethernet", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="T1695.002: Ethernet"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--df7f8849-56a7-4e83-9fd7-a4f25227d960" [label="AN2054: Analytic 2054"];
+        "x-mitre-analytic--8cf7c363-594f-4efc-a1e8-30435b5f1feb" [label="AN2165: Analytic 2165"];
+        "x-mitre-analytic--a97db312-a06f-4020-aef2-b28bb8d78c56" [label="AN2204: Analytic 2204"];
+        "x-mitre-analytic--c17121b6-e945-4799-8a00-77d183501a1e" [label="AN2214: Analytic 2214"];
+    }
+    "x-mitre-analytic--df7f8849-56a7-4e83-9fd7-a4f25227d960" -> "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="related-to"];
+    "x-mitre-analytic--8cf7c363-594f-4efc-a1e8-30435b5f1feb" -> "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="related-to"];
+    "x-mitre-analytic--a97db312-a06f-4020-aef2-b28bb8d78c56" -> "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="related-to"];
+    "x-mitre-analytic--c17121b6-e945-4799-8a00-77d183501a1e" -> "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="related-to"];
+    "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" -> "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="detects"];
+}

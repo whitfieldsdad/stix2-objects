@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" [label="M0917: User Training", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" [label="T0811: Data from Information Repositories"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+        "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="T0893: Data from Local System"];
+    }
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" -> "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" [label="mitigates"];
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" -> "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="mitigates"];
+    "course-of-action--dc61c280-c29d-44e5-a960-c0dd1623d2ba" -> "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="mitigates"];
+}

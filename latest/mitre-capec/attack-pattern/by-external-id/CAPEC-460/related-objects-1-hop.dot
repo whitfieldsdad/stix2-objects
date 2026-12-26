@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" [label="CAPEC-460: HTTP Parameter Pollution (HPP)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--582943a5-d66c-48a9-8cf8-76e511222c7d" [label="CAPEC-15: Command Delimiters"];
+        "attack-pattern--9d435b55-e3ef-4a19-be67-c3350f20e44e" [label="CAPEC-676: NoSQL Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--fa76a44a-7309-4edc-96e7-8994b9b72371" [label="coa-460-0"];
+        "course-of-action--a8f935d9-6238-4a25-98d1-ec2b90cf2dc5" [label="coa-460-1"];
+        "course-of-action--38331521-a7db-4428-92ae-dcc62432d4be" [label="coa-460-2"];
+        "course-of-action--8846dae1-8419-4e74-8ec5-58bff613dbec" [label="coa-460-3"];
+    }
+    "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" -> "attack-pattern--582943a5-d66c-48a9-8cf8-76e511222c7d" [label="child-of"];
+    "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" -> "attack-pattern--9d435b55-e3ef-4a19-be67-c3350f20e44e" [label="can-precede"];
+    "course-of-action--fa76a44a-7309-4edc-96e7-8994b9b72371" -> "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" [label="mitigates"];
+    "course-of-action--a8f935d9-6238-4a25-98d1-ec2b90cf2dc5" -> "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" [label="mitigates"];
+    "course-of-action--38331521-a7db-4428-92ae-dcc62432d4be" -> "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" [label="mitigates"];
+    "course-of-action--8846dae1-8419-4e74-8ec5-58bff613dbec" -> "attack-pattern--70c8a212-72da-4a98-a626-e5d38e5416e3" [label="mitigates"];
+}

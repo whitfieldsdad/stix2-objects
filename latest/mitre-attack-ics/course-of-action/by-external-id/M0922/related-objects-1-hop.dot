@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" [label="M0922: Restrict File and Directory Permissions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="T0809: Data Destruction"];
+        "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" [label="T0811: Data from Information Repositories"];
+        "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="T0849: Masquerading"];
+        "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" [label="T0872: Indicator Removal on Host"];
+        "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="T0873.001: Siemens Project File Format"];
+        "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="T0873: Project File Infection"];
+        "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" [label="T0881: Service Stop"];
+        "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information"];
+        "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="T0893: Data from Local System"];
+    }
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="mitigates"];
+}

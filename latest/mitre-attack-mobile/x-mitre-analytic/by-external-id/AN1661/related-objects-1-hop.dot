@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" [label="AN1661: Analytic 1661", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="DC0039: File Creation"];
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" [label="DET0609: Detection of Match Legitimate Name or Location"];
+    }
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" -> "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c" [label="related-to"];
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" -> "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" [label="related-to"];
+}

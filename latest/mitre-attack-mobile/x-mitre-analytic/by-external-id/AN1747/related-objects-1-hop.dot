@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" [label="AN1747: Analytic 1747", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6" [label="DC0118: System Settings"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="DET0658: Detection of SIM Card Swap"];
+    }
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6" [label="related-to"];
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="related-to"];
+}

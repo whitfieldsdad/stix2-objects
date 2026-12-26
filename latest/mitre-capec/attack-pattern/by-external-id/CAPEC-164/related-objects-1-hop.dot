@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--614cd894-0aa6-4031-88e1-89bd7b6118bb" [label="CAPEC-164: Mobile Phishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="CAPEC-98: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7298a056-b9a3-4bed-9089-45585dc3e701" [label="coa-164-0"];
+    }
+    "attack-pattern--614cd894-0aa6-4031-88e1-89bd7b6118bb" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "course-of-action--7298a056-b9a3-4bed-9089-45585dc3e701" -> "attack-pattern--614cd894-0aa6-4031-88e1-89bd7b6118bb" [label="mitigates"];
+}

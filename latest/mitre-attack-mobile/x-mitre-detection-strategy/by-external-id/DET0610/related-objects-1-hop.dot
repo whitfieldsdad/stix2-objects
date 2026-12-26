@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3ec475a9-b33f-42b3-a1b1-755b5fa9389b" [label="DET0610: Detection of One-Way Communication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" [label="T1481.003: One-Way Communication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ddebe043-2017-44ba-96e5-cbe87916511b" [label="AN1663: Analytic 1663"];
+        "x-mitre-analytic--dec6e0d3-f4ae-48ed-90b9-ee32fd7e8dc6" [label="AN1664: Analytic 1664"];
+    }
+    "x-mitre-analytic--ddebe043-2017-44ba-96e5-cbe87916511b" -> "x-mitre-detection-strategy--3ec475a9-b33f-42b3-a1b1-755b5fa9389b" [label="related-to"];
+    "x-mitre-analytic--dec6e0d3-f4ae-48ed-90b9-ee32fd7e8dc6" -> "x-mitre-detection-strategy--3ec475a9-b33f-42b3-a1b1-755b5fa9389b" [label="related-to"];
+    "x-mitre-detection-strategy--3ec475a9-b33f-42b3-a1b1-755b5fa9389b" -> "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" [label="detects"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="DC0033: Process Termination", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2c7a6c0b-55f7-44d1-a605-bf2dd1dee01a" [label="AN2121: Analytic 2121"];
+    }
+    "x-mitre-analytic--2c7a6c0b-55f7-44d1-a605-bf2dd1dee01a" -> "x-mitre-data-component--61f1d40e-f3d0-4cc6-aa2d-937b6204194f" [label="related-to"];
+}

@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="CAPEC-582: Route Disabling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0a765348-6b5a-4797-9724-44b4fc4f9c55" [label="CAPEC-583: Disabling Network Hardware"];
+        "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" [label="CAPEC-584: BGP Route Disabling"];
+        "attack-pattern--3cedbb3a-e97f-4bc7-ac36-2c1f0c360d08" [label="CAPEC-585: DNS Domain Seizure"];
+        "attack-pattern--576968ad-12ef-46d8-bb10-63f496bcaccb" [label="CAPEC-607: Obstruction"];
+    }
+    "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" -> "attack-pattern--576968ad-12ef-46d8-bb10-63f496bcaccb" [label="child-of"];
+    "attack-pattern--0a765348-6b5a-4797-9724-44b4fc4f9c55" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+    "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+    "attack-pattern--3cedbb3a-e97f-4bc7-ac36-2c1f0c360d08" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+}

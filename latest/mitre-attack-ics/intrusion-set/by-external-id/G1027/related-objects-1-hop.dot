@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="G1027: CyberAv3ngers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--8fda050f-470d-4401-994e-35c1a6c301de" [label="C0031: Unitronics Defacement Campaign"];
+    }
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="attributed-to"];
+}

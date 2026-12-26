@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="CAPEC-251: Local Code Inclusion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--505cd025-b5c5-4393-a228-addace874465" [label="CAPEC-175: Code Inclusion"];
+        "attack-pattern--d56469be-4ebc-4443-b85a-3097193df4c4" [label="CAPEC-252: PHP Local File Inclusion"];
+        "attack-pattern--8bb5fe8b-4746-4b90-9e89-b65c4daa21e4" [label="CAPEC-640: Inclusion of Code in Existing Process"];
+        "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="CAPEC-660: Root/Jailbreak Detection Evasion via Hooking"];
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e3d8bcc2-119b-4962-91e3-c3cdd8df291c" [label="coa-251-0"];
+    }
+    "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" -> "attack-pattern--505cd025-b5c5-4393-a228-addace874465" [label="child-of"];
+    "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="related-to"];
+    "attack-pattern--d56469be-4ebc-4443-b85a-3097193df4c4" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="child-of"];
+    "attack-pattern--8bb5fe8b-4746-4b90-9e89-b65c4daa21e4" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="child-of"];
+    "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="child-of"];
+    "course-of-action--e3d8bcc2-119b-4962-91e3-c3cdd8df291c" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="mitigates"];
+}

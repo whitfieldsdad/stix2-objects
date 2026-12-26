@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="T1424: Process Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" [label="C0054: Operation Triangulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" [label="M1002: Attestation"];
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" [label="S0311: YiSpecter"];
+        "malware--0626c181-93cb-4860-9cb0-dff3b1c13063" [label="S0411: Rotexy"];
+        "malware--c19cfc89-5ac6-4d2d-a236-70d2b32e007c" [label="S0421: GolfSpy"];
+        "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" [label="S0422: Anubis"];
+        "malware--a6228601-03f6-4949-ae22-c1087627a637" [label="S0440: Agent Smith"];
+        "malware--dfdac962-9461-47f0-a212-36dfce2a97e6" [label="S0489: WolfRAT"];
+        "malware--aef537ba-10c2-40ed-a57a-80b8508aada4" [label="S0544: HenBox"];
+        "malware--9cd72f5c-bec0-4f7e-bb6d-296937116291" [label="S1055: SharkBot"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+        "malware--b0a243dd-8075-42f9-86f6-64989600ed20" [label="S1215: Binary Validator"];
+        "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" [label="S1216: TriangleDB"];
+        "malware--3cf81957-489a-469f-b013-362d548a96c1" [label="S1225: CherryBlos"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0e600ee5-de14-46f8-ada2-c0aee4ce969e" [label="DET0692: Detection of Process Discovery"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="TA0032: Discovery"];
+    }
+    "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" -> "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="related-to"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="mitigates"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="mitigates"];
+    "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--0626c181-93cb-4860-9cb0-dff3b1c13063" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--c19cfc89-5ac6-4d2d-a236-70d2b32e007c" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--a6228601-03f6-4949-ae22-c1087627a637" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--dfdac962-9461-47f0-a212-36dfce2a97e6" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--aef537ba-10c2-40ed-a57a-80b8508aada4" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--9cd72f5c-bec0-4f7e-bb6d-296937116291" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--b0a243dd-8075-42f9-86f6-64989600ed20" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "malware--3cf81957-489a-469f-b013-362d548a96c1" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="uses"];
+    "x-mitre-detection-strategy--0e600ee5-de14-46f8-ada2-c0aee4ce969e" -> "attack-pattern--1b51f5bc-b97a-498a-8dbd-bc6b1901bf19" [label="detects"];
+}

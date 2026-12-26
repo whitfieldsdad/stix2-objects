@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="CAPEC-61: Session Fixation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="CAPEC-196: Session Credential Falsification through Forging"];
+        "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="CAPEC-593: Session Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b187831e-a53c-465d-b72f-49df78479e67" [label="coa-61-0"];
+        "course-of-action--606914b1-f22c-4598-a173-6f4546572979" [label="coa-61-1"];
+        "course-of-action--8fc9e23c-7780-4d34-8bd6-01ec3f063b9c" [label="coa-61-2"];
+    }
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="can-precede"];
+    "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" -> "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="child-of"];
+    "course-of-action--b187831e-a53c-465d-b72f-49df78479e67" -> "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="mitigates"];
+    "course-of-action--606914b1-f22c-4598-a173-6f4546572979" -> "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="mitigates"];
+    "course-of-action--8fc9e23c-7780-4d34-8bd6-01ec3f063b9c" -> "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="mitigates"];
+}

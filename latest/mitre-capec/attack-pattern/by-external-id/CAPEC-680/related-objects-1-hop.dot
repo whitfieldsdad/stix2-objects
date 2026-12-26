@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="CAPEC-680: Exploitation of Improperly Controlled Registers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--963ffcae-bcd8-4754-a147-b844f6e13273" [label="coa-680-0"];
+        "course-of-action--6b798e4e-c828-4581-abb6-6e17c7dd80c8" [label="coa-680-1"];
+        "course-of-action--46b5084e-a2c7-462c-8aac-2a3e6e32e12c" [label="coa-680-2"];
+        "course-of-action--b579fa05-4d4e-46a5-8146-7c81316da234" [label="coa-680-3"];
+        "course-of-action--ba08dc27-44eb-4fa4-b5f2-dfbfa85987e5" [label="coa-680-4"];
+    }
+    "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" -> "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="child-of"];
+    "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "course-of-action--963ffcae-bcd8-4754-a147-b844f6e13273" -> "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="mitigates"];
+    "course-of-action--6b798e4e-c828-4581-abb6-6e17c7dd80c8" -> "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="mitigates"];
+    "course-of-action--46b5084e-a2c7-462c-8aac-2a3e6e32e12c" -> "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="mitigates"];
+    "course-of-action--b579fa05-4d4e-46a5-8146-7c81316da234" -> "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="mitigates"];
+    "course-of-action--ba08dc27-44eb-4fa4-b5f2-dfbfa85987e5" -> "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="mitigates"];
+}

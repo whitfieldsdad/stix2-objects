@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--8220b57e-c400-4525-bf69-f8edc6b389a8" [label="M1009: Encrypt Network Traffic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--45a5fe76-eda3-4d40-8f22-c186efd6278d" [label="T1422.001: Internet Connection Discovery"];
+        "attack-pattern--08e22979-d320-48ed-8711-e7bf94aabb13" [label="T1638: Adversary-in-the-Middle"];
+    }
+    "course-of-action--8220b57e-c400-4525-bf69-f8edc6b389a8" -> "attack-pattern--45a5fe76-eda3-4d40-8f22-c186efd6278d" [label="mitigates"];
+    "course-of-action--8220b57e-c400-4525-bf69-f8edc6b389a8" -> "attack-pattern--08e22979-d320-48ed-8711-e7bf94aabb13" [label="mitigates"];
+}

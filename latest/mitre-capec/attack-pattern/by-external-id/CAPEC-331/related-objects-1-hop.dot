@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d9629af2-d5c2-4198-b80f-281cc7d04422" [label="CAPEC-331: ICMP IP Total Length Field Probe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6227a1fc-7504-4a5f-b5b2-4c4f1fe38617" [label="CAPEC-312: Active OS Fingerprinting"];
+    }
+    "attack-pattern--d9629af2-d5c2-4198-b80f-281cc7d04422" -> "attack-pattern--6227a1fc-7504-4a5f-b5b2-4c4f1fe38617" [label="child-of"];
+}

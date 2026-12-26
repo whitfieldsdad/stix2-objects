@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="CAPEC-75: Manipulating Writeable Configuration Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation"];
+        "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="CAPEC-35: Leverage Executable Code in Non-Executable Files"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--5f72dfc6-fc40-4c50-b43a-fb3f8613c890" [label="coa-75-1"];
+        "course-of-action--aa2dbad2-1557-43ad-8ca5-6e87d044a038" [label="coa-75-2"];
+        "course-of-action--544a1da1-171a-4152-aaf8-cafc91c6ffcd" [label="coa-75-3"];
+        "course-of-action--47fcab1d-3b96-49c9-ba5c-28f7cc396ddc" [label="coa-75-4"];
+    }
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="peer-of"];
+    "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="mitigates"];
+    "course-of-action--5f72dfc6-fc40-4c50-b43a-fb3f8613c890" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="mitigates"];
+    "course-of-action--aa2dbad2-1557-43ad-8ca5-6e87d044a038" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="mitigates"];
+    "course-of-action--544a1da1-171a-4152-aaf8-cafc91c6ffcd" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="mitigates"];
+    "course-of-action--47fcab1d-3b96-49c9-ba5c-28f7cc396ddc" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="mitigates"];
+}

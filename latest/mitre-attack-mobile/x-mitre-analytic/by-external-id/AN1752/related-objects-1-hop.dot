@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685" [label="AN1752: Analytic 1752", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+        "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="DC0123: Application State"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f15826e8-4aa6-497e-bf9f-16c3724bfe72" [label="DET0661: Detection of Keylogging"];
+    }
+    "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685" -> "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="related-to"];
+    "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685" -> "x-mitre-detection-strategy--f15826e8-4aa6-497e-bf9f-16c3724bfe72" [label="related-to"];
+}

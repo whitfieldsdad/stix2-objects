@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" [label="M0811: Redundancy of Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+        "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="T0815: Denial of View"];
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+    }
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="mitigates"];
+}

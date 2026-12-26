@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="DET0797: Detection of Block Serial COM", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" [label="T1695.001: Serial COM"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" [label="AN1929: Analytic 1929"];
+        "x-mitre-analytic--792af2a0-7fc2-4b63-899e-ae09dea3aef1" [label="AN2119: Analytic 2119"];
+        "x-mitre-analytic--2a89e23c-fb19-456c-bf77-db29bc673301" [label="AN2200: Analytic 2200"];
+        "x-mitre-analytic--51c17c6d-d4f7-46f6-840e-3697b33d2783" [label="AN2280: Analytic 2280"];
+    }
+    "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" -> "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="related-to"];
+    "x-mitre-analytic--792af2a0-7fc2-4b63-899e-ae09dea3aef1" -> "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="related-to"];
+    "x-mitre-analytic--2a89e23c-fb19-456c-bf77-db29bc673301" -> "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="related-to"];
+    "x-mitre-analytic--51c17c6d-d4f7-46f6-840e-3697b33d2783" -> "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="related-to"];
+    "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" -> "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" [label="detects"];
+}

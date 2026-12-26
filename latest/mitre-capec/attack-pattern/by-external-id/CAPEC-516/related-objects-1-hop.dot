@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" [label="CAPEC-516: Hardware Component Substitution During Baselining", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--62164250-4c65-4a4d-b6db-0f1e9fd43d4f" [label="coa-516-0"];
+        "course-of-action--055aeafd-14d3-41fd-8647-156f498a27e7" [label="coa-516-1"];
+    }
+    "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--62164250-4c65-4a4d-b6db-0f1e9fd43d4f" -> "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" [label="mitigates"];
+    "course-of-action--055aeafd-14d3-41fd-8647-156f498a27e7" -> "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" [label="mitigates"];
+}

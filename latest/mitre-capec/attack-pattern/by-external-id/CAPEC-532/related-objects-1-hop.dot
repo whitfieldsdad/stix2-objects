@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="CAPEC-532: Altered Installed BIOS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="T1495: Firmware Corruption"];
+        "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" [label="T1542.001: System Firmware"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5cd8f024-ef85-4ead-a600-9a8e45e14265" [label="coa-523-0"];
+        "course-of-action--4a4c56d3-bd9f-4a93-a13c-48bf19a739bd" [label="coa-523-1"];
+        "course-of-action--be1960df-7044-4eff-a0c2-b2bc18a0b4c2" [label="coa-523-2"];
+        "course-of-action--f7bcda54-37c4-4cb2-867e-a93b16bf0b1c" [label="coa-523-3"];
+        "course-of-action--01450422-3bac-46ec-874f-c608fdf422d5" [label="coa-532-4"];
+        "course-of-action--10ee6dd5-e2ac-41d7-92e2-37e1270f8598" [label="coa-532-5"];
+    }
+    "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" -> "attack-pattern--f5bb433e-bdf6-4781-84bc-35e97e43be89" [label="related-to"];
+    "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" -> "attack-pattern--16ab6452-c3c1-497c-a47d-206018ca1ada" [label="related-to"];
+    "course-of-action--5cd8f024-ef85-4ead-a600-9a8e45e14265" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+    "course-of-action--4a4c56d3-bd9f-4a93-a13c-48bf19a739bd" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+    "course-of-action--be1960df-7044-4eff-a0c2-b2bc18a0b4c2" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+    "course-of-action--f7bcda54-37c4-4cb2-867e-a93b16bf0b1c" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+    "course-of-action--01450422-3bac-46ec-874f-c608fdf422d5" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+    "course-of-action--10ee6dd5-e2ac-41d7-92e2-37e1270f8598" -> "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="mitigates"];
+}

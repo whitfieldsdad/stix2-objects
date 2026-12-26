@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9996317e-313b-456c-8bc8-491dbb53b368" [label="CAPEC-393: Lock Picking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="CAPEC-391: Bypassing Physical Locks"];
+    }
+    "attack-pattern--9996317e-313b-456c-8bc8-491dbb53b368" -> "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="child-of"];
+}

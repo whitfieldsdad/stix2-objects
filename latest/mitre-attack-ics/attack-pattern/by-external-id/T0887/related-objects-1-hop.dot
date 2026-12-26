@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e" [label="M0806: Minimize Wireless Signal Propagation"];
+        "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" [label="M0808: Encrypt Network Traffic"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="A0013: Field I/O"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" [label="DET0743: Detection of Wireless Sniffing"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="TA0100: Collection"];
+        "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="TA0102: Discovery"];
+    }
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="targets"];
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-tactic--696af733-728e-49d7-8261-75fdc590f453" [label="related-to"];
+    "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="mitigates"];
+    "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="detects"];
+}

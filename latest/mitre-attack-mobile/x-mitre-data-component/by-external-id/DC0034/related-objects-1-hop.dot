@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5c5225c4-2d35-431e-830d-ea1cc649c6ba" [label="AN1804: Analytic 1804"];
+        "x-mitre-analytic--b6618b3a-370c-44af-86db-d4640799ed6e" [label="AN1835: Analytic 1835"];
+    }
+    "x-mitre-analytic--5c5225c4-2d35-431e-830d-ea1cc649c6ba" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--b6618b3a-370c-44af-86db-d4640799ed6e" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+}

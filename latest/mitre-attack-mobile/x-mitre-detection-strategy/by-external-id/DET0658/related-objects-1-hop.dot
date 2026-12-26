@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="DET0658: Detection of SIM Card Swap", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="T1451: SIM Card Swap"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" [label="AN1747: Analytic 1747"];
+        "x-mitre-analytic--4ce71d01-ba3b-4ed2-a615-766daa0ff144" [label="AN1748: Analytic 1748"];
+    }
+    "x-mitre-analytic--085c9205-d55a-4e33-a5df-241e505be32f" -> "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="related-to"];
+    "x-mitre-analytic--4ce71d01-ba3b-4ed2-a615-766daa0ff144" -> "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="related-to"];
+    "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="detects"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="DET0928: Behavioral Detection of Command and Scripting Abuse in ICS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0d570cdf-f503-43b1-a3be-5ee485379576" [label="AN2082: Analytic 2082"];
+        "x-mitre-analytic--3fef48cc-6e1f-4a2f-9a1e-a8a0e43c3c20" [label="AN2083: Analytic 2083"];
+        "x-mitre-analytic--eb0833b1-5675-43df-84cb-3c185653326a" [label="AN2084: Analytic 2084"];
+        "x-mitre-analytic--c7880711-79fa-4ea5-9c77-b7d59a9740be" [label="AN2085: Analytic 2085"];
+    }
+    "x-mitre-analytic--0d570cdf-f503-43b1-a3be-5ee485379576" -> "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="related-to"];
+    "x-mitre-analytic--3fef48cc-6e1f-4a2f-9a1e-a8a0e43c3c20" -> "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="related-to"];
+    "x-mitre-analytic--eb0833b1-5675-43df-84cb-3c185653326a" -> "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="related-to"];
+    "x-mitre-analytic--c7880711-79fa-4ea5-9c77-b7d59a9740be" -> "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" [label="related-to"];
+    "x-mitre-detection-strategy--260bc795-4a3d-4ca6-8fd1-5e687112d20c" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="detects"];
+}

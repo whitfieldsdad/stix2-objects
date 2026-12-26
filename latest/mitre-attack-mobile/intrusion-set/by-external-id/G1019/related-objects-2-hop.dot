@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" [label="G1019: MoustachedBouncer", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="T1655.001: Match Legitimate Name or Location"];
+        "attack-pattern--f856eaab-e84a-4265-a8a2-7bf37e5dc2fc" [label="T1655: Masquerading"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" -> "attack-pattern--f856eaab-e84a-4265-a8a2-7bf37e5dc2fc" [label="subtechnique-of"];
+    "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28" -> "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="uses"];
+}

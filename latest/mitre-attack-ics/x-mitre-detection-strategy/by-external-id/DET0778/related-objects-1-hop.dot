@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--37b4971d-2eb8-4f87-899c-19acaf0394bb" [label="DET0778: Detection of Loss of Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cbf791b4-5186-4205-ac5a-a56042aaebec" [label="AN1910: Analytic 1910"];
+    }
+    "x-mitre-analytic--cbf791b4-5186-4205-ac5a-a56042aaebec" -> "x-mitre-detection-strategy--37b4971d-2eb8-4f87-899c-19acaf0394bb" [label="related-to"];
+    "x-mitre-detection-strategy--37b4971d-2eb8-4f87-899c-19acaf0394bb" -> "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="detects"];
+}

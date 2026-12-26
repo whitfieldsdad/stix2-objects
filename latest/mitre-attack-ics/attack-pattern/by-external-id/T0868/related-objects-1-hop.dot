@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="T0868: Detect Operating Mode", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" [label="M0800: Authorization Enforcement"];
+        "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" [label="M0801: Access Management"];
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" [label="M0813: Software Process and Device Authentication"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" [label="M0937: Filter Network Traffic"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="S1009: Triton"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--e6bc5359-4bd4-4688-9136-ac7a6b561f56" [label="DET0768: Detection of Detect Operating Mode"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="TA0100: Collection"];
+    }
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="uses"];
+    "x-mitre-detection-strategy--e6bc5359-4bd4-4688-9136-ac7a6b561f56" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="detects"];
+}

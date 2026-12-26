@@ -1,0 +1,64 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="T0800: Activate Firmware Update Mode", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" [label="M0800: Authorization Enforcement"];
+        "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" [label="M0801: Access Management"];
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" [label="M0813: Software Process and Device Authentication"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" [label="M0937: Filter Network Traffic"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="A0009: Data Gateway"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="A0013: Field I/O"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6d2ba563-0aa9-4f64-a14d-da62b694b495" [label="DET0802: Detection of Activate Firmware Update Mode"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function"];
+    }
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="uses"];
+    "x-mitre-detection-strategy--6d2ba563-0aa9-4f64-a14d-da62b694b495" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="detects"];
+}

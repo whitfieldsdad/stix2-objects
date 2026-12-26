@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="T1663: Remote Access Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--ec13d292-6d8d-4c7a-b07c-a2bd2402569a" [label="S1092: Escobar"];
+        "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" [label="S1094: BRATA"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" [label="DET0624: Detection of Remote Access Software"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="mitigates"];
+    "malware--ec13d292-6d8d-4c7a-b07c-a2bd2402569a" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="uses"];
+    "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="uses"];
+    "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="detects"];
+}

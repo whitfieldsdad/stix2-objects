@@ -1,0 +1,60 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="T1692: Unauthorized Message", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" [label="T1692.002: Reporting Message"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" [label="M0813: Software Process and Device Authentication"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" [label="M0937: Filter Network Traffic"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="A0007: Control Server"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f487a605-0acb-4b12-b157-33b75ebd9a40" [label="DET0902: Detection of Unauthorized Message"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="TA0103: Evasion"];
+        "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="TA0106: Impair Process Control"];
+    }
+    "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="subtechnique-of"];
+    "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="subtechnique-of"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="mitigates"];
+    "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="mitigates"];
+    "course-of-action--11f242bc-3121-438c-84b2-5cbd46a4bb17" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="mitigates"];
+    "x-mitre-detection-strategy--f487a605-0acb-4b12-b157-33b75ebd9a40" -> "attack-pattern--e17cdc00-8b58-4e5f-9d50-4cad1592c4c3" [label="detects"];
+}

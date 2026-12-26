@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" [label="AN1817: Analytic 1817", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+        "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="DC0123: Application State"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="DET0700: Detection of Bidirectional Communication"];
+    }
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="related-to"];
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7ea45fed-cd52-4e26-96d5-31d3fd2c7b22" [label="DET0636: Detection of System Network Connections Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dd818ea5-adf5-41c7-93b5-f3b839a219fb" [label="T1421: System Network Connections Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--98dfbd23-232b-410a-bb71-25ba191ff746" [label="AN1710: Analytic 1710"];
+    }
+    "x-mitre-analytic--98dfbd23-232b-410a-bb71-25ba191ff746" -> "x-mitre-detection-strategy--7ea45fed-cd52-4e26-96d5-31d3fd2c7b22" [label="related-to"];
+    "x-mitre-detection-strategy--7ea45fed-cd52-4e26-96d5-31d3fd2c7b22" -> "attack-pattern--dd818ea5-adf5-41c7-93b5-f3b839a219fb" [label="detects"];
+}

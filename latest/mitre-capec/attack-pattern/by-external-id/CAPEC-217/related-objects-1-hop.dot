@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" [label="CAPEC-217: Exploiting Incorrectly Configured SSL/TLS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="CAPEC-216: Communication Channel Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a016c6dd-9ad2-4313-a1ac-feb6f4d5c593" [label="coa-217-0"];
+        "course-of-action--5a4ac34c-6d63-45ca-a2e5-260d4d0b39f1" [label="coa-217-1"];
+        "course-of-action--8127fe7e-3325-43cc-950b-3de6a289cc83" [label="coa-217-2"];
+    }
+    "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="child-of"];
+    "course-of-action--a016c6dd-9ad2-4313-a1ac-feb6f4d5c593" -> "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" [label="mitigates"];
+    "course-of-action--5a4ac34c-6d63-45ca-a2e5-260d4d0b39f1" -> "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" [label="mitigates"];
+    "course-of-action--8127fe7e-3325-43cc-950b-3de6a289cc83" -> "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" [label="mitigates"];
+}

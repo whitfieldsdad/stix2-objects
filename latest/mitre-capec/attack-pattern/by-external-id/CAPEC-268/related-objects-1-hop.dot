@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="CAPEC-268: Audit Log Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="CAPEC-161: Infrastructure Manipulation"];
+        "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" [label="CAPEC-81: Web Server Logs Tampering"];
+        "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="CAPEC-93: Log Injection-Tampering-Forging"];
+        "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="T1070: Indicator Removal"];
+        "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="T1685.001: Disable or Modify Windows Event Log"];
+        "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="T1685.002: Disable or Modify Cloud Log"];
+        "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="T1690: Prevent Command History Logging"];
+    }
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69" [label="related-to"];
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="related-to"];
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="related-to"];
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150" [label="related-to"];
+    "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" -> "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="child-of"];
+    "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" -> "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="child-of"];
+}

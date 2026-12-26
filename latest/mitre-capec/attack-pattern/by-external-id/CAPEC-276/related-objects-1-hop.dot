@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a46718a5-0206-44da-a4f8-b1943f85188b" [label="CAPEC-276: Inter-component Protocol Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="CAPEC-272: Protocol Manipulation"];
+        "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="CAPEC-665: Exploitation of Thunderbolt Protection Flaws"];
+    }
+    "attack-pattern--a46718a5-0206-44da-a4f8-b1943f85188b" -> "attack-pattern--2166d3c5-baec-4f42-8284-c1b5b649ad34" [label="child-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--a46718a5-0206-44da-a4f8-b1943f85188b" [label="child-of"];
+}

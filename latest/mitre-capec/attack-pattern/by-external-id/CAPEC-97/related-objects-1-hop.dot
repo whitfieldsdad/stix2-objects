@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="CAPEC-97: Cryptanalysis", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--30b081a0-bf20-432b-8211-a340bbd04731" [label="CAPEC-192: Protocol Analysis"];
+        "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="CAPEC-20: Encryption Brute Forcing"];
+        "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" [label="CAPEC-463: Padding Oracle Crypto Attack"];
+        "attack-pattern--9dded599-dd66-4a4c-8f17-6afb81c234f8" [label="CAPEC-608: Cryptanalysis of Cellular Encryption"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--722bfc5b-c0b1-457d-aa1b-4918cf8f3974" [label="coa-97-0"];
+        "course-of-action--fa27b1a5-bd89-4f29-ba4b-288f3f7cd461" [label="coa-97-1"];
+    }
+    "attack-pattern--63048cb5-6d42-4fa2-a0e1-eeff2ef2a34d" -> "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="child-of"];
+    "attack-pattern--9dded599-dd66-4a4c-8f17-6afb81c234f8" -> "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="child-of"];
+    "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" -> "attack-pattern--30b081a0-bf20-432b-8211-a340bbd04731" [label="child-of"];
+    "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" -> "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="can-precede"];
+    "course-of-action--722bfc5b-c0b1-457d-aa1b-4918cf8f3974" -> "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="mitigates"];
+    "course-of-action--fa27b1a5-bd89-4f29-ba4b-288f3f7cd461" -> "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="mitigates"];
+}

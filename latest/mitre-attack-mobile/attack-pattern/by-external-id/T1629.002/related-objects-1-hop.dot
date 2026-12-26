@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="T1629.002: Device Lockout", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="T1629: Impair Defenses"];
+        "attack-pattern--9d7c32f4-ab39-49dc-8055-8106bc2294a1" [label="attack-pattern--9d7c32f4-ab39-49dc-8055-8106bc2294a1"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--0626c181-93cb-4860-9cb0-dff3b1c13063" [label="S0411: Rotexy"];
+        "malware--21170624-89db-4e99-bf27-58d26be07c3a" [label="S0427: TrickMo"];
+        "malware--9b86f8c3-33ab-44cf-a66d-c0fd6070e2ce" [label="S0524: AndroidOS/MalLocker.B"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3115adee-e3f8-498a-9bb2-47983e404ce8" [label="DET0603: Detection of Device Lockout"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="subtechnique-of"];
+    "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "attack-pattern--9d7c32f4-ab39-49dc-8055-8106bc2294a1" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="revoked-by"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="mitigates"];
+    "malware--0626c181-93cb-4860-9cb0-dff3b1c13063" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="uses"];
+    "malware--21170624-89db-4e99-bf27-58d26be07c3a" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="uses"];
+    "malware--9b86f8c3-33ab-44cf-a66d-c0fd6070e2ce" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="uses"];
+    "x-mitre-detection-strategy--3115adee-e3f8-498a-9bb2-47983e404ce8" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="detects"];
+}

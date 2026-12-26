@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="CAPEC-549: Local Execution of Code", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+        "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="CAPEC-561: Windows Admin Shares with Stolen Credentials"];
+        "attack-pattern--056a463d-6303-438e-a43f-992cee52fb95" [label="CAPEC-644: Use of Captured Hashes (Pass The Hash)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--48d83564-0b90-4cb8-8edc-629d4918b8d3" [label="coa-549-0"];
+        "course-of-action--bf8bf5fa-93a1-46a0-8d7c-6889986d5167" [label="coa-549-1"];
+        "course-of-action--6637d129-28e5-4beb-9e50-e0127d76b7ec" [label="coa-549-2"];
+        "course-of-action--d0e49c00-06b2-426e-a1dc-9aaeb4cafb97" [label="coa-549-3"];
+    }
+    "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="child-of"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="can-precede"];
+    "attack-pattern--056a463d-6303-438e-a43f-992cee52fb95" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="can-precede"];
+    "course-of-action--48d83564-0b90-4cb8-8edc-629d4918b8d3" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="mitigates"];
+    "course-of-action--bf8bf5fa-93a1-46a0-8d7c-6889986d5167" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="mitigates"];
+    "course-of-action--6637d129-28e5-4beb-9e50-e0127d76b7ec" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="mitigates"];
+    "course-of-action--d0e49c00-06b2-426e-a1dc-9aaeb4cafb97" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="mitigates"];
+}

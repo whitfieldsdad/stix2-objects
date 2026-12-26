@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="T1451: SIM Card Swap", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" [label="G1004: LAPSUS$"];
+        "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" [label="G1015: Scattered Spider"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" [label="DET0658: Detection of SIM Card Swap"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="mitigates"];
+    "intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="uses"];
+    "intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="uses"];
+    "x-mitre-detection-strategy--59e56dc2-725e-4f55-ab2c-154dbe42bc4d" -> "attack-pattern--a64a820a-cb21-471f-920c-506a2ff04fa5" [label="detects"];
+}

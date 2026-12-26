@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" [label="CAPEC-571: Block Logging to Central Repository", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="CAPEC-161: Infrastructure Manipulation"];
+        "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="T1685.001: Disable or Modify Windows Event Log"];
+        "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="T1685.002: Disable or Modify Cloud Log"];
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+    }
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" -> "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="related-to"];
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" -> "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="related-to"];
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="related-to"];
+}

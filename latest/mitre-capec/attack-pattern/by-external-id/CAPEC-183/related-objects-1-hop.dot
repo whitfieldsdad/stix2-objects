@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f2fe393c-54a7-424e-b5d8-e461942ca0f8" [label="CAPEC-183: IMAP/SMTP Command Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="CAPEC-248: Command Injection"];
+    }
+    "attack-pattern--f2fe393c-54a7-424e-b5d8-e461942ca0f8" -> "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="child-of"];
+}

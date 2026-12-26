@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="T0883: Internet Accessible Device", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--8fda050f-470d-4401-994e-35c1a6c301de" [label="C0031: Unitronics Defacement Campaign"];
+        "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" [label="C0066: 2026 U.S. Water Utilities Attacks"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--931e2489-8078-4f9f-85b2-a9211950e75b" [label="S1157: Fuxnet"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="A0008: Application Server"];
+        "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="A0011: Virtual Private Network (VPN) Server"];
+        "x-mitre-asset--bb553fda-8355-40bc-87c6-5ae25124fa95" [label="A0015: Switch"];
+        "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="A0016: Firewall"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c7aea5e8-cd8b-4f79-be41-3a446cdde7b7" [label="DET0796: Detection of Internet Accessible Device"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="TA0108: Initial Access"];
+    }
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="targets"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-asset--0804f037-a3b9-4715-98e1-9f73d19d6945" [label="targets"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-asset--bb553fda-8355-40bc-87c6-5ae25124fa95" [label="targets"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-asset--bb141168-ae41-4974-8ece-dc9b63e59237" [label="targets"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="mitigates"];
+    "malware--931e2489-8078-4f9f-85b2-a9211950e75b" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "x-mitre-detection-strategy--c7aea5e8-cd8b-4f79-be41-3a446cdde7b7" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="detects"];
+}

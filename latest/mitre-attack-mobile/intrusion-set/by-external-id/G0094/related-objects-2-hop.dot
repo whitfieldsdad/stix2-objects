@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="G0094: Kimsuky", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="T1660: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70" [label="intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" -> "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="uses"];
+    "intrusion-set--7a0d4c09-dfe7-4fa2-965a-1a0e42fedd70" -> "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f" [label="revoked-by"];
+}

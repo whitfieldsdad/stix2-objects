@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" [label="CAPEC-57: Utilizing REST's Trust in the System Resource to Obtain Sensitive Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks"];
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--411ad2e6-57aa-4f31-be81-4e85c4618602" [label="coa-57-0"];
+        "course-of-action--fab2d0ed-1d80-4531-a345-10e8bbb142d5" [label="coa-57-1"];
+    }
+    "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="related-to"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" [label="mitigates"];
+    "course-of-action--411ad2e6-57aa-4f31-be81-4e85c4618602" -> "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" [label="mitigates"];
+    "course-of-action--fab2d0ed-1d80-4531-a345-10e8bbb142d5" -> "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" [label="mitigates"];
+}

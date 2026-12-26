@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4b435e98-08cb-4464-bf08-32f95e011d05" [label="CAPEC-136: LDAP Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="CAPEC-248: Command Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e5e6818b-d525-4ade-8d2e-11e4664731e6" [label="coa-136-0"];
+        "course-of-action--b1261793-b0f9-4ad7-90fb-d3f6a464ccfe" [label="coa-136-1"];
+    }
+    "attack-pattern--4b435e98-08cb-4464-bf08-32f95e011d05" -> "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="child-of"];
+    "course-of-action--e5e6818b-d525-4ade-8d2e-11e4664731e6" -> "attack-pattern--4b435e98-08cb-4464-bf08-32f95e011d05" [label="mitigates"];
+    "course-of-action--b1261793-b0f9-4ad7-90fb-d3f6a464ccfe" -> "attack-pattern--4b435e98-08cb-4464-bf08-32f95e011d05" [label="mitigates"];
+}

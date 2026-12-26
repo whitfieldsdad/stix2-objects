@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+        "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="T0815: Denial of View"];
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter"];
+        "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="T0838: Modify Alarm Settings"];
+        "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" [label="T0848: Rogue Master"];
+        "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="T0860: Wireless Compromise"];
+        "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="T0864: Transient Cyber Asset"];
+        "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression"];
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" [label="T1692.002: Reporting Message"];
+    }
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="uses"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--527106b3-95a2-4ed2-bf89-db7f0e4d0da0" [label="uses"];
+}

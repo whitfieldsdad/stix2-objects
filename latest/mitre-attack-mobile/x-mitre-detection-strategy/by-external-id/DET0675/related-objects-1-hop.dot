@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ac9d1b33-cfba-415e-aef2-c4c0b359ed5f" [label="DET0675: Detection of Location Tracking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--83b759ca-097c-4d9f-926b-fb41e0740644" [label="AN1776: Analytic 1776"];
+        "x-mitre-analytic--f34fef81-f714-4e26-ae99-3c970959cd0d" [label="AN1777: Analytic 1777"];
+    }
+    "x-mitre-analytic--83b759ca-097c-4d9f-926b-fb41e0740644" -> "x-mitre-detection-strategy--ac9d1b33-cfba-415e-aef2-c4c0b359ed5f" [label="related-to"];
+    "x-mitre-analytic--f34fef81-f714-4e26-ae99-3c970959cd0d" -> "x-mitre-detection-strategy--ac9d1b33-cfba-415e-aef2-c4c0b359ed5f" [label="related-to"];
+    "x-mitre-detection-strategy--ac9d1b33-cfba-415e-aef2-c4c0b359ed5f" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="detects"];
+}

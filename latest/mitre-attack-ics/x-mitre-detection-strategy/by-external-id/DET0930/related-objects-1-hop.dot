@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4a2e4d0b-dd28-4b0d-8b83-8c9e66826c62" [label="DET0930: Behavioral Detection of Windows Command Shell Execution in ICS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--98e017f6-93cd-46d0-8923-13a7697965a7" [label="AN2087: Analytic 2087"];
+    }
+    "x-mitre-analytic--98e017f6-93cd-46d0-8923-13a7697965a7" -> "x-mitre-detection-strategy--4a2e4d0b-dd28-4b0d-8b83-8c9e66826c62" [label="related-to"];
+    "x-mitre-detection-strategy--4a2e4d0b-dd28-4b0d-8b83-8c9e66826c62" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="detects"];
+}

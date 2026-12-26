@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" [label="CAPEC-613: WiFi SSID Tracking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5f1ca11f-4c92-41c1-84e6-0f6af4787884" [label="coa-613-0"];
+        "course-of-action--22c53c7d-593e-4ede-b12d-dad35f67f7e3" [label="coa-613-1"];
+    }
+    "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "course-of-action--5f1ca11f-4c92-41c1-84e6-0f6af4787884" -> "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" [label="mitigates"];
+    "course-of-action--22c53c7d-593e-4ede-b12d-dad35f67f7e3" -> "attack-pattern--11d7e0d6-5655-4fc7-aee8-e2e0fc6c5088" [label="mitigates"];
+}

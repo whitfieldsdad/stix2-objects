@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--132ead25-5d93-4616-9847-a4c37d33d3e6" [label="DET0678: Detection of Data Encrypted for Impact", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="T1471: Data Encrypted for Impact"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c37bba44-9ca2-4444-8ee9-7cab0b2fd5fd" [label="AN1781: Analytic 1781"];
+    }
+    "x-mitre-analytic--c37bba44-9ca2-4444-8ee9-7cab0b2fd5fd" -> "x-mitre-detection-strategy--132ead25-5d93-4616-9847-a4c37d33d3e6" [label="related-to"];
+    "x-mitre-detection-strategy--132ead25-5d93-4616-9847-a4c37d33d3e6" -> "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="detects"];
+}

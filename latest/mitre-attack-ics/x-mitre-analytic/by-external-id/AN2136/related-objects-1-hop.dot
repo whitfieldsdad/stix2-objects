@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6e73b9c1-482d-44c7-b25b-e9b99764e987" [label="AN2136: Analytic 2136", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c0e6c96d-8605-407a-9bce-628e7853b07f" [label="DET0746: Detection of Spoof Reporting Message"];
+    }
+    "x-mitre-analytic--6e73b9c1-482d-44c7-b25b-e9b99764e987" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--6e73b9c1-482d-44c7-b25b-e9b99764e987" -> "x-mitre-detection-strategy--c0e6c96d-8605-407a-9bce-628e7853b07f" [label="related-to"];
+}

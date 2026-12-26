@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d5e0c12f-6086-491d-86e5-e10a14d1f947" [label="CAPEC-124: Shared Resource Manipulation"];
+        "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="CAPEC-141: Cache Poisoning"];
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="CAPEC-184: Software Integrity Attack"];
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+        "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" [label="CAPEC-696: Load Value Injection"];
+        "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="CAPEC-74: Manipulating State"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b9126a5e-0a53-42a6-9605-92e09bea13d2" [label="coa-663-0"];
+        "course-of-action--58b2d339-c160-4d96-b0fa-3e4dba290713" [label="coa-663-1"];
+        "course-of-action--3f5fcaf8-e704-4973-b9d1-748021eb261f" [label="coa-663-2"];
+        "course-of-action--cba702aa-e3c0-4659-b0a4-5884aa8b6ed5" [label="coa-663-3"];
+        "course-of-action--d4954d97-b73a-4bed-952e-83b9a609fc81" [label="coa-663-4"];
+        "course-of-action--a18a858a-e419-47d9-92aa-3db4c41c67fe" [label="coa-663-5"];
+        "course-of-action--6acfbc2d-97e0-447f-a683-2eebc9157e84" [label="coa-663-6"];
+    }
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--d5e0c12f-6086-491d-86e5-e10a14d1f947" [label="peer-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="can-precede"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="peer-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="child-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="peer-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="child-of"];
+    "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="child-of"];
+    "course-of-action--b9126a5e-0a53-42a6-9605-92e09bea13d2" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--58b2d339-c160-4d96-b0fa-3e4dba290713" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--3f5fcaf8-e704-4973-b9d1-748021eb261f" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--cba702aa-e3c0-4659-b0a4-5884aa8b6ed5" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--d4954d97-b73a-4bed-952e-83b9a609fc81" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--a18a858a-e419-47d9-92aa-3db4c41c67fe" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+    "course-of-action--6acfbc2d-97e0-447f-a683-2eebc9157e84" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="mitigates"];
+}

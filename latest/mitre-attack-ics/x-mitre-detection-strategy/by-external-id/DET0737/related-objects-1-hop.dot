@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3ea60ac7-87a3-4033-9089-258941d8388a" [label="DET0737: Detection of Brute Force I/O", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8e7089d3-fba2-44f8-94a8-9a79c53920c4" [label="T0806: Brute Force I/O"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--77857bc3-6a38-4826-8109-30facf6c23ec" [label="AN1870: Analytic 1870"];
+        "x-mitre-analytic--4be2c353-ef8d-4bb4-b973-4cae602f627f" [label="AN2130: Analytic 2130"];
+        "x-mitre-analytic--49d64aa5-8804-45c9-99d9-b0729f3dc58c" [label="AN2207: Analytic 2207"];
+    }
+    "x-mitre-analytic--77857bc3-6a38-4826-8109-30facf6c23ec" -> "x-mitre-detection-strategy--3ea60ac7-87a3-4033-9089-258941d8388a" [label="related-to"];
+    "x-mitre-analytic--4be2c353-ef8d-4bb4-b973-4cae602f627f" -> "x-mitre-detection-strategy--3ea60ac7-87a3-4033-9089-258941d8388a" [label="related-to"];
+    "x-mitre-analytic--49d64aa5-8804-45c9-99d9-b0729f3dc58c" -> "x-mitre-detection-strategy--3ea60ac7-87a3-4033-9089-258941d8388a" [label="related-to"];
+    "x-mitre-detection-strategy--3ea60ac7-87a3-4033-9089-258941d8388a" -> "attack-pattern--8e7089d3-fba2-44f8-94a8-9a79c53920c4" [label="detects"];
+}

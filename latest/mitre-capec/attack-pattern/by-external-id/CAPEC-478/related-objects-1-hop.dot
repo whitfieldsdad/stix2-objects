@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" [label="CAPEC-478: Modification of Windows Service Configuration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="CAPEC-203: Manipulate Registry Information"];
+        "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="T1543.003: Windows Service"];
+        "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="T1574.011: Services Registry Permissions Weakness"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--25c25dbf-033d-40de-8314-255ce51d1e3d" [label="coa-478-0"];
+    }
+    "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" -> "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32" [label="related-to"];
+    "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" -> "attack-pattern--17cc750b-e95b-4d7d-9dde-49e0de24148c" [label="related-to"];
+    "course-of-action--25c25dbf-033d-40de-8314-255ce51d1e3d" -> "attack-pattern--93bedd5b-70cc-48a0-a7c9-09b3800bd6bc" [label="mitigates"];
+}

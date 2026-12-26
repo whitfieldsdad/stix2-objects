@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ce75149a-6882-4b07-8841-db9d6a9ec20d" [label="CAPEC-261: Fuzzing for garnering other adjacent user/sensitive data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" [label="CAPEC-54: Query System for Information"];
+    }
+    "attack-pattern--ce75149a-6882-4b07-8841-db9d6a9ec20d" -> "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" [label="child-of"];
+}

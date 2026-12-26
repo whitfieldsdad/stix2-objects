@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--37c50db7-2081-4e24-91d0-787e091ea75a" [label="DET0668: Detection of Screen Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--73c26732-6422-4081-8b63-6d0ae93d449e" [label="T1513: Screen Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--427fe5c7-1b91-4d71-ae2c-6840d128f0bd" [label="AN1764: Analytic 1764"];
+    }
+    "x-mitre-analytic--427fe5c7-1b91-4d71-ae2c-6840d128f0bd" -> "x-mitre-detection-strategy--37c50db7-2081-4e24-91d0-787e091ea75a" [label="related-to"];
+    "x-mitre-detection-strategy--37c50db7-2081-4e24-91d0-787e091ea75a" -> "attack-pattern--73c26732-6422-4081-8b63-6d0ae93d449e" [label="detects"];
+}

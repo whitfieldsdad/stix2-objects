@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="CAPEC-216: Communication Channel Manipulation"];
+        "attack-pattern--9b939586-fbef-4343-94f0-0046124e3e7f" [label="CAPEC-219: XML Routing Detour Attacks"];
+        "attack-pattern--2a8a634e-cf1f-4b2e-9a71-1ab8e6bb16d0" [label="CAPEC-383: Harvesting Information via API Event Monitoring"];
+        "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="CAPEC-384: Application API Message Manipulation via Man-in-the-Middle"];
+        "attack-pattern--9df3addd-7bea-44e5-be63-4cc46d64fbea" [label="CAPEC-386: Application API Navigation Remapping"];
+        "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" [label="CAPEC-466: Leveraging Active Adversary in the Middle Attacks to Bypass Same Origin Policy"];
+        "attack-pattern--558870ad-9433-4e39-a0b0-d9b5c4691862" [label="CAPEC-662: Adversary in the Browser (AiTB)"];
+        "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="CAPEC-668: Key Negotiation of Bluetooth Attack (KNOB)"];
+        "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="CAPEC-697: DHCP Spoofing"];
+        "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" [label="CAPEC-701: Browser in the Middle (BiTM)"];
+        "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="T1557: Adversary-in-the-Middle"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7e959f1b-27b5-47ae-a7b5-4c2d7706b8f4" [label="coa-94-0"];
+        "course-of-action--6b5dd988-67a1-4705-bdfb-a93f761103d0" [label="coa-94-1"];
+        "course-of-action--667b8791-5eee-4dfc-86ae-fb68a7b5b8ca" [label="coa-94-2"];
+        "course-of-action--45042a19-1cd7-40b5-a3bf-d96506a0cf28" [label="coa-94-3"];
+    }
+    "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="can-precede"];
+    "attack-pattern--9b939586-fbef-4343-94f0-0046124e3e7f" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--2a8a634e-cf1f-4b2e-9a71-1ab8e6bb16d0" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="can-precede"];
+    "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--9df3addd-7bea-44e5-be63-4cc46d64fbea" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--797a5be6-23ff-41bb-be85-51a9976867dd" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--558870ad-9433-4e39-a0b0-d9b5c4691862" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="can-precede"];
+    "attack-pattern--3491dd54-d586-4f3d-80c1-9576ee48236b" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="child-of"];
+    "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="can-precede"];
+    "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" -> "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="can-precede"];
+    "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" -> "attack-pattern--035bb001-ab69-4a0b-9f6c-2de8b09e1b9d" [label="related-to"];
+    "course-of-action--7e959f1b-27b5-47ae-a7b5-4c2d7706b8f4" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="mitigates"];
+    "course-of-action--6b5dd988-67a1-4705-bdfb-a93f761103d0" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="mitigates"];
+    "course-of-action--667b8791-5eee-4dfc-86ae-fb68a7b5b8ca" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="mitigates"];
+    "course-of-action--45042a19-1cd7-40b5-a3bf-d96506a0cf28" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="mitigates"];
+}

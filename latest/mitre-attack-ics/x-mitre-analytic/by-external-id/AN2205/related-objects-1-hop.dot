@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--49d68949-cdc8-4364-9700-7786f4d08871" [label="AN2205: Analytic 2205", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--527668a3-cc0c-48c2-856a-a45615817366" [label="DET0912: Detection of Block Wi-Fi"];
+    }
+    "x-mitre-analytic--49d68949-cdc8-4364-9700-7786f4d08871" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--49d68949-cdc8-4364-9700-7786f4d08871" -> "x-mitre-detection-strategy--527668a3-cc0c-48c2-856a-a45615817366" [label="related-to"];
+}

@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="CAPEC-440: Hardware Integrity Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fdf61d51-9432-47d3-9376-7cf51fc86176" [label="CAPEC-401: Physically Hacking Hardware"];
+        "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="CAPEC-534: Malicious Hardware Update"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+        "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="T1200: Hardware Additions"];
+    }
+    "attack-pattern--fdf61d51-9432-47d3-9376-7cf51fc86176" -> "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="child-of"];
+    "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" -> "attack-pattern--d40239b3-05ff-46d8-9bdd-b46d13463ef9" [label="related-to"];
+    "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" -> "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="child-of"];
+}

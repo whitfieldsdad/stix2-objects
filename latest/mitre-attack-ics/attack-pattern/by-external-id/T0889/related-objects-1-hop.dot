@@ -1,0 +1,53 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" [label="C0066: 2026 U.S. Water Utilities Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" [label="M0800: Authorization Enforcement"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" [label="M0945: Code Signing"];
+        "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" [label="M0947: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--4dcff507-5af8-47ce-964a-8d9569e9ccfe" [label="S1006: PLC-Blaster"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7f41ed29-fdc6-4c28-ba10-9de1aa129f7e" [label="DET0783: Detection of Modify Program"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="TA0110: Persistence"];
+    }
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="uses"];
+    "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="uses"];
+    "malware--4dcff507-5af8-47ce-964a-8d9569e9ccfe" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="uses"];
+    "x-mitre-detection-strategy--7f41ed29-fdc6-4c28-ba10-9de1aa129f7e" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="detects"];
+}

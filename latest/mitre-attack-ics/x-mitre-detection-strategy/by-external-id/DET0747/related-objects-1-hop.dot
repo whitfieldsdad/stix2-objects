@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ae24274b-0e20-451e-a883-6eeb0e8e7d00" [label="DET0747: Detection of Manipulation of Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="T0831: Manipulation of Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--383a1a1c-8ecf-4909-9237-14a1f4fc4179" [label="AN1880: Analytic 1880"];
+    }
+    "x-mitre-analytic--383a1a1c-8ecf-4909-9237-14a1f4fc4179" -> "x-mitre-detection-strategy--ae24274b-0e20-451e-a883-6eeb0e8e7d00" [label="related-to"];
+    "x-mitre-detection-strategy--ae24274b-0e20-451e-a883-6eeb0e8e7d00" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="detects"];
+}

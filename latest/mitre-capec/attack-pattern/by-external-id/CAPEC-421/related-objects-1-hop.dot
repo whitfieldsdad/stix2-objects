@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--effcb600-1cb5-4601-baa6-cb8fc02d586c" [label="CAPEC-421: Influence Perception of Authority", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="CAPEC-417: Influence Perception"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" [label="coa-417-0"];
+    }
+    "attack-pattern--effcb600-1cb5-4601-baa6-cb8fc02d586c" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" -> "attack-pattern--effcb600-1cb5-4601-baa6-cb8fc02d586c" [label="mitigates"];
+}

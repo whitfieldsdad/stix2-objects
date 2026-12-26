@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="CAPEC-122: Privilege Abuse"];
+        "attack-pattern--64d83978-33f0-48c7-a375-b58fcb0556cd" [label="CAPEC-177: Create files with the same name as files protected with a higher classification"];
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs"];
+        "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="CAPEC-233: Privilege Escalation"];
+        "attack-pattern--bc6411c8-18eb-4aa4-8643-a87a42813996" [label="CAPEC-263: Force Use of Corrupted Files"];
+        "attack-pattern--9d076056-3719-4afc-94f4-5d16aaee50a3" [label="CAPEC-562: Modify Shared File"];
+        "attack-pattern--80604cc1-88b5-4e55-846e-01cfc67966b2" [label="CAPEC-563: Add Malicious File to Shared Webroot"];
+        "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" [label="CAPEC-642: Replace Binaries"];
+        "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" [label="CAPEC-650: Upload a Web Shell to a Web Server"];
+        "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="T1574.005: Executable Installer File Permissions Weakness"];
+        "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="T1574.010: Services File Permissions Weakness"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" [label="coa-126-5"];
+        "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" [label="coa-126-8"];
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+    }
+    "attack-pattern--64d83978-33f0-48c7-a375-b58fcb0556cd" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" -> "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="child-of"];
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="can-precede"];
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="related-to"];
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" -> "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="related-to"];
+    "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="can-precede"];
+    "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="can-precede"];
+    "attack-pattern--bc6411c8-18eb-4aa4-8643-a87a42813996" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--9d076056-3719-4afc-94f4-5d16aaee50a3" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--80604cc1-88b5-4e55-846e-01cfc67966b2" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="mitigates"];
+    "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="mitigates"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="mitigates"];
+}

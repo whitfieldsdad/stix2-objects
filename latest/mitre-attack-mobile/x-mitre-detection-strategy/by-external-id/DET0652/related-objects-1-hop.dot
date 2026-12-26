@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="DET0652: Detection of Application Versioning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="T1661: Application Versioning"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3fe80400-0e8c-4ffa-8233-cebf7511613c" [label="AN1735: Analytic 1735"];
+        "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" [label="AN1736: Analytic 1736"];
+    }
+    "x-mitre-analytic--3fe80400-0e8c-4ffa-8233-cebf7511613c" -> "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="related-to"];
+    "x-mitre-analytic--095c16b2-3d9a-445a-82a4-fa7affd928f5" -> "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" [label="related-to"];
+    "x-mitre-detection-strategy--debfadd8-1df0-43b1-ae16-5f893dfc8bf3" -> "attack-pattern--28fdd23d-aee3-4afe-bc3f-5f1f52929258" [label="detects"];
+}

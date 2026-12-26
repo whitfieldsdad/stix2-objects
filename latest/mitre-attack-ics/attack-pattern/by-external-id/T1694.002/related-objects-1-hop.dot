@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="T1694.002: Hardcoded Credentials", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" [label="T1694: Insecure Credentials"];
+        "attack-pattern--c9a8d958-fcdb-40d2-af4c-461c8031651a" [label="attack-pattern--c9a8d958-fcdb-40d2-af4c-461c8031651a"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" [label="M0801: Access Management"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b" [label="S1045: INCONTROLLER"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="A0013: Field I/O"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--de675cf4-144e-485c-a761-c72ebcb9e2bc" [label="DET0798: Detection of Hardcoded Credentials"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--51c25a9e-8615-40c0-8afd-1da578847924" [label="TA0109: Lateral Movement"];
+        "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="TA0110: Persistence"];
+    }
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" -> "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" [label="subtechnique-of"];
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" -> "x-mitre-asset--2b676abd-8263-49ea-81a4-78a7e1f776fe" [label="targets"];
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" -> "x-mitre-tactic--51c25a9e-8615-40c0-8afd-1da578847924" [label="related-to"];
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--c9a8d958-fcdb-40d2-af4c-461c8031651a" -> "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="revoked-by"];
+    "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" -> "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="uses"];
+    "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b" -> "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="uses"];
+    "x-mitre-detection-strategy--de675cf4-144e-485c-a761-c72ebcb9e2bc" -> "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="detects"];
+}

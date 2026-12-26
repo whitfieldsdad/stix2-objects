@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="CAPEC-504: Task Impersonation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="CAPEC-173: Action Spoofing"];
+        "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" [label="CAPEC-654: Credential Prompt Impersonation"];
+        "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="T1036.004: Masquerade Task or Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c40d7d86-ab26-4e1a-9b9b-e3496f0f36fc" [label="coa-504-0"];
+    }
+    "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" -> "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c" [label="related-to"];
+    "attack-pattern--f7a0e7bd-d24a-4390-b365-9e71f22e4e06" -> "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="child-of"];
+    "course-of-action--c40d7d86-ab26-4e1a-9b9b-e3496f0f36fc" -> "attack-pattern--1995c522-a25d-46e4-b024-65172771a692" [label="mitigates"];
+}

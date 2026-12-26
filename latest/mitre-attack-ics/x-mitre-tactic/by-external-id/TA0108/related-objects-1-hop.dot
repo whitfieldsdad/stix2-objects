@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="TA0108: Initial Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="T0817: Drive-by Compromise"];
+        "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="T0819: Exploit Public-Facing Application"];
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" [label="T0847: Replication Through Removable Media"];
+        "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" [label="T0848: Rogue Master"];
+        "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="T0860: Wireless Compromise"];
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+        "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="T0864: Transient Cyber Asset"];
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+        "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="T0866: Exploitation of Remote Services"];
+        "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="T0883: Internet Accessible Device"];
+        "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="T0886: Remote Services"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+}

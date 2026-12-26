@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="T0852: Screen Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" [label="M0816: Mitigation Limited or Not Effective"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" [label="G0064: APT33"];
+        "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae" [label="G1000: ALLANITE"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="A0012: Jump Host"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3e884c49-75ca-449e-83cb-3517ee88e0f1" [label="DET0751: Detection of Screen Capture"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="TA0100: Collection"];
+    }
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" -> "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="targets"];
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="uses"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="mitigates"];
+    "intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="uses"];
+    "intrusion-set--190242d7-73fc-4738-af68-20162f7a5aae" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="uses"];
+    "x-mitre-detection-strategy--3e884c49-75ca-449e-83cb-3517ee88e0f1" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="detects"];
+}

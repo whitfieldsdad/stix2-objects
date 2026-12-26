@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--337c4e2a-21a7-4d9a-bfee-9efd6cebf0e5" [label="M0803: Data Loss Prevention"];
+        "course-of-action--99c746d7-a08a-4169-94f9-b8c0dad716fa" [label="M0809: Operational Information Confidentiality"];
+        "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" [label="M0922: Restrict File and Directory Permissions"];
+        "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" [label="M0941: Encrypt Sensitive Information"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--68dca94f-c11d-421e-9287-7c501108e18c" [label="S0038: Duqu"];
+        "malware--ff6840c9-4c87-4d07-bbb6-9f50aa33d498" [label="S0143: Flame"];
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+        "malware--a4a98eab-b691-45d9-8c48-869ef8fefd57" [label="S1000: ACAD/Medre.A"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" [label="DET0732: Detection of Theft of Operational Information"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "course-of-action--337c4e2a-21a7-4d9a-bfee-9efd6cebf0e5" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "course-of-action--99c746d7-a08a-4169-94f9-b8c0dad716fa" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "malware--68dca94f-c11d-421e-9287-7c501108e18c" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "malware--ff6840c9-4c87-4d07-bbb6-9f50aa33d498" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "malware--a4a98eab-b691-45d9-8c48-869ef8fefd57" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="detects"];
+}

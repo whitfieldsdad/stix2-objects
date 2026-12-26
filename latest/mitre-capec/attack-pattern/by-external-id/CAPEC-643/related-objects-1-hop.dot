@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" [label="CAPEC-643: Identify Shared Files/Directories on System", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="CAPEC-165: File Manipulation"];
+        "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="CAPEC-309: Network Topology Mapping"];
+        "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="CAPEC-545: Pull Data from System Resources"];
+        "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="CAPEC-561: Windows Admin Shares with Stolen Credentials"];
+        "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="T1135: Network Share Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--60e5229d-6c9b-4ea1-a862-7a6797b8c070" [label="coa-643-0"];
+    }
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="can-precede"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="can-precede"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f" [label="related-to"];
+    "course-of-action--60e5229d-6c9b-4ea1-a862-7a6797b8c070" -> "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" [label="mitigates"];
+}

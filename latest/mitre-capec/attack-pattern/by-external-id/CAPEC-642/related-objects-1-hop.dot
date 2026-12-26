@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" [label="CAPEC-642: Replace Binaries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+        "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="T1505.005: Terminal Services DLL"];
+        "attack-pattern--960c3c86-1480-4d72-b4e0-8c242e84a5c5" [label="T1554: Compromise Host Software Binary"];
+        "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="T1574.005: Executable Installer File Permissions Weakness"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d9181e23-1afd-428e-a52a-e276bea7a05c" [label="coa-642-0"];
+    }
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="related-to"];
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" -> "attack-pattern--960c3c86-1480-4d72-b4e0-8c242e84a5c5" [label="related-to"];
+    "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" -> "attack-pattern--70d81154-b187-45f9-8ec5-295d01255979" [label="related-to"];
+    "course-of-action--d9181e23-1afd-428e-a52a-e276bea7a05c" -> "attack-pattern--15e6b769-4cbd-4c39-b774-b45673fd55de" [label="mitigates"];
+}

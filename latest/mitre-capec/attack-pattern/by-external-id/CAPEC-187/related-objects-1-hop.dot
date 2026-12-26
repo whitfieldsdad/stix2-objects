@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--82c8819d-01ad-4e23-a715-f92f2333c009" [label="CAPEC-187: Malicious Automated Software Update via Redirection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="CAPEC-186: Malicious Software Update"];
+        "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="T1072: Software Deployment Tools"];
+    }
+    "attack-pattern--82c8819d-01ad-4e23-a715-f92f2333c009" -> "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="child-of"];
+    "attack-pattern--82c8819d-01ad-4e23-a715-f92f2333c009" -> "attack-pattern--92a78814-b191-47ca-909c-1ccfe3777414" [label="related-to"];
+}

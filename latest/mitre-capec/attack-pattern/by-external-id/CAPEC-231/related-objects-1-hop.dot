@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="CAPEC-231: Oversized Serialized Data Payloads", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+        "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" [label="CAPEC-221: Data Serialization External Entities Blowup"];
+        "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" [label="CAPEC-229: Serialized Data Parameter Blowup"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7ca13542-450d-4218-bd44-e0cf51b2ecc3" [label="coa-230-1"];
+        "course-of-action--e235322d-0b83-4799-860a-2681f51d6ea5" [label="coa-231-0"];
+        "course-of-action--c7172552-a553-4ec3-ac05-d847c8f293e5" [label="coa-231-2"];
+        "course-of-action--94c30519-b707-419d-b628-0f08718b908b" [label="coa-231-3"];
+    }
+    "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="child-of"];
+    "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="child-of"];
+    "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "course-of-action--7ca13542-450d-4218-bd44-e0cf51b2ecc3" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="mitigates"];
+    "course-of-action--e235322d-0b83-4799-860a-2681f51d6ea5" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="mitigates"];
+    "course-of-action--c7172552-a553-4ec3-ac05-d847c8f293e5" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="mitigates"];
+    "course-of-action--94c30519-b707-419d-b628-0f08718b908b" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="mitigates"];
+}

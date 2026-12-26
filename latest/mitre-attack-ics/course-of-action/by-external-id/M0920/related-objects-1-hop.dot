@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--6a02e38a-9629-40c0-8c7d-e98e3470315c" [label="M0920: SSL/TLS Inspection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="T0884: Connection Proxy"];
+    }
+    "course-of-action--6a02e38a-9629-40c0-8c7d-e98e3470315c" -> "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="mitigates"];
+}

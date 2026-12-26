@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="CAPEC-35: Leverage Executable Code in Non-Executable Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--521348c2-b1df-492f-ac83-1f3ffe102046" [label="CAPEC-23: File Content Injection"];
+        "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="CAPEC-636: Hiding Malicious Data or Code within Files"];
+        "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="CAPEC-75: Manipulating Writeable Configuration Files"];
+        "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="T1027.006: HTML Smuggling"];
+        "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="T1027.009: Embedded Payloads"];
+        "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" [label="T1564.009: Resource Forking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" [label="coa-126-5"];
+        "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" [label="coa-126-8"];
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--601142e9-0c7b-4920-a60c-6abe2514f692" [label="coa-35-3"];
+        "course-of-action--2e6ab888-a935-4b5d-9efa-891f4cdf1b32" [label="coa-35-4"];
+    }
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--521348c2-b1df-492f-ac83-1f3ffe102046" [label="peer-of"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="child-of"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--08c74bd3-c5ad-4d6c-a8bb-bb93d7503ddb" [label="peer-of"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--d4dc46e3-5ba5-45b9-8204-010867cacfcb" [label="related-to"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1" [label="related-to"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--b22e5153-ac28-4cc6-865c-2054e36285cb" [label="related-to"];
+    "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" -> "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="mitigates"];
+    "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" -> "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="mitigates"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="mitigates"];
+    "course-of-action--601142e9-0c7b-4920-a60c-6abe2514f692" -> "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="mitigates"];
+    "course-of-action--2e6ab888-a935-4b5d-9efa-891f4cdf1b32" -> "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="mitigates"];
+}

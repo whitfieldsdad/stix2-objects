@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--57970b21-17a5-4536-a089-5277ebc575f9" [label="DET0932: Behavioral Detection of Visual Basic Execution in ICS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--0a622741-8425-4d8a-8e04-4631a7e049bf" [label="AN2091: Analytic 2091"];
+    }
+    "x-mitre-analytic--0a622741-8425-4d8a-8e04-4631a7e049bf" -> "x-mitre-detection-strategy--57970b21-17a5-4536-a089-5277ebc575f9" [label="related-to"];
+    "x-mitre-detection-strategy--57970b21-17a5-4536-a089-5277ebc575f9" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="detects"];
+}

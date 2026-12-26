@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--12a7802a-b0c2-4823-b03d-e59b2c4bc4de" [label="DET0612: Detection of Input Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d1f1337e-aea7-454c-86bd-482a98ffaf62" [label="T1516: Input Injection"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dda0e909-cceb-40eb-bff0-6bd0cd74e638" [label="AN1666: Analytic 1666"];
+    }
+    "x-mitre-analytic--dda0e909-cceb-40eb-bff0-6bd0cd74e638" -> "x-mitre-detection-strategy--12a7802a-b0c2-4823-b03d-e59b2c4bc4de" [label="related-to"];
+    "x-mitre-detection-strategy--12a7802a-b0c2-4823-b03d-e59b2c4bc4de" -> "attack-pattern--d1f1337e-aea7-454c-86bd-482a98ffaf62" [label="detects"];
+}

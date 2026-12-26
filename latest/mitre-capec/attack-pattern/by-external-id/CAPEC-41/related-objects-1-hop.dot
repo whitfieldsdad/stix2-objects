@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" [label="CAPEC-41: Using Meta-characters in E-mail Headers to Inject Malicious Payloads", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3e3f4570-827b-4e0e-859b-00a4b13a1a65" [label="CAPEC-134: Email Injection"];
+        "attack-pattern--7f0f7de2-bf09-4f60-86bb-6933192b7128" [label="CAPEC-242: Code Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--361f2be0-52ef-4735-8cc4-8a426c93ca0b" [label="coa-41-0"];
+        "course-of-action--b3921afe-87f5-45f4-9cd6-6f64aa39debb" [label="coa-41-1"];
+        "course-of-action--06350ba3-c63f-43d3-85a9-3d4be370deba" [label="coa-41-2"];
+    }
+    "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" -> "attack-pattern--3e3f4570-827b-4e0e-859b-00a4b13a1a65" [label="child-of"];
+    "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" -> "attack-pattern--7f0f7de2-bf09-4f60-86bb-6933192b7128" [label="child-of"];
+    "course-of-action--361f2be0-52ef-4735-8cc4-8a426c93ca0b" -> "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" [label="mitigates"];
+    "course-of-action--b3921afe-87f5-45f4-9cd6-6f64aa39debb" -> "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" [label="mitigates"];
+    "course-of-action--06350ba3-c63f-43d3-85a9-3d4be370deba" -> "attack-pattern--30047c4f-cbf1-48ff-906c-3c6d58feb1a1" [label="mitigates"];
+}

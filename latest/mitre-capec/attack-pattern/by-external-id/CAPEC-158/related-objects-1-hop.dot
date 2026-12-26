@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="CAPEC-158: Sniffing Network Traffic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks"];
+        "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="CAPEC-697: DHCP Spoofing"];
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+        "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--26edfe3d-53cd-4d09-abbf-84ee7c48236f" [label="coa-158-0"];
+        "course-of-action--3ca8bdc8-6a37-4294-acfe-2e658e9e0fe6" [label="coa-158-1"];
+    }
+    "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="related-to"];
+    "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="related-to"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="can-precede"];
+    "course-of-action--26edfe3d-53cd-4d09-abbf-84ee7c48236f" -> "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="mitigates"];
+    "course-of-action--3ca8bdc8-6a37-4294-acfe-2e658e9e0fe6" -> "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="mitigates"];
+}

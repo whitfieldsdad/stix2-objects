@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="CAPEC-300: Port Scanning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--ef825216-5e5d-43e4-87bf-edcf278fd8c1" [label="CAPEC-287: TCP SYN Scan"];
+        "attack-pattern--f07a5f59-d27b-4cb4-8c85-43cacef3cbed" [label="CAPEC-301: TCP Connect Scan"];
+        "attack-pattern--463e4ea5-f86f-4b87-af11-2fd96f2fab4f" [label="CAPEC-302: TCP FIN Scan"];
+        "attack-pattern--16a18e0c-676c-4fac-89c7-6a7ab96666f4" [label="CAPEC-303: TCP Xmas Scan"];
+        "attack-pattern--966f2983-596b-4e3b-b809-52f5576478c9" [label="CAPEC-304: TCP Null Scan"];
+        "attack-pattern--4015afd1-0f49-4727-83f0-1855533c7de2" [label="CAPEC-305: TCP ACK Scan"];
+        "attack-pattern--382af8ef-e37e-45d6-818a-cb273ea29f37" [label="CAPEC-306: TCP Window Scan"];
+        "attack-pattern--6d2a085c-4a06-4bd2-8998-ba78a4302ab0" [label="CAPEC-307: TCP RPC Scan"];
+        "attack-pattern--074a7522-162a-4656-8c50-36ce5ee5adc6" [label="CAPEC-308: UDP Scan"];
+        "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="T1046: Network Service Discovery"];
+    }
+    "attack-pattern--ef825216-5e5d-43e4-87bf-edcf278fd8c1" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" -> "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88" [label="related-to"];
+    "attack-pattern--f07a5f59-d27b-4cb4-8c85-43cacef3cbed" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--463e4ea5-f86f-4b87-af11-2fd96f2fab4f" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--16a18e0c-676c-4fac-89c7-6a7ab96666f4" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--966f2983-596b-4e3b-b809-52f5576478c9" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--4015afd1-0f49-4727-83f0-1855533c7de2" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--382af8ef-e37e-45d6-818a-cb273ea29f37" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--6d2a085c-4a06-4bd2-8998-ba78a4302ab0" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+    "attack-pattern--074a7522-162a-4656-8c50-36ce5ee5adc6" -> "attack-pattern--9ca34308-a8e4-40b6-becd-3ff95bac628a" [label="child-of"];
+}

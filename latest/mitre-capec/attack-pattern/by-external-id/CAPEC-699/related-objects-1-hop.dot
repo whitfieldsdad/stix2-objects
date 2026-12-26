@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="CAPEC-699: Eavesdropping on a Monitor", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="CAPEC-651: Eavesdropping"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--6861ed58-d0bb-4b79-a234-6d3871f68301" [label="coa-699-0"];
+        "course-of-action--afe1a16a-adf0-4319-8534-47f561dfe668" [label="coa-699-1"];
+        "course-of-action--32e62a1f-c22b-463f-86b4-d5399aa93ac5" [label="coa-699-2"];
+        "course-of-action--fd02f250-4a93-4e2e-8dc8-bd3e4abc9db8" [label="coa-699-3"];
+    }
+    "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "course-of-action--6861ed58-d0bb-4b79-a234-6d3871f68301" -> "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="mitigates"];
+    "course-of-action--afe1a16a-adf0-4319-8534-47f561dfe668" -> "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="mitigates"];
+    "course-of-action--32e62a1f-c22b-463f-86b4-d5399aa93ac5" -> "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="mitigates"];
+    "course-of-action--fd02f250-4a93-4e2e-8dc8-bd3e4abc9db8" -> "attack-pattern--28cce7ad-5437-4fae-86b0-a21ab3a0e135" [label="mitigates"];
+}

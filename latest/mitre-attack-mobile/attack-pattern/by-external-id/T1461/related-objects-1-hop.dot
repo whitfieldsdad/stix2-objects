@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="T1461: Lockscreen Bypass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--45dcbc83-4abc-4de1-b643-e528d1e9df09" [label="attack-pattern--45dcbc83-4abc-4de1-b643-e528d1e9df09"];
+        "attack-pattern--f296fc9c-2ff5-43ee-941e-6b49c438270a" [label="attack-pattern--f296fc9c-2ff5-43ee-941e-6b49c438270a"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" [label="S1083: Chameleon"];
+        "malware--ec13d292-6d8d-4c7a-b07c-a2bd2402569a" [label="S1092: Escobar"];
+        "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" [label="S1094: BRATA"];
+        "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" [label="S9006: VajraSpy"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="DET0645: Detection of Lockscreen Bypass"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "attack-pattern--45dcbc83-4abc-4de1-b643-e528d1e9df09" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="revoked-by"];
+    "attack-pattern--f296fc9c-2ff5-43ee-941e-6b49c438270a" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="revoked-by"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="mitigates"];
+    "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="uses"];
+    "malware--ec13d292-6d8d-4c7a-b07c-a2bd2402569a" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="uses"];
+    "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="uses"];
+    "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="uses"];
+    "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="detects"];
+}

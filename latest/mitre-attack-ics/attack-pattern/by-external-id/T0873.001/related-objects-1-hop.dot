@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="T0873.001: Siemens Project File Format", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="T0873: Project File Infection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" [label="M0922: Restrict File and Directory Permissions"];
+        "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" [label="M0941: Encrypt Sensitive Information"];
+        "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" [label="M0945: Code Signing"];
+        "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" [label="M0947: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="DET0906: Detection of Siemens Project File Format Infection"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="TA0110: Persistence"];
+    }
+    "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" -> "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="subtechnique-of"];
+    "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "course-of-action--f9fcb3ec-6de0-4559-8cd9-ef1c0c7d1971" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="uses"];
+    "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="detects"];
+}

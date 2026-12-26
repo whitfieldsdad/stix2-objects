@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" [label="CAPEC-43: Exploiting Multiple Input Interpretation Layers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--809958b7-bafc-4845-87c4-cab53e86cb67" [label="coa-43-0"];
+        "course-of-action--d94176ef-a1ff-499b-86b7-e94e8734ab6a" [label="coa-43-1"];
+        "course-of-action--f0f8d5a1-d4cc-4eac-b405-4af5e4a821c6" [label="coa-43-2"];
+    }
+    "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--809958b7-bafc-4845-87c4-cab53e86cb67" -> "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" [label="mitigates"];
+    "course-of-action--d94176ef-a1ff-499b-86b7-e94e8734ab6a" -> "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" [label="mitigates"];
+    "course-of-action--f0f8d5a1-d4cc-4eac-b405-4af5e4a821c6" -> "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" [label="mitigates"];
+}

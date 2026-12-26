@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="DET0903: Detection of Block Operational Technology Message", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="T1691: Block Operational Technology Message"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c556c91d-64a0-401c-9c41-18971eeca0f2" [label="AN2046: Analytic 2046"];
+        "x-mitre-analytic--da7a9116-f290-4160-a24a-930d8961ddf4" [label="AN2213: Analytic 2213"];
+        "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" [label="AN2266: Analytic 2266"];
+    }
+    "x-mitre-analytic--c556c91d-64a0-401c-9c41-18971eeca0f2" -> "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="related-to"];
+    "x-mitre-analytic--da7a9116-f290-4160-a24a-930d8961ddf4" -> "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="related-to"];
+    "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" -> "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="related-to"];
+    "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" -> "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="detects"];
+}

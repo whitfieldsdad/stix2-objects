@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a35eb10e-1168-4c77-8f46-87fa6ee40ef7" [label="CAPEC-479: Malicious Root Certificate", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+        "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="T1553.004: Install Root Certificate"];
+    }
+    "attack-pattern--a35eb10e-1168-4c77-8f46-87fa6ee40ef7" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--a35eb10e-1168-4c77-8f46-87fa6ee40ef7" -> "attack-pattern--c615231b-f253-4f58-9d47-d5b4cbdb6839" [label="related-to"];
+}

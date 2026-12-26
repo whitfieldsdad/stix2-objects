@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" [label="DET0676: Detection of GUI Input Capture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4c58b7c6-a839-4789-bda9-9de33e4d4512" [label="T1417.002: GUI Input Capture"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" [label="AN1778: Analytic 1778"];
+        "x-mitre-analytic--8062d295-9d02-40c5-9ef9-135d08c07a22" [label="AN1779: Analytic 1779"];
+    }
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" -> "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" [label="related-to"];
+    "x-mitre-analytic--8062d295-9d02-40c5-9ef9-135d08c07a22" -> "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" [label="related-to"];
+    "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" -> "attack-pattern--4c58b7c6-a839-4789-bda9-9de33e4d4512" [label="detects"];
+}

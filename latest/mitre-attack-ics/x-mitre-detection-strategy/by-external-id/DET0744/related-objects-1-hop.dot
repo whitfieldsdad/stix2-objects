@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" [label="DET0744: Detection of Transient Cyber Asset", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="T0864: Transient Cyber Asset"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9127dd4e-0994-442f-8d73-b6b2dfb1f9ac" [label="AN1877: Analytic 1877"];
+        "x-mitre-analytic--b1b08627-62b0-4ede-b07d-478be9721f5a" [label="AN2254: Analytic 2254"];
+    }
+    "x-mitre-analytic--9127dd4e-0994-442f-8d73-b6b2dfb1f9ac" -> "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" [label="related-to"];
+    "x-mitre-analytic--b1b08627-62b0-4ede-b07d-478be9721f5a" -> "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" [label="related-to"];
+    "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--72a45548-61df-47c1-a7a0-12e07ec71f37" [label="CAPEC-476: Signature Spoofing by Misrepresentation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--694ab70c-12fd-45fd-8fa9-0806c5da0396" [label="coa-476-0"];
+    }
+    "attack-pattern--72a45548-61df-47c1-a7a0-12e07ec71f37" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "course-of-action--694ab70c-12fd-45fd-8fa9-0806c5da0396" -> "attack-pattern--72a45548-61df-47c1-a7a0-12e07ec71f37" [label="mitigates"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--175f3f34-38ad-41ad-ae95-927479eacc14" [label="AN2217: Analytic 2217", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ffeac6e1-798f-41b1-8baf-2650d2ebe031" [label="DET0724: Detection of Valid Accounts"];
+    }
+    "x-mitre-analytic--175f3f34-38ad-41ad-ae95-927479eacc14" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--175f3f34-38ad-41ad-ae95-927479eacc14" -> "x-mitre-detection-strategy--ffeac6e1-798f-41b1-8baf-2650d2ebe031" [label="related-to"];
+}

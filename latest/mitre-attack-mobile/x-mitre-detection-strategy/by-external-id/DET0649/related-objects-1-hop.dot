@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--113d83d6-e0a2-44af-955d-288bd4ef21c4" [label="DET0649: Detection of Compromise Application Executable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="T1577: Compromise Application Executable"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--75c4eac4-c61c-4d02-acd9-ec8f5b6cfaff" [label="AN1730: Analytic 1730"];
+    }
+    "x-mitre-analytic--75c4eac4-c61c-4d02-acd9-ec8f5b6cfaff" -> "x-mitre-detection-strategy--113d83d6-e0a2-44af-955d-288bd4ef21c4" [label="related-to"];
+    "x-mitre-detection-strategy--113d83d6-e0a2-44af-955d-288bd4ef21c4" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="detects"];
+}

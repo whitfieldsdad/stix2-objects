@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--46421788-b6e1-4256-b351-f8beffd1afba" [label="C0028: 2015 Ukraine Electric Power Attack"];
+        "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack"];
+        "campaign--8fda050f-470d-4401-994e-35c1a6c301de" [label="C0031: Unitronics Defacement Campaign"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" [label="M0953: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--5719af9d-6b16-46f9-9b28-fb019541ddbb" [label="S0368: NotPetya"];
+        "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" [label="S0372: LockerGoga"];
+        "malware--a020a61c-423f-4195-8c46-ba1d21abba37" [label="S0446: Ryuk"];
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+        "malware--00e7d565-9883-4ee5-b642-8fd17fd6a3f5" [label="S0605: EKANS"];
+        "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" [label="S0606: Bad Rabbit"];
+        "malware--58eddbaf-7416-419a-ad7b-e65b9d4c3b55" [label="S0608: Conficker"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c7737640-99e8-4efb-90ee-39332b623b33" [label="DET0757: Detection of Loss of Productivity and Revenue"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "campaign--46421788-b6e1-4256-b351-f8beffd1afba" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="mitigates"];
+    "malware--5719af9d-6b16-46f9-9b28-fb019541ddbb" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--a020a61c-423f-4195-8c46-ba1d21abba37" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--00e7d565-9883-4ee5-b642-8fd17fd6a3f5" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--2eaa5319-5e1e-4dd7-bbc4-566fced3964a" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "malware--58eddbaf-7416-419a-ad7b-e65b9d4c3b55" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "x-mitre-detection-strategy--c7737640-99e8-4efb-90ee-39332b623b33" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="detects"];
+}

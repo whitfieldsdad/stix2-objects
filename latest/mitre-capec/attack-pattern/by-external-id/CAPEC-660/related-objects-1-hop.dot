@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="CAPEC-660: Root/Jailbreak Detection Evasion via Hooking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="CAPEC-251: Local Code Inclusion"];
+        "attack-pattern--80649f3c-d2f3-4703-9e78-e096673a7517" [label="CAPEC-661: Root/Jailbreak Detection Evasion via Debugging"];
+        "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="T1055: Process Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a26576b7-5508-45c7-b841-988783c129d3" [label="coa-660-0"];
+        "course-of-action--ab5ae276-92d5-4d92-8409-8a4400de6800" [label="coa-660-1"];
+        "course-of-action--43850af6-9f1d-4bb9-a858-9d516bf243f7" [label="coa-660-2"];
+        "course-of-action--d8677776-34d9-4dae-add9-a6e12cfc342e" [label="coa-660-3"];
+        "course-of-action--70e9b054-c49a-4250-8674-4d37b0ae027a" [label="coa-660-4"];
+    }
+    "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="child-of"];
+    "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" -> "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d" [label="related-to"];
+    "attack-pattern--80649f3c-d2f3-4703-9e78-e096673a7517" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="can-precede"];
+    "course-of-action--a26576b7-5508-45c7-b841-988783c129d3" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="mitigates"];
+    "course-of-action--ab5ae276-92d5-4d92-8409-8a4400de6800" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="mitigates"];
+    "course-of-action--43850af6-9f1d-4bb9-a858-9d516bf243f7" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="mitigates"];
+    "course-of-action--d8677776-34d9-4dae-add9-a6e12cfc342e" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="mitigates"];
+    "course-of-action--70e9b054-c49a-4250-8674-4d37b0ae027a" -> "attack-pattern--fa4feb09-657b-40a0-9edd-6187b55047e3" [label="mitigates"];
+}

@@ -1,0 +1,38 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="T1627: Execution Guardrails", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e422b6fa-4739-46b9-992e-82f1b350c780" [label="T1627.001: Geofencing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--b0a243dd-8075-42f9-86f6-64989600ed20" [label="S1215: Binary Validator"];
+        "malware--3dbef387-12df-4547-9dd3-075c7ffec9e3" [label="S9005: DocSwap"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" [label="DET0653: Detection of Execution Guardrails"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--e422b6fa-4739-46b9-992e-82f1b350c780" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="subtechnique-of"];
+    "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="mitigates"];
+    "malware--b0a243dd-8075-42f9-86f6-64989600ed20" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="uses"];
+    "malware--3dbef387-12df-4547-9dd3-075c7ffec9e3" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="uses"];
+    "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="detects"];
+}

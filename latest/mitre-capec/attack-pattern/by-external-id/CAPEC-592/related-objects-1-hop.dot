@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="CAPEC-592: Stored XSS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" [label="CAPEC-18: XSS Targeting Non-Script Elements"];
+        "attack-pattern--0e2bf24b-2931-45aa-a0e9-22eccfb310b2" [label="CAPEC-198: XSS Targeting Error Pages"];
+        "attack-pattern--b703f007-6e24-4365-b5f7-c5d249253b33" [label="CAPEC-199: XSS Using Alternate Syntax"];
+        "attack-pattern--b27e3b46-2838-4339-a570-006474c8c402" [label="CAPEC-209: XSS Using MIME Type Mismatch"];
+        "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="CAPEC-243: XSS Targeting HTML Attributes"];
+        "attack-pattern--c77ec906-0371-482e-8b14-a4a41b6b5b74" [label="CAPEC-244: XSS Targeting URI Placeholders"];
+        "attack-pattern--66b042e0-f88f-4aa5-9d87-1e71a4b3dcd8" [label="CAPEC-245: XSS Using Doubled Characters"];
+        "attack-pattern--52b5f7dc-228b-44d5-865a-e4595b227ba2" [label="CAPEC-247: XSS Using Invalid Characters"];
+        "attack-pattern--28aff255-abc8-4392-872c-61f78d4fe55b" [label="CAPEC-32: XSS Through HTTP Query Strings"];
+        "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="CAPEC-63: Cross-Site Scripting (XSS)"];
+        "attack-pattern--f156c3d0-eeb3-4e12-b075-8995c009de55" [label="CAPEC-73: User-Controlled Filename"];
+        "attack-pattern--39322012-07ba-4bfc-bac7-10891614ee3e" [label="CAPEC-86: XSS Through HTTP Headers"];
+        "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="CAPEC-93: Log Injection-Tampering-Forging"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e2d6481d-fb04-45e8-9e24-706eeca3f87d" [label="coa-19-1"];
+        "course-of-action--7dc1cd16-6e36-4b01-bee9-f089fc544d5a" [label="coa-588-0"];
+        "course-of-action--00d95d33-0be2-4026-b367-d0b3ca061978" [label="coa-592-2"];
+    }
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--0e2bf24b-2931-45aa-a0e9-22eccfb310b2" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--b703f007-6e24-4365-b5f7-c5d249253b33" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--b27e3b46-2838-4339-a570-006474c8c402" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--c77ec906-0371-482e-8b14-a4a41b6b5b74" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--66b042e0-f88f-4aa5-9d87-1e71a4b3dcd8" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--52b5f7dc-228b-44d5-865a-e4595b227ba2" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--28aff255-abc8-4392-872c-61f78d4fe55b" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" -> "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="child-of"];
+    "attack-pattern--f156c3d0-eeb3-4e12-b075-8995c009de55" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="can-precede"];
+    "attack-pattern--39322012-07ba-4bfc-bac7-10891614ee3e" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+    "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="can-precede"];
+    "course-of-action--e2d6481d-fb04-45e8-9e24-706eeca3f87d" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="mitigates"];
+    "course-of-action--7dc1cd16-6e36-4b01-bee9-f089fc544d5a" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="mitigates"];
+    "course-of-action--00d95d33-0be2-4026-b367-d0b3ca061978" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="mitigates"];
+}

@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="TA0031: Credential Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c4b96c0b-cb58-497a-a1c2-bb447d79d692" [label="T1414: Clipboard Data"];
+        "attack-pattern--b1c95426-2550-4621-8028-ceebf28b3a47" [label="T1417.001: Keylogging"];
+        "attack-pattern--4c58b7c6-a839-4789-bda9-9de33e4d4512" [label="T1417.002: GUI Input Capture"];
+        "attack-pattern--a8c31121-852b-46bd-9ba4-674ae5afe7ad" [label="T1417: Input Capture"];
+        "attack-pattern--2204c371-6100-4ae0-82f3-25c07c29772a" [label="T1453: Abuse Accessibility Features"];
+        "attack-pattern--39dd7871-f59b-495f-a9a5-3cb8cc50c9b2" [label="T1517: Access Notifications"];
+        "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain"];
+        "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="T1634: Credentials from Password Store"];
+        "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="T1635.001: URI Hijacking"];
+        "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" [label="T1635: Steal Application Access Token"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK"];
+    }
+    "attack-pattern--c4b96c0b-cb58-497a-a1c2-bb447d79d692" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--b1c95426-2550-4621-8028-ceebf28b3a47" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--4c58b7c6-a839-4789-bda9-9de33e4d4512" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--a8c31121-852b-46bd-9ba4-674ae5afe7ad" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--2204c371-6100-4ae0-82f3-25c07c29772a" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--39dd7871-f59b-495f-a9a5-3cb8cc50c9b2" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+}

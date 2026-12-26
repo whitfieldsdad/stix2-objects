@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="T1458: Replication Through Removable Media", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" [label="M1003: Lock Bootloader"];
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--326eaf7b-5784-4f08-8fc2-61fd5d5bc5fb" [label="S0312: WireLurker"];
+        "malware--507fe748-5e4a-4b45-9e9f-8b1115f4e878" [label="S0315: DualToy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" [label="DET0691: Detection of Replication Through Removable Media"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+        "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="TA0033: Lateral Movement"];
+    }
+    "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" -> "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="related-to"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "malware--326eaf7b-5784-4f08-8fc2-61fd5d5bc5fb" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="uses"];
+    "malware--507fe748-5e4a-4b45-9e9f-8b1115f4e878" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="uses"];
+    "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="detects"];
+}

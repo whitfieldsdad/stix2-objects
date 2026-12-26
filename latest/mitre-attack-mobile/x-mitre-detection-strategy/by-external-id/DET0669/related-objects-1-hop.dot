@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bd3d39c3-e5d5-4ce7-9e1b-1b9598352dc5" [label="DET0669: Detection of Domain Generation Algorithms", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd211238-f767-4599-8c0d-9dca36624626" [label="T1637.001: Domain Generation Algorithms"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a088cd64-106e-4fe2-a004-5796c574cfd0" [label="AN1765: Analytic 1765"];
+        "x-mitre-analytic--4cb75669-f88d-4374-be51-e4b99e22b64e" [label="AN1766: Analytic 1766"];
+    }
+    "x-mitre-analytic--a088cd64-106e-4fe2-a004-5796c574cfd0" -> "x-mitre-detection-strategy--bd3d39c3-e5d5-4ce7-9e1b-1b9598352dc5" [label="related-to"];
+    "x-mitre-analytic--4cb75669-f88d-4374-be51-e4b99e22b64e" -> "x-mitre-detection-strategy--bd3d39c3-e5d5-4ce7-9e1b-1b9598352dc5" [label="related-to"];
+    "x-mitre-detection-strategy--bd3d39c3-e5d5-4ce7-9e1b-1b9598352dc5" -> "attack-pattern--fd211238-f767-4599-8c0d-9dca36624626" [label="detects"];
+}

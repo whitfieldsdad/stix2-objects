@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="T1409: Stored Application Data"];
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="T1660: Phishing"];
+        "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="T1676: Linked Devices"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a0d774e4-bafc-4292-8651-3ec899391341" [label="S0555: CHEMISTGAMES"];
+    }
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "attack-pattern--a126c117-54e4-4b93-9e4f-72cc964e6760" [label="uses"];
+    "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" -> "malware--a0d774e4-bafc-4292-8651-3ec899391341" [label="uses"];
+}

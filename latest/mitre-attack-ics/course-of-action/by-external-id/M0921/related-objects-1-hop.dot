@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" [label="M0921: Restrict Web-Based Content", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="T0817: Drive-by Compromise"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+        "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="T1701.006: JavaScript"];
+    }
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="mitigates"];
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="mitigates"];
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="mitigates"];
+    "course-of-action--143b4398-3222-480a-b6a4-e131bc2d3144" -> "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="mitigates"];
+}

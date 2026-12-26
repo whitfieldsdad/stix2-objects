@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" [label="CAPEC-646: Peripheral Footprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" [label="CAPEC-270: Modification of Registry Run Keys"];
+        "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="T1120: Peripheral Device Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2404315-1d87-4e47-a8e4-c6b2cfe457d8" [label="coa-529-1"];
+    }
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" [label="can-precede"];
+    "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" -> "attack-pattern--348f1eef-964b-4eb6-bb53-69b3dcb0c643" [label="related-to"];
+    "course-of-action--a2404315-1d87-4e47-a8e4-c6b2cfe457d8" -> "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" [label="mitigates"];
+}

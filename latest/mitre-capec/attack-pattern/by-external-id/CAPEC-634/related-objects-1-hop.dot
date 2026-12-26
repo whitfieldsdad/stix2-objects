@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" [label="CAPEC-634: Probe Audio and Video Peripherals", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="CAPEC-545: Pull Data from System Resources"];
+        "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="CAPEC-651: Eavesdropping"];
+        "attack-pattern--1035cdf2-3e5f-446f-a7a7-e8f6d7925967" [label="T1123: Audio Capture"];
+        "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="T1125: Video Capture"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d2376771-bf07-4a50-828d-05fdda76a87f" [label="coa-634-0"];
+        "course-of-action--0dfabd41-428e-43f9-93f8-078e6987d31c" [label="coa-634-1"];
+    }
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" -> "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="child-of"];
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" -> "attack-pattern--1035cdf2-3e5f-446f-a7a7-e8f6d7925967" [label="related-to"];
+    "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" -> "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf" [label="related-to"];
+    "course-of-action--d2376771-bf07-4a50-828d-05fdda76a87f" -> "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" [label="mitigates"];
+    "course-of-action--0dfabd41-428e-43f9-93f8-078e6987d31c" -> "attack-pattern--a7ed6b37-4ede-4c34-bbb2-c422fb844d74" [label="mitigates"];
+}

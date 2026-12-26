@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="DET0627: Detection of Endpoint Denial of Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="T1642: Endpoint Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" [label="AN1695: Analytic 1695"];
+        "x-mitre-analytic--4a7169fa-79d4-4724-ad55-6e9842b7cb94" [label="AN1696: Analytic 1696"];
+    }
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" -> "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="related-to"];
+    "x-mitre-analytic--4a7169fa-79d4-4724-ad55-6e9842b7cb94" -> "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="related-to"];
+    "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="detects"];
+}

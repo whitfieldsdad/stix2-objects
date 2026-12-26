@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b18a1df7-1b2b-4294-963a-e7c9b6489c34" [label="DET0633: Detection of Credentials from Password Store", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="T1634: Credentials from Password Store"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1a27d3ed-86e8-4389-927d-1d43d94dc719" [label="AN1705: Analytic 1705"];
+    }
+    "x-mitre-analytic--1a27d3ed-86e8-4389-927d-1d43d94dc719" -> "x-mitre-detection-strategy--b18a1df7-1b2b-4294-963a-e7c9b6489c34" [label="related-to"];
+    "x-mitre-detection-strategy--b18a1df7-1b2b-4294-963a-e7c9b6489c34" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="detects"];
+}

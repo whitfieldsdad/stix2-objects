@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1147c50d-907a-4c0d-8375-e23cadeae5f9" [label="DET0613: Detection of Dynamic Resolution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2ccc3d39-9598-4d32-9657-42e1c7095d26" [label="T1637: Dynamic Resolution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--729a7413-3c5b-4637-a97b-9bba9f7734a7" [label="AN1667: Analytic 1667"];
+        "x-mitre-analytic--c56cfd62-b8cb-49be-820b-e447a1605106" [label="AN1668: Analytic 1668"];
+    }
+    "x-mitre-analytic--729a7413-3c5b-4637-a97b-9bba9f7734a7" -> "x-mitre-detection-strategy--1147c50d-907a-4c0d-8375-e23cadeae5f9" [label="related-to"];
+    "x-mitre-analytic--c56cfd62-b8cb-49be-820b-e447a1605106" -> "x-mitre-detection-strategy--1147c50d-907a-4c0d-8375-e23cadeae5f9" [label="related-to"];
+    "x-mitre-detection-strategy--1147c50d-907a-4c0d-8375-e23cadeae5f9" -> "attack-pattern--2ccc3d39-9598-4d32-9657-42e1c7095d26" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ec0a802f-1d0a-4360-a4d8-3fb9f48715d0" [label="CAPEC-656: Voice Phishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="CAPEC-98: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--6e3af87a-42f6-4c03-85e4-aaa333a97b18" [label="coa-656-0"];
+    }
+    "attack-pattern--ec0a802f-1d0a-4360-a4d8-3fb9f48715d0" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "course-of-action--6e3af87a-42f6-4c03-85e4-aaa333a97b18" -> "attack-pattern--ec0a802f-1d0a-4360-a4d8-3fb9f48715d0" [label="mitigates"];
+}

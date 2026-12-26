@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" [label="G0037: FIN6", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" [label="S0372: LockerGoga"];
+        "malware--a020a61c-423f-4195-8c46-ba1d21abba37" [label="S0446: Ryuk"];
+    }
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" -> "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" [label="uses"];
+    "intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb" -> "malware--a020a61c-423f-4195-8c46-ba1d21abba37" [label="uses"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" [label="DET0793: Detection of System Binary Proxy Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="T0894: System Binary Proxy Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--23ce0ac3-6afe-4647-be72-e1e9bcd1490e" [label="AN1925: Analytic 1925"];
+        "x-mitre-analytic--18409dae-85cb-4460-a2a6-f287991f0dca" [label="AN2152: Analytic 2152"];
+        "x-mitre-analytic--22252671-e8e9-4853-8696-7a38ec7bad53" [label="AN2242: Analytic 2242"];
+    }
+    "x-mitre-analytic--23ce0ac3-6afe-4647-be72-e1e9bcd1490e" -> "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" [label="related-to"];
+    "x-mitre-analytic--18409dae-85cb-4460-a2a6-f287991f0dca" -> "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" [label="related-to"];
+    "x-mitre-analytic--22252671-e8e9-4853-8696-7a38ec7bad53" -> "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" [label="related-to"];
+    "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="detects"];
+}

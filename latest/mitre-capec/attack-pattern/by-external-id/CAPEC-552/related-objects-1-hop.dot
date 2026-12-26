@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" [label="CAPEC-552: Install Rootkit ", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+        "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="T1014: Rootkit"];
+        "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="T1542.003: Bootkit"];
+        "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="T1547.006: Kernel Modules and Extensions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7b0746b7-4370-4dbd-9a32-96187b4ac73f" [label="coa-552-0"];
+    }
+    "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" -> "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="child-of"];
+    "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" -> "attack-pattern--0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b" [label="related-to"];
+    "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" -> "attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba" [label="related-to"];
+    "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" -> "attack-pattern--a1b52199-c8c5-438a-9ded-656f1d0888c6" [label="related-to"];
+    "course-of-action--7b0746b7-4370-4dbd-9a32-96187b4ac73f" -> "attack-pattern--79037ec7-444c-42cb-a64b-fb4b4f6bd156" [label="mitigates"];
+}

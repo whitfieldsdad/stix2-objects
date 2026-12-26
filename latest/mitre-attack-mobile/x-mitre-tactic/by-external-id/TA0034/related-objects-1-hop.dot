@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d2e112dc-f6d4-488d-b8df-ecbfb57a0a2d" [label="T1464: Network Denial of Service"];
+        "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" [label="T1471: Data Encrypted for Impact"];
+        "attack-pattern--d1f1337e-aea7-454c-86bd-482a98ffaf62" [label="T1516: Input Injection"];
+        "attack-pattern--b327a9c0-e709-495c-aa6e-00b042136e2b" [label="T1582: SMS Control"];
+        "attack-pattern--351ddf79-2d3a-41b4-9bef-82ea5d3ccd69" [label="T1616: Call Control"];
+        "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" [label="T1640: Account Access Removal"];
+        "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" [label="T1641.001: Transmitted Data Manipulation"];
+        "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" [label="T1641: Data Manipulation"];
+        "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="T1642: Endpoint Denial of Service"];
+        "attack-pattern--a8e971b8-8dc7-4514-8249-ae95427ec467" [label="T1643: Generate Traffic from Victim"];
+        "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="T1662: Data Destruction"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK"];
+    }
+    "attack-pattern--d2e112dc-f6d4-488d-b8df-ecbfb57a0a2d" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--d9e88203-2b5d-405f-a406-2933b1e3d7e4" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--d1f1337e-aea7-454c-86bd-482a98ffaf62" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--b327a9c0-e709-495c-aa6e-00b042136e2b" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--351ddf79-2d3a-41b4-9bef-82ea5d3ccd69" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--e2c2249a-eb82-4614-8dd4-9c514dde65e2" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--c548d8c4-a0a3-4a24-bb79-2a84abbc7b36" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--a8e971b8-8dc7-4514-8249-ae95427ec467" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+}

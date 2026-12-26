@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="T1521: Encrypted Channel", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" [label="T1521.001: Symmetric Cryptography"];
+        "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" [label="T1521.002: Asymmetric Cryptography"];
+        "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" [label="T1521.003: SSL Pinning"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--41e3fd01-7b83-471f-835d-d2b1dc9a770c" [label="S0302: Twitoor"];
+        "malware--24c8f6db-71e0-41ef-a1dc-83399a5b17e5" [label="S1095: AhRat"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6e373a06-358b-4078-a8ab-1f5c1730ddf4" [label="DET0641: Detection of Encrypted Channel"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--bb4387ab-7a51-468b-bf5f-a9a8612f0303" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="subtechnique-of"];
+    "attack-pattern--16d73b64-5681-4ea0-9af4-4ad86f7c96e8" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="subtechnique-of"];
+    "attack-pattern--dfafc230-5465-4993-8dc5-f51fa9fec002" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="subtechnique-of"];
+    "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "malware--41e3fd01-7b83-471f-835d-d2b1dc9a770c" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="uses"];
+    "malware--24c8f6db-71e0-41ef-a1dc-83399a5b17e5" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="uses"];
+    "x-mitre-detection-strategy--6e373a06-358b-4078-a8ab-1f5c1730ddf4" -> "attack-pattern--ed2c05a1-4f81-4d97-9e1b-aff01c34ae84" [label="detects"];
+}

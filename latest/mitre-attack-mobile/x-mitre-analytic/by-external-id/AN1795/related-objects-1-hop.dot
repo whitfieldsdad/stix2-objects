@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" [label="AN1795: Analytic 1795", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="DC0112: API Calls"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" [label="DET0686: Detection of SMS Messages"];
+    }
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" -> "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="related-to"];
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--421fc6dc-1275-4eca-9950-150ad27d9bfd" -> "x-mitre-detection-strategy--aeb736c8-1c17-4fac-888e-122581ad6e0c" [label="related-to"];
+}

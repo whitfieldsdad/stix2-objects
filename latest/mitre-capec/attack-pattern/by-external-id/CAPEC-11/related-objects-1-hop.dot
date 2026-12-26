@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" [label="CAPEC-11: Cause Web Server Misclassification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="CAPEC-635: Alternative Execution Due to Deceptive Filenames"];
+        "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="T1036.006: Space after Filename"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2f0dd07-332e-41f6-951c-fa0994e302de" [label="coa-11-0"];
+    }
+    "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" -> "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="child-of"];
+    "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="related-to"];
+    "course-of-action--a2f0dd07-332e-41f6-951c-fa0994e302de" -> "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" [label="mitigates"];
+}

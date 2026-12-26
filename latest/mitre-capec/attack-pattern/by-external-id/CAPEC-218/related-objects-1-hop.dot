@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e7c0cce1-203e-454d-8a9a-76fa7ca120f8" [label="CAPEC-218: Spoofing of UDDI/ebXML Messages", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="CAPEC-148: Content Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e81399e0-9916-4bcb-8fea-d187cf0442c3" [label="coa-218-0"];
+    }
+    "attack-pattern--e7c0cce1-203e-454d-8a9a-76fa7ca120f8" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="child-of"];
+    "course-of-action--e81399e0-9916-4bcb-8fea-d187cf0442c3" -> "attack-pattern--e7c0cce1-203e-454d-8a9a-76fa7ca120f8" [label="mitigates"];
+}

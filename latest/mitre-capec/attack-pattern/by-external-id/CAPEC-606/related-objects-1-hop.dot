@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" [label="CAPEC-606: Weakening of Cellular Encryption", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" [label="CAPEC-620: Drop Encryption Level"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a04126f1-f0a0-4aa1-99e0-711b2d3e96d7" [label="coa-606-0"];
+        "course-of-action--f0d5b9cf-bcc9-4462-a783-d4e7f17ceada" [label="coa-606-1"];
+    }
+    "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" -> "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" [label="child-of"];
+    "course-of-action--a04126f1-f0a0-4aa1-99e0-711b2d3e96d7" -> "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" [label="mitigates"];
+    "course-of-action--f0d5b9cf-bcc9-4462-a783-d4e7f17ceada" -> "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" [label="mitigates"];
+}

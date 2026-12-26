@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="TA0041: Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--52eff1c7-dd30-4121-b762-24ae6fa61bbb" [label="T1575: Native API"];
+        "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" [label="T1603: Scheduled Task/Job"];
+        "attack-pattern--693cdbff-ea73-49c6-ac3f-91e7285c31d1" [label="T1623.001: Unix Shell"];
+        "attack-pattern--29f1f56c-7b7a-4c14-9e39-59577ea2743c" [label="T1623: Command and Scripting Interpreter"];
+        "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" [label="T1658: Exploitation for Client Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK"];
+    }
+    "attack-pattern--52eff1c7-dd30-4121-b762-24ae6fa61bbb" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "attack-pattern--693cdbff-ea73-49c6-ac3f-91e7285c31d1" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "attack-pattern--29f1f56c-7b7a-4c14-9e39-59577ea2743c" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "attack-pattern--5abfc5e6-3c56-49e7-ad72-502d01acf28b" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--4a800987-a3a8-4d56-a1bd-0d7171431756" [label="related-to"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d86a141c-b4fa-48fd-a15b-2cd3254b3400" [label="AN1656: Analytic 1656", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+        "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="DC0123: Application State"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--24ad5d49-a170-4e03-a194-3cc68ee81e1e" [label="DET0606: Detection of Virtualization Solution"];
+    }
+    "x-mitre-analytic--d86a141c-b4fa-48fd-a15b-2cd3254b3400" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--d86a141c-b4fa-48fd-a15b-2cd3254b3400" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--d86a141c-b4fa-48fd-a15b-2cd3254b3400" -> "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="related-to"];
+    "x-mitre-analytic--d86a141c-b4fa-48fd-a15b-2cd3254b3400" -> "x-mitre-detection-strategy--24ad5d49-a170-4e03-a194-3cc68ee81e1e" [label="related-to"];
+}

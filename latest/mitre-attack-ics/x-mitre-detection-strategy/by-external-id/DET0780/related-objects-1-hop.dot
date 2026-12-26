@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" [label="DET0780: Detection of Rootkit", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="T0851: Rootkit"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ec695157-8c3c-439b-9925-459c9d4172f0" [label="AN1912: Analytic 1912"];
+        "x-mitre-analytic--a2ab9718-e601-4c5d-94ad-6382df57987c" [label="AN2146: Analytic 2146"];
+        "x-mitre-analytic--ee5da023-236b-4c86-b228-9280aa402119" [label="AN2167: Analytic 2167"];
+        "x-mitre-analytic--f45c158a-7086-4172-9fe4-1684e0ca34ee" [label="AN2185: Analytic 2185"];
+    }
+    "x-mitre-analytic--ec695157-8c3c-439b-9925-459c9d4172f0" -> "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" [label="related-to"];
+    "x-mitre-analytic--a2ab9718-e601-4c5d-94ad-6382df57987c" -> "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" [label="related-to"];
+    "x-mitre-analytic--ee5da023-236b-4c86-b228-9280aa402119" -> "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" [label="related-to"];
+    "x-mitre-analytic--f45c158a-7086-4172-9fe4-1684e0ca34ee" -> "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" [label="related-to"];
+    "x-mitre-detection-strategy--04bcf663-e6cd-42bf-8864-f4d1ad345263" -> "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="detects"];
+}

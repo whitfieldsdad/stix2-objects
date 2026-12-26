@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="DET0731: Detection of System Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3f10ffe9-fa73-4aeb-bf98-322831bf757f" [label="AN1864: Analytic 1864"];
+        "x-mitre-analytic--1f5ec3e0-2b7d-4b6d-992b-c5849911df1e" [label="AN2126: Analytic 2126"];
+        "x-mitre-analytic--6829c203-6543-4489-bab8-422a41ac82a1" [label="AN2170: Analytic 2170"];
+        "x-mitre-analytic--c5274e54-6a55-4aae-b438-aed5c1ef8acd" [label="AN2259: Analytic 2259"];
+    }
+    "x-mitre-analytic--3f10ffe9-fa73-4aeb-bf98-322831bf757f" -> "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="related-to"];
+    "x-mitre-analytic--1f5ec3e0-2b7d-4b6d-992b-c5849911df1e" -> "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="related-to"];
+    "x-mitre-analytic--6829c203-6543-4489-bab8-422a41ac82a1" -> "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="related-to"];
+    "x-mitre-analytic--c5274e54-6a55-4aae-b438-aed5c1ef8acd" -> "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" [label="related-to"];
+    "x-mitre-detection-strategy--09f46edf-33f9-4c23-af2f-74864c27f616" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="detects"];
+}

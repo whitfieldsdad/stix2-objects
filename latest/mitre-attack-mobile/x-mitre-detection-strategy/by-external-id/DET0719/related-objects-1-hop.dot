@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2d8db41e-e12e-46ff-be11-2810b0a2acb5" [label="DET0719: Detection of Hooking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="T1617: Hooking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--dd1b3351-f8e5-480e-9e7d-f9cfbbf01409" [label="AN1850: Analytic 1850"];
+    }
+    "x-mitre-analytic--dd1b3351-f8e5-480e-9e7d-f9cfbbf01409" -> "x-mitre-detection-strategy--2d8db41e-e12e-46ff-be11-2810b0a2acb5" [label="related-to"];
+    "x-mitre-detection-strategy--2d8db41e-e12e-46ff-be11-2810b0a2acb5" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="detects"];
+}

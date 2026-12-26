@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" [label="CAPEC-620: Drop Encryption Level", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+        "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" [label="CAPEC-606: Weakening of Cellular Encryption"];
+        "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="T1600: Weaken Encryption"];
+    }
+    "attack-pattern--4480b2e7-bdb7-45fe-896b-dd895fbe3680" -> "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" [label="child-of"];
+    "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" -> "attack-pattern--1f9012ef-1e10-4e48-915e-e03563435fe8" [label="related-to"];
+}

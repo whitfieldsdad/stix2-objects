@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" [label="DET0624: Detection of Remote Access Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="T1663: Remote Access Software"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4d499685-2a71-4d66-8b44-fae780c3e998" [label="AN1689: Analytic 1689"];
+        "x-mitre-analytic--a180ad2e-e3fa-4cec-a1f0-8baf754d9543" [label="AN1690: Analytic 1690"];
+    }
+    "x-mitre-analytic--4d499685-2a71-4d66-8b44-fae780c3e998" -> "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" [label="related-to"];
+    "x-mitre-analytic--a180ad2e-e3fa-4cec-a1f0-8baf754d9543" -> "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" [label="related-to"];
+    "x-mitre-detection-strategy--c2155dfa-140f-4da9-bfe8-61481a9693c0" -> "attack-pattern--0b761f2b-197a-40f2-b100-8152cb957c0c" [label="detects"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" [label="CAPEC-185: Malicious Software Download", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="CAPEC-159: Redirect Access to Libraries"];
+        "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="CAPEC-184: Software Integrity Attack"];
+        "attack-pattern--558870ad-9433-4e39-a0b0-d9b5c4691862" [label="CAPEC-662: Adversary in the Browser (AiTB)"];
+    }
+    "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" -> "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" [label="can-precede"];
+    "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" -> "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="child-of"];
+    "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" -> "attack-pattern--558870ad-9433-4e39-a0b0-d9b5c4691862" [label="can-precede"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" [label="CAPEC-681: Exploitation of Improperly Controlled Hardware Security Identifiers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--01ab67eb-d3f3-4853-bda1-c1ca06afc898" [label="coa-681-0"];
+        "course-of-action--2290178c-f33c-4fb0-9b25-c553c2499dae" [label="coa-681-1"];
+        "course-of-action--cb529162-8335-438c-9301-27477c72f990" [label="coa-681-2"];
+    }
+    "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" -> "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="child-of"];
+    "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "course-of-action--01ab67eb-d3f3-4853-bda1-c1ca06afc898" -> "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" [label="mitigates"];
+    "course-of-action--2290178c-f33c-4fb0-9b25-c553c2499dae" -> "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" [label="mitigates"];
+    "course-of-action--cb529162-8335-438c-9301-27477c72f990" -> "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" [label="mitigates"];
+}

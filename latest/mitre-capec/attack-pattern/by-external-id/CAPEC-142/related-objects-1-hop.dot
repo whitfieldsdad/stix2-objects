@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" [label="CAPEC-142: DNS Cache Poisoning", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="CAPEC-141: Cache Poisoning"];
+        "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="CAPEC-89: Pharming"];
+        "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="T1584.002: DNS Server"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1643a615-4b7c-4a23-a477-7d01dbf9fe9d" [label="coa-142-0"];
+        "course-of-action--d2e06ab9-42c0-4da5-93f2-f6200862bebc" [label="coa-142-1"];
+        "course-of-action--7e7fd1bf-64be-4c80-a438-60deb39ef6cf" [label="coa-142-2"];
+    }
+    "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" -> "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="child-of"];
+    "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" -> "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="can-precede"];
+    "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" -> "attack-pattern--c2f59d25-87fe-44aa-8f83-e8e59d077bf5" [label="related-to"];
+    "course-of-action--1643a615-4b7c-4a23-a477-7d01dbf9fe9d" -> "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" [label="mitigates"];
+    "course-of-action--d2e06ab9-42c0-4da5-93f2-f6200862bebc" -> "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" [label="mitigates"];
+    "course-of-action--7e7fd1bf-64be-4c80-a438-60deb39ef6cf" -> "attack-pattern--ee604341-eb03-4b00-8188-26d6e999d6dc" [label="mitigates"];
+}

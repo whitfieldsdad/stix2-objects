@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b44bea1e-fc01-4c6b-b7c4-dcb0135de936" [label="DET0664: Detection of Keychain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b2ef244c-b230-4c2b-b0a6-070e5c376f32" [label="AN1757: Analytic 1757"];
+    }
+    "x-mitre-analytic--b2ef244c-b230-4c2b-b0a6-070e5c376f32" -> "x-mitre-detection-strategy--b44bea1e-fc01-4c6b-b7c4-dcb0135de936" [label="related-to"];
+    "x-mitre-detection-strategy--b44bea1e-fc01-4c6b-b7c4-dcb0135de936" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="detects"];
+}

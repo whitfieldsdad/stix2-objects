@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--2ab9fc6d-3cf6-4d7b-85f1-3ad6949233b3" [label="M0944: Restrict Library Loading", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" [label="T0874: Hooking"];
+    }
+    "course-of-action--2ab9fc6d-3cf6-4d7b-85f1-3ad6949233b3" -> "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" [label="mitigates"];
+}

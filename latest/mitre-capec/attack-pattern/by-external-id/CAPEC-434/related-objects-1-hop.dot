@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c207660b-d5b1-4928-b472-251f19a094d0" [label="CAPEC-434: Target Influence via Interview and Interrogation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="CAPEC-427: Influence via Psychological Principles"];
+    }
+    "attack-pattern--c207660b-d5b1-4928-b472-251f19a094d0" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--efad38ee-8529-4860-9d22-d5a36626cb2d" [label="AN2131: Analytic 2131", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="DC0034: Process Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="DET0738: Detection of Exploitation for Privilege Escalation"];
+    }
+    "x-mitre-analytic--efad38ee-8529-4860-9d22-d5a36626cb2d" -> "x-mitre-data-component--ee575f4a-2d4f-48f6-b18b-89067760adc1" [label="related-to"];
+    "x-mitre-analytic--efad38ee-8529-4860-9d22-d5a36626cb2d" -> "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="related-to"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" [label="AN1897: Analytic 1897", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b25c4621-5d38-43ee-871e-0e5c02f2f48c" [label="DET0765: Detection of Service Stop"];
+    }
+    "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" -> "x-mitre-detection-strategy--b25c4621-5d38-43ee-871e-0e5c02f2f48c" [label="related-to"];
+}

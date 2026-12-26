@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a506984b-0870-42d9-8bcd-0787f13b8c2e" [label="CAPEC-162: Manipulating Hidden Fields", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="CAPEC-77: Manipulating User-Controlled Variables"];
+    }
+    "attack-pattern--a506984b-0870-42d9-8bcd-0787f13b8c2e" -> "attack-pattern--5e4a268e-f89f-445a-aa42-395922f56bf0" [label="child-of"];
+}

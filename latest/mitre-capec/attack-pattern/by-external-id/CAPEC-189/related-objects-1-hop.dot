@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="CAPEC-189: Black Box Reverse Engineering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="CAPEC-188: Reverse Engineering"];
+        "attack-pattern--1e333aaf-0029-41ab-b164-590851ff2e9a" [label="CAPEC-621: Analysis of Packet Timing and Sizes"];
+        "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" [label="CAPEC-622: Electromagnetic Side-Channel Attack"];
+        "attack-pattern--3d5bbdf7-b642-43b4-b4be-d9f35923380d" [label="CAPEC-623: Compromising Emanations Attack"];
+    }
+    "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" -> "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="child-of"];
+    "attack-pattern--1e333aaf-0029-41ab-b164-590851ff2e9a" -> "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="child-of"];
+    "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" -> "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="child-of"];
+    "attack-pattern--3d5bbdf7-b642-43b4-b4be-d9f35923380d" -> "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="child-of"];
+}

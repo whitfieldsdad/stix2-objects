@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="DC0001: Scheduled Job Creation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--07c399a0-e5ad-462d-99b9-f51ce8aa5061" [label="AN1829: Analytic 1829"];
+        "x-mitre-analytic--f10a7842-ddb2-488b-93ac-e53fa6476614" [label="AN1830: Analytic 1830"];
+    }
+    "x-mitre-analytic--07c399a0-e5ad-462d-99b9-f51ce8aa5061" -> "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="related-to"];
+    "x-mitre-analytic--f10a7842-ddb2-488b-93ac-e53fa6476614" -> "x-mitre-data-component--f42df6f0-6395-4f0c-9376-525a031f00c3" [label="related-to"];
+}

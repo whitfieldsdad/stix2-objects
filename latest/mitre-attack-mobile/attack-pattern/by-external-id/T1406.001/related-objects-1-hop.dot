@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" [label="T1406.001: Steganography", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="T1406: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a6228601-03f6-4949-ae22-c1087627a637" [label="S0440: Agent Smith"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--545bde30-2b8c-47d3-bd34-fa188348b967" [label="DET0677: Detection of Steganography"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" -> "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="subtechnique-of"];
+    "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "malware--a6228601-03f6-4949-ae22-c1087627a637" -> "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" [label="uses"];
+    "x-mitre-detection-strategy--545bde30-2b8c-47d3-bd34-fa188348b967" -> "attack-pattern--fa801609-ca8e-415e-815e-65f3826ff4df" [label="detects"];
+}

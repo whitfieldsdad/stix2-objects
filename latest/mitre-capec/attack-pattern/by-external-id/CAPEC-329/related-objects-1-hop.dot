@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1059e91f-43ff-4a00-bc74-4110979f5247" [label="CAPEC-329: ICMP Error Message Quoting Probe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6227a1fc-7504-4a5f-b5b2-4c4f1fe38617" [label="CAPEC-312: Active OS Fingerprinting"];
+    }
+    "attack-pattern--1059e91f-43ff-4a00-bc74-4110979f5247" -> "attack-pattern--6227a1fc-7504-4a5f-b5b2-4c4f1fe38617" [label="child-of"];
+}

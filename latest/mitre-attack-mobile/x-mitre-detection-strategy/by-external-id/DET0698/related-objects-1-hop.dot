@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" [label="DET0698: Detection of Exfiltration Over Alternative Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="T1639: Exfiltration Over Alternative Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f42dbde8-e7a0-41ed-b13c-7ade678fa782" [label="AN1813: Analytic 1813"];
+        "x-mitre-analytic--114cd15c-a02f-4bac-8ed3-3ae71c1761ec" [label="AN1814: Analytic 1814"];
+    }
+    "x-mitre-analytic--f42dbde8-e7a0-41ed-b13c-7ade678fa782" -> "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" [label="related-to"];
+    "x-mitre-analytic--114cd15c-a02f-4bac-8ed3-3ae71c1761ec" -> "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" [label="related-to"];
+    "x-mitre-detection-strategy--7f914be4-061a-43a7-8d36-a758b123ca3b" -> "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="detects"];
+}

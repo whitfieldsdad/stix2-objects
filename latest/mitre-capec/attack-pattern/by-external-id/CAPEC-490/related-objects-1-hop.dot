@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" [label="CAPEC-490: Amplification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding"];
+        "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="T1498.002: Reflection Amplification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d0ed5ae3-a632-40b6-adec-abee22f9f753" [label="coa-490-0"];
+    }
+    "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" -> "attack-pattern--36b2a1d7-e09e-49bf-b45e-477076c2ec01" [label="related-to"];
+    "course-of-action--d0ed5ae3-a632-40b6-adec-abee22f9f753" -> "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" [label="mitigates"];
+}

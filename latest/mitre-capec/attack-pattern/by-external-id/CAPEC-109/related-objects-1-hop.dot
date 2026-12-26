@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" [label="CAPEC-109: Object Relational Mapping Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="CAPEC-66: SQL Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--fc27d692-9337-4434-bf26-3b58ffd7ab42" [label="coa-109-0"];
+        "course-of-action--d19890d1-f3ad-4940-851c-62729cd33bf5" [label="coa-109-1"];
+    }
+    "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "course-of-action--fc27d692-9337-4434-bf26-3b58ffd7ab42" -> "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" [label="mitigates"];
+    "course-of-action--d19890d1-f3ad-4940-851c-62729cd33bf5" -> "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" [label="mitigates"];
+}

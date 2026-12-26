@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3115adee-e3f8-498a-9bb2-47983e404ce8" [label="DET0603: Detection of Device Lockout", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="T1629.002: Device Lockout"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a5c4230b-7064-4863-9a60-e0565042d452" [label="AN1652: Analytic 1652"];
+    }
+    "x-mitre-analytic--a5c4230b-7064-4863-9a60-e0565042d452" -> "x-mitre-detection-strategy--3115adee-e3f8-498a-9bb2-47983e404ce8" [label="related-to"];
+    "x-mitre-detection-strategy--3115adee-e3f8-498a-9bb2-47983e404ce8" -> "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="detects"];
+}

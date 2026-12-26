@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1b75b059-c9ee-4c4d-b016-bafb20cce96b" [label="CAPEC-498: Probe iOS Screenshots", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="CAPEC-545: Pull Data from System Resources"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bf6e6d14-40c1-4f5f-9acd-1ad186a51940" [label="coa-498-0"];
+    }
+    "attack-pattern--1b75b059-c9ee-4c4d-b016-bafb20cce96b" -> "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="child-of"];
+    "course-of-action--bf6e6d14-40c1-4f5f-9acd-1ad186a51940" -> "attack-pattern--1b75b059-c9ee-4c4d-b016-bafb20cce96b" [label="mitigates"];
+}

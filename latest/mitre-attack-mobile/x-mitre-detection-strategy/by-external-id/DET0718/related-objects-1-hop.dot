@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5aa9f16e-253d-4ca6-b5e2-8311e5a76290" [label="DET0718: Detection of Ingress Tool Transfer", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" [label="T1544: Ingress Tool Transfer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--86aa8777-e12a-4dab-81ed-354bed18f3db" [label="AN1848: Analytic 1848"];
+        "x-mitre-analytic--d7e3296a-9f95-4061-b3f5-0f02910745ab" [label="AN1849: Analytic 1849"];
+    }
+    "x-mitre-analytic--86aa8777-e12a-4dab-81ed-354bed18f3db" -> "x-mitre-detection-strategy--5aa9f16e-253d-4ca6-b5e2-8311e5a76290" [label="related-to"];
+    "x-mitre-analytic--d7e3296a-9f95-4061-b3f5-0f02910745ab" -> "x-mitre-detection-strategy--5aa9f16e-253d-4ca6-b5e2-8311e5a76290" [label="related-to"];
+    "x-mitre-detection-strategy--5aa9f16e-253d-4ca6-b5e2-8311e5a76290" -> "attack-pattern--2bb20118-e6c0-41dc-a07c-283ea4dd0fb8" [label="detects"];
+}

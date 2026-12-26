@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="CAPEC-122: Privilege Abuse"];
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+        "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" [label="CAPEC-58: Restful Privilege Elevation"];
+        "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="CAPEC-679: Exploitation of Improperly Configured or Implemented Memory Protections"];
+        "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" [label="CAPEC-680: Exploitation of Improperly Controlled Registers"];
+        "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" [label="CAPEC-681: Exploitation of Improperly Controlled Hardware Security Identifiers"];
+        "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="T1574.010: Services File Permissions Weakness"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0d8de0b8-e9fd-44b2-8f1f-f8aae79949be" [label="coa-1-0"];
+    }
+    "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" -> "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="child-of"];
+    "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="can-precede"];
+    "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" -> "attack-pattern--9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd" [label="related-to"];
+    "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "attack-pattern--1abd165a-57e9-4b78-9221-7b6fcdc57810" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "attack-pattern--e8a8a8f5-3ad5-4d3f-a35b-48036147266b" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "course-of-action--0d8de0b8-e9fd-44b2-8f1f-f8aae79949be" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="mitigates"];
+}

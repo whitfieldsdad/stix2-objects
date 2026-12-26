@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4cd18074-15c1-4206-8391-115685669623" [label="CAPEC-67: String Format Overflow in syslog()", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+        "attack-pattern--cbabea0a-39ed-4a6f-b752-238fe8c730af" [label="CAPEC-135: Format String Injection"];
+        "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="CAPEC-69: Target Programs with Elevated Privileges"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--86561398-227b-435c-a522-9d43f3d2e16f" [label="coa-67-0"];
+    }
+    "attack-pattern--4cd18074-15c1-4206-8391-115685669623" -> "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="child-of"];
+    "attack-pattern--4cd18074-15c1-4206-8391-115685669623" -> "attack-pattern--cbabea0a-39ed-4a6f-b752-238fe8c730af" [label="child-of"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--4cd18074-15c1-4206-8391-115685669623" [label="can-precede"];
+    "course-of-action--86561398-227b-435c-a522-9d43f3d2e16f" -> "attack-pattern--4cd18074-15c1-4206-8391-115685669623" [label="mitigates"];
+}

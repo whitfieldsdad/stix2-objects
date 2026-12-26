@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--322ac45b-d540-4d2a-84a1-cde200238b95" [label="AN1872: Analytic 1872", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ec442b22-3dc8-4b2b-8294-b76b0f01d748" [label="DET0739: Detection of Remote System Discovery"];
+    }
+    "x-mitre-analytic--322ac45b-d540-4d2a-84a1-cde200238b95" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--322ac45b-d540-4d2a-84a1-cde200238b95" -> "x-mitre-detection-strategy--ec442b22-3dc8-4b2b-8294-b76b0f01d748" [label="related-to"];
+}

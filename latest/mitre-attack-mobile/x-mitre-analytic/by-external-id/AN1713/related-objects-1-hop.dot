@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" [label="AN1713: Analytic 1713", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+        "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="DC0115: Protected Configuration"];
+        "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6" [label="DC0118: System Settings"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--86f11b86-e189-47f1-8436-e46c7f0a4a69" [label="DET0639: Detection of Network Denial of Service"];
+    }
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" -> "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="related-to"];
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" -> "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6" [label="related-to"];
+    "x-mitre-analytic--bfbe9c72-f373-4d03-a08a-1448f31dd92f" -> "x-mitre-detection-strategy--86f11b86-e189-47f1-8436-e46c7f0a4a69" [label="related-to"];
+}

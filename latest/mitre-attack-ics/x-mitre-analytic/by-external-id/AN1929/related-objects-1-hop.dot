@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" [label="AN1929: Analytic 1929", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+        "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e" [label="DC0109: Process/Event Alarm"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="DET0797: Detection of Block Serial COM"];
+    }
+    "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" -> "x-mitre-data-component--4c12c1c8-bcef-4daf-8e5b-fca235f71d9e" [label="related-to"];
+    "x-mitre-analytic--354b93da-06e9-4634-a5fd-7f9b7b3a9d5a" -> "x-mitre-detection-strategy--4ea060f9-f6fc-4122-9544-70afd567ea10" [label="related-to"];
+}

@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="T0832: Manipulation of View", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" [label="M0810: Out-of-Band Communications Channel"];
+        "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" [label="M0953: Data Backup"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--47c6f72c-1f2f-4ea8-94d0-08202b7d5bdb" [label="DET0785: Detection of Manipulation of View"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="mitigates"];
+    "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="uses"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="uses"];
+    "x-mitre-detection-strategy--47c6f72c-1f2f-4ea8-94d0-08202b7d5bdb" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="detects"];
+}

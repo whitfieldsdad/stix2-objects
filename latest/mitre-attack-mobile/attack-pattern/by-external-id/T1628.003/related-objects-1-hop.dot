@@ -1,0 +1,34 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="T1628.003: Conceal Multimedia Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="T1628: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--76a32151-5233-465f-a607-7e576c62c932" [label="M1059: Do Not Mitigate"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" [label="G0112: Windshift"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--99db5782-6282-4626-901d-b57f8bb8a1f1" [label="DET0659: Detection of Conceal Multimedia Files"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="subtechnique-of"];
+    "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--76a32151-5233-465f-a607-7e576c62c932" -> "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="mitigates"];
+    "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" -> "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="uses"];
+    "x-mitre-detection-strategy--99db5782-6282-4626-901d-b57f8bb8a1f1" -> "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="detects"];
+}

@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e6f6d082-2186-4008-b52f-91f67abdba90" [label="CAPEC-595: Connection Reset", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6a7fbe0a-080e-4f8b-854d-1d959dbeab8e" [label="CAPEC-594: Traffic Injection"];
+        "attack-pattern--dfd75d4a-689b-4cbd-9013-4ed32713dc64" [label="CAPEC-596: TCP RST Injection"];
+    }
+    "attack-pattern--e6f6d082-2186-4008-b52f-91f67abdba90" -> "attack-pattern--6a7fbe0a-080e-4f8b-854d-1d959dbeab8e" [label="child-of"];
+    "attack-pattern--dfd75d4a-689b-4cbd-9013-4ed32713dc64" -> "attack-pattern--e6f6d082-2186-4008-b52f-91f67abdba90" [label="child-of"];
+}

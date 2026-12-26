@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="T0894: System Binary Proxy Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--df8eb785-70f8-4300-b444-277ba849083d" [label="C0034: 2022 Ukraine Electric Power Attack"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" [label="M0938: Execution Prevention"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="A0006: Data Historian"];
+        "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="A0007: Control Server"];
+        "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="A0008: Application Server"];
+        "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="A0012: Jump Host"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" [label="DET0793: Detection of System Binary Proxy Execution"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="TA0103: Evasion"];
+    }
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--973bc51e-c41e-4cec-ac03-9389c71f3d0d" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-asset--14932ed5-1098-4cc1-9f57-159ab7366787" [label="targets"];
+    "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" -> "x-mitre-tactic--ddf70682-f3ce-479c-a9a4-7eadf9bfead7" [label="related-to"];
+    "campaign--df8eb785-70f8-4300-b444-277ba849083d" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="uses"];
+    "course-of-action--4fa717d9-cabe-47c8-8cdd-86e9e2e37f30" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="mitigates"];
+    "x-mitre-detection-strategy--519082ce-24ab-4f6b-9e86-b9443758c9d4" -> "attack-pattern--1c5cf58c-a34a-40d7-82f4-f987cdfc2b91" [label="detects"];
+}

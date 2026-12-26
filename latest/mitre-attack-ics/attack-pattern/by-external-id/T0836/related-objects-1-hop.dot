@@ -1,0 +1,65 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach"];
+        "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" [label="C0041: FrostyGoop Incident"];
+        "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" [label="C0066: 2026 U.S. Water Utilities Attacks"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" [label="M0800: Authorization Enforcement"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--1cbcceef-3233-4062-aa86-ec91afe39517" [label="M0818: Validate Program Inputs"];
+        "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" [label="M0947: Audit"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b" [label="S1045: INCONTROLLER"];
+        "malware--6a0d0ea9-b2c4-43fe-a552-ac41a3009dc5" [label="S1072: Industroyer2"];
+        "malware--b34df04a-9d30-4d84-a03f-0d536ee19a05" [label="S1165: FrostyGoop"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-asset";
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--442e5dcf-7f41-4ba5-ba89-aefb0d1c63cf" [label="DET0776: Detection of Modify Parameter"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="TA0106: Impair Process Control"];
+    }
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" -> "x-mitre-tactic--ff048b6c-b872-4218-b68c-3735ebd1f024" [label="related-to"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="mitigates"];
+    "course-of-action--1cbcceef-3233-4062-aa86-ec91afe39517" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="mitigates"];
+    "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "malware--d3aa1058-b1b3-4c29-a3ba-9a9b90ccd93b" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "malware--6a0d0ea9-b2c4-43fe-a552-ac41a3009dc5" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "malware--b34df04a-9d30-4d84-a03f-0d536ee19a05" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "x-mitre-detection-strategy--442e5dcf-7f41-4ba5-ba89-aefb0d1c63cf" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="detects"];
+}

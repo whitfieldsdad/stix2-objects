@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5c216971-78b5-4ac1-9cbe-f46fe1c632d1" [label="CAPEC-590: IP Address Blocking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="CAPEC-603: Blockage"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5e20e7f2-3b85-4548-9a70-bceee0970a14" [label="coa-590-0"];
+    }
+    "attack-pattern--5c216971-78b5-4ac1-9cbe-f46fe1c632d1" -> "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="child-of"];
+    "course-of-action--5e20e7f2-3b85-4548-9a70-bceee0970a14" -> "attack-pattern--5c216971-78b5-4ac1-9cbe-f46fe1c632d1" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f95027a2-27e7-431f-b5c7-da9c46b05f71" [label="CAPEC-576: Group Permission Footprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="T1069: Permission Groups Discovery"];
+        "attack-pattern--1b20efbf-8063-4fc3-a07d-b575318a301b" [label="T1615: Group Policy Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2bb92dd6-4286-42f9-bb33-e90bf1a8a9d5" [label="coa-576-0"];
+    }
+    "attack-pattern--f95027a2-27e7-431f-b5c7-da9c46b05f71" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--f95027a2-27e7-431f-b5c7-da9c46b05f71" -> "attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce" [label="related-to"];
+    "attack-pattern--f95027a2-27e7-431f-b5c7-da9c46b05f71" -> "attack-pattern--1b20efbf-8063-4fc3-a07d-b575318a301b" [label="related-to"];
+    "course-of-action--2bb92dd6-4286-42f9-bb33-e90bf1a8a9d5" -> "attack-pattern--f95027a2-27e7-431f-b5c7-da9c46b05f71" [label="mitigates"];
+}

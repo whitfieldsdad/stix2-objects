@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="CAPEC-116: Excavation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations"];
+        "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="CAPEC-163: Spear Phishing"];
+        "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="CAPEC-545: Pull Data from System Resources"];
+        "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" [label="CAPEC-54: Query System for Information"];
+        "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" [label="CAPEC-569: Collect Data as Provided by Users"];
+        "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="CAPEC-675: Retrieve Data from Decommissioned Devices"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b173381f-e049-4ddb-b252-3cd3e9860f04" [label="coa-116-0"];
+        "course-of-action--f79678b2-0a62-418a-907b-5e73dd03e3bc" [label="coa-116-1"];
+    }
+    "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "course-of-action--b173381f-e049-4ddb-b252-3cd3e9860f04" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="mitigates"];
+    "course-of-action--f79678b2-0a62-418a-907b-5e73dd03e3bc" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="mitigates"];
+}

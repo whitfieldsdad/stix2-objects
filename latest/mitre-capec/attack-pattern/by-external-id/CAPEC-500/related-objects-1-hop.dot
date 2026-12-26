@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3a089725-f495-452a-a40b-980898ec308c" [label="CAPEC-500: WebView Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="CAPEC-253: Remote Code Inclusion"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3bed61fa-d7ce-4833-8489-af735deb4503" [label="coa-500-0"];
+    }
+    "attack-pattern--3a089725-f495-452a-a40b-980898ec308c" -> "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="child-of"];
+    "course-of-action--3bed61fa-d7ce-4833-8489-af735deb4503" -> "attack-pattern--3a089725-f495-452a-a40b-980898ec308c" [label="mitigates"];
+}

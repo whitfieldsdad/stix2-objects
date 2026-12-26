@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="CAPEC-24: Filter Failure through Buffer Overflow", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--df271008-9c98-4fa2-b659-d6b978747eb4" [label="coa-24-0"];
+        "course-of-action--7bd078cd-9dbf-44a2-9bd8-4f13425b385d" [label="coa-24-1"];
+        "course-of-action--f57e0c5f-4b65-49c5-a707-502f310762ed" [label="coa-24-2"];
+        "course-of-action--d9bfea83-be0c-47f2-99c5-56b5812d013b" [label="coa-24-3"];
+        "course-of-action--a8d851ab-8c11-49fb-8bb1-ae0f95175539" [label="coa-24-4"];
+    }
+    "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" -> "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="child-of"];
+    "course-of-action--df271008-9c98-4fa2-b659-d6b978747eb4" -> "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="mitigates"];
+    "course-of-action--7bd078cd-9dbf-44a2-9bd8-4f13425b385d" -> "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="mitigates"];
+    "course-of-action--f57e0c5f-4b65-49c5-a707-502f310762ed" -> "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="mitigates"];
+    "course-of-action--d9bfea83-be0c-47f2-99c5-56b5812d013b" -> "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="mitigates"];
+    "course-of-action--a8d851ab-8c11-49fb-8bb1-ae0f95175539" -> "attack-pattern--d591235a-da3b-4872-8962-27fe44fa1ab0" [label="mitigates"];
+}

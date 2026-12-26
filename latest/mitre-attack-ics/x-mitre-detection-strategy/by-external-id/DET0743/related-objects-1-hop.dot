@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" [label="DET0743: Detection of Wireless Sniffing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--c14544a4-5ca1-4523-97eb-4a9840d74c6d" [label="AN1876: Analytic 1876"];
+        "x-mitre-analytic--86989bf4-0dfc-459e-aa67-86c9c02fcdf9" [label="AN2134: Analytic 2134"];
+        "x-mitre-analytic--866a9b33-9fd4-4f1a-a44e-dd919f31efc1" [label="AN2272: Analytic 2272"];
+    }
+    "x-mitre-analytic--c14544a4-5ca1-4523-97eb-4a9840d74c6d" -> "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" [label="related-to"];
+    "x-mitre-analytic--86989bf4-0dfc-459e-aa67-86c9c02fcdf9" -> "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" [label="related-to"];
+    "x-mitre-analytic--866a9b33-9fd4-4f1a-a44e-dd919f31efc1" -> "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" [label="related-to"];
+    "x-mitre-detection-strategy--bbb288c7-9e40-46bd-b0a1-db4cfef4e1ee" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="detects"];
+}

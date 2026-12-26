@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ca626464-877a-4f42-83b7-7451cfe71a38" [label="CAPEC-538: Open-Source Library Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+    }
+    "attack-pattern--ca626464-877a-4f42-83b7-7451cfe71a38" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--ca626464-877a-4f42-83b7-7451cfe71a38" -> "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="related-to"];
+}

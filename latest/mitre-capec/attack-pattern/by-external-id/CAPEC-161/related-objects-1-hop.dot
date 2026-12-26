@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="CAPEC-161: Infrastructure Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" [label="CAPEC-141: Cache Poisoning"];
+        "attack-pattern--151ca16b-5acc-45db-bde8-19d204542a54" [label="CAPEC-166: Force the System to Reset Values"];
+        "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="CAPEC-268: Audit Log Manipulation"];
+        "attack-pattern--4733a63a-db36-49fa-8eba-3d5eddfe7f87" [label="CAPEC-481: Contradictory Destinations in Traffic Routing Schemes"];
+        "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" [label="CAPEC-571: Block Logging to Central Repository"];
+        "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" [label="CAPEC-664: Server Side Request Forgery"];
+        "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="CAPEC-700: Network Boundary Bridging"];
+    }
+    "attack-pattern--e244a53a-8c69-462c-8ff2-900a839d48cb" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" -> "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" [label="can-precede"];
+    "attack-pattern--151ca16b-5acc-45db-bde8-19d204542a54" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--4733a63a-db36-49fa-8eba-3d5eddfe7f87" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--8f91fa23-b5c4-48f1-be6c-99582524f8cc" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" [label="CAPEC-647: Collect Data from Registries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations"];
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="T1012: Query Registry"];
+        "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="T1552.002: Credentials in Registry"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9c745fa6-97fd-4aa7-830c-2522e1df5ea6" [label="coa-203-1"];
+        "course-of-action--b20b8831-79c4-401b-9767-4c506d59c2d9" [label="coa-647-1"];
+    }
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="related-to"];
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" -> "attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896" [label="related-to"];
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" -> "attack-pattern--341e222a-a6e3-4f6f-b69c-831d792b1580" [label="related-to"];
+    "course-of-action--9c745fa6-97fd-4aa7-830c-2522e1df5ea6" -> "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" [label="mitigates"];
+    "course-of-action--b20b8831-79c4-401b-9767-4c506d59c2d9" -> "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" [label="mitigates"];
+}

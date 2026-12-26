@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" [label="CAPEC-58: Restful Privilege Elevation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--b77def1e-db69-4204-b59f-c9ba934af034" [label="coa-58-1"];
+        "course-of-action--4f4d6165-fc50-42ef-9249-e1052676d841" [label="coa-58-2"];
+    }
+    "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" -> "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="child-of"];
+    "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" [label="mitigates"];
+    "course-of-action--b77def1e-db69-4204-b59f-c9ba934af034" -> "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" [label="mitigates"];
+    "course-of-action--4f4d6165-fc50-42ef-9249-e1052676d841" -> "attack-pattern--74bac7d9-693d-40d2-82bf-eb132f13bcaf" [label="mitigates"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1ff813eb-5def-43a0-a4b2-ea00aede114a" [label="CAPEC-181: Flash File Overlay", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" [label="CAPEC-103: Clickjacking"];
+    }
+    "attack-pattern--1ff813eb-5def-43a0-a4b2-ea00aede114a" -> "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" [label="child-of"];
+}

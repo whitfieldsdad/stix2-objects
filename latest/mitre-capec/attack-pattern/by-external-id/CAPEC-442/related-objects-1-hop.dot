@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" [label="CAPEC-442: Infected Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--13b94aaa-9c95-487c-ad68-8c29d8ac0068" [label="CAPEC-441: Malicious Logic Insertion"];
+        "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" [label="CAPEC-448: Embed Virus into DLL"];
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f021edf5-f2c1-49c5-b1b9-a07bd11d1aec" [label="coa-442-0"];
+    }
+    "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" -> "attack-pattern--13b94aaa-9c95-487c-ad68-8c29d8ac0068" [label="child-of"];
+    "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" -> "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="related-to"];
+    "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="related-to"];
+    "attack-pattern--41a75729-839b-409f-88f6-1b0c0dc9286c" -> "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" [label="child-of"];
+    "course-of-action--f021edf5-f2c1-49c5-b1b9-a07bd11d1aec" -> "attack-pattern--66112136-aa17-4300-aef8-d7a42ebc6e38" [label="mitigates"];
+}

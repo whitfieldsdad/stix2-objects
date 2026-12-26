@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0bd280ab-7977-4ef9-b577-6c6a6014b179" [label="DET0625: Detection of System Checks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ffad4be-bfe0-424f-abde-4d9a84a800ad" [label="T1633.001: System Checks"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--66adf2b9-42aa-401f-8bc3-3830854017ee" [label="AN1691: Analytic 1691"];
+        "x-mitre-analytic--c956f269-d282-4c68-afc6-ca68d8532ab6" [label="AN1692: Analytic 1692"];
+    }
+    "x-mitre-analytic--66adf2b9-42aa-401f-8bc3-3830854017ee" -> "x-mitre-detection-strategy--0bd280ab-7977-4ef9-b577-6c6a6014b179" [label="related-to"];
+    "x-mitre-analytic--c956f269-d282-4c68-afc6-ca68d8532ab6" -> "x-mitre-detection-strategy--0bd280ab-7977-4ef9-b577-6c6a6014b179" [label="related-to"];
+    "x-mitre-detection-strategy--0bd280ab-7977-4ef9-b577-6c6a6014b179" -> "attack-pattern--6ffad4be-bfe0-424f-abde-4d9a84a800ad" [label="detects"];
+}

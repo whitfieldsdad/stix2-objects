@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="CAPEC-537: Infiltration of Hardware Development Environment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--aba55887-195f-49b2-b2cf-5d26b34dd710" [label="coa-537-0"];
+        "course-of-action--ba680e4a-b82b-479e-9903-4a8807c52c60" [label="coa-537-1"];
+        "course-of-action--557960a1-b40a-4a60-8750-d1649c2bbea2" [label="coa-537-2"];
+        "course-of-action--0ba5f98c-6878-4132-908b-4b27bd6e56c3" [label="coa-537-3"];
+    }
+    "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--aba55887-195f-49b2-b2cf-5d26b34dd710" -> "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="mitigates"];
+    "course-of-action--ba680e4a-b82b-479e-9903-4a8807c52c60" -> "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="mitigates"];
+    "course-of-action--557960a1-b40a-4a60-8750-d1649c2bbea2" -> "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="mitigates"];
+    "course-of-action--0ba5f98c-6878-4132-908b-4b27bd6e56c3" -> "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="mitigates"];
+}

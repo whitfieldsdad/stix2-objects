@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e3a32913-a4a6-4a3c-8f3b-a8a6dc16df53" [label="CAPEC-138: Reflection Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="CAPEC-137: Parameter Injection"];
+    }
+    "attack-pattern--e3a32913-a4a6-4a3c-8f3b-a8a6dc16df53" -> "attack-pattern--cde07b71-23e6-418d-93e9-665f5f83b032" [label="child-of"];
+}

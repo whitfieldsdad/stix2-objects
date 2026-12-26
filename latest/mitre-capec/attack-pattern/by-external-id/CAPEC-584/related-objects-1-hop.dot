@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" [label="CAPEC-584: BGP Route Disabling", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="CAPEC-582: Route Disabling"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--32e9cc12-1ed9-4725-9fd2-d09ced47db65" [label="coa-584-0"];
+        "course-of-action--1c733d77-23ad-4455-b854-996ea0d64125" [label="coa-584-1"];
+    }
+    "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+    "course-of-action--32e9cc12-1ed9-4725-9fd2-d09ced47db65" -> "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" [label="mitigates"];
+    "course-of-action--1c733d77-23ad-4455-b854-996ea0d64125" -> "attack-pattern--eb0ebb0b-d4e1-4480-87a8-043d6f93c972" [label="mitigates"];
+}

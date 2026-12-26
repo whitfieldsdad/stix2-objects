@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" [label="CAPEC-612: WiFi MAC Address Tracking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1a9dbae9-4209-42ff-bcb4-52af76ceb770" [label="coa-612-0"];
+        "course-of-action--520b5a77-564b-4186-aadd-6e795b0bb798" [label="coa-612-1"];
+    }
+    "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "course-of-action--1a9dbae9-4209-42ff-bcb4-52af76ceb770" -> "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" [label="mitigates"];
+    "course-of-action--520b5a77-564b-4186-aadd-6e795b0bb798" -> "attack-pattern--d49fca9f-7eb0-4c1b-b2e6-c27119e5268e" [label="mitigates"];
+}

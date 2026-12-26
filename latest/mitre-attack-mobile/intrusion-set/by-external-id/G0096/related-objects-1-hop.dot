@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" [label="G0096: APT41", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+    }
+    "intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7" -> "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="uses"];
+}

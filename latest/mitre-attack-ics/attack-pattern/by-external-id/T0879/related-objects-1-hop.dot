@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" [label="M0805: Mechanical Protection Layers"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" [label="M0812: Safety Instrumented Systems"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f9b7143b-ce86-4cfb-a03a-f39c01904fb1" [label="DET0762: Detection of Damage to Property"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="uses"];
+    "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="mitigates"];
+    "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="mitigates"];
+    "x-mitre-detection-strategy--f9b7143b-ce86-4cfb-a03a-f39c01904fb1" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="detects"];
+}

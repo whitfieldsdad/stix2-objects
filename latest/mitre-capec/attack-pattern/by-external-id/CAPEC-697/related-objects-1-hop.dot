@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="CAPEC-697: DHCP Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="CAPEC-158: Sniffing Network Traffic"];
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+        "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)"];
+        "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="T1557.003: DHCP Spoofing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f8527ee0-b919-44c6-9624-b1882fcd5ea2" [label="coa-697-0"];
+        "course-of-action--3a6b926d-1185-43d9-b4cb-e5e0103147c2" [label="coa-697-1"];
+        "course-of-action--671abff4-2c61-4e1e-9620-59ba9d4a9ce7" [label="coa-697-2"];
+    }
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="can-precede"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="can-precede"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--59ff91cd-1430-4075-8563-e6f15f4f9ff5" [label="related-to"];
+    "course-of-action--f8527ee0-b919-44c6-9624-b1882fcd5ea2" -> "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="mitigates"];
+    "course-of-action--3a6b926d-1185-43d9-b4cb-e5e0103147c2" -> "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="mitigates"];
+    "course-of-action--671abff4-2c61-4e1e-9620-59ba9d4a9ce7" -> "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="mitigates"];
+}

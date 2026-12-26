@@ -1,0 +1,51 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c71639a-ebbd-43a4-8d0d-8a0e4cf9ade3" [label="CAPEC-206: Signing Malicious Code"];
+        "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" [label="CAPEC-438: Modification During Manufacture"];
+        "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" [label="CAPEC-443: Malicious Logic Inserted Into Product by Authorized Developer"];
+        "attack-pattern--f7fd56fe-cc88-4200-907a-8ea3b89e1ddb" [label="CAPEC-445: Malicious Logic Insertion into Product Software via Configuration Management Manipulation"];
+        "attack-pattern--374de530-29f4-4e14-905f-809f8cae631d" [label="CAPEC-446: Malicious Logic Insertion into Product via Inclusion of Third-Party Component"];
+        "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" [label="CAPEC-511: Infiltration of Software Development Environment"];
+        "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" [label="CAPEC-516: Hardware Component Substitution During Baselining"];
+        "attack-pattern--a2328e82-460e-4de6-a459-7005de7befe4" [label="CAPEC-520: Counterfeit Hardware Component Inserted During Product Assembly"];
+        "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" [label="CAPEC-532: Altered Installed BIOS"];
+        "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" [label="CAPEC-537: Infiltration of Hardware Development Environment"];
+        "attack-pattern--ca626464-877a-4f42-83b7-7451cfe71a38" [label="CAPEC-538: Open-Source Library Manipulation"];
+        "attack-pattern--bfb711d6-f12d-496e-88b9-2c0184485976" [label="CAPEC-539: ASIC With Malicious Functionality"];
+        "attack-pattern--14ed805a-65a4-45c2-8e4e-626f22226465" [label="CAPEC-670: Software Development Tools Maliciously Altered"];
+        "attack-pattern--2150c989-e9a0-4aef-8019-8d60f6fcaeeb" [label="CAPEC-672: Malicious Code Implanted During Chip Programming"];
+        "attack-pattern--a7061d3b-6f93-440d-8b0d-4078e80eef88" [label="CAPEC-673: Developer Signing Maliciously Altered Software"];
+        "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" [label="CAPEC-678: System Build Data Maliciously Altered"];
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d8829b7c-69b5-4edf-8446-07f8efda3255" [label="coa-444-0"];
+    }
+    "attack-pattern--3c71639a-ebbd-43a4-8d0d-8a0e4cf9ade3" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" -> "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" [label="child-of"];
+    "attack-pattern--f7fd56fe-cc88-4200-907a-8ea3b89e1ddb" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--374de530-29f4-4e14-905f-809f8cae631d" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--3129bca1-91e3-4ec0-a117-557c84d2a92c" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--a2328e82-460e-4de6-a459-7005de7befe4" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--51d000d6-11a0-461b-98e7-8550beac027b" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--7fb3fea4-e993-49f7-8c36-d58dd5038ad8" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--ca626464-877a-4f42-83b7-7451cfe71a38" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--bfb711d6-f12d-496e-88b9-2c0184485976" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--14ed805a-65a4-45c2-8e4e-626f22226465" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--2150c989-e9a0-4aef-8019-8d60f6fcaeeb" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--a7061d3b-6f93-440d-8b0d-4078e80eef88" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--d0a5a641-ba5e-4bd6-8a06-addfa4d03cfb" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="can-precede"];
+    "course-of-action--d8829b7c-69b5-4edf-8446-07f8efda3255" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" [label="AN1695: Analytic 1695", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="DC0018: Host Status"];
+        "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="DC0112: API Calls"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="DET0627: Detection of Endpoint Denial of Service"];
+    }
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" -> "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6" [label="related-to"];
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" -> "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="related-to"];
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--e1db1813-109f-4f24-87e3-5d7b5e506dd3" -> "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="related-to"];
+}

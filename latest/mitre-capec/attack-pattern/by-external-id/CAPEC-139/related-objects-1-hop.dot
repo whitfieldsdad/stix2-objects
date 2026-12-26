@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="CAPEC-139: Relative Path Traversal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" [label="CAPEC-126: Path Traversal"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4dc38767-be73-424a-b909-90eb4773dfa3" [label="coa-126-10"];
+        "course-of-action--eb88c845-46c6-4223-adf2-ac06a363bac2" [label="coa-126-11"];
+        "course-of-action--b3379e8f-995d-4df7-be15-7861c104b55c" [label="coa-126-7"];
+        "course-of-action--f972cf8f-5c89-4e6c-87ad-8eb40c32883b" [label="coa-126-9"];
+        "course-of-action--03927772-a50c-42a3-b4ff-f72892917b5e" [label="coa-139-0"];
+        "course-of-action--58beef38-a794-42dd-9869-09e4f46ad695" [label="coa-139-3"];
+    }
+    "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" -> "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" [label="child-of"];
+    "course-of-action--4dc38767-be73-424a-b909-90eb4773dfa3" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+    "course-of-action--eb88c845-46c6-4223-adf2-ac06a363bac2" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+    "course-of-action--b3379e8f-995d-4df7-be15-7861c104b55c" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+    "course-of-action--f972cf8f-5c89-4e6c-87ad-8eb40c32883b" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+    "course-of-action--03927772-a50c-42a3-b4ff-f72892917b5e" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+    "course-of-action--58beef38-a794-42dd-9869-09e4f46ad695" -> "attack-pattern--b2d76f31-f1e3-4797-a19f-246859422074" [label="mitigates"];
+}

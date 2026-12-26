@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" [label="T1670: Virtualization Solution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" [label="S1208: FjordPhantom"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--24ad5d49-a170-4e03-a194-3cc68ee81e1e" [label="DET0606: Detection of Virtualization Solution"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" [label="mitigates"];
+    "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" -> "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" [label="uses"];
+    "x-mitre-detection-strategy--24ad5d49-a170-4e03-a194-3cc68ee81e1e" -> "attack-pattern--8e097ec5-1755-41d6-807c-3882442b818a" [label="detects"];
+}

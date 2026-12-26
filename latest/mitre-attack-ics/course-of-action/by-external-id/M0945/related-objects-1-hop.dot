@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" [label="M0945: Code Signing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="T0821: Modify Controller Tasking"];
+        "attack-pattern--77015a55-eef8-4f71-a071-b152f82ec1ef" [label="T0843.001: Download All"];
+        "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="T0843.002: Online Edit"];
+        "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="T0843.003: Program Append"];
+        "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="T0843: Program Download"];
+        "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="T0849: Masquerading"];
+        "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="T0851: Rootkit"];
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="T0873.001: Siemens Project File Format"];
+        "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="T0873: Project File Infection"];
+        "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+    }
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--77015a55-eef8-4f71-a071-b152f82ec1ef" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="mitigates"];
+    "course-of-action--71eb7dad-07eb-4bbc-9df0-ac57bf2fba4a" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="mitigates"];
+}

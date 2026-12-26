@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="T1662: Data Destruction", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" [label="S1094: BRATA"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+        "malware--6ceb0644-0ae9-4ee1-a659-3888687cb03b" [label="S1241: RatMilad"];
+        "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" [label="S9030: SameCoin"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f181f7e1-f70c-4ab3-b8c5-5c0a08ea98d1" [label="DET0671: Detection of Data Destruction"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+    }
+    "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="mitigates"];
+    "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="uses"];
+    "malware--6ceb0644-0ae9-4ee1-a659-3888687cb03b" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="uses"];
+    "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="uses"];
+    "x-mitre-detection-strategy--f181f7e1-f70c-4ab3-b8c5-5c0a08ea98d1" -> "attack-pattern--9ef14445-6f35-4ed0-a042-5024f13a9242" [label="detects"];
+}

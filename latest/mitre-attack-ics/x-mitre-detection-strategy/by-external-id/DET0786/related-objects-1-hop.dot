@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1bae319f-03d8-49c9-8bb8-e4f27bb69a11" [label="DET0786: Detection of Denial of Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7ec4b791-7054-442f-8967-6d6fa5e8678b" [label="AN1918: Analytic 1918"];
+    }
+    "x-mitre-analytic--7ec4b791-7054-442f-8967-6d6fa5e8678b" -> "x-mitre-detection-strategy--1bae319f-03d8-49c9-8bb8-e4f27bb69a11" [label="related-to"];
+    "x-mitre-detection-strategy--1bae319f-03d8-49c9-8bb8-e4f27bb69a11" -> "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="detects"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" [label="M1003: Lock Bootloader", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--46d818a5-67fa-4585-a7fc-ecf15376c8d5" [label="T1398: Boot or Logon Initialization Scripts"];
+        "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="T1458: Replication Through Removable Media"];
+        "attack-pattern--4f14e30b-8b57-4a7b-9093-2c0778ea99cf" [label="T1645: Compromise Client Software Binary"];
+    }
+    "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" -> "attack-pattern--46d818a5-67fa-4585-a7fc-ecf15376c8d5" [label="mitigates"];
+    "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="mitigates"];
+    "course-of-action--8ccd428d-39da-4e8f-a55b-d48ea1d56e58" -> "attack-pattern--4f14e30b-8b57-4a7b-9093-2c0778ea99cf" [label="mitigates"];
+}

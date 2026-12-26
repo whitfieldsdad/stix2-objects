@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="TA0104: Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="T0821: Modify Controller Tasking"];
+        "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" [label="T0823: Graphical User Interface"];
+        "attack-pattern--b52870cc-83f3-473c-b895-72d91751030b" [label="T0834: Native API"];
+        "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="T0858: Change Operating Mode"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" [label="T0871: Execution through API"];
+        "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" [label="T0874: Hooking"];
+        "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="T0895: Autorun Image"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell"];
+        "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="T1701.003: Unix Shell"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+        "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" [label="T1701.005: Python"];
+        "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="T1701.006: JavaScript"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--b52870cc-83f3-473c-b895-72d91751030b" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--ab390887-afc0-4715-826d-b1b167d522ae" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--93bf9a8e-b14c-4587-b6d5-9efc7c12eb45" [label="related-to"];
+}

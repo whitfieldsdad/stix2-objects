@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5871f734-1898-4509-860c-f418cdf6b2ac" [label="CAPEC-462: Cross-Domain Search Timing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" [label="CAPEC-54: Query System for Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f46f8204-a5a5-4d0b-927d-1204f8d80a35" [label="coa-462-0"];
+        "course-of-action--91807008-54b1-456b-8522-5ba6ea9ca3b5" [label="coa-462-1"];
+    }
+    "attack-pattern--5871f734-1898-4509-860c-f418cdf6b2ac" -> "attack-pattern--49132d37-44e8-458c-a06e-0e5b9ac9bbd6" [label="child-of"];
+    "course-of-action--f46f8204-a5a5-4d0b-927d-1204f8d80a35" -> "attack-pattern--5871f734-1898-4509-860c-f418cdf6b2ac" [label="mitigates"];
+    "course-of-action--91807008-54b1-456b-8522-5ba6ea9ca3b5" -> "attack-pattern--5871f734-1898-4509-860c-f418cdf6b2ac" [label="mitigates"];
+}

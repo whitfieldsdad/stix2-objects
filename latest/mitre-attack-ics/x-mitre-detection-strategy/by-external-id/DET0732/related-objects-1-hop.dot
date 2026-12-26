@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" [label="DET0732: Detection of Theft of Operational Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cd4c92f9-3107-45c7-9d95-19a44d7dc92c" [label="AN1865: Analytic 1865"];
+    }
+    "x-mitre-analytic--cd4c92f9-3107-45c7-9d95-19a44d7dc92c" -> "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" [label="related-to"];
+    "x-mitre-detection-strategy--2145faf1-28da-4ebc-9730-f2e2a8764ced" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="detects"];
+}

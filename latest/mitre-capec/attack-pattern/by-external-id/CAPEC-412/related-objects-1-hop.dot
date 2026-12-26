@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2d533987-71b1-41a3-873b-38d63188d2eb" [label="CAPEC-412: Pretexting via Customer Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="CAPEC-407: Pretexting"];
+    }
+    "attack-pattern--2d533987-71b1-41a3-873b-38d63188d2eb" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+}

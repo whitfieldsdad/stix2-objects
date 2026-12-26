@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--930b268b-abf0-485f-9854-60c1cfdd2d33" [label="DET0748: Detection of Autorun Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="T0895: Autorun Image"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2b751a3d-c680-46c9-b92b-55a9d24bd4f9" [label="AN2066: Analytic 2066"];
+        "x-mitre-analytic--a607836b-d6d0-4501-8f05-b43a5dac09c8" [label="AN2112: Analytic 2112"];
+        "x-mitre-analytic--87efd969-d991-49be-9e41-24f5dbcff9e8" [label="AN2273: Analytic 2273"];
+    }
+    "x-mitre-analytic--2b751a3d-c680-46c9-b92b-55a9d24bd4f9" -> "x-mitre-detection-strategy--930b268b-abf0-485f-9854-60c1cfdd2d33" [label="related-to"];
+    "x-mitre-analytic--a607836b-d6d0-4501-8f05-b43a5dac09c8" -> "x-mitre-detection-strategy--930b268b-abf0-485f-9854-60c1cfdd2d33" [label="related-to"];
+    "x-mitre-analytic--87efd969-d991-49be-9e41-24f5dbcff9e8" -> "x-mitre-detection-strategy--930b268b-abf0-485f-9854-60c1cfdd2d33" [label="related-to"];
+    "x-mitre-detection-strategy--930b268b-abf0-485f-9854-60c1cfdd2d33" -> "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="detects"];
+}

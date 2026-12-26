@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="CAPEC-66: SQL Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--89acf77d-723b-43b4-b66d-6eaafed52369" [label="CAPEC-108: Command Line Execution through SQL Injection"];
+        "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" [label="CAPEC-109: Object Relational Mapping Injection"];
+        "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="CAPEC-110: SQL Injection through SOAP Parameter Tampering"];
+        "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="CAPEC-248: Command Injection"];
+        "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="CAPEC-470: Expanding Control over the Operating System from the Database"];
+        "attack-pattern--9116da7f-a60e-4186-b42a-218f1b0eb269" [label="CAPEC-7: Blind SQL Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--618c2d85-ca76-40a0-a019-0ac9ba1b0989" [label="coa-250-1"];
+        "course-of-action--07cbed26-8c96-41e6-a239-7be587a38673" [label="coa-66-0"];
+        "course-of-action--3b3ecd49-a48b-4908-b854-071ac6b15f1c" [label="coa-66-1"];
+    }
+    "attack-pattern--89acf77d-723b-43b4-b66d-6eaafed52369" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "attack-pattern--f0e32d0e-9580-4b79-95e0-6e3b99bf6e45" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" -> "attack-pattern--2fb2b2b8-b7de-45a2-aadb-5849d12fda8f" [label="child-of"];
+    "attack-pattern--9116da7f-a60e-4186-b42a-218f1b0eb269" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "course-of-action--618c2d85-ca76-40a0-a019-0ac9ba1b0989" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="mitigates"];
+    "course-of-action--07cbed26-8c96-41e6-a239-7be587a38673" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="mitigates"];
+    "course-of-action--3b3ecd49-a48b-4908-b854-071ac6b15f1c" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="mitigates"];
+}

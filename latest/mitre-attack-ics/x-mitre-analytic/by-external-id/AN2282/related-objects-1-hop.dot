@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--76f95bb8-16c3-42f7-99a0-929e6f08a24e" [label="AN2282: Analytic 2282", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6d2ba563-0aa9-4f64-a14d-da62b694b495" [label="DET0802: Detection of Activate Firmware Update Mode"];
+    }
+    "x-mitre-analytic--76f95bb8-16c3-42f7-99a0-929e6f08a24e" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--76f95bb8-16c3-42f7-99a0-929e6f08a24e" -> "x-mitre-detection-strategy--6d2ba563-0aa9-4f64-a14d-da62b694b495" [label="related-to"];
+}

@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" [label="CAPEC-645: Use of Captured Tickets (Pass The Ticket)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--755bb5ac-2eee-4e54-9864-92812666120c" [label="CAPEC-652: Use of Known Kerberos Credentials"];
+        "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="T1550.003: Pass the Ticket"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0257f904-bcb7-445e-9ef7-f9d294e49f67" [label="coa-509-0"];
+        "course-of-action--cc52780c-b04c-4940-a2d6-0498907ce5cf" [label="coa-645-0"];
+    }
+    "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="can-precede"];
+    "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" -> "attack-pattern--755bb5ac-2eee-4e54-9864-92812666120c" [label="child-of"];
+    "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" -> "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926" [label="related-to"];
+    "course-of-action--0257f904-bcb7-445e-9ef7-f9d294e49f67" -> "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" [label="mitigates"];
+    "course-of-action--cc52780c-b04c-4940-a2d6-0498907ce5cf" -> "attack-pattern--05740120-81ef-4224-9805-2f0b54d1111f" [label="mitigates"];
+}

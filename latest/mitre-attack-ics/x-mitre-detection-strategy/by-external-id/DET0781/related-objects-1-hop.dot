@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b817139c-2941-4523-bfb5-10c36d230871" [label="DET0781: Detection of Spearphishing Attachment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5610211c-1458-4333-8640-384189d9318e" [label="AN1913: Analytic 1913"];
+        "x-mitre-analytic--fde26204-97d9-4635-82c4-c7e3ed3c9a2c" [label="AN2241: Analytic 2241"];
+        "x-mitre-analytic--e3b493fc-9771-4e68-b7ec-e91556b22c46" [label="AN2277: Analytic 2277"];
+    }
+    "x-mitre-analytic--5610211c-1458-4333-8640-384189d9318e" -> "x-mitre-detection-strategy--b817139c-2941-4523-bfb5-10c36d230871" [label="related-to"];
+    "x-mitre-analytic--fde26204-97d9-4635-82c4-c7e3ed3c9a2c" -> "x-mitre-detection-strategy--b817139c-2941-4523-bfb5-10c36d230871" [label="related-to"];
+    "x-mitre-analytic--e3b493fc-9771-4e68-b7ec-e91556b22c46" -> "x-mitre-detection-strategy--b817139c-2941-4523-bfb5-10c36d230871" [label="related-to"];
+    "x-mitre-detection-strategy--b817139c-2941-4523-bfb5-10c36d230871" -> "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="detects"];
+}

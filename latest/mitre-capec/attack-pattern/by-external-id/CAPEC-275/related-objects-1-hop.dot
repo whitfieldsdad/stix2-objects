@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" [label="CAPEC-275: DNS Rebinding", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--6bd7c5b7-b55f-4fac-a850-306a427dbaf8" [label="coa-275-0"];
+        "course-of-action--248d322d-79c4-42cb-ad53-abfa73ab579a" [label="coa-275-1"];
+        "course-of-action--e818356e-b136-4fb6-a5f6-5e4208739ef7" [label="coa-275-2"];
+    }
+    "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "course-of-action--6bd7c5b7-b55f-4fac-a850-306a427dbaf8" -> "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" [label="mitigates"];
+    "course-of-action--248d322d-79c4-42cb-ad53-abfa73ab579a" -> "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" [label="mitigates"];
+    "course-of-action--e818356e-b136-4fb6-a5f6-5e4208739ef7" -> "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" [label="mitigates"];
+}

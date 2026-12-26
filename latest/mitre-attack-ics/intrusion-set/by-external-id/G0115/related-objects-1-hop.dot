@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" [label="G0115: GOLD SOUTHFIELD", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="S0496: REvil"];
+    }
+    "intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133" -> "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5" [label="uses"];
+}

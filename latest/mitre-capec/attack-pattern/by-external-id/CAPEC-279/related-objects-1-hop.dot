@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" [label="CAPEC-279: SOAP Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="CAPEC-110: SQL Injection through SOAP Parameter Tampering"];
+        "attack-pattern--5cf3eacf-a0c6-4c59-9f97-4f677a90587a" [label="CAPEC-228: DTD Injection"];
+        "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="CAPEC-278: Web Services Protocol Manipulation"];
+    }
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" -> "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="can-precede"];
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" -> "attack-pattern--5cf3eacf-a0c6-4c59-9f97-4f677a90587a" [label="can-precede"];
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+}

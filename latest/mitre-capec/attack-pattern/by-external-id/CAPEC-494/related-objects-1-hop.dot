@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--753614f7-f574-4a2f-9cc4-481c62c25c32" [label="CAPEC-494: TCP Fragmentation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--8d367dc3-d87f-4810-8600-406d591143ad" [label="coa-494-0"];
+    }
+    "attack-pattern--753614f7-f574-4a2f-9cc4-481c62c25c32" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "course-of-action--8d367dc3-d87f-4810-8600-406d591143ad" -> "attack-pattern--753614f7-f574-4a2f-9cc4-481c62c25c32" [label="mitigates"];
+}

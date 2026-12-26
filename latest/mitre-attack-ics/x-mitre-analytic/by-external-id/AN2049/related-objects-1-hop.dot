@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" [label="AN2049: Analytic 2049", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="DET0906: Detection of Siemens Project File Format Infection"];
+    }
+    "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--6a510bf0-0289-4eb0-8645-89f0f4d32cf3" -> "x-mitre-detection-strategy--31773402-e407-4ed3-b86c-7a8587dc5ec9" [label="related-to"];
+}

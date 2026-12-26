@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--476ca631-2695-43f8-82f6-83c06a07ae36" [label="CAPEC-123: Buffer Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+        "attack-pattern--40eddae8-4d7d-4fc3-b220-1c9706f01a96" [label="CAPEC-540: Overread Buffers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--69611262-87d4-4bba-8db4-068c40577c4c" [label="coa-123-0"];
+    }
+    "attack-pattern--77e51461-7843-411c-a90e-852498957f76" -> "attack-pattern--476ca631-2695-43f8-82f6-83c06a07ae36" [label="child-of"];
+    "attack-pattern--40eddae8-4d7d-4fc3-b220-1c9706f01a96" -> "attack-pattern--476ca631-2695-43f8-82f6-83c06a07ae36" [label="child-of"];
+    "course-of-action--69611262-87d4-4bba-8db4-068c40577c4c" -> "attack-pattern--476ca631-2695-43f8-82f6-83c06a07ae36" [label="mitigates"];
+}

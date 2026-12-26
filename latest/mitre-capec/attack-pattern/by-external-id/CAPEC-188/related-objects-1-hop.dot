@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="CAPEC-188: Reverse Engineering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="CAPEC-167: White Box Reverse Engineering"];
+        "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="CAPEC-189: Black Box Reverse Engineering"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--4a0b68b6-5030-46bf-bc0c-c958d5219f65" [label="coa-188-0"];
+    }
+    "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" -> "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="child-of"];
+    "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" -> "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="child-of"];
+    "course-of-action--4a0b68b6-5030-46bf-bc0c-c958d5219f65" -> "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="mitigates"];
+}

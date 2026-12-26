@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" [label="DET0626: Detection of URI Hijacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="T1635.001: URI Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--5e90ac48-345b-445a-877f-596737ad7efb" [label="AN1693: Analytic 1693"];
+        "x-mitre-analytic--cbdcf6f3-00c3-4c38-bc7c-ffb6806f0a25" [label="AN1694: Analytic 1694"];
+    }
+    "x-mitre-analytic--5e90ac48-345b-445a-877f-596737ad7efb" -> "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" [label="related-to"];
+    "x-mitre-analytic--cbdcf6f3-00c3-4c38-bc7c-ffb6806f0a25" -> "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" [label="related-to"];
+    "x-mitre-detection-strategy--0ec6ab45-a114-4ded-ba5e-a16982ccd64b" -> "attack-pattern--789ef15a-34d9-4b32-a779-8cbbc9eb32f5" [label="detects"];
+}

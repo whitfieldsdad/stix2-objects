@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="CAPEC-39: Manipulating Opaque Client-based Data Tokens", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1fa1539d-4a13-4453-bf43-ad0987b2fbf5" [label="CAPEC-22: Exploiting Trust in Client"];
+        "attack-pattern--cddb7bce-8d94-4eea-8e73-9f6ef66376c2" [label="CAPEC-31: Accessing/Intercepting/Modifying HTTP Cookies"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e9607fbe-044b-4d09-8ead-802f3f085108" [label="coa-39-0"];
+        "course-of-action--c9f9e9db-5633-4696-b4dc-e6082a1ccb15" [label="coa-39-1"];
+        "course-of-action--08eae113-ec2a-445c-afca-ffe3b526e605" [label="coa-39-2"];
+        "course-of-action--85ac4180-1e64-45ea-a569-f9e826426ae8" [label="coa-39-3"];
+    }
+    "attack-pattern--cddb7bce-8d94-4eea-8e73-9f6ef66376c2" -> "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="child-of"];
+    "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" -> "attack-pattern--1fa1539d-4a13-4453-bf43-ad0987b2fbf5" [label="child-of"];
+    "course-of-action--e9607fbe-044b-4d09-8ead-802f3f085108" -> "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="mitigates"];
+    "course-of-action--c9f9e9db-5633-4696-b4dc-e6082a1ccb15" -> "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="mitigates"];
+    "course-of-action--08eae113-ec2a-445c-afca-ffe3b526e605" -> "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="mitigates"];
+    "course-of-action--85ac4180-1e64-45ea-a569-f9e826426ae8" -> "attack-pattern--9afead03-280c-4f2c-82f6-b08b7a54a8e3" [label="mitigates"];
+}

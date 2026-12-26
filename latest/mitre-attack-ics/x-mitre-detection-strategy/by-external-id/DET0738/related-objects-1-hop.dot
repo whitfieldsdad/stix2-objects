@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="DET0738: Detection of Exploitation for Privilege Escalation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" [label="T0890: Exploitation for Privilege Escalation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b6fb91d0-28f6-447d-ba25-e7b26116ebfe" [label="AN1871: Analytic 1871"];
+        "x-mitre-analytic--efad38ee-8529-4860-9d22-d5a36626cb2d" [label="AN2131: Analytic 2131"];
+        "x-mitre-analytic--ee51b3ed-fb50-46dc-b21f-d28a98467941" [label="AN2191: Analytic 2191"];
+        "x-mitre-analytic--c1ff324d-8321-49f5-95db-db99c888bb2c" [label="AN2261: Analytic 2261"];
+    }
+    "x-mitre-analytic--b6fb91d0-28f6-447d-ba25-e7b26116ebfe" -> "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="related-to"];
+    "x-mitre-analytic--efad38ee-8529-4860-9d22-d5a36626cb2d" -> "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="related-to"];
+    "x-mitre-analytic--ee51b3ed-fb50-46dc-b21f-d28a98467941" -> "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="related-to"];
+    "x-mitre-analytic--c1ff324d-8321-49f5-95db-db99c888bb2c" -> "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" [label="related-to"];
+    "x-mitre-detection-strategy--0f2e4927-401d-430e-96ed-90feb8df1b03" -> "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3dfa08af-9677-4a4d-a3f0-a1c5042c9497" [label="CAPEC-577: Owner Footprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="T1033: System Owner/User Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--583c7488-8859-4641-9143-4a55cfb23722" [label="coa-577-0"];
+    }
+    "attack-pattern--3dfa08af-9677-4a4d-a3f0-a1c5042c9497" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--3dfa08af-9677-4a4d-a3f0-a1c5042c9497" -> "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104" [label="related-to"];
+    "course-of-action--583c7488-8859-4641-9143-4a55cfb23722" -> "attack-pattern--3dfa08af-9677-4a4d-a3f0-a1c5042c9497" [label="mitigates"];
+}

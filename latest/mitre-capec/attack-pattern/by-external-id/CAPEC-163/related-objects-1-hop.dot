@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="CAPEC-163: Spear Phishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="CAPEC-116: Excavation"];
+        "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" [label="CAPEC-406: Dumpster Diving"];
+        "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="CAPEC-407: Pretexting"];
+        "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="CAPEC-98: Phishing"];
+        "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="T1534: Internal Spearphishing"];
+        "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="T1566.001: Spearphishing Attachment"];
+        "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="T1566.002: Spearphishing Link"];
+        "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="T1566.003: Spearphishing via Service"];
+        "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6" [label="T1598.001: Spearphishing Service"];
+        "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="T1598.002: Spearphishing Attachment"];
+        "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="T1598.003: Spearphishing Link"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b8cee0cf-4567-40f0-a8d6-0b1d71c03c27" [label="coa-163-0"];
+    }
+    "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--9e7452df-5144-4b6e-b04a-b66dd4016747" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--f6ad61ee-65f3-4bd0-a3f5-2f0accb36317" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc" [label="related-to"];
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230" [label="related-to"];
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "course-of-action--b8cee0cf-4567-40f0-a8d6-0b1d71c03c27" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="mitigates"];
+}

@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="T0835: Manipulate I/O Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" [label="M0816: Mitigation Limited or Not Effective"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--4dcff507-5af8-47ce-964a-8d9569e9ccfe" [label="S1006: PLC-Blaster"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ad675d25-2829-48e5-8475-28f1ed5d813a" [label="DET0773: Detection of Manipulate I/O Image"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function"];
+    }
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="uses"];
+    "malware--4dcff507-5af8-47ce-964a-8d9569e9ccfe" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="uses"];
+    "x-mitre-detection-strategy--ad675d25-2829-48e5-8475-28f1ed5d813a" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="detects"];
+}

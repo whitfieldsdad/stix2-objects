@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" [label="DET0691: Detection of Replication Through Removable Media", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="T1458: Replication Through Removable Media"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a69cefd7-02e8-4840-a26e-2ea0b6a95812" [label="AN1802: Analytic 1802"];
+        "x-mitre-analytic--a8133527-5402-49e0-a9f1-14ee4fb2dd3f" [label="AN1803: Analytic 1803"];
+    }
+    "x-mitre-analytic--a69cefd7-02e8-4840-a26e-2ea0b6a95812" -> "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" [label="related-to"];
+    "x-mitre-analytic--a8133527-5402-49e0-a9f1-14ee4fb2dd3f" -> "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" [label="related-to"];
+    "x-mitre-detection-strategy--3b8a3713-0f0a-433c-82bd-13b2f9224206" -> "attack-pattern--667e5707-3843-4da8-bd34-88b922526f0d" [label="detects"];
+}

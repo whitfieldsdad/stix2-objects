@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" [label="CAPEC-275: DNS Rebinding"];
+        "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" [label="CAPEC-543: Counterfeit Websites"];
+        "attack-pattern--996aa0f7-950e-4435-a60d-ae859e545101" [label="CAPEC-544: Counterfeit Organizations"];
+        "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="CAPEC-598: DNS Spoofing"];
+        "attack-pattern--bec2babe-f38d-49ed-a901-4c7dbbe87b1e" [label="CAPEC-633: Token Impersonation"];
+        "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" [label="CAPEC-657: Malicious Automated Software Update via Spoofing"];
+        "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="CAPEC-667: Bluetooth Impersonation AttackS (BIAS)"];
+        "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" [label="CAPEC-697: DHCP Spoofing"];
+    }
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="child-of"];
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" -> "attack-pattern--9b9760ba-c8de-42c7-9de0-3a5ee2d2abdb" [label="can-precede"];
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" -> "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="can-precede"];
+    "attack-pattern--a7cc8cb3-8652-4669-893a-baaa21f7eb55" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--996aa0f7-950e-4435-a60d-ae859e545101" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--bec2babe-f38d-49ed-a901-4c7dbbe87b1e" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "attack-pattern--c9b31907-c466-4325-af55-c418aea8b964" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+}

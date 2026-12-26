@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--48e300f8-190e-46fa-a56d-8701f7a152d3" [label="DET0681: Detection of Protected User Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--11c2c2b7-1fd4-408f-bc2e-fe772ef9df5e" [label="T1636: Protected User Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--99227275-37f5-400f-95ae-b5e17abfb0fd" [label="AN1786: Analytic 1786"];
+        "x-mitre-analytic--72604d06-ac1b-4d57-adb4-f303f2f82055" [label="AN1787: Analytic 1787"];
+    }
+    "x-mitre-analytic--99227275-37f5-400f-95ae-b5e17abfb0fd" -> "x-mitre-detection-strategy--48e300f8-190e-46fa-a56d-8701f7a152d3" [label="related-to"];
+    "x-mitre-analytic--72604d06-ac1b-4d57-adb4-f303f2f82055" -> "x-mitre-detection-strategy--48e300f8-190e-46fa-a56d-8701f7a152d3" [label="related-to"];
+    "x-mitre-detection-strategy--48e300f8-190e-46fa-a56d-8701f7a152d3" -> "attack-pattern--11c2c2b7-1fd4-408f-bc2e-fe772ef9df5e" [label="detects"];
+}

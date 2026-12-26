@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fdf61d51-9432-47d3-9376-7cf51fc86176" [label="CAPEC-401: Physically Hacking Hardware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6aac48b7-c277-46ba-b9c0-523471a84c11" [label="CAPEC-402: Bypassing ATA Password Security"];
+        "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="CAPEC-440: Hardware Integrity Attack"];
+    }
+    "attack-pattern--fdf61d51-9432-47d3-9376-7cf51fc86176" -> "attack-pattern--7fd3928c-accb-4a35-ba64-000339399ede" [label="child-of"];
+    "attack-pattern--6aac48b7-c277-46ba-b9c0-523471a84c11" -> "attack-pattern--fdf61d51-9432-47d3-9376-7cf51fc86176" [label="child-of"];
+}

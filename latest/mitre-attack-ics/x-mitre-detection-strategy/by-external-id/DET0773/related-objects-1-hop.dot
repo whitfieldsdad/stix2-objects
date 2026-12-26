@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--ad675d25-2829-48e5-8475-28f1ed5d813a" [label="DET0773: Detection of Manipulate I/O Image", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="T0835: Manipulate I/O Image"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7841eb6b-8a05-4754-b738-a475bfbb89fb" [label="AN1905: Analytic 1905"];
+    }
+    "x-mitre-analytic--7841eb6b-8a05-4754-b738-a475bfbb89fb" -> "x-mitre-detection-strategy--ad675d25-2829-48e5-8475-28f1ed5d813a" [label="related-to"];
+    "x-mitre-detection-strategy--ad675d25-2829-48e5-8475-28f1ed5d813a" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="detects"];
+}

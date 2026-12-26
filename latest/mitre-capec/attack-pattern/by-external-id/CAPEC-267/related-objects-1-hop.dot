@@ -1,0 +1,47 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fb506d15-6cda-4669-8fc2-fb41061099d9" [label="CAPEC-120: Double Encoding"];
+        "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="CAPEC-153: Input Data Manipulation"];
+        "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" [label="CAPEC-3: Using Leading 'Ghost' Character Sequences to Bypass Input Filters"];
+        "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" [label="CAPEC-43: Exploiting Multiple Input Interpretation Layers"];
+        "attack-pattern--00d91a4c-2645-4bf1-8db7-e7448ef25f17" [label="CAPEC-4: Using Alternative IP Address Encodings"];
+        "attack-pattern--7e2a629f-eb4d-4cc9-b086-42c7395b2c3e" [label="CAPEC-52: Embedding NULL Bytes"];
+        "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" [label="CAPEC-53: Postfix, Null Terminate, and Backslash"];
+        "attack-pattern--feed1b00-2f2b-490f-aee1-0de5b1fbf732" [label="CAPEC-64: Using Slashes and URL Encoding Combined to Bypass Validation Logic"];
+        "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" [label="CAPEC-71: Using Unicode Encoding to Bypass Validation Logic"];
+        "attack-pattern--d859e461-7ca6-46a6-842e-3f1750bc8415" [label="CAPEC-72: URL Encoding"];
+        "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="CAPEC-78: Using Escaped Slashes in Alternate Encoding"];
+        "attack-pattern--eba7bbc3-fb5e-46c4-8547-742d1d144fb3" [label="CAPEC-79: Using Slashes in Alternate Encoding"];
+        "attack-pattern--2f463f26-84b9-4ab2-9b98-63c817fb3497" [label="CAPEC-80: Using UTF-8 Encoding to Bypass Validation Logic"];
+        "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="T1027: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--001320df-5e57-4ed3-bcf8-7e79dfe846aa" [label="coa-120-0"];
+        "course-of-action--51f0da8c-b5c1-4b22-a4a8-6ce452e21957" [label="coa-267-0"];
+    }
+    "attack-pattern--fb506d15-6cda-4669-8fc2-fb41061099d9" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" -> "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="child-of"];
+    "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" -> "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a" [label="related-to"];
+    "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--e827def7-6d74-48b4-8cd2-cd0e0ff00aeb" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--00d91a4c-2645-4bf1-8db7-e7448ef25f17" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--7e2a629f-eb4d-4cc9-b086-42c7395b2c3e" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--feed1b00-2f2b-490f-aee1-0de5b1fbf732" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--663a1a48-1d23-4dd5-869a-02d5a6b05770" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--d859e461-7ca6-46a6-842e-3f1750bc8415" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--eba7bbc3-fb5e-46c4-8547-742d1d144fb3" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "attack-pattern--2f463f26-84b9-4ab2-9b98-63c817fb3497" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--001320df-5e57-4ed3-bcf8-7e79dfe846aa" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="mitigates"];
+    "course-of-action--51f0da8c-b5c1-4b22-a4a8-6ce452e21957" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="mitigates"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--73773bb8-c63b-4d48-9b48-33440f12a514" [label="DET0904: Detection of Firmware Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--fc6641ac-5748-4498-89e9-d4ada2b6f88a" [label="AN2047: Analytic 2047"];
+    }
+    "x-mitre-analytic--fc6641ac-5748-4498-89e9-d4ada2b6f88a" -> "x-mitre-detection-strategy--73773bb8-c63b-4d48-9b48-33440f12a514" [label="related-to"];
+    "x-mitre-detection-strategy--73773bb8-c63b-4d48-9b48-33440f12a514" -> "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="detects"];
+}

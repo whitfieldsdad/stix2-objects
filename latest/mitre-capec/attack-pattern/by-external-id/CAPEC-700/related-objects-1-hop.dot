@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="CAPEC-700: Network Boundary Bridging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="CAPEC-161: Infrastructure Manipulation"];
+        "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="T1599: Network Boundary Bridging"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--32725b6b-67e3-42a5-90c3-3df837752e22" [label="coa-700-0"];
+        "course-of-action--038c3205-b918-4a35-84f2-e2293c5939db" [label="coa-700-1"];
+        "course-of-action--6cc78d5e-6d76-4d60-bc22-2cf852698416" [label="coa-700-2"];
+        "course-of-action--4b5892a7-8b4a-451f-ae7a-1b25ce5ece40" [label="coa-700-3"];
+        "course-of-action--dff06017-2189-4ee8-875b-d7c722ceb8fb" [label="coa-700-4"];
+        "course-of-action--8395680e-e9c6-4c7b-a94f-e5d4bdd9e5c0" [label="coa-700-5"];
+    }
+    "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" -> "attack-pattern--2a6131f7-30af-4529-be4e-bc3b7bf22009" [label="child-of"];
+    "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" -> "attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166" [label="related-to"];
+    "course-of-action--32725b6b-67e3-42a5-90c3-3df837752e22" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+    "course-of-action--038c3205-b918-4a35-84f2-e2293c5939db" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+    "course-of-action--6cc78d5e-6d76-4d60-bc22-2cf852698416" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+    "course-of-action--4b5892a7-8b4a-451f-ae7a-1b25ce5ece40" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+    "course-of-action--dff06017-2189-4ee8-875b-d7c722ceb8fb" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+    "course-of-action--8395680e-e9c6-4c7b-a94f-e5d4bdd9e5c0" -> "attack-pattern--c93cedbb-0291-493a-bec9-9c9553697973" [label="mitigates"];
+}

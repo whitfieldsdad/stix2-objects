@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="T1634.001: Keychain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="T1634: Credentials from Password Store"];
+        "attack-pattern--27f483c6-6666-44fa-8532-ffd5fc7dab38" [label="attack-pattern--27f483c6-6666-44fa-8532-ffd5fc7dab38"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" [label="C0054: Operation Triangulation"];
+    }
+    subgraph cluster_2 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" [label="M1002: Attestation"];
+        "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" [label="M1010: Deploy Compromised Device Detection Method"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" [label="S0463: INSOMNIA"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+        "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" [label="S1216: TriangleDB"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b44bea1e-fc01-4c6b-b7c4-dcb0135de936" [label="DET0664: Detection of Keychain"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="TA0031: Credential Access"];
+    }
+    "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" -> "attack-pattern--cc6e0637-76d2-4af3-a604-9d8d3ff8a6b3" [label="subtechnique-of"];
+    "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" -> "x-mitre-tactic--6fcb36b8-3776-483b-8699-42215714fb10" [label="related-to"];
+    "attack-pattern--27f483c6-6666-44fa-8532-ffd5fc7dab38" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="revoked-by"];
+    "campaign--d0695b5f-b761-49e0-b3e3-2e5307f8def3" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="uses"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="mitigates"];
+    "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="mitigates"];
+    "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="mitigates"];
+    "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="uses"];
+    "malware--1393fb21-d09f-4ce8-96cf-1bcc9881765f" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="uses"];
+    "x-mitre-detection-strategy--b44bea1e-fc01-4c6b-b7c4-dcb0135de936" -> "attack-pattern--8605a0ec-b44a-4e98-a7fc-87d4bd3acb66" [label="detects"];
+}

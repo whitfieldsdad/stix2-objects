@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" [label="M0931: Network Intrusion Prevention", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="T0846.001: Port Scan"];
+        "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="T0863: User Execution"];
+        "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="T0865: Spearphishing Attachment"];
+        "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="T0867: Lateral Tool Transfer"];
+        "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="T0869.001: DNS"];
+        "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" [label="T0869.002: Publish/Subscribe Protocols"];
+        "attack-pattern--e076cca8-2f08-45c9-aff7-ea5ac798b387" [label="T0869: Standard Application Layer Protocol"];
+        "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="T0884: Connection Proxy"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+    }
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--2736b752-4ec5-4421-a230-8977dea7649c" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--648f995e-9c3a-41e4-aeee-98bb41037426" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--e076cca8-2f08-45c9-aff7-ea5ac798b387" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="mitigates"];
+    "course-of-action--3172222b-4983-43f7-8983-753ded4f13bc" -> "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="mitigates"];
+}

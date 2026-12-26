@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" [label="CAPEC-443: Malicious Logic Inserted Into Product by Authorized Developer", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--959db216-95a2-4c6c-abbb-16795259ad74" [label="coa-443-0"];
+    }
+    "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="related-to"];
+    "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--959db216-95a2-4c6c-abbb-16795259ad74" -> "attack-pattern--42fc0c14-a6f7-4839-978f-d1553f68f750" [label="mitigates"];
+}

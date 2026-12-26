@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--b5259538-b169-47fd-a57c-521ad3f3a858" [label="DET0694: Detection of Hijack Execution Flow", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--670a4d75-103b-4b14-8a9e-4652fa795edd" [label="T1625: Hijack Execution Flow"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--09ea8707-d76c-44ae-b077-19a8949faa90" [label="AN1807: Analytic 1807"];
+    }
+    "x-mitre-analytic--09ea8707-d76c-44ae-b077-19a8949faa90" -> "x-mitre-detection-strategy--b5259538-b169-47fd-a57c-521ad3f3a858" [label="related-to"];
+    "x-mitre-detection-strategy--b5259538-b169-47fd-a57c-521ad3f3a858" -> "attack-pattern--670a4d75-103b-4b14-8a9e-4652fa795edd" [label="detects"];
+}

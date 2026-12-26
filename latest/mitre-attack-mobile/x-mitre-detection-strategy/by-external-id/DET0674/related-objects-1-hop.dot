@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0cb492cd-7d01-46b2-b1f4-afddec10eaf2" [label="DET0674: Detection of Calendar Entries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a9fa0d30-a8ff-45bf-922e-7720da0b7922" [label="T1636.001: Calendar Entries"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--38e2eb61-e650-4cdc-8f27-213b39499d34" [label="AN1774: Analytic 1774"];
+        "x-mitre-analytic--abfa1de9-fcf5-44da-a910-f83273b60813" [label="AN1775: Analytic 1775"];
+    }
+    "x-mitre-analytic--38e2eb61-e650-4cdc-8f27-213b39499d34" -> "x-mitre-detection-strategy--0cb492cd-7d01-46b2-b1f4-afddec10eaf2" [label="related-to"];
+    "x-mitre-analytic--abfa1de9-fcf5-44da-a910-f83273b60813" -> "x-mitre-detection-strategy--0cb492cd-7d01-46b2-b1f4-afddec10eaf2" [label="related-to"];
+    "x-mitre-detection-strategy--0cb492cd-7d01-46b2-b1f4-afddec10eaf2" -> "attack-pattern--a9fa0d30-a8ff-45bf-922e-7720da0b7922" [label="detects"];
+}

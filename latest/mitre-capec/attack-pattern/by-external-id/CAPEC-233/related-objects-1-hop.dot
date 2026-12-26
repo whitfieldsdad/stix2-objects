@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="CAPEC-233: Privilege Escalation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ebf5cbfb-36d8-4983-9267-9d17bff3817f" [label="CAPEC-104: Cross Zone Scripting"];
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+        "attack-pattern--9f1d96c7-fcc8-4708-b98d-23f1fd86e07b" [label="CAPEC-234: Hijacking a privileged process"];
+        "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" [label="CAPEC-30: Hijacking a Privileged Thread of Execution"];
+        "attack-pattern--2b8d7aaf-bd4b-424f-8df4-6d0f37b72f4b" [label="CAPEC-68: Subvert Code-signing Facilities"];
+        "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="CAPEC-69: Target Programs with Elevated Privileges"];
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    "attack-pattern--ebf5cbfb-36d8-4983-9267-9d17bff3817f" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="can-precede"];
+    "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="related-to"];
+    "attack-pattern--9f1d96c7-fcc8-4708-b98d-23f1fd86e07b" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--2b8d7aaf-bd4b-424f-8df4-6d0f37b72f4b" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+}

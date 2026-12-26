@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="CAPEC-416: Manipulate Human Behavior", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="CAPEC-407: Pretexting"];
+        "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="CAPEC-417: Influence Perception"];
+        "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" [label="CAPEC-425: Target Influence via Framing"];
+        "attack-pattern--346d34f3-13e5-4d95-8e96-4b381e76e132" [label="CAPEC-426: Influence via Incentives"];
+        "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="CAPEC-427: Influence via Psychological Principles"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e2e37142-f4ef-407a-a43e-f0e3ecad8596" [label="coa-407-0"];
+    }
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--346d34f3-13e5-4d95-8e96-4b381e76e132" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "course-of-action--e2e37142-f4ef-407a-a43e-f0e3ecad8596" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="mitigates"];
+}

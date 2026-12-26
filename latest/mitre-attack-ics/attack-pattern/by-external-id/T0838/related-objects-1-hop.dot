@@ -1,0 +1,62 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="T0838: Modify Alarm Settings", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" [label="M0800: Authorization Enforcement"];
+        "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" [label="M0801: Access Management"];
+        "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication"];
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" [label="M0813: Software Process and Device Authentication"];
+        "course-of-action--e57ebc6d-785f-40c8-adb1-b5b5e09b3b48" [label="M0918: User Account Management"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="A0009: Data Gateway"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--825106d1-6f44-47a1-b8dd-c3e3b6cecab7" [label="DET0777: Detection of Modify Alarm Settings"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function"];
+    }
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="uses"];
+    "course-of-action--e0d38502-decb-481d-ad8b-b8f0a0c330bd" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--3992ce42-43e9-4bea-b8db-a102ec3ec1e3" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--72e46e53-e12d-4106-9c70-33241b6ed549" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--e57ebc6d-785f-40c8-adb1-b5b5e09b3b48" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "x-mitre-detection-strategy--825106d1-6f44-47a1-b8dd-c3e3b6cecab7" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b" [label="AN1890: Analytic 1890", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+        "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="DC0064: Command Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--edf989d8-7e25-4ed2-b289-a55dee68a75e" [label="DET0758: Detection of Data Destruction"];
+    }
+    "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b" -> "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0" [label="related-to"];
+    "x-mitre-analytic--f666f516-f8d0-41f6-9a4c-0ac6c1f6086b" -> "x-mitre-detection-strategy--edf989d8-7e25-4ed2-b289-a55dee68a75e" [label="related-to"];
+}

@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="T1406.002: Software Packing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="T1406: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--ff8e0c38-be47-410f-a2d3-a3d24a87c617" [label="S0406: Gustuff"];
+        "malware--108b2817-bc01-404e-8e1b-8cdeec846326" [label="S0432: Bread"];
+        "malware--4b53eb01-57d7-47b4-b078-22766b002b36" [label="S1062: S.O.V.A."];
+        "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" [label="S1094: BRATA"];
+        "malware--3cf81957-489a-469f-b013-362d548a96c1" [label="S1225: CherryBlos"];
+        "malware--eed7b988-0279-4c4f-bfa9-d81f5444a04b" [label="S9004: Crocodilus"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" [label="DET0644: Detection of Software Packing"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" -> "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="subtechnique-of"];
+    "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "malware--ff8e0c38-be47-410f-a2d3-a3d24a87c617" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "malware--108b2817-bc01-404e-8e1b-8cdeec846326" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "malware--4b53eb01-57d7-47b4-b078-22766b002b36" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "malware--3cf81957-489a-469f-b013-362d548a96c1" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "malware--eed7b988-0279-4c4f-bfa9-d81f5444a04b" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="uses"];
+    "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="detects"];
+}

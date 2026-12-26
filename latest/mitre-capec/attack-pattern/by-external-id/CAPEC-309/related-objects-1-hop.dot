@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="CAPEC-309: Network Topology Mapping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--e6c6d5fb-33e8-43ec-bff5-c0ade9d51304" [label="CAPEC-290: Enumerate Mail Exchange (MX) Records"];
+        "attack-pattern--88933ba2-fe2a-4b71-ac08-2537c5903b2e" [label="CAPEC-291: DNS Zone Transfers"];
+        "attack-pattern--93f8b21a-7680-4813-8b4b-2976f5765320" [label="CAPEC-293: Traceroute Route Enumeration"];
+        "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" [label="CAPEC-643: Identify Shared Files/Directories on System"];
+        "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" [label="CAPEC-664: Server Side Request Forgery"];
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+        "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="T1049: System Network Connections Discovery"];
+        "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="T1590: Gather Victim Network Information"];
+    }
+    "attack-pattern--e6c6d5fb-33e8-43ec-bff5-c0ade9d51304" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+    "attack-pattern--88933ba2-fe2a-4b71-ac08-2537c5903b2e" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+    "attack-pattern--93f8b21a-7680-4813-8b4b-2976f5765320" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" -> "attack-pattern--f231b993-ed39-40cf-adfb-9828ddcfc642" [label="can-precede"];
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="related-to"];
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" -> "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475" [label="related-to"];
+    "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" -> "attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109" [label="related-to"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--fd114e53-fdc0-4eef-8254-40ef0d4ea482" [label="child-of"];
+}

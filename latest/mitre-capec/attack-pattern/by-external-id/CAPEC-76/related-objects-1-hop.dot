@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="CAPEC-76: Manipulating Web Input to File System Calls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" [label="CAPEC-126: Path Traversal"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--10e0bdfb-cc84-4788-8d10-225b6e61f135" [label="coa-126-1"];
+        "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" [label="coa-126-5"];
+        "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" [label="coa-126-8"];
+        "course-of-action--5606d417-4865-4533-8deb-e39c901f209e" [label="coa-76-1"];
+        "course-of-action--3e8c9442-1e01-4fc2-9f90-b009bf6612fa" [label="coa-76-3"];
+    }
+    "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" -> "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" [label="child-of"];
+    "course-of-action--10e0bdfb-cc84-4788-8d10-225b6e61f135" -> "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="mitigates"];
+    "course-of-action--16c78c78-dace-4fe3-ac4a-aaf188d14af5" -> "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="mitigates"];
+    "course-of-action--8fb32cf0-80fd-4e8b-91c6-0908041d5b6e" -> "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="mitigates"];
+    "course-of-action--5606d417-4865-4533-8deb-e39c901f209e" -> "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="mitigates"];
+    "course-of-action--3e8c9442-1e01-4fc2-9f90-b009bf6612fa" -> "attack-pattern--36fd3642-e601-4392-b25b-48df2fdecf62" [label="mitigates"];
+}

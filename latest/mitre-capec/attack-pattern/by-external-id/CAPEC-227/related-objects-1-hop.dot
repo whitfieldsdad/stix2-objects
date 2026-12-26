@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" [label="CAPEC-227: Sustained Client Engagement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" [label="CAPEC-469: HTTP DoS"];
+        "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="T1499: Endpoint Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ba77ea83-e6e2-4046-9e24-9a6bd2a3a947" [label="coa-227-0"];
+    }
+    "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="related-to"];
+    "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" -> "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" [label="child-of"];
+    "course-of-action--ba77ea83-e6e2-4046-9e24-9a6bd2a3a947" -> "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" [label="mitigates"];
+}

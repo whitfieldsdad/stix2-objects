@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bfb711d6-f12d-496e-88b9-2c0184485976" [label="CAPEC-539: ASIC With Malicious Functionality", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    "attack-pattern--bfb711d6-f12d-496e-88b9-2c0184485976" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--bfb711d6-f12d-496e-88b9-2c0184485976" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d9469edc-7e55-41bc-8b17-a8db9fc6302e" [label="DET0729: Detection of Loss of Availability", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8428e0cd-009e-41c1-8292-88651d4486c9" [label="AN1862: Analytic 1862"];
+    }
+    "x-mitre-analytic--8428e0cd-009e-41c1-8292-88651d4486c9" -> "x-mitre-detection-strategy--d9469edc-7e55-41bc-8b17-a8db9fc6302e" [label="related-to"];
+    "x-mitre-detection-strategy--d9469edc-7e55-41bc-8b17-a8db9fc6302e" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="detects"];
+}

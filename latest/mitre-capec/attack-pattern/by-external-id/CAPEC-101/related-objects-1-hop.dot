@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" [label="CAPEC-101: Server Side Include (SSI) Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="CAPEC-253: Remote Code Inclusion"];
+        "attack-pattern--03a731ef-751b-43de-9159-9667d4be4d1a" [label="CAPEC-600: Credential Stuffing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--64214f54-8438-43c3-8052-8927af7d98bc" [label="coa-101-0"];
+        "course-of-action--8dc4376f-e920-42a2-9578-575c37c7c146" [label="coa-101-1"];
+        "course-of-action--c52aed3b-1355-42cd-a2a4-3c570d0f5c35" [label="coa-101-2"];
+    }
+    "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" -> "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="child-of"];
+    "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" -> "attack-pattern--03a731ef-751b-43de-9159-9667d4be4d1a" [label="can-precede"];
+    "course-of-action--64214f54-8438-43c3-8052-8927af7d98bc" -> "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" [label="mitigates"];
+    "course-of-action--8dc4376f-e920-42a2-9578-575c37c7c146" -> "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" [label="mitigates"];
+    "course-of-action--c52aed3b-1355-42cd-a2a4-3c570d0f5c35" -> "attack-pattern--4e7abad3-5853-4e4b-a64e-7f23f10f8656" [label="mitigates"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3b775ca7-4c1d-4078-bc7b-29907b9596f7" [label="CAPEC-618: Cellular Broadcast Message Request", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--272a376e-ec84-4fcd-abb5-00cba0e3c7e0" [label="coa-618-0"];
+    }
+    "attack-pattern--3b775ca7-4c1d-4078-bc7b-29907b9596f7" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "course-of-action--272a376e-ec84-4fcd-abb5-00cba0e3c7e0" -> "attack-pattern--3b775ca7-4c1d-4078-bc7b-29907b9596f7" [label="mitigates"];
+}

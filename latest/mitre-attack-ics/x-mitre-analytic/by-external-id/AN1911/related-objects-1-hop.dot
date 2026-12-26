@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8c77f31f-c6f4-491c-965a-e25c506b0c68" [label="AN1911: Analytic 1911", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--fb0931d5-8eb9-4db2-a2a4-447c32b29bd4" [label="DET0779: Detection of Loss of Safety"];
+    }
+    "x-mitre-analytic--8c77f31f-c6f4-491c-965a-e25c506b0c68" -> "x-mitre-detection-strategy--fb0931d5-8eb9-4db2-a2a4-447c32b29bd4" [label="related-to"];
+}

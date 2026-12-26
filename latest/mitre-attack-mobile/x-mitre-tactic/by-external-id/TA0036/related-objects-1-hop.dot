@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="TA0036: Exfiltration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="T1639.001: Exfiltration Over Unencrypted Non-C2 Protocol"];
+        "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" [label="T1639: Exfiltration Over Alternative Protocol"];
+        "attack-pattern--32063d7f-0a39-440d-a4a3-2694488f96cc" [label="T1646: Exfiltration Over C2 Channel"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" [label="mobile-attack: Mobile ATT&CK"];
+    }
+    "attack-pattern--37047267-3e56-453c-833e-d92b68118120" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "attack-pattern--3e091a89-a493-4a6c-8e88-d57be19bb98d" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "attack-pattern--32063d7f-0a39-440d-a4a3-2694488f96cc" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+    "x-mitre-matrix--a382db5e-d009-4135-b893-0e0ff021c95b" -> "x-mitre-tactic--10fa8d8d-1b04-4176-917e-738724239981" [label="related-to"];
+}

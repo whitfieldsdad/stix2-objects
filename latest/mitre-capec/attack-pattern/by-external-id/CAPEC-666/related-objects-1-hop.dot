@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" [label="CAPEC-666: BlueSmacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding"];
+        "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="T1498.001: Direct Network Flood"];
+        "attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7" [label="T1499.001: OS Exhaustion Flood"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d5dcbac0-5e5f-43b5-bafd-3e3255fe84b2" [label="coa-666-0"];
+        "course-of-action--140ba36d-41b8-4ced-a9f0-2faddb5e366c" [label="coa-666-1"];
+    }
+    "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" -> "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="related-to"];
+    "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" -> "attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7" [label="related-to"];
+    "course-of-action--d5dcbac0-5e5f-43b5-bafd-3e3255fe84b2" -> "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" [label="mitigates"];
+    "course-of-action--140ba36d-41b8-4ced-a9f0-2faddb5e366c" -> "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" [label="mitigates"];
+}

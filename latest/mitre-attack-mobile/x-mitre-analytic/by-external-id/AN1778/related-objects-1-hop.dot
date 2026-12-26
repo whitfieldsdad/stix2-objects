@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" [label="AN1778: Analytic 1778", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+        "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="DC0123: Application State"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" [label="DET0676: Detection of GUI Input Capture"];
+    }
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" -> "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="related-to"];
+    "x-mitre-analytic--2867d1e0-cf83-4d83-bc6c-cc03404c3521" -> "x-mitre-detection-strategy--4809a26b-8527-49dc-81aa-ac2750fd3b75" [label="related-to"];
+}

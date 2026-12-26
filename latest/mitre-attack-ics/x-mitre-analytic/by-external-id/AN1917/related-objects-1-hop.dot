@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d71e98fa-64d1-4ddb-acb1-bba1e4af6a73" [label="AN1917: Analytic 1917", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--47c6f72c-1f2f-4ea8-94d0-08202b7d5bdb" [label="DET0785: Detection of Manipulation of View"];
+    }
+    "x-mitre-analytic--d71e98fa-64d1-4ddb-acb1-bba1e4af6a73" -> "x-mitre-detection-strategy--47c6f72c-1f2f-4ea8-94d0-08202b7d5bdb" [label="related-to"];
+}

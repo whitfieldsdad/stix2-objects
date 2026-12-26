@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--b968d9b9-b7f6-423b-b490-6a43ed97389f" [label="AN2203: Analytic 2203", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="DC0002: User Account Authentication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ff6456fc-576d-4da5-b561-b58f70961b15" [label="DET0905: Detection of Insecure Credentials"];
+    }
+    "x-mitre-analytic--b968d9b9-b7f6-423b-b490-6a43ed97389f" -> "x-mitre-data-component--a953ca55-921a-44f7-9b8d-3d40141aa17e" [label="related-to"];
+    "x-mitre-analytic--b968d9b9-b7f6-423b-b490-6a43ed97389f" -> "x-mitre-detection-strategy--ff6456fc-576d-4da5-b561-b58f70961b15" [label="related-to"];
+}

@@ -1,0 +1,59 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="T1632.001: Code Signing Policy Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="T1632: Subvert Trust Controls"];
+        "attack-pattern--cde2cb84-455e-410c-8aa9-086f2788bcd2" [label="attack-pattern--cde2cb84-455e-410c-8aa9-086f2788bcd2"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="intrusion-set";
+        "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" [label="G0112: Windshift"];
+    }
+    subgraph cluster_3 {
+        label="malware";
+        "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" [label="S0311: YiSpecter"];
+        "malware--22b596a6-d288-4409-8520-5f2846f85514" [label="S0420: Dvmap"];
+        "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" [label="S0485: Mandrake"];
+        "malware--29944858-da52-4d3d-b428-f8a6eb8dde6f" [label="S0490: XLoader for iOS"];
+        "malware--3271c107-92c4-442e-9506-e76d62230ee8" [label="S0505: Desert Scorpion"];
+        "malware--ddbe5657-e21e-4a89-8221-2f1362d397ec" [label="S0549: SilkBean"];
+        "malware--0b9c5d11-651a-4378-b129-5c584d0242c5" [label="S0551: GoldenEagle"];
+        "malware--fd6d56b2-d84e-4d2a-b37d-d4678d3e08a6" [label="S1056: TianySpy"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ab6215b7-19e0-4644-b340-40b6dcc90a48" [label="DET0619: Detection of Code Signing Policy Modification"];
+    }
+    subgraph cluster_5 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="subtechnique-of"];
+    "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "attack-pattern--cde2cb84-455e-410c-8aa9-086f2788bcd2" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="revoked-by"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="mitigates"];
+    "intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--22b596a6-d288-4409-8520-5f2846f85514" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--29944858-da52-4d3d-b428-f8a6eb8dde6f" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--3271c107-92c4-442e-9506-e76d62230ee8" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--ddbe5657-e21e-4a89-8221-2f1362d397ec" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--0b9c5d11-651a-4378-b129-5c584d0242c5" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "malware--fd6d56b2-d84e-4d2a-b37d-d4678d3e08a6" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="uses"];
+    "x-mitre-detection-strategy--ab6215b7-19e0-4644-b340-40b6dcc90a48" -> "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="detects"];
+}

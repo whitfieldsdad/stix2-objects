@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0546176b-5ea4-407d-acb7-382b55c7e883" [label="DET0684: Detection of Phishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="T1660: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cd82f432-ee4e-4df0-8500-e381b36479ec" [label="AN1791: Analytic 1791"];
+        "x-mitre-analytic--07b782b2-7e86-424a-9395-0a862d9b25c3" [label="AN1792: Analytic 1792"];
+    }
+    "x-mitre-analytic--cd82f432-ee4e-4df0-8500-e381b36479ec" -> "x-mitre-detection-strategy--0546176b-5ea4-407d-acb7-382b55c7e883" [label="related-to"];
+    "x-mitre-analytic--07b782b2-7e86-424a-9395-0a862d9b25c3" -> "x-mitre-detection-strategy--0546176b-5ea4-407d-acb7-382b55c7e883" [label="related-to"];
+    "x-mitre-detection-strategy--0546176b-5ea4-407d-acb7-382b55c7e883" -> "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="detects"];
+}

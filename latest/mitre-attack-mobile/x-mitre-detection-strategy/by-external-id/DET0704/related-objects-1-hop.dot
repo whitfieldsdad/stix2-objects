@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c2133628-efa0-4bb0-9f9a-a475ec6a52e7" [label="DET0704: Detection of Compromise Software Dependencies and Development Tools", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7827ced0-95e7-4d05-bdcf-0d8f2d37a3d3" [label="T1474.001: Compromise Software Dependencies and Development Tools"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ffcee6e2-02dd-4053-92a3-8600dd70445e" [label="AN1823: Analytic 1823"];
+        "x-mitre-analytic--7a209f60-7f43-407f-b5bd-7877e10222ee" [label="AN1824: Analytic 1824"];
+    }
+    "x-mitre-analytic--ffcee6e2-02dd-4053-92a3-8600dd70445e" -> "x-mitre-detection-strategy--c2133628-efa0-4bb0-9f9a-a475ec6a52e7" [label="related-to"];
+    "x-mitre-analytic--7a209f60-7f43-407f-b5bd-7877e10222ee" -> "x-mitre-detection-strategy--c2133628-efa0-4bb0-9f9a-a475ec6a52e7" [label="related-to"];
+    "x-mitre-detection-strategy--c2133628-efa0-4bb0-9f9a-a475ec6a52e7" -> "attack-pattern--7827ced0-95e7-4d05-bdcf-0d8f2d37a3d3" [label="detects"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="CAPEC-474: Signature Spoofing by Key Theft", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="CAPEC-473: Signature Spoof"];
+        "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="T1552.004: Private Keys"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1a764dd5-94bd-4c75-bef3-01a623dd0d4a" [label="coa-474-0"];
+        "course-of-action--ecc460e4-3af3-4082-8906-0c1f6892992f" [label="coa-474-1"];
+        "course-of-action--4997aedd-dbf7-4903-a4e1-1037632690b8" [label="coa-474-2"];
+        "course-of-action--500e5e72-3b87-4258-b3e5-53fce6b4b801" [label="coa-474-3"];
+    }
+    "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" -> "attack-pattern--d94762c1-3c78-47eb-8212-e0c770ba43a9" [label="child-of"];
+    "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" -> "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="related-to"];
+    "course-of-action--1a764dd5-94bd-4c75-bef3-01a623dd0d4a" -> "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="mitigates"];
+    "course-of-action--ecc460e4-3af3-4082-8906-0c1f6892992f" -> "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="mitigates"];
+    "course-of-action--4997aedd-dbf7-4903-a4e1-1037632690b8" -> "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="mitigates"];
+    "course-of-action--500e5e72-3b87-4258-b3e5-53fce6b4b801" -> "attack-pattern--a9d3765f-d7af-4ba2-9396-007d9942240f" [label="mitigates"];
+}

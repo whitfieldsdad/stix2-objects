@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4cfba0b3-4740-49ae-bbb4-2dad27886239" [label="CAPEC-452: Infected Hardware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--13b94aaa-9c95-487c-ad68-8c29d8ac0068" [label="CAPEC-441: Malicious Logic Insertion"];
+        "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" [label="CAPEC-638: Altered Component Firmware"];
+    }
+    "attack-pattern--4cfba0b3-4740-49ae-bbb4-2dad27886239" -> "attack-pattern--13b94aaa-9c95-487c-ad68-8c29d8ac0068" [label="child-of"];
+    "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" -> "attack-pattern--4cfba0b3-4740-49ae-bbb4-2dad27886239" [label="child-of"];
+}

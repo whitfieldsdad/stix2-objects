@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d5e0c12f-6086-491d-86e5-e10a14d1f947" [label="CAPEC-124: Shared Resource Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution"];
+    }
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--d5e0c12f-6086-491d-86e5-e10a14d1f947" [label="peer-of"];
+}

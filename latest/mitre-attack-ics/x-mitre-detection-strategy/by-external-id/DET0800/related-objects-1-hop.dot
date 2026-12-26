@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" [label="DET0800: Detection of Network Sniffing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="T0842: Network Sniffing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--28eb77c1-1834-4b7a-a06f-afebb7f2e756" [label="AN1932: Analytic 1932"];
+        "x-mitre-analytic--9fac6c8a-9320-47d1-aa1d-3bdd4f5856d3" [label="AN2156: Analytic 2156"];
+        "x-mitre-analytic--795181c0-57b0-4c2f-ac9a-1c6a1c62b813" [label="AN2201: Analytic 2201"];
+        "x-mitre-analytic--9b1bb08d-5aba-47f4-86d7-a5788c99e1ac" [label="AN2202: Analytic 2202"];
+    }
+    "x-mitre-analytic--28eb77c1-1834-4b7a-a06f-afebb7f2e756" -> "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" [label="related-to"];
+    "x-mitre-analytic--9fac6c8a-9320-47d1-aa1d-3bdd4f5856d3" -> "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" [label="related-to"];
+    "x-mitre-analytic--795181c0-57b0-4c2f-ac9a-1c6a1c62b813" -> "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" [label="related-to"];
+    "x-mitre-analytic--9b1bb08d-5aba-47f4-86d7-a5788c99e1ac" -> "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" [label="related-to"];
+    "x-mitre-detection-strategy--f4f3b9a6-2de0-45a5-8936-2ad9288191b9" -> "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="detects"];
+}

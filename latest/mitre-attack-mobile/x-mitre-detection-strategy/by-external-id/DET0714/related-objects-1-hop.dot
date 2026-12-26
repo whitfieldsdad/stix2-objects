@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--611b9135-583e-47f8-b617-e9d52ae2d2c5" [label="DET0714: Detection of Suppress Application Icon", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f05fc151-aa62-47e3-ae57-2d1b23d64bf6" [label="T1628.001: Suppress Application Icon"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--944c3eaa-2809-4db3-ac7c-d1868e205793" [label="AN1842: Analytic 1842"];
+    }
+    "x-mitre-analytic--944c3eaa-2809-4db3-ac7c-d1868e205793" -> "x-mitre-detection-strategy--611b9135-583e-47f8-b617-e9d52ae2d2c5" [label="related-to"];
+    "x-mitre-detection-strategy--611b9135-583e-47f8-b617-e9d52ae2d2c5" -> "attack-pattern--f05fc151-aa62-47e3-ae57-2d1b23d64bf6" [label="detects"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" [label="AN1924: Analytic 1924", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298" [label="DC0108: Device Alarm"];
+        "x-mitre-data-component--b05a614b-033c-4578-b4f2-c63a9feee706" [label="DC0110: Asset Inventory"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="DET0792: Detection of Rogue Master"];
+    }
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" -> "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298" [label="related-to"];
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" -> "x-mitre-data-component--b05a614b-033c-4578-b4f2-c63a9feee706" [label="related-to"];
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" -> "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="related-to"];
+}

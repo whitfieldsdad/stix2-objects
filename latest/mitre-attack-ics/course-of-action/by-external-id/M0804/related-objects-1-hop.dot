@@ -1,0 +1,52 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" [label="M0804: Human User Authentication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="T0800: Activate Firmware Update Mode"];
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+        "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="T0821: Modify Controller Tasking"];
+        "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter"];
+        "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="T0838: Modify Alarm Settings"];
+        "attack-pattern--77015a55-eef8-4f71-a071-b152f82ec1ef" [label="T0843.001: Download All"];
+        "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="T0843.002: Online Edit"];
+        "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="T0843.003: Program Append"];
+        "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="T0843: Program Download"];
+        "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" [label="T0845: Program Upload"];
+        "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="T0858: Change Operating Mode"];
+        "attack-pattern--25852363-5968-4673-b81d-341d5ed90bd1" [label="T0861: Point & Tag Identification"];
+        "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="T0868: Detect Operating Mode"];
+        "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" [label="T0871: Execution through API"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+        "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="T0886: Remote Services"];
+        "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+    }
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--09a61657-46e1-439e-b3ed-3e4556a78243" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--77015a55-eef8-4f71-a071-b152f82ec1ef" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--be69c571-d746-4b1f-bdd0-c0c9817e9068" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--25852363-5968-4673-b81d-341d5ed90bd1" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--5a2610f6-9fff-41e1-bc27-575ca20383d4" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="mitigates"];
+    "course-of-action--66cfe23e-34b6-4583-b178-ed6a412db2b0" -> "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="mitigates"];
+}

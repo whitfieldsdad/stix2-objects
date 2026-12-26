@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" [label="M0805: Mechanical Protection Layers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+        "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="T0880: Loss of Safety"];
+    }
+    "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="mitigates"];
+    "course-of-action--8bc4a54e-810c-4600-8b6c-08fa8413a401" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="mitigates"];
+}

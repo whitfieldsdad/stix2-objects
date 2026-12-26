@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--337c4e2a-21a7-4d9a-bfee-9efd6cebf0e5" [label="M0803: Data Loss Prevention", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information"];
+        "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="T0893: Data from Local System"];
+    }
+    "course-of-action--337c4e2a-21a7-4d9a-bfee-9efd6cebf0e5" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="mitigates"];
+    "course-of-action--337c4e2a-21a7-4d9a-bfee-9efd6cebf0e5" -> "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" [label="CAPEC-3: Using Leading 'Ghost' Character Sequences to Bypass Input Filters", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2c8cab12-3390-4180-a0cd-943f9686d48d" [label="coa-3-0"];
+        "course-of-action--1fcf2bdd-96ac-48b1-a278-776af7d6293b" [label="coa-3-1"];
+        "course-of-action--61ede338-8195-4a10-aefe-e52224f13800" [label="coa-3-2"];
+    }
+    "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--2c8cab12-3390-4180-a0cd-943f9686d48d" -> "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" [label="mitigates"];
+    "course-of-action--1fcf2bdd-96ac-48b1-a278-776af7d6293b" -> "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" [label="mitigates"];
+    "course-of-action--61ede338-8195-4a10-aefe-e52224f13800" -> "attack-pattern--dbe3513a-5527-4aaf-a463-ead5eae2967f" [label="mitigates"];
+}

@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="CAPEC-48: Passing Local Filenames to Functions That Expect a URL", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--8a996efc-52e0-4aaf-953a-21c3fe64c64b" [label="coa-15-2"];
+        "course-of-action--094a4c09-e49c-422b-b8ec-b51c19dba18c" [label="coa-199-0"];
+        "course-of-action--e9836d98-9116-4902-ba62-2c4fcc7e03c3" [label="coa-199-2"];
+        "course-of-action--4f20a4a7-cb6a-477b-a12a-13c5e9d03353" [label="coa-199-5"];
+        "course-of-action--f31f11cb-6403-4667-bf43-d77242ac7ae2" [label="coa-199-6"];
+        "course-of-action--536001f7-8712-4a06-82c7-2a5e7008aa72" [label="coa-48-1"];
+    }
+    "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "course-of-action--8a996efc-52e0-4aaf-953a-21c3fe64c64b" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+    "course-of-action--094a4c09-e49c-422b-b8ec-b51c19dba18c" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+    "course-of-action--e9836d98-9116-4902-ba62-2c4fcc7e03c3" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+    "course-of-action--4f20a4a7-cb6a-477b-a12a-13c5e9d03353" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+    "course-of-action--f31f11cb-6403-4667-bf43-d77242ac7ae2" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+    "course-of-action--536001f7-8712-4a06-82c7-2a5e7008aa72" -> "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="mitigates"];
+}

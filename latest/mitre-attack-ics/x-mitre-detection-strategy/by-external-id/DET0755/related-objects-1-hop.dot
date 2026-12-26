@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--fddbd892-faa2-40e1-b40d-2c6e33c00f14" [label="DET0755: Detection of Change Operating Mode", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="T0858: Change Operating Mode"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--78615cd7-6a14-4921-aaa9-2aae0774f0f1" [label="AN1887: Analytic 1887"];
+    }
+    "x-mitre-analytic--78615cd7-6a14-4921-aaa9-2aae0774f0f1" -> "x-mitre-detection-strategy--fddbd892-faa2-40e1-b40d-2c6e33c00f14" [label="related-to"];
+    "x-mitre-detection-strategy--fddbd892-faa2-40e1-b40d-2c6e33c00f14" -> "attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601" [label="detects"];
+}

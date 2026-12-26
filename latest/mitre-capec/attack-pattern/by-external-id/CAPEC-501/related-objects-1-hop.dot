@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" [label="CAPEC-501: Android Activity Hijack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="CAPEC-173: Action Spoofing"];
+        "attack-pattern--48f21dcd-2490-49c6-9690-1cb586b201f4" [label="CAPEC-499: Android Intent Intercept"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--516fa894-49a7-4f72-93e4-a3f020c282a0" [label="coa-501-0"];
+        "course-of-action--38f1729a-f19a-4847-86b0-d6fbb1ef4247" [label="coa-501-1"];
+    }
+    "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" -> "attack-pattern--fc3a9a6f-66c9-4363-8ebd-9bd18725fff8" [label="child-of"];
+    "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" -> "attack-pattern--48f21dcd-2490-49c6-9690-1cb586b201f4" [label="child-of"];
+    "course-of-action--516fa894-49a7-4f72-93e4-a3f020c282a0" -> "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" [label="mitigates"];
+    "course-of-action--38f1729a-f19a-4847-86b0-d6fbb1ef4247" -> "attack-pattern--10ce28bf-9f93-4a45-a39e-6407141a34d4" [label="mitigates"];
+}

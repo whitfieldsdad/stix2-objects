@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="T0831: Manipulation of Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--46421788-b6e1-4256-b351-f8beffd1afba" [label="C0028: 2015 Ukraine Electric Power Attack"];
+        "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" [label="C0067: 2026 Attacks on Refrigeration Systems"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" [label="M0802: Communication Authenticity"];
+        "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" [label="M0810: Out-of-Band Communications Channel"];
+        "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" [label="M0953: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" [label="S0603: Stuxnet"];
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--ae24274b-0e20-451e-a883-6eeb0e8e7d00" [label="DET0747: Detection of Manipulation of Control"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "campaign--46421788-b6e1-4256-b351-f8beffd1afba" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="uses"];
+    "campaign--8fe3e71e-4737-4ed4-9271-af40346e31d2" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="uses"];
+    "course-of-action--c7257b6e-4159-4771-b1f3-2bb93adaecac" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="mitigates"];
+    "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="mitigates"];
+    "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="uses"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="uses"];
+    "x-mitre-detection-strategy--ae24274b-0e20-451e-a883-6eeb0e8e7d00" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="detects"];
+}

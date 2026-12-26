@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="CAPEC-427: Influence via Psychological Principles", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="CAPEC-416: Manipulate Human Behavior"];
+        "attack-pattern--6297aac6-1e4d-4c28-9268-52f70584ec5b" [label="CAPEC-428: Influence via Modes of Thinking"];
+        "attack-pattern--bbd4f017-9a98-495c-889f-68d85aca375a" [label="CAPEC-429: Target Influence via Eye Cues"];
+        "attack-pattern--6d30ec21-b3b4-435d-9045-acd660865e6a" [label="CAPEC-433: Target Influence via The Human Buffer Overflow"];
+        "attack-pattern--c207660b-d5b1-4928-b472-251f19a094d0" [label="CAPEC-434: Target Influence via Interview and Interrogation"];
+        "attack-pattern--0618a68a-c6e1-4370-82d3-c76fa2745905" [label="CAPEC-435: Target Influence via Instant Rapport"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" [label="coa-417-0"];
+    }
+    "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--6297aac6-1e4d-4c28-9268-52f70584ec5b" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+    "attack-pattern--bbd4f017-9a98-495c-889f-68d85aca375a" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+    "attack-pattern--6d30ec21-b3b4-435d-9045-acd660865e6a" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+    "attack-pattern--c207660b-d5b1-4928-b472-251f19a094d0" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+    "attack-pattern--0618a68a-c6e1-4370-82d3-c76fa2745905" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+    "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="mitigates"];
+}

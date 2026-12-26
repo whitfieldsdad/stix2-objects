@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="T0864: Transient Cyber Asset", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+        "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" [label="M0941: Encrypt Sensitive Information"];
+        "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" [label="M0947: Audit"];
+        "course-of-action--faf2b40e-5981-433f-aa46-17458e0026f7" [label="M0949: Antivirus/Antimalware"];
+        "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" [label="M0951: Update Software"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="A0001: Workstation"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" [label="DET0744: Detection of Transient Cyber Asset"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="TA0108: Initial Access"];
+    }
+    "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" -> "x-mitre-asset--f1315d02-9118-4e3b-8cdf-4c2d3f77ce41" [label="targets"];
+    "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" -> "x-mitre-tactic--69da72d2-f550-41c5-ab9e-e8255707f28a" [label="related-to"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="uses"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="mitigates"];
+    "course-of-action--9f99fcfd-772e-4e63-9d39-e45612e546dc" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="mitigates"];
+    "course-of-action--bcf91ebc-f316-4e19-b2f6-444e9940c697" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="mitigates"];
+    "course-of-action--faf2b40e-5981-433f-aa46-17458e0026f7" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="mitigates"];
+    "course-of-action--97f33c84-8508-45b9-8a1d-cac921828c9e" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="mitigates"];
+    "x-mitre-detection-strategy--8ae936b6-b635-4104-bd11-81c18d90cf97" -> "attack-pattern--35392fb4-a31d-4c6a-b9f2-1c65b7f5e6b9" [label="detects"];
+}

@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="T1631.001: Ptrace System Calls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="T1631: Process Injection"];
+        "attack-pattern--039bc59c-ecc7-4997-b2b4-4ab728bd91aa" [label="attack-pattern--039bc59c-ecc7-4997-b2b4-4ab728bd91aa"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--f082fc59-0317-49cf-971f-a1b6296ebb52" [label="S0424: Triada"];
+        "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" [label="S0463: INSOMNIA"];
+        "malware--22faaa56-a8ac-4292-9be6-b571b255ee40" [label="S0494: Zen"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--63b2446e-fa01-4440-bcd6-0f8505d630a6" [label="DET0622: Detection of Ptrace System Calls"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="TA0029: Privilege Escalation"];
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" -> "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="subtechnique-of"];
+    "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" -> "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="related-to"];
+    "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "attack-pattern--039bc59c-ecc7-4997-b2b4-4ab728bd91aa" -> "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="revoked-by"];
+    "malware--f082fc59-0317-49cf-971f-a1b6296ebb52" -> "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="uses"];
+    "malware--21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901" -> "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="uses"];
+    "malware--22faaa56-a8ac-4292-9be6-b571b255ee40" -> "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="uses"];
+    "x-mitre-detection-strategy--63b2446e-fa01-4440-bcd6-0f8505d630a6" -> "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="detects"];
+}

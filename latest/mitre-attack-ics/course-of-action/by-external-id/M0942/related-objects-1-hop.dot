@@ -1,0 +1,32 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" [label="M0942: Disable or Remove Feature or Program", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" [label="T0847: Replication Through Removable Media"];
+        "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="T0866: Exploitation of Remote Services"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+        "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="T1701.006: JavaScript"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--09c897b1-2ce6-4187-8548-bda1cb18d5a2" [label="mitigates"];
+    "course-of-action--d0909119-2f71-4923-87db-b649881672d7" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="mitigates"];
+}

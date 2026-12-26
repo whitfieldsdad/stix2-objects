@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" [label="CAPEC-53: Postfix, Null Terminate, and Backslash", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" [label="coa-13-2"];
+        "course-of-action--49efb31f-83a6-4f63-9415-6e82bf0893c2" [label="coa-53-0"];
+    }
+    "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" -> "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" [label="mitigates"];
+    "course-of-action--49efb31f-83a6-4f63-9415-6e82bf0893c2" -> "attack-pattern--abcb5f5a-ead2-47e3-b3cf-1e493ca049e9" [label="mitigates"];
+}

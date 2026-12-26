@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="T1577: Compromise Application Executable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" [label="S0311: YiSpecter"];
+        "malware--a6228601-03f6-4949-ae22-c1087627a637" [label="S0440: Agent Smith"];
+        "malware--a2ee7d2d-fb45-44f3-8f67-9921c7810db1" [label="S1079: BOULDSPY"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--113d83d6-e0a2-44af-955d-288bd4ef21c4" [label="DET0649: Detection of Compromise Application Executable"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="TA0028: Persistence"];
+    }
+    "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" -> "x-mitre-tactic--363bbeff-bb2a-4734-ac74-d6d37202fe54" [label="related-to"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="mitigates"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="mitigates"];
+    "malware--a15c9357-2be0-4836-beec-594f28b9b4a9" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="uses"];
+    "malware--a6228601-03f6-4949-ae22-c1087627a637" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="uses"];
+    "malware--a2ee7d2d-fb45-44f3-8f67-9921c7810db1" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="uses"];
+    "x-mitre-detection-strategy--113d83d6-e0a2-44af-955d-288bd4ef21c4" -> "attack-pattern--d3bc5020-f6a2-41c0-8ccb-5e563101b60c" [label="detects"];
+}

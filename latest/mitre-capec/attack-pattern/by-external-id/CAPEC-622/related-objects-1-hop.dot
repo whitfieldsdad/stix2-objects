@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" [label="CAPEC-622: Electromagnetic Side-Channel Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="CAPEC-189: Black Box Reverse Engineering"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2e9301ad-e907-414c-9bac-0be1517b0112" [label="coa-622-0"];
+        "course-of-action--076b471c-60c6-41a5-9266-e34cc546bfcd" [label="coa-622-1"];
+    }
+    "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" -> "attack-pattern--4ba540ef-b8ad-4bf7-acac-d8855661c4a2" [label="child-of"];
+    "course-of-action--2e9301ad-e907-414c-9bac-0be1517b0112" -> "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" [label="mitigates"];
+    "course-of-action--076b471c-60c6-41a5-9266-e34cc546bfcd" -> "attack-pattern--8a2c6c50-26ad-4f1a-a938-25293372f75a" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="DET0931: Behavioral Detection of Unix Shell Execution in ICS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="T1701.003: Unix Shell"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--a5255607-9d66-473a-ac88-8b4d0f2527f3" [label="AN2088: Analytic 2088"];
+        "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" [label="AN2089: Analytic 2089"];
+        "x-mitre-analytic--50e94b5a-3b2b-450d-a33c-c6b0d72f7b50" [label="AN2090: Analytic 2090"];
+    }
+    "x-mitre-analytic--a5255607-9d66-473a-ac88-8b4d0f2527f3" -> "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="related-to"];
+    "x-mitre-analytic--a5361f96-a1da-426b-9211-33f29d7d217a" -> "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="related-to"];
+    "x-mitre-analytic--50e94b5a-3b2b-450d-a33c-c6b0d72f7b50" -> "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" [label="related-to"];
+    "x-mitre-detection-strategy--02744e21-5d1c-4290-820f-d355fc044f50" -> "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="detects"];
+}

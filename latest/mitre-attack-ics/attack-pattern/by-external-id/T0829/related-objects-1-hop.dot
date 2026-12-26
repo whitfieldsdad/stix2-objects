@@ -1,0 +1,50 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--8fda050f-470d-4401-994e-35c1a6c301de" [label="C0031: Unitronics Defacement Campaign"];
+        "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" [label="C0041: FrostyGoop Incident"];
+        "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks"];
+        "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" [label="C0066: 2026 U.S. Water Utilities Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" [label="M0810: Out-of-Band Communications Channel"];
+        "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" [label="M0811: Redundancy of Service"];
+        "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" [label="M0953: Data Backup"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" [label="S0372: LockerGoga"];
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+        "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" [label="S0607: KillDisk"];
+        "malware--931e2489-8078-4f9f-85b2-a9211950e75b" [label="S1157: Fuxnet"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a995ba7c-c2c2-4d74-a3da-74e5a192099b" [label="DET0763: Detection of Loss of View"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="mitigates"];
+    "course-of-action--f0f5c87a-a58d-440a-b3b5-ca679d98c6dd" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="mitigates"];
+    "course-of-action--ad12819e-3211-4291-b360-069f280cff0a" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="mitigates"];
+    "malware--5af7a825-2d9f-400d-931a-e00eb9e27f48" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "malware--e221eb77-1502-4129-af1d-fe1ad55e7ec6" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "malware--931e2489-8078-4f9f-85b2-a9211950e75b" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "x-mitre-detection-strategy--a995ba7c-c2c2-4d74-a3da-74e5a192099b" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="detects"];
+}

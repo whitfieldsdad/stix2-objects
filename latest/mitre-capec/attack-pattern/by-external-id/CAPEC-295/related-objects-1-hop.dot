@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--25aafa9d-84f2-4f9d-a19e-280e20bcd16c" [label="CAPEC-295: Timestamp Request", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+        "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077" [label="T1124: System Time Discovery"];
+    }
+    "attack-pattern--25aafa9d-84f2-4f9d-a19e-280e20bcd16c" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "attack-pattern--25aafa9d-84f2-4f9d-a19e-280e20bcd16c" -> "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077" [label="related-to"];
+}

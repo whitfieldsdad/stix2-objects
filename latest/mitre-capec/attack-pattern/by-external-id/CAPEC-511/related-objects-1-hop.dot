@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" [label="CAPEC-511: Infiltration of Software Development Environment", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--93c2b59e-bb08-4808-9f42-695b972f908e" [label="coa-511-0"];
+    }
+    "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" -> "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="child-of"];
+    "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" -> "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="related-to"];
+    "course-of-action--93c2b59e-bb08-4808-9f42-695b972f908e" -> "attack-pattern--5f69cd20-0000-4733-85d5-9bb2fdcaeb36" [label="mitigates"];
+}

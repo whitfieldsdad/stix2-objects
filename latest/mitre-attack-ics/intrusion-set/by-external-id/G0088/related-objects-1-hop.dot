@@ -1,0 +1,26 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="G0088: TEMP.Veles", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="T0817: Drive-by Compromise"];
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="S1009: Triton"];
+    }
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" -> "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="uses"];
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" -> "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="uses"];
+    "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" -> "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="uses"];
+}

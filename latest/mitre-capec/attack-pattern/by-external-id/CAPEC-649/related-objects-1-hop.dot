@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" [label="CAPEC-649: Adding a Space to a File Extension", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="CAPEC-635: Alternative Execution Due to Deceptive Filenames"];
+        "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="T1036.006: Space after Filename"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ca9bac26-36eb-4576-996b-53f3e979c3ed" [label="coa-649-0"];
+    }
+    "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" -> "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="child-of"];
+    "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" -> "attack-pattern--e51137a5-1cdc-499e-911a-abaedaa5ac86" [label="related-to"];
+    "course-of-action--ca9bac26-36eb-4576-996b-53f3e979c3ed" -> "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" [label="mitigates"];
+}

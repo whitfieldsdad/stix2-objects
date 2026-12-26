@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="CAPEC-667: Bluetooth Impersonation AttackS (BIAS)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2d13642f-44e3-480c-b907-c2114df19379" [label="coa-667-0"];
+        "course-of-action--c0001e8c-8758-4434-ba10-32c5b2334ce1" [label="coa-667-1"];
+        "course-of-action--c56e3d38-c305-47a5-bdfa-bc5c1c578973" [label="coa-667-2"];
+    }
+    "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" -> "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="can-precede"];
+    "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "course-of-action--2d13642f-44e3-480c-b907-c2114df19379" -> "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="mitigates"];
+    "course-of-action--c0001e8c-8758-4434-ba10-32c5b2334ce1" -> "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="mitigates"];
+    "course-of-action--c56e3d38-c305-47a5-bdfa-bc5c1c578973" -> "attack-pattern--fcb77578-4d3d-4cb3-ae1d-91c9877a60c5" [label="mitigates"];
+}

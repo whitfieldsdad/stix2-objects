@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="DET0700: Detection of Bidirectional Communication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="T1481.002: Bidirectional Communication"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--1f1d8e33-293a-4ceb-a91c-0cf71c6805ea" [label="AN1816: Analytic 1816"];
+        "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" [label="AN1817: Analytic 1817"];
+    }
+    "x-mitre-analytic--1f1d8e33-293a-4ceb-a91c-0cf71c6805ea" -> "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="related-to"];
+    "x-mitre-analytic--c08bd552-98fd-446d-b848-3c43b3b766f1" -> "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="related-to"];
+    "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="detects"];
+}

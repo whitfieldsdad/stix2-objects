@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--2627c9c4-0241-41b7-b494-657cc58d4611" [label="DET0708: Detection of Internet Connection Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--45a5fe76-eda3-4d40-8f22-c186efd6278d" [label="T1422.001: Internet Connection Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4708044d-651a-40c7-a1b2-6d7f13d17d7d" [label="AN1831: Analytic 1831"];
+        "x-mitre-analytic--0d358eda-4f7e-462e-8201-96d8a661001d" [label="AN1832: Analytic 1832"];
+    }
+    "x-mitre-analytic--4708044d-651a-40c7-a1b2-6d7f13d17d7d" -> "x-mitre-detection-strategy--2627c9c4-0241-41b7-b494-657cc58d4611" [label="related-to"];
+    "x-mitre-analytic--0d358eda-4f7e-462e-8201-96d8a661001d" -> "x-mitre-detection-strategy--2627c9c4-0241-41b7-b494-657cc58d4611" [label="related-to"];
+    "x-mitre-detection-strategy--2627c9c4-0241-41b7-b494-657cc58d4611" -> "attack-pattern--45a5fe76-eda3-4d40-8f22-c186efd6278d" [label="detects"];
+}

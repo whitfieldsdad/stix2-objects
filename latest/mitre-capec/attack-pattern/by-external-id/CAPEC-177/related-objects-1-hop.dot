@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--64d83978-33f0-48c7-a375-b58fcb0556cd" [label="CAPEC-177: Create files with the same name as files protected with a higher classification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+        "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="T1036: Masquerading"];
+    }
+    "attack-pattern--64d83978-33f0-48c7-a375-b58fcb0556cd" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--64d83978-33f0-48c7-a375-b58fcb0556cd" -> "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0" [label="related-to"];
+}

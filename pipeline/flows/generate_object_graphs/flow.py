@@ -21,8 +21,8 @@ from pipeline.revocations import get_revocation_context, is_mapping, read_object
 
 OUTPUT_DIR_NAME = "by-external-id"
 
-# Only draw MITRE ATT&CK Enterprise for now, since there are over 100,000 objects in every version of every dataset
-OBJECT_GRAPH_DATASET_DIRS = [os.path.dirname(MITRE_ATTACK_ENTERPRISE_BUNDLE)]
+# Historical versions are left out, since they'd add about 290,000 files (6 GB)
+OBJECT_GRAPH_DATASETS_DIR = os.path.join(PROJECT_ROOT_DIR, "latest")
 
 # Every type of object gets a graph with one hop, and these types get larger graphs too
 DEFAULT_HOPS = (1,)
@@ -162,8 +162,8 @@ def generate_object_graphs(dataset_dir: str, overwrite: bool = False) -> int:
 
 class GenerateObjectGraphsFlow(FlowSpec):
     """
-    Draw everything that's one hop away from each MITRE ATT&CK Enterprise object with an external ID (e.g. the malware, tools,
-    and techniques used by an intrusion set). Run this after bundles have been split up by type of object.
+    Draw everything that's one hop away from each object with an external ID in the latest version of each dataset (e.g. the
+    malware, tools, and techniques used by an intrusion set). Run this after bundles have been split up by type of object.
 
     These files are written next to each bundle with one type of object:
 
@@ -183,10 +183,11 @@ class GenerateObjectGraphsFlow(FlowSpec):
     @step
     def start(self):
         self.dataset_dirs = sorted(
-            path for path in OBJECT_GRAPH_DATASET_DIRS if os.path.exists(os.path.join(path, STIX_BUNDLE_FILENAME))
+            entry.path for entry in os.scandir(OBJECT_GRAPH_DATASETS_DIR)
+            if os.path.exists(os.path.join(entry.path, STIX_BUNDLE_FILENAME))
         )
         if not self.dataset_dirs:
-            raise FileNotFoundError(f"No {STIX_BUNDLE_FILENAME} files found in: {', '.join(OBJECT_GRAPH_DATASET_DIRS)}")
+            raise FileNotFoundError(f"No {STIX_BUNDLE_FILENAME} files found in: {OBJECT_GRAPH_DATASETS_DIR}")
 
         print(f"Found {len(self.dataset_dirs)} datasets")
         self.next(self.generate)

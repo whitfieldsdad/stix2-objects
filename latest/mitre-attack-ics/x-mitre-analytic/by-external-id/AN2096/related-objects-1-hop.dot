@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" [label="AN2096: Analytic 2096", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="DC0078: Network Traffic Flow"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="DET0934: Behavioral Detection of DNS Protocol Misuse for Command and Control"];
+    }
+    "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" -> "x-mitre-data-component--a7f22107-02e5-4982-9067-6625d4a1765a" [label="related-to"];
+    "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" -> "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="related-to"];
+}

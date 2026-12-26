@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1" [label="G0090: WIRTE", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" [label="S9030: SameCoin"];
+    }
+    "intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1" -> "malware--4e164a21-3fbe-4aaa-be69-2513fdba90f7" [label="uses"];
+}

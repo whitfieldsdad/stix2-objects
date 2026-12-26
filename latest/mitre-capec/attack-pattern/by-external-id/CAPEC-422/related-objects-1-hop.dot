@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" [label="CAPEC-422: Influence Perception of Commitment and Consistency", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="CAPEC-417: Influence Perception"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" [label="coa-417-0"];
+        "course-of-action--4bc29bf9-910a-4f4a-8423-87090f815507" [label="coa-422-1"];
+    }
+    "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" -> "attack-pattern--af1a9e65-4ca7-4551-b1de-6192539652c5" [label="child-of"];
+    "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" -> "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" [label="mitigates"];
+    "course-of-action--4bc29bf9-910a-4f4a-8423-87090f815507" -> "attack-pattern--ef383edc-9f3a-405f-9406-3bd186551d35" [label="mitigates"];
+}

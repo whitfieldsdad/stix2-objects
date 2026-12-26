@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" [label="CAPEC-522: Malicious Hardware Component Replacement", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="CAPEC-439: Manipulation During Distribution"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5d0d9e49-3036-4e81-987d-f0938def44da" [label="coa-522-0"];
+        "course-of-action--4b24a939-98c5-4cb3-993b-8237bb1e6b31" [label="coa-522-1"];
+        "course-of-action--1f214abb-be0a-4348-b681-5c21cc8c76ac" [label="coa-522-2"];
+    }
+    "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" -> "attack-pattern--59ba3504-6764-48b4-980a-40e4adff2030" [label="child-of"];
+    "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--5d0d9e49-3036-4e81-987d-f0938def44da" -> "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" [label="mitigates"];
+    "course-of-action--4b24a939-98c5-4cb3-993b-8237bb1e6b31" -> "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" [label="mitigates"];
+    "course-of-action--1f214abb-be0a-4348-b681-5c21cc8c76ac" -> "attack-pattern--556f08be-d926-448c-b2c2-88a817a170a4" [label="mitigates"];
+}

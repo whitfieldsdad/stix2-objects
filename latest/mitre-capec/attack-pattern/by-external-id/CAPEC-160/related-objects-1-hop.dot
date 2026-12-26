@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f90601a6-9e18-4e96-804d-01a4f4ea30f2" [label="CAPEC-160: Exploit Script-Based APIs", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="CAPEC-113: Interface Manipulation"];
+    }
+    "attack-pattern--f90601a6-9e18-4e96-804d-01a4f4ea30f2" -> "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="child-of"];
+}

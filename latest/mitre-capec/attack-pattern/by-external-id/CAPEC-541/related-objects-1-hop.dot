@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="CAPEC-541: Application Fingerprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0cf857f6-afa4-4f0c-850f-58a4f11df157" [label="CAPEC-170: Web Application Fingerprinting"];
+        "attack-pattern--76e6fe1e-34f2-40cd-8f12-f4d4f9c41808" [label="CAPEC-224: Fingerprinting"];
+        "attack-pattern--8b7dfd02-8d21-4eed-a2a3-d9f73ed49a48" [label="CAPEC-310: Scanning for Vulnerable Software"];
+        "attack-pattern--29e8786c-a791-44c6-b1de-950cf0604643" [label="CAPEC-472: Browser Fingerprinting"];
+        "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="T1592.002: Software"];
+    }
+    "attack-pattern--0cf857f6-afa4-4f0c-850f-58a4f11df157" -> "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="child-of"];
+    "attack-pattern--8b7dfd02-8d21-4eed-a2a3-d9f73ed49a48" -> "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="child-of"];
+    "attack-pattern--29e8786c-a791-44c6-b1de-950cf0604643" -> "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" [label="child-of"];
+    "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" -> "attack-pattern--76e6fe1e-34f2-40cd-8f12-f4d4f9c41808" [label="child-of"];
+    "attack-pattern--e7eec058-4cd9-4fa0-8784-ed961d8d7290" -> "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884" [label="related-to"];
+}

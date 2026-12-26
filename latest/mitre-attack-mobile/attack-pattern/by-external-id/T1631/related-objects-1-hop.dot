@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="T1631: Process Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" [label="T1631.001: Ptrace System Calls"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+        "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" [label="S1208: FjordPhantom"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b76b67bc-d38b-4b63-a0d0-ebfc7f829db6" [label="DET0632: Detection of Process Injection"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="TA0029: Privilege Escalation"];
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--1ff89c1b-7615-4fe8-b9cb-63aaf52e6dee" -> "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="subtechnique-of"];
+    "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" -> "x-mitre-tactic--3e962de5-3280-43b7-bc10-334fbc1d6fa8" [label="related-to"];
+    "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="uses"];
+    "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" -> "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="uses"];
+    "x-mitre-detection-strategy--b76b67bc-d38b-4b63-a0d0-ebfc7f829db6" -> "attack-pattern--b7c0e45f-0206-4f75-96e7-fe7edad3aaff" [label="detects"];
+}

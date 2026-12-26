@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" [label="CAPEC-508: Shoulder Surfing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--886a7175-e28a-4e6d-bd22-3b1497e31dc7" [label="CAPEC-560: Use of Known Domain Credentials"];
+        "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="CAPEC-651: Eavesdropping"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d898b88c-d850-4a06-bd12-57de9ee9c1e2" [label="coa-508-0"];
+        "course-of-action--41704dad-06e1-4a59-9ab2-94b25763a063" [label="coa-508-1"];
+    }
+    "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" -> "attack-pattern--886a7175-e28a-4e6d-bd22-3b1497e31dc7" [label="can-precede"];
+    "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" -> "attack-pattern--94e596d2-6844-4031-80c3-8522642aaff8" [label="child-of"];
+    "course-of-action--d898b88c-d850-4a06-bd12-57de9ee9c1e2" -> "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" [label="mitigates"];
+    "course-of-action--41704dad-06e1-4a59-9ab2-94b25763a063" -> "attack-pattern--a4986dd8-cb9c-45cb-bb53-b7549f2b8d62" [label="mitigates"];
+}

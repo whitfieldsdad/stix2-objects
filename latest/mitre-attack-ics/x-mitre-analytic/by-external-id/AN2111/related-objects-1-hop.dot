@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--9508cebc-ee97-47e6-b603-5fdf88f9f54f" [label="AN2111: Analytic 2111", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="DC0059: File Metadata"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="DET0730: Detection of Supply Chain Compromise"];
+    }
+    "x-mitre-analytic--9508cebc-ee97-47e6-b603-5fdf88f9f54f" -> "x-mitre-data-component--639e87f3-acb6-448a-9645-258f20da4bc5" [label="related-to"];
+    "x-mitre-analytic--9508cebc-ee97-47e6-b603-5fdf88f9f54f" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+}

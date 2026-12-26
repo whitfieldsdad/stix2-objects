@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bc6411c8-18eb-4aa4-8643-a87a42813996" [label="CAPEC-263: Force Use of Corrupted Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+    }
+    "attack-pattern--bc6411c8-18eb-4aa4-8643-a87a42813996" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+}

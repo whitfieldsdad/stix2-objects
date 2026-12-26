@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--8cf7c363-594f-4efc-a1e8-30435b5f1feb" [label="AN2165: Analytic 2165", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="DET0911: Detection of Block Ethernet"];
+    }
+    "x-mitre-analytic--8cf7c363-594f-4efc-a1e8-30435b5f1feb" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--8cf7c363-594f-4efc-a1e8-30435b5f1feb" -> "x-mitre-detection-strategy--feb80c7a-96cd-4300-b344-4d75b176c9cb" [label="related-to"];
+}

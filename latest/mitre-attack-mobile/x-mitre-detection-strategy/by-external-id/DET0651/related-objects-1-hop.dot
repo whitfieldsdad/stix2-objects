@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" [label="DET0651: Detection of Indicator Removal on Host", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="T1630: Indicator Removal on Host"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--50e52979-5f21-4a02-99f3-fc1858b73369" [label="AN1733: Analytic 1733"];
+        "x-mitre-analytic--4773bc29-5272-45d5-92bd-b24a34b16df6" [label="AN1734: Analytic 1734"];
+    }
+    "x-mitre-analytic--50e52979-5f21-4a02-99f3-fc1858b73369" -> "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" [label="related-to"];
+    "x-mitre-analytic--4773bc29-5272-45d5-92bd-b24a34b16df6" -> "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" [label="related-to"];
+    "x-mitre-detection-strategy--1f04ccee-f8b2-4af3-bc34-e5b54d2c883e" -> "attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d" [label="detects"];
+}

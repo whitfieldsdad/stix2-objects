@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="CAPEC-391: Bypassing Physical Locks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8ba08815-66fb-4150-a7fa-8ab6d1472b5f" [label="CAPEC-390: Bypassing Physical Security"];
+        "attack-pattern--4068bee0-b331-49e8-872e-98429a3c374a" [label="CAPEC-392: Lock Bumping"];
+        "attack-pattern--9996317e-313b-456c-8bc8-491dbb53b368" [label="CAPEC-393: Lock Picking"];
+        "attack-pattern--aea87f07-9619-4bc5-9790-01bf3423c494" [label="CAPEC-394: Using a Snap Gun Lock to Force a Lock"];
+    }
+    "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" -> "attack-pattern--8ba08815-66fb-4150-a7fa-8ab6d1472b5f" [label="child-of"];
+    "attack-pattern--4068bee0-b331-49e8-872e-98429a3c374a" -> "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="child-of"];
+    "attack-pattern--9996317e-313b-456c-8bc8-491dbb53b368" -> "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="child-of"];
+    "attack-pattern--aea87f07-9619-4bc5-9790-01bf3423c494" -> "attack-pattern--00c93895-c68e-4d27-a1ec-0dddce68ed97" [label="child-of"];
+}

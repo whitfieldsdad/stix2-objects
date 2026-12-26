@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--cbe9fd1f-4b5d-4a3c-b20b-e49888457338" [label="CAPEC-655: Avoid Security Tool Identification by Adding Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--31b90554-68d8-4950-ac45-89c915a30716" [label="CAPEC-572: Artificially Inflate File Sizes"];
+        "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="T1027.001: Binary Padding"];
+    }
+    "attack-pattern--cbe9fd1f-4b5d-4a3c-b20b-e49888457338" -> "attack-pattern--31b90554-68d8-4950-ac45-89c915a30716" [label="child-of"];
+    "attack-pattern--cbe9fd1f-4b5d-4a3c-b20b-e49888457338" -> "attack-pattern--5bfccc3f-2326-4112-86cc-c1ece9d8a2b5" [label="related-to"];
+}

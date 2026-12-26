@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" [label="AN1688: Analytic 1688", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+        "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="DC0115: Protected Configuration"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" [label="DET0623: Detection of Adversary-in-the-Middle"];
+    }
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" -> "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="related-to"];
+    "x-mitre-analytic--36ca4ab8-1a16-4989-89e6-8d20c514c8c7" -> "x-mitre-detection-strategy--7a96a921-48bc-4fcf-b6b8-86a96315d4ee" [label="related-to"];
+}

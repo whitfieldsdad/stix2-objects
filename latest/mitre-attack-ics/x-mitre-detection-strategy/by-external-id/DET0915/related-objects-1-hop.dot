@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c1645705-a26f-45b2-aa68-ff5c93dfc0f4" [label="DET0915: Detection of Online Edit", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="T0843.002: Online Edit"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--22b202f2-d4dd-44dd-b5e1-791ff2aef8ed" [label="AN2058: Analytic 2058"];
+    }
+    "x-mitre-analytic--22b202f2-d4dd-44dd-b5e1-791ff2aef8ed" -> "x-mitre-detection-strategy--c1645705-a26f-45b2-aa68-ff5c93dfc0f4" [label="related-to"];
+    "x-mitre-detection-strategy--c1645705-a26f-45b2-aa68-ff5c93dfc0f4" -> "attack-pattern--d85a6ee9-820c-4adf-8a64-2392ee70c83c" [label="detects"];
+}

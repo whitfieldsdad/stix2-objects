@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="CAPEC-677: Server Motherboard Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="CAPEC-534: Malicious Hardware Update"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c1be3529-9fb7-40a8-a6eb-097c4e1a3933" [label="coa-677-0"];
+        "course-of-action--9dd6990e-28bb-4e3f-9efd-11084ccef57d" [label="coa-677-1"];
+        "course-of-action--a3848e81-2458-40d9-b92b-21aed1a69465" [label="coa-677-2"];
+        "course-of-action--19824486-f485-41ff-bdbf-70e7555d7a3b" [label="coa-677-3"];
+        "course-of-action--9e2b4607-57c1-423b-8b87-1ca72b6669b9" [label="coa-677-4"];
+        "course-of-action--d8534e9f-4499-45e3-9ae1-85cf37f54f1c" [label="coa-677-5"];
+    }
+    "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" -> "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="child-of"];
+    "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--c1be3529-9fb7-40a8-a6eb-097c4e1a3933" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+    "course-of-action--9dd6990e-28bb-4e3f-9efd-11084ccef57d" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+    "course-of-action--a3848e81-2458-40d9-b92b-21aed1a69465" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+    "course-of-action--19824486-f485-41ff-bdbf-70e7555d7a3b" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+    "course-of-action--9e2b4607-57c1-423b-8b87-1ca72b6669b9" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+    "course-of-action--d8534e9f-4499-45e3-9ae1-85cf37f54f1c" -> "attack-pattern--ea2e5cbd-8278-4f8a-b56b-3cfb955d2366" [label="mitigates"];
+}

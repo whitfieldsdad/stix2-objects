@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e" [label="M0806: Minimize Wireless Signal Propagation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="T0860: Wireless Compromise"];
+        "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing"];
+    }
+    "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e" -> "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="mitigates"];
+    "course-of-action--fce6866f-9a87-4d3e-a73c-f02d8937fe0e" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="mitigates"];
+}

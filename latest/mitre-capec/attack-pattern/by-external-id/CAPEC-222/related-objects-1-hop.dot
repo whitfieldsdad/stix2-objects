@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b9593e93-5589-4ae9-b0e7-09fa5c3136e5" [label="CAPEC-222: iFrame Overlay", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" [label="CAPEC-103: Clickjacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--da7d677a-ae6f-4b92-b6a4-578b18ac2096" [label="coa-222-0"];
+        "course-of-action--0fd28b29-b808-4832-90eb-f5f753cb6353" [label="coa-222-1"];
+        "course-of-action--37728b90-749a-4550-90b1-0befc14f3052" [label="coa-222-2"];
+    }
+    "attack-pattern--b9593e93-5589-4ae9-b0e7-09fa5c3136e5" -> "attack-pattern--ec41b2b3-a3b6-4af0-be65-69e82907dfef" [label="child-of"];
+    "course-of-action--da7d677a-ae6f-4b92-b6a4-578b18ac2096" -> "attack-pattern--b9593e93-5589-4ae9-b0e7-09fa5c3136e5" [label="mitigates"];
+    "course-of-action--0fd28b29-b808-4832-90eb-f5f753cb6353" -> "attack-pattern--b9593e93-5589-4ae9-b0e7-09fa5c3136e5" [label="mitigates"];
+    "course-of-action--37728b90-749a-4550-90b1-0befc14f3052" -> "attack-pattern--b9593e93-5589-4ae9-b0e7-09fa5c3136e5" [label="mitigates"];
+}

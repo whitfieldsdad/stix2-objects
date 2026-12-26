@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" [label="CAPEC-650: Upload a Web Shell to a Web Server", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="CAPEC-17: Using Malicious Files"];
+        "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="T1505.003: Web Shell"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0bda0539-7bb3-4094-8f97-c0e908214b20" [label="coa-650-0"];
+        "course-of-action--3787e994-06dd-4cd3-a066-e53bd6493039" [label="coa-650-1"];
+    }
+    "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" -> "attack-pattern--9ad2c2eb-9939-4590-9683-2e789692d262" [label="child-of"];
+    "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" -> "attack-pattern--5d0d3609-d06d-49e1-b9c9-b544e0c618cb" [label="related-to"];
+    "course-of-action--0bda0539-7bb3-4094-8f97-c0e908214b20" -> "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" [label="mitigates"];
+    "course-of-action--3787e994-06dd-4cd3-a066-e53bd6493039" -> "attack-pattern--b9cddd44-a617-4a56-8560-0ca1cd9af42a" [label="mitigates"];
+}

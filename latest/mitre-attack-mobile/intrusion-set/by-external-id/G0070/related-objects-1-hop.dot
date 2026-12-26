@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12" [label="G0070: Dark Caracal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2282a98b-5049-4f61-9381-55baca7c1add" [label="T1437.001: Web Protocols"];
+        "attack-pattern--53263a67-075e-48fa-974b-91c5b5445db7" [label="T1476: Deliver Malicious Application via Other Means"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--a5528622-3a8a-4633-86ce-8cdaf8423858" [label="S0182: FinFisher"];
+        "malware--c41a8b7c-3e42-4eee-b87d-ad8a100ee878" [label="S0399: Pallas"];
+    }
+    "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12" -> "attack-pattern--2282a98b-5049-4f61-9381-55baca7c1add" [label="uses"];
+    "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12" -> "attack-pattern--53263a67-075e-48fa-974b-91c5b5445db7" [label="uses"];
+    "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12" -> "malware--a5528622-3a8a-4633-86ce-8cdaf8423858" [label="uses"];
+    "intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12" -> "malware--c41a8b7c-3e42-4eee-b87d-ad8a100ee878" [label="uses"];
+}

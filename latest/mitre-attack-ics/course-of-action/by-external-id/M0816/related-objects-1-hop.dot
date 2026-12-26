@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" [label="M0816: Mitigation Limited or Not Effective", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2d0d40ad-22fa-4cc8-b264-072557e1364b" [label="T0801: Monitor Process State"];
+        "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" [label="T0823: Graphical User Interface"];
+        "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="T0835: Manipulate I/O Image"];
+        "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" [label="T0840: Network Connection Enumeration"];
+        "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="T0852: Screen Capture"];
+        "attack-pattern--53a48c74-0025-45f4-b04a-baa853df8204" [label="T0877: I/O Image"];
+    }
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--2d0d40ad-22fa-4cc8-b264-072557e1364b" [label="mitigates"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" [label="mitigates"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="mitigates"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" [label="mitigates"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="mitigates"];
+    "course-of-action--469b78dd-a54d-4f7c-8c3b-4a1dd916b433" -> "attack-pattern--53a48c74-0025-45f4-b04a-baa853df8204" [label="mitigates"];
+}

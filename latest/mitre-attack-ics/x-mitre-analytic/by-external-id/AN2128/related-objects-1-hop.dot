@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--e25f2fd3-1172-447f-8c03-715689666691" [label="AN2128: Analytic 2128", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="DC0029: Script Execution"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--442bf059-f7cf-460b-8200-f35e1e0a0c78" [label="DET0734: Detection of Automated Collection"];
+    }
+    "x-mitre-analytic--e25f2fd3-1172-447f-8c03-715689666691" -> "x-mitre-data-component--9f387817-df83-432a-b56b-a8fb7f71eedd" [label="related-to"];
+    "x-mitre-analytic--e25f2fd3-1172-447f-8c03-715689666691" -> "x-mitre-detection-strategy--442bf059-f7cf-460b-8200-f35e1e0a0c78" [label="related-to"];
+}

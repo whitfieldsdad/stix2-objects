@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="CAPEC-111: JSON Hijacking (aka JavaScript Hijacking)"];
+        "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" [label="CAPEC-2: Inducing Account Lockout"];
+        "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" [label="CAPEC-48: Passing Local Filenames to Functions That Expect a URL"];
+        "attack-pattern--addd93c9-9278-4185-b402-e505d632c815" [label="CAPEC-50: Password Recovery Exploitation"];
+        "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" [label="CAPEC-620: Drop Encryption Level"];
+        "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution"];
+        "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" [label="CAPEC-682: Exploitation of Firmware or ROM Code with Unpatchable Vulnerabilities"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2c554d44-955a-43f5-bf93-2d6bfe5ebcf0" [label="coa-212-0"];
+        "course-of-action--b6e8099d-d2e6-4786-a628-0dac80173c67" [label="coa-212-1"];
+    }
+    "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--83fc5df7-bb04-4ce7-b308-c9428e8f4456" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--addd93c9-9278-4185-b402-e505d632c815" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--e680008c-a642-4feb-a1c4-a29b54eb284a" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="peer-of"];
+    "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "course-of-action--2c554d44-955a-43f5-bf93-2d6bfe5ebcf0" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="mitigates"];
+    "course-of-action--b6e8099d-d2e6-4786-a628-0dac80173c67" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="mitigates"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" [label="CAPEC-638: Altered Component Firmware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4cfba0b3-4740-49ae-bbb4-2dad27886239" [label="CAPEC-452: Infected Hardware"];
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ee51f6de-33e8-47c5-8d8b-17a99bc76e1c" [label="coa-638-0"];
+        "course-of-action--e992e312-e11f-4f4a-8e35-0f0e3178301e" [label="coa-638-1"];
+    }
+    "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" -> "attack-pattern--4cfba0b3-4740-49ae-bbb4-2dad27886239" [label="child-of"];
+    "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="related-to"];
+    "course-of-action--ee51f6de-33e8-47c5-8d8b-17a99bc76e1c" -> "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" [label="mitigates"];
+    "course-of-action--e992e312-e11f-4f4a-8e35-0f0e3178301e" -> "attack-pattern--92df4967-ec90-4dc6-a8da-739892e850a4" [label="mitigates"];
+}

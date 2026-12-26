@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d56469be-4ebc-4443-b85a-3097193df4c4" [label="CAPEC-252: PHP Local File Inclusion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="CAPEC-251: Local Code Inclusion"];
+    }
+    "attack-pattern--d56469be-4ebc-4443-b85a-3097193df4c4" -> "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="child-of"];
+}

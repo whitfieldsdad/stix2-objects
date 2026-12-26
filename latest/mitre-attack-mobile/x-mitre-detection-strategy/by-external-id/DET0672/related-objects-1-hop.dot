@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" [label="DET0672: Detection of Web Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="T1481: Web Service"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ab85ff40-2b75-477a-b5ec-f35f2fcde728" [label="AN1770: Analytic 1770"];
+        "x-mitre-analytic--a0bb0e33-c40f-46f5-b64a-07faa6946d83" [label="AN1771: Analytic 1771"];
+    }
+    "x-mitre-analytic--ab85ff40-2b75-477a-b5ec-f35f2fcde728" -> "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" [label="related-to"];
+    "x-mitre-analytic--a0bb0e33-c40f-46f5-b64a-07faa6946d83" -> "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" [label="related-to"];
+    "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="detects"];
+}

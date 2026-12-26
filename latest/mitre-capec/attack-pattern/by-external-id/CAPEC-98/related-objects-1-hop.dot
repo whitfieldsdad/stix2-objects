@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="CAPEC-98: Phishing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="CAPEC-163: Spear Phishing"];
+        "attack-pattern--614cd894-0aa6-4031-88e1-89bd7b6118bb" [label="CAPEC-164: Mobile Phishing"];
+        "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" [label="CAPEC-543: Counterfeit Websites"];
+        "attack-pattern--a69b641a-dff7-4dad-b9b1-e00f80b083a2" [label="CAPEC-611: BitSquatting"];
+        "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="CAPEC-630: TypoSquatting"];
+        "attack-pattern--a2cad567-3a04-4ef3-8b62-25924c93b53f" [label="CAPEC-631: SoundSquatting"];
+        "attack-pattern--c4e18b3f-0445-49e8-9bf1-d47a23082501" [label="CAPEC-632: Homograph Attack via Homoglyphs"];
+        "attack-pattern--ec0a802f-1d0a-4360-a4d8-3fb9f48715d0" [label="CAPEC-656: Voice Phishing"];
+        "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="CAPEC-89: Pharming"];
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="T1566: Phishing"];
+        "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="T1598: Phishing for Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b8cee0cf-4567-40f0-a8d6-0b1d71c03c27" [label="coa-163-0"];
+    }
+    "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "attack-pattern--614cd894-0aa6-4031-88e1-89bd7b6118bb" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "attack-pattern--ec0a802f-1d0a-4360-a4d8-3fb9f48715d0" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="child-of"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="child-of"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--a69b641a-dff7-4dad-b9b1-e00f80b083a2" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--a2cad567-3a04-4ef3-8b62-25924c93b53f" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--c4e18b3f-0445-49e8-9bf1-d47a23082501" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="can-precede"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b" [label="related-to"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--cca0ccb6-a068-4574-a722-b1556f86833a" [label="related-to"];
+    "course-of-action--b8cee0cf-4567-40f0-a8d6-0b1d71c03c27" -> "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="mitigates"];
+}

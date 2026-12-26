@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" [label="CAPEC-197: Exponential Data Expansion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5cf3eacf-a0c6-4c59-9f97-4f677a90587a" [label="CAPEC-228: DTD Injection"];
+        "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="CAPEC-230: Serialized Data with Nested Payloads"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7cdc228e-d1d1-40c4-b9c4-9e9f89b3df71" [label="coa-197-0"];
+        "course-of-action--a2a17594-fbe4-4682-92b8-c64f405f7e3c" [label="coa-197-1"];
+    }
+    "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="child-of"];
+    "attack-pattern--5cf3eacf-a0c6-4c59-9f97-4f677a90587a" -> "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" [label="can-precede"];
+    "course-of-action--7cdc228e-d1d1-40c4-b9c4-9e9f89b3df71" -> "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" [label="mitigates"];
+    "course-of-action--a2a17594-fbe4-4682-92b8-c64f405f7e3c" -> "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" [label="mitigates"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--debee1d7-930b-4daa-90e0-850d41c80cbd" [label="CAPEC-507: Physical Theft", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--a86bd9f5-9786-4d89-8d08-8c26d32b9178" [label="coa-507-0"];
+    }
+    "course-of-action--a86bd9f5-9786-4d89-8d08-8c26d32b9178" -> "attack-pattern--debee1d7-930b-4daa-90e0-850d41c80cbd" [label="mitigates"];
+}

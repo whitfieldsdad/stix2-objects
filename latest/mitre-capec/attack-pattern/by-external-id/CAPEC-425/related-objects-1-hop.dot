@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" [label="CAPEC-425: Target Influence via Framing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="CAPEC-416: Manipulate Human Behavior"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" [label="coa-417-0"];
+        "course-of-action--f0dff928-51e9-432a-adb9-1dd4d3008256" [label="coa-425-1"];
+    }
+    "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "course-of-action--9ce44430-81de-4c5a-8458-402f622af40a" -> "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" [label="mitigates"];
+    "course-of-action--f0dff928-51e9-432a-adb9-1dd4d3008256" -> "attack-pattern--89d61215-2dcb-4684-983b-89a6e519b035" [label="mitigates"];
+}

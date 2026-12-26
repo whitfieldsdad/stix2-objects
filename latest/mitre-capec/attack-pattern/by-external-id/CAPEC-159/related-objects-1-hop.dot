@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="CAPEC-159: Redirect Access to Libraries", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" [label="CAPEC-132: Symlink Attack"];
+        "attack-pattern--ce92f5b9-6228-4354-8a1b-72ad7ad3bb84" [label="CAPEC-154: Resource Location Spoofing"];
+        "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" [label="CAPEC-185: Malicious Software Download"];
+        "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" [label="CAPEC-38: Leveraging/Manipulating Configuration File Search Paths"];
+        "attack-pattern--abdd46ce-dd2d-4430-8032-aa3ee1d262fd" [label="CAPEC-471: Search Order Hijacking"];
+        "attack-pattern--bfb6492a-7a88-47c4-aff9-2c8190265328" [label="CAPEC-641: DLL Side-Loading"];
+        "attack-pattern--58af3705-8740-4c68-9329-ec015a7013c2" [label="T1574.008: Path Interception by Search Order Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f26a4acf-baf0-4bf2-a143-bc1b7c62e85f" [label="coa-159-0"];
+        "course-of-action--3654cbd2-7f0f-4ca2-8104-ac4038549426" [label="coa-159-1"];
+        "course-of-action--3b7c420e-04b7-4432-90f3-cdcec1a162cb" [label="coa-159-2"];
+    }
+    "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" -> "attack-pattern--ce92f5b9-6228-4354-8a1b-72ad7ad3bb84" [label="child-of"];
+    "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" -> "attack-pattern--0123fa83-2d47-4398-85f1-30ce114abb9a" [label="can-precede"];
+    "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" -> "attack-pattern--58af3705-8740-4c68-9329-ec015a7013c2" [label="related-to"];
+    "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "attack-pattern--abdd46ce-dd2d-4430-8032-aa3ee1d262fd" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "attack-pattern--bfb6492a-7a88-47c4-aff9-2c8190265328" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "course-of-action--f26a4acf-baf0-4bf2-a143-bc1b7c62e85f" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="mitigates"];
+    "course-of-action--3654cbd2-7f0f-4ca2-8104-ac4038549426" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="mitigates"];
+    "course-of-action--3b7c420e-04b7-4432-90f3-cdcec1a162cb" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="mitigates"];
+}

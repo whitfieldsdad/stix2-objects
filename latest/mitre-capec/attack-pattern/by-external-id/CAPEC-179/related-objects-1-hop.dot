@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--177d22be-7b76-4726-8085-61756f95c0ce" [label="CAPEC-179: Calling Micro-Services Directly", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="CAPEC-554: Functionality Bypass"];
+    }
+    "attack-pattern--177d22be-7b76-4726-8085-61756f95c0ce" -> "attack-pattern--ec382da0-af49-489b-bca1-a555d48b7ce3" [label="child-of"];
+}

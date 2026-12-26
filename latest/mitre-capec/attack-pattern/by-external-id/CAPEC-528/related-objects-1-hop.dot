@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" [label="CAPEC-528: XML Flood", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding"];
+        "attack-pattern--94238840-08ad-4117-8a20-ed359cda1e7e" [label="CAPEC-147: XML Ping of the Death"];
+        "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="T1498.001: Direct Network Flood"];
+        "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="T1499.002: Service Exhaustion Flood"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--098aadf6-648b-4c3a-bbf9-224e6bd430fd" [label="coa-147-0"];
+        "course-of-action--ba0208fb-20e5-4c4f-9a93-d5d806d038e6" [label="coa-147-1"];
+    }
+    "attack-pattern--94238840-08ad-4117-8a20-ed359cda1e7e" -> "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" [label="child-of"];
+    "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" -> "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="related-to"];
+    "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" -> "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="related-to"];
+    "course-of-action--098aadf6-648b-4c3a-bbf9-224e6bd430fd" -> "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" [label="mitigates"];
+    "course-of-action--ba0208fb-20e5-4c4f-9a93-d5d806d038e6" -> "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" [label="mitigates"];
+}

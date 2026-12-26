@@ -1,0 +1,39 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="TA0100: Collection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2d0d40ad-22fa-4cc8-b264-072557e1364b" [label="T0801: Monitor Process State"];
+        "attack-pattern--3de230d4-3e42-4041-b089-17e1128feded" [label="T0802: Automated Collection"];
+        "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" [label="T0811: Data from Information Repositories"];
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" [label="T0845: Program Upload"];
+        "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="T0852: Screen Capture"];
+        "attack-pattern--25852363-5968-4673-b81d-341d5ed90bd1" [label="T0861: Point & Tag Identification"];
+        "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" [label="T0868: Detect Operating Mode"];
+        "attack-pattern--53a48c74-0025-45f4-b04a-baa853df8204" [label="T0877: I/O Image"];
+        "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing"];
+        "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" [label="T0893: Data from Local System"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--2d0d40ad-22fa-4cc8-b264-072557e1364b" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--3de230d4-3e42-4041-b089-17e1128feded" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--25852363-5968-4673-b81d-341d5ed90bd1" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--2aa406ed-81c3-4c1d-ba83-cfbee5a2847a" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--53a48c74-0025-45f4-b04a-baa853df8204" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "attack-pattern--fa3aa267-da22-4bdd-961f-03223322a8d5" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--b2a67b1e-913c-46f6-b219-048a90560bb9" [label="related-to"];
+}

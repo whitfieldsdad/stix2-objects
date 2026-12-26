@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="DET0730: Detection of Supply Chain Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="T0862: Supply Chain Compromise"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--899d0dce-64f7-4924-93a1-8e3c83dd510f" [label="AN1863: Analytic 1863"];
+        "x-mitre-analytic--c5bd7cb8-0223-4cc6-a390-80178e24e48d" [label="AN2109: Analytic 2109"];
+        "x-mitre-analytic--9508cebc-ee97-47e6-b603-5fdf88f9f54f" [label="AN2111: Analytic 2111"];
+        "x-mitre-analytic--c4d5acb4-61c8-4142-bf26-5865d235f02f" [label="AN2189: Analytic 2189"];
+    }
+    "x-mitre-analytic--899d0dce-64f7-4924-93a1-8e3c83dd510f" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+    "x-mitre-analytic--c5bd7cb8-0223-4cc6-a390-80178e24e48d" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+    "x-mitre-analytic--9508cebc-ee97-47e6-b603-5fdf88f9f54f" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+    "x-mitre-analytic--c4d5acb4-61c8-4142-bf26-5865d235f02f" -> "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" [label="related-to"];
+    "x-mitre-detection-strategy--58b4bda4-d69a-4a20-ab67-308c4451a5e8" -> "attack-pattern--5e0f75da-e108-4688-a6de-a4f07cc2cbe3" [label="detects"];
+}

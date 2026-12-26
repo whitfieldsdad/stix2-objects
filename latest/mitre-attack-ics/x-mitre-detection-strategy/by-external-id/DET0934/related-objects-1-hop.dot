@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="DET0934: Behavioral Detection of DNS Protocol Misuse for Command and Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="T0869.001: DNS"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" [label="AN2096: Analytic 2096"];
+        "x-mitre-analytic--7535c7b7-3046-44f2-b2ec-4faea6c5a21b" [label="AN2097: Analytic 2097"];
+        "x-mitre-analytic--65f5991b-df5e-4364-a579-e1ea5022a725" [label="AN2098: Analytic 2098"];
+        "x-mitre-analytic--02172ea8-2b1a-41ec-a8d6-96b57ff9db9f" [label="AN2099: Analytic 2099"];
+    }
+    "x-mitre-analytic--d9136693-c5b4-4f26-b1d5-2a2ad637ca0e" -> "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="related-to"];
+    "x-mitre-analytic--7535c7b7-3046-44f2-b2ec-4faea6c5a21b" -> "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="related-to"];
+    "x-mitre-analytic--65f5991b-df5e-4364-a579-e1ea5022a725" -> "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="related-to"];
+    "x-mitre-analytic--02172ea8-2b1a-41ec-a8d6-96b57ff9db9f" -> "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" [label="related-to"];
+    "x-mitre-detection-strategy--43a670e7-e016-4c29-8ec2-85c18e30f030" -> "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="detects"];
+}

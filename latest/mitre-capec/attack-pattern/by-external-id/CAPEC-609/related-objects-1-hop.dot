@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" [label="CAPEC-609: Cellular Traffic Intercept", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks"];
+        "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="T1111: Multi-Factor Authentication Interception"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c7b42679-6d45-41dc-b732-6310e2569805" [label="coa-609-0"];
+    }
+    "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" -> "attack-pattern--dd43c543-bb85-4a6f-aa6e-160d90d06a49" [label="related-to"];
+    "course-of-action--c7b42679-6d45-41dc-b732-6310e2569805" -> "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" [label="mitigates"];
+}

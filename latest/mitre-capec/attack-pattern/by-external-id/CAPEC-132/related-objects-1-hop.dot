@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" [label="CAPEC-132: Symlink Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="CAPEC-159: Redirect Access to Libraries"];
+        "attack-pattern--4ab929c6-ee2d-4fb5-aab4-b14be2ed7179" [label="T1547.009: Shortcut Modification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f5210720-4324-4516-a229-f892a14476e3" [label="coa-132-0"];
+        "course-of-action--a30baed8-dcc2-47af-93ca-38ef0fe2e8e2" [label="coa-132-1"];
+    }
+    "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" -> "attack-pattern--4ab929c6-ee2d-4fb5-aab4-b14be2ed7179" [label="related-to"];
+    "course-of-action--f5210720-4324-4516-a229-f892a14476e3" -> "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" [label="mitigates"];
+    "course-of-action--a30baed8-dcc2-47af-93ca-38ef0fe2e8e2" -> "attack-pattern--7cb5458d-b646-4a25-ad0a-4c3fabd70a65" [label="mitigates"];
+}

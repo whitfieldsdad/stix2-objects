@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258" [label="G1029: UNC788", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="T1409: Stored Application Data"];
+        "attack-pattern--6683aa0c-d98a-4f5b-ac57-ca7e9934a760" [label="T1429: Audio Capture"];
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+        "attack-pattern--d8940e76-f9c1-4912-bea6-e21c251370b6" [label="T1512: Video Capture"];
+        "attack-pattern--e0b9ecb8-a7d1-43c7-aa30-8e19c6a92c86" [label="T1636.003: Contact List"];
+        "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="T1636.004: SMS Messages"];
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="T1660: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" [label="S1128: HilalRAT"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258" -> "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="uses"];
+    "intrusion-set--1f322d74-4822-4d60-8f64-414eea8a9258" -> "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--6683aa0c-d98a-4f5b-ac57-ca7e9934a760" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--d8940e76-f9c1-4912-bea6-e21c251370b6" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--e0b9ecb8-a7d1-43c7-aa30-8e19c6a92c86" [label="uses"];
+    "malware--55714f87-6178-4b89-b3e5-d3a643f647ca" -> "attack-pattern--c6421411-ae61-42bb-9098-73fddb315002" [label="uses"];
+}

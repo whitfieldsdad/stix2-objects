@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--973a4da0-af9c-4d57-ab62-21fbc308f8b3" [label="DET0631: Detection of Proxy Through Victim", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="T1604: Proxy Through Victim"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--cb78ff0f-6f8a-41a8-a199-4660a0addec9" [label="AN1702: Analytic 1702"];
+    }
+    "x-mitre-analytic--cb78ff0f-6f8a-41a8-a199-4660a0addec9" -> "x-mitre-detection-strategy--973a4da0-af9c-4d57-ab62-21fbc308f8b3" [label="related-to"];
+    "x-mitre-detection-strategy--973a4da0-af9c-4d57-ab62-21fbc308f8b3" -> "attack-pattern--5ca3c7ec-55b2-4587-9376-cf6c96f8047a" [label="detects"];
+}

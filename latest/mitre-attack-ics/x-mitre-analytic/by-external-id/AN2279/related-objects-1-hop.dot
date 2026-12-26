@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" [label="AN2279: Analytic 2279", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="DC0035: Process Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="DET0795: Detection of Exploitation for Evasion"];
+    }
+    "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" -> "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6" [label="related-to"];
+    "x-mitre-analytic--c6a85d88-e62c-4bc2-8210-a8c94705d0f4" -> "x-mitre-detection-strategy--97914ffd-b189-415e-9309-e63e3be01b1e" [label="related-to"];
+}

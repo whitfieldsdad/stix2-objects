@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" [label="CAPEC-438: Modification During Manufacture", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" [label="CAPEC-444: Development Alteration"];
+        "attack-pattern--cf550376-63ac-4b46-87d1-0e324c1c1c46" [label="CAPEC-447: Design Alteration"];
+        "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="T1195: Supply Chain Compromise"];
+    }
+    "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" -> "attack-pattern--3f18edba-28f4-4bb9-82c3-8aa60dcac5f7" [label="related-to"];
+    "attack-pattern--efb74200-657d-438c-aaff-bbd9644dd72d" -> "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" [label="child-of"];
+    "attack-pattern--cf550376-63ac-4b46-87d1-0e324c1c1c46" -> "attack-pattern--1339dbbe-fe41-467a-b43c-7d56d22a9fe4" [label="child-of"];
+}

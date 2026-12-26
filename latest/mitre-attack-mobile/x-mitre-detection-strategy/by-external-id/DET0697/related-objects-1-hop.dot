@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0c7e55b4-57b2-4a0f-ba0e-f50eab1a95f0" [label="DET0697: Detection of Abuse Accessibility Features", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2204c371-6100-4ae0-82f3-25c07c29772a" [label="T1453: Abuse Accessibility Features"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" [label="AN1812: Analytic 1812"];
+    }
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" -> "x-mitre-detection-strategy--0c7e55b4-57b2-4a0f-ba0e-f50eab1a95f0" [label="related-to"];
+    "x-mitre-detection-strategy--0c7e55b4-57b2-4a0f-ba0e-f50eab1a95f0" -> "attack-pattern--2204c371-6100-4ae0-82f3-25c07c29772a" [label="detects"];
+}

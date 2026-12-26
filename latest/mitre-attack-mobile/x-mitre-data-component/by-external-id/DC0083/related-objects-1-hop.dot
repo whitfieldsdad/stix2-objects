@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--8c826308-2760-492f-9e36-4f0f7e23bcac" [label="DC0083: Cloud Service Enumeration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--40066e48-f70c-4fbb-a2cf-d7a385171edb" [label="AN1820: Analytic 1820"];
+        "x-mitre-analytic--6e3a93db-d2a6-43b7-9aa6-4dcf972f5e53" [label="AN1821: Analytic 1821"];
+    }
+    "x-mitre-analytic--40066e48-f70c-4fbb-a2cf-d7a385171edb" -> "x-mitre-data-component--8c826308-2760-492f-9e36-4f0f7e23bcac" [label="related-to"];
+    "x-mitre-analytic--6e3a93db-d2a6-43b7-9aa6-4dcf972f5e53" -> "x-mitre-data-component--8c826308-2760-492f-9e36-4f0f7e23bcac" [label="related-to"];
+}

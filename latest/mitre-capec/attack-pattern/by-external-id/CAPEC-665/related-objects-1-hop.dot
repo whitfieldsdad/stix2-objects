@@ -1,0 +1,43 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="CAPEC-665: Exploitation of Thunderbolt Protection Flaws", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="CAPEC-148: Content Spoofing"];
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--a46718a5-0206-44da-a4f8-b1943f85188b" [label="CAPEC-276: Inter-component Protocol Manipulation"];
+        "attack-pattern--96c60498-fdd4-4f9f-a21f-c1a4ee84f0f3" [label="CAPEC-458: Flash Memory Attacks"];
+        "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="T1211: Exploitation for Stealth"];
+        "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="T1542.002: Component Firmware"];
+        "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="T1556: Modify Authentication Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b971f4a8-9aee-4df6-b6ad-5af2b957670b" [label="coa-665-0"];
+        "course-of-action--6664c7ff-319e-4b06-997e-26ec9df89dad" [label="coa-665-1"];
+        "course-of-action--49c46069-9202-46e1-8dea-548befc52658" [label="coa-665-2"];
+        "course-of-action--f2cc64b5-cdfa-4640-bb2f-f11ccbab73cc" [label="coa-665-3"];
+        "course-of-action--b322aa23-69d1-474e-82a2-1f71903f29a4" [label="coa-665-4"];
+        "course-of-action--4dba3df8-f407-4d52-9881-92f01e7b5f77" [label="coa-665-5"];
+        "course-of-action--c0bb9f6d-50f7-44ad-a3f9-116580f0424d" [label="coa-665-6"];
+    }
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--bd4f8f46-1bc7-40a9-b15a-e36b7671cf5b" [label="peer-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="peer-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--a46718a5-0206-44da-a4f8-b1943f85188b" [label="child-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--96c60498-fdd4-4f9f-a21f-c1a4ee84f0f3" [label="peer-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--fe926152-f431-4baf-956c-4ad3cb0bf23b" [label="related-to"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--791481f8-e96a-41be-b089-a088763083d4" [label="related-to"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--f4c1826f-a322-41cd-9557-562100848c84" [label="related-to"];
+    "course-of-action--b971f4a8-9aee-4df6-b6ad-5af2b957670b" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--6664c7ff-319e-4b06-997e-26ec9df89dad" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--49c46069-9202-46e1-8dea-548befc52658" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--f2cc64b5-cdfa-4640-bb2f-f11ccbab73cc" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--b322aa23-69d1-474e-82a2-1f71903f29a4" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--4dba3df8-f407-4d52-9881-92f01e7b5f77" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+    "course-of-action--c0bb9f6d-50f7-44ad-a3f9-116580f0424d" -> "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="mitigates"];
+}

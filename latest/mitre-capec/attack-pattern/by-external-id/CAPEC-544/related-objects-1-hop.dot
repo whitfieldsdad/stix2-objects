@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--996aa0f7-950e-4435-a60d-ae859e545101" [label="CAPEC-544: Counterfeit Organizations", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+    }
+    "attack-pattern--996aa0f7-950e-4435-a60d-ae859e545101" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+}

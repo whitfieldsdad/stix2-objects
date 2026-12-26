@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="CAPEC-230: Serialized Data with Nested Payloads", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+        "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" [label="CAPEC-197: Exponential Data Expansion"];
+        "attack-pattern--8f70b1fb-393f-4494-b4ad-67f1a2107975" [label="CAPEC-491: Quadratic Data Expansion"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b31f921a-2494-4fb9-ac18-d36b931a8d7d" [label="coa-230-0"];
+        "course-of-action--7ca13542-450d-4218-bd44-e0cf51b2ecc3" [label="coa-230-1"];
+        "course-of-action--9ebad4d6-6c54-4d17-903f-4ad0ab05a641" [label="coa-230-2"];
+    }
+    "attack-pattern--f36abc8a-043e-42c5-876d-a65fc0cddc1e" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="child-of"];
+    "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "attack-pattern--8f70b1fb-393f-4494-b4ad-67f1a2107975" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="child-of"];
+    "course-of-action--b31f921a-2494-4fb9-ac18-d36b931a8d7d" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="mitigates"];
+    "course-of-action--7ca13542-450d-4218-bd44-e0cf51b2ecc3" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="mitigates"];
+    "course-of-action--9ebad4d6-6c54-4d17-903f-4ad0ab05a641" -> "attack-pattern--8abd01d1-b2a2-4b86-a640-7d3d3b61d27f" [label="mitigates"];
+}

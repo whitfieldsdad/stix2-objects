@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="DET0614: Detection of Drive-By Compromise", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="T1456: Drive-By Compromise"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3723c7a3-2ea7-455f-aec5-29300cb7ae64" [label="AN1669: Analytic 1669"];
+        "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" [label="AN1670: Analytic 1670"];
+    }
+    "x-mitre-analytic--3723c7a3-2ea7-455f-aec5-29300cb7ae64" -> "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="related-to"];
+    "x-mitre-analytic--de37eb78-5f35-4327-99d0-ad6546ab0fb6" -> "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" [label="related-to"];
+    "x-mitre-detection-strategy--c6c7da3e-4366-473e-af4e-3cc67d8ea1fa" -> "attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57" [label="detects"];
+}

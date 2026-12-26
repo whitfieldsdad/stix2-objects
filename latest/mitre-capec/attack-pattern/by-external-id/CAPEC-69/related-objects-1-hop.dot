@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="CAPEC-69: Target Programs with Elevated Privileges", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="CAPEC-10: Buffer Overflow via Environment Variables"];
+        "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="CAPEC-233: Privilege Escalation"];
+        "attack-pattern--4cd18074-15c1-4206-8391-115685669623" [label="CAPEC-67: String Format Overflow in syslog()"];
+        "attack-pattern--e62000f0-addd-4156-b9fd-469bbb211d45" [label="CAPEC-8: Buffer Overflow in an API Call"];
+        "attack-pattern--b6a2983b-1d97-4698-b210-961ed0523f33" [label="CAPEC-9: Buffer Overflow in Local Command-Line Utilities"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c87108ec-86d6-4db1-b9a6-9d165534dfbb" [label="coa-69-0"];
+        "course-of-action--ffbb9cca-91d0-42f4-8214-bd2ef9539388" [label="coa-69-1"];
+        "course-of-action--82e53757-6195-45a8-87d8-b8a3471be28d" [label="coa-69-2"];
+        "course-of-action--7b2b2f5e-63ea-4e66-b1db-20c8cfb846bc" [label="coa-69-3"];
+        "course-of-action--2e81b94f-576a-4a5d-8535-19447cf00938" [label="coa-69-4"];
+        "course-of-action--c88ccddb-e8a1-4fd2-91df-be5dfb7cd1b3" [label="coa-69-5"];
+        "course-of-action--7031e154-89f3-4994-8c96-386138825551" [label="coa-69-6"];
+        "course-of-action--d97a8953-bfba-4b9a-ab46-36c6b343b91a" [label="coa-69-7"];
+        "course-of-action--fe9d8853-a306-4443-b34e-d9d755890734" [label="coa-69-8"];
+        "course-of-action--94ece0ea-fea4-4009-86a0-589e49a5a8aa" [label="coa-69-9"];
+    }
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="can-precede"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--4cd18074-15c1-4206-8391-115685669623" [label="can-precede"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--e62000f0-addd-4156-b9fd-469bbb211d45" [label="can-precede"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--b6a2983b-1d97-4698-b210-961ed0523f33" [label="can-precede"];
+    "course-of-action--c87108ec-86d6-4db1-b9a6-9d165534dfbb" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--ffbb9cca-91d0-42f4-8214-bd2ef9539388" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--82e53757-6195-45a8-87d8-b8a3471be28d" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--7b2b2f5e-63ea-4e66-b1db-20c8cfb846bc" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--2e81b94f-576a-4a5d-8535-19447cf00938" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--c88ccddb-e8a1-4fd2-91df-be5dfb7cd1b3" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--7031e154-89f3-4994-8c96-386138825551" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--d97a8953-bfba-4b9a-ab46-36c6b343b91a" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--fe9d8853-a306-4443-b34e-d9d755890734" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+    "course-of-action--94ece0ea-fea4-4009-86a0-589e49a5a8aa" -> "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="mitigates"];
+}

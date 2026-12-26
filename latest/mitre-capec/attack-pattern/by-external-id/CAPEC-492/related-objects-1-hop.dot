@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dcf12181-3652-40c9-bb64-b09d367d2fb1" [label="CAPEC-492: Regular Expression Exponential Blowup", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--304c8c69-2778-4990-bcbc-b9dcdf357054" [label="coa-492-0"];
+    }
+    "attack-pattern--dcf12181-3652-40c9-bb64-b09d367d2fb1" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "course-of-action--304c8c69-2778-4990-bcbc-b9dcdf357054" -> "attack-pattern--dcf12181-3652-40c9-bb64-b09d367d2fb1" [label="mitigates"];
+}

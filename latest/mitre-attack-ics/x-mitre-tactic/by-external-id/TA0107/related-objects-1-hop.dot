@@ -1,0 +1,57 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" [label="T0800: Activate Firmware Update Mode"];
+        "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="T0809: Data Destruction"];
+        "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" [label="T0814: Denial of Service"];
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+        "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" [label="T0835: Manipulate I/O Image"];
+        "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" [label="T0838: Modify Alarm Settings"];
+        "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" [label="T0851: Rootkit"];
+        "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression"];
+        "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" [label="T0881: Service Stop"];
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+        "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="T1691.001: Command Message"];
+        "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" [label="T1691.002: Reporting Message"];
+        "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="T1691: Block Operational Technology Message"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+        "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" [label="T1695.001: Serial COM"];
+        "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="T1695.002: Ethernet"];
+        "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" [label="T1695.003: Wi-Fi"];
+        "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" [label="T1695: Block Communications"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--19a71d1e-6334-4233-8260-b749cae37953" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--36e9f5bc-ac13-4da4-a2f4-01f4877d9004" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--e5de767e-f513-41cd-aa15-33f6ce5fbf92" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--3b6b9246-43f8-4c69-ad7a-2b11cfe0a0d9" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+}

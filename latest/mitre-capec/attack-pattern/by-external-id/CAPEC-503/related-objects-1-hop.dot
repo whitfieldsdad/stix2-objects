@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c195a0a3-62fc-4def-9702-8938440cc9a7" [label="CAPEC-503: WebView Exposure", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="CAPEC-122: Privilege Abuse"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--89e7a7c9-d6c4-4353-adad-ee91dd8fb811" [label="coa-503-0"];
+    }
+    "attack-pattern--c195a0a3-62fc-4def-9702-8938440cc9a7" -> "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="child-of"];
+    "course-of-action--89e7a7c9-d6c4-4353-adad-ee91dd8fb811" -> "attack-pattern--c195a0a3-62fc-4def-9702-8938440cc9a7" [label="mitigates"];
+}

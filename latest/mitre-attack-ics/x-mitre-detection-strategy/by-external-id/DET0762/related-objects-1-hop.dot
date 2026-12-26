@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--f9b7143b-ce86-4cfb-a03a-f39c01904fb1" [label="DET0762: Detection of Damage to Property", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--636e612f-0b63-44e8-bf2c-31b62d20508b" [label="AN1894: Analytic 1894"];
+    }
+    "x-mitre-analytic--636e612f-0b63-44e8-bf2c-31b62d20508b" -> "x-mitre-detection-strategy--f9b7143b-ce86-4cfb-a03a-f39c01904fb1" [label="related-to"];
+    "x-mitre-detection-strategy--f9b7143b-ce86-4cfb-a03a-f39c01904fb1" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="detects"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--965d88fd-a632-4960-b4ba-7521878a0ba3" [label="CAPEC-624: Hardware Fault Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--48ba5f20-2888-4a0c-8cc6-28631533f255" [label="CAPEC-625: Mobile Device Fault Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f6d53020-4245-4f4d-848b-e5ddf8d7db8e" [label="coa-624-0"];
+    }
+    "attack-pattern--48ba5f20-2888-4a0c-8cc6-28631533f255" -> "attack-pattern--965d88fd-a632-4960-b4ba-7521878a0ba3" [label="child-of"];
+    "course-of-action--f6d53020-4245-4f4d-848b-e5ddf8d7db8e" -> "attack-pattern--965d88fd-a632-4960-b4ba-7521878a0ba3" [label="mitigates"];
+}

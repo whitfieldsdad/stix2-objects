@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" [label="AN2266: Analytic 2266", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="DC0051: Firewall Rule Modification"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="DET0903: Detection of Block Operational Technology Message"];
+    }
+    "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+    "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" -> "x-mitre-detection-strategy--6f318bab-df4a-4a51-b849-e9c2ab2f9c4c" [label="related-to"];
+}

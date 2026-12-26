@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" [label="CAPEC-221: Data Serialization External Entities Blowup", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="CAPEC-231: Oversized Serialized Data Payloads"];
+        "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="CAPEC-278: Web Services Protocol Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f88600ce-ddcc-4bc8-a94c-55d673aaa78d" [label="coa-221-0"];
+        "course-of-action--1d15fec6-8b70-44d9-b58a-5c9aebb8153b" [label="coa-221-1"];
+    }
+    "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="child-of"];
+    "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+    "course-of-action--f88600ce-ddcc-4bc8-a94c-55d673aaa78d" -> "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" [label="mitigates"];
+    "course-of-action--1d15fec6-8b70-44d9-b58a-5c9aebb8153b" -> "attack-pattern--ee525a27-de33-45e9-ba7f-f63562001a5b" [label="mitigates"];
+}

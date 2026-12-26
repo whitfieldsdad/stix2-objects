@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="T1617: Hooking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" [label="M1002: Attestation"];
+        "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" [label="M1010: Deploy Compromised Device Detection Method"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--6a7aaab1-3e0a-48bb-ba66-bbf7665c0a65" [label="S0407: Monokle"];
+        "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" [label="S1208: FjordPhantom"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--2d8db41e-e12e-46ff-be11-2810b0a2acb5" [label="DET0719: Detection of Hooking"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--ff4821f6-5afb-481b-8c0f-26c28c0d666c" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="mitigates"];
+    "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="mitigates"];
+    "malware--6a7aaab1-3e0a-48bb-ba66-bbf7665c0a65" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="uses"];
+    "malware--cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="uses"];
+    "x-mitre-detection-strategy--2d8db41e-e12e-46ff-be11-2810b0a2acb5" -> "attack-pattern--ccde43e4-78f9-4f32-b401-c081e7db71ea" [label="detects"];
+}

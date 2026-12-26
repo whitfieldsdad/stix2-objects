@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--af65cbd9-cc10-4c4f-9cc3-843941cdf357" [label="CAPEC-144: Detect Unpublicized Web Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations"];
+    }
+    "attack-pattern--af65cbd9-cc10-4c4f-9cc3-843941cdf357" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+}

@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" [label="T1428: Exploitation of Remote Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--23040c15-e7d8-47b5-8c16-8fd3e0e297fe" [label="S0299: NotCompatible"];
+        "malware--ff742eeb-1f90-4f5a-8b92-9d40fffd99ca" [label="S0300: DressCode"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--39efdb0b-2a05-4caf-8f37-876dfad294d6" [label="DET0663: Detection of Exploitation of Remote Services"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="TA0033: Lateral Movement"];
+    }
+    "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" -> "x-mitre-tactic--7be441c2-0095-4b1e-8125-fa8ffda29b0f" [label="related-to"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" [label="mitigates"];
+    "malware--23040c15-e7d8-47b5-8c16-8fd3e0e297fe" -> "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" [label="uses"];
+    "malware--ff742eeb-1f90-4f5a-8b92-9d40fffd99ca" -> "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" [label="uses"];
+    "x-mitre-detection-strategy--39efdb0b-2a05-4caf-8f37-876dfad294d6" -> "attack-pattern--22379609-a99f-4a01-bd7e-70f3e105859d" [label="detects"];
+}

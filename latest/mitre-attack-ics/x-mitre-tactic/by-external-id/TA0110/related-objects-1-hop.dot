@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="TA0110: Persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="T0859: Valid Accounts"];
+        "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" [label="T0873.001: Siemens Project File Format"];
+        "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" [label="T0873: Project File Infection"];
+        "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+        "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" [label="T1694.002: Hardcoded Credentials"];
+        "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" [label="T1694: Insecure Credentials"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--354ca909-b54d-4c41-b597-9c296b344a43" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--e72425f8-9ae6-41d3-bfdb-e1b865e60722" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--6b335943-c3af-430e-a135-ab09623bdc20" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "attack-pattern--3e9b182e-e493-49e1-9a9b-bd0dfcd34a7c" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--78f1d2ae-a579-44c4-8fc5-3e1775c73fac" [label="related-to"];
+}

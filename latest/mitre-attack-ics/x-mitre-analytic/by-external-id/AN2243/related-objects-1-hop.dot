@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--05e52883-89d1-43f9-9836-d0dfc2f1d3e3" [label="AN2243: Analytic 2243", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="DC0004: Firmware Modification"];
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--9f3df5ac-caa0-4189-9b9b-dcf2f6bbdc54" [label="DET0722: Detection of Hooking"];
+    }
+    "x-mitre-analytic--05e52883-89d1-43f9-9836-d0dfc2f1d3e3" -> "x-mitre-data-component--b9d031bb-d150-4fc6-8025-688201bf3ffd" [label="related-to"];
+    "x-mitre-analytic--05e52883-89d1-43f9-9836-d0dfc2f1d3e3" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--05e52883-89d1-43f9-9836-d0dfc2f1d3e3" -> "x-mitre-detection-strategy--9f3df5ac-caa0-4189-9b9b-dcf2f6bbdc54" [label="related-to"];
+}

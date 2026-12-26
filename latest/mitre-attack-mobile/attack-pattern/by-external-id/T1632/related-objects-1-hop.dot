@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="T1632: Subvert Trust Controls", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" [label="T1632.001: Code Signing Policy Modification"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--668d7e7b-dc4e-4f51-93b4-ef87cb15d507" [label="DET0657: Detection of Subvert Trust Controls"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--fcb11f06-ce0e-490b-bcc1-04a1623579f0" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="subtechnique-of"];
+    "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="mitigates"];
+    "x-mitre-detection-strategy--668d7e7b-dc4e-4f51-93b4-ef87cb15d507" -> "attack-pattern--79cb02f4-ac4e-4335-8b51-425c9573cce1" [label="detects"];
+}

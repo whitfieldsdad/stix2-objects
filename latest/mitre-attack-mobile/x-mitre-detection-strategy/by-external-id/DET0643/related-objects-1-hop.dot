@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7b0e17a4-df7c-4f4b-8b15-e8aac2236fc6" [label="DET0643: Detection of Clipboard Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c4b96c0b-cb58-497a-a1c2-bb447d79d692" [label="T1414: Clipboard Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--4b2e7e2d-e1be-4829-9011-53eb5eca3dc6" [label="AN1719: Analytic 1719"];
+        "x-mitre-analytic--2f0ca83e-1318-4722-88b2-1bffedb5d127" [label="AN1720: Analytic 1720"];
+    }
+    "x-mitre-analytic--4b2e7e2d-e1be-4829-9011-53eb5eca3dc6" -> "x-mitre-detection-strategy--7b0e17a4-df7c-4f4b-8b15-e8aac2236fc6" [label="related-to"];
+    "x-mitre-analytic--2f0ca83e-1318-4722-88b2-1bffedb5d127" -> "x-mitre-detection-strategy--7b0e17a4-df7c-4f4b-8b15-e8aac2236fc6" [label="related-to"];
+    "x-mitre-detection-strategy--7b0e17a4-df7c-4f4b-8b15-e8aac2236fc6" -> "attack-pattern--c4b96c0b-cb58-497a-a1c2-bb447d79d692" [label="detects"];
+}

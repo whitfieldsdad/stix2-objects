@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" [label="DET0771: Detection of Change Credential", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d3023733-5874-4746-a947-65925514e382" [label="AN1903: Analytic 1903"];
+        "x-mitre-analytic--3fdeb2a5-e60c-4fac-b003-528676da2f05" [label="AN2143: Analytic 2143"];
+        "x-mitre-analytic--2862e391-b78a-400f-819e-d44e672e3d3a" [label="AN2196: Analytic 2196"];
+        "x-mitre-analytic--6c7a03f0-1697-4109-9b8c-70567ed5eaf4" [label="AN2262: Analytic 2262"];
+    }
+    "x-mitre-analytic--d3023733-5874-4746-a947-65925514e382" -> "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" [label="related-to"];
+    "x-mitre-analytic--3fdeb2a5-e60c-4fac-b003-528676da2f05" -> "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" [label="related-to"];
+    "x-mitre-analytic--2862e391-b78a-400f-819e-d44e672e3d3a" -> "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" [label="related-to"];
+    "x-mitre-analytic--6c7a03f0-1697-4109-9b8c-70567ed5eaf4" -> "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" [label="related-to"];
+    "x-mitre-detection-strategy--336b9423-5543-4354-bd00-13c614ccdc96" -> "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="detects"];
+}

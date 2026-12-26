@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="T1481.001: Dead Drop Resolver", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="T1481: Web Service"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--4bf6ba32-4165-42c1-b911-9c36165891c8" [label="S0310: ANDROIDOS_ANSERVER.A"];
+        "malware--2740eaf6-2db2-4a40-a63f-f5b166c7059c" [label="S0318: XLoader for Android"];
+        "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" [label="S0422: Anubis"];
+        "malware--6e282bbf-5f32-476a-b879-ba77eec463c8" [label="S0539: Red Alert 2.0"];
+        "malware--f082d7dd-20a9-4157-93c0-75e7aea09e42" [label="S1214: Android/SpyAgent"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" [label="DET0617: Detection of Dead Drop Resolver"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="subtechnique-of"];
+    "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "malware--4bf6ba32-4165-42c1-b911-9c36165891c8" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="uses"];
+    "malware--2740eaf6-2db2-4a40-a63f-f5b166c7059c" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="uses"];
+    "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="uses"];
+    "malware--6e282bbf-5f32-476a-b879-ba77eec463c8" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="uses"];
+    "malware--f082d7dd-20a9-4157-93c0-75e7aea09e42" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="uses"];
+    "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="detects"];
+}

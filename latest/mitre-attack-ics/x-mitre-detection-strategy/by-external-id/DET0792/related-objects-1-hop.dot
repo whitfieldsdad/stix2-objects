@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="DET0792: Detection of Rogue Master", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" [label="T0848: Rogue Master"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" [label="AN1924: Analytic 1924"];
+        "x-mitre-analytic--f17cd473-1711-4a92-b8c7-a9890d432032" [label="AN2151: Analytic 2151"];
+        "x-mitre-analytic--b1e81f19-f241-45ef-bfa5-2aa27d99ee0c" [label="AN2178: Analytic 2178"];
+        "x-mitre-analytic--16dcc866-c1fc-4616-b985-235197cae399" [label="AN2278: Analytic 2278"];
+    }
+    "x-mitre-analytic--37d989e6-14cd-49a4-adec-3d8b72c8dc22" -> "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="related-to"];
+    "x-mitre-analytic--f17cd473-1711-4a92-b8c7-a9890d432032" -> "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="related-to"];
+    "x-mitre-analytic--b1e81f19-f241-45ef-bfa5-2aa27d99ee0c" -> "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="related-to"];
+    "x-mitre-analytic--16dcc866-c1fc-4616-b985-235197cae399" -> "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" [label="related-to"];
+    "x-mitre-detection-strategy--9ad17e7a-5920-42ac-9bf4-545b99162640" -> "attack-pattern--b14395bd-5419-4ef4-9bd8-696936f509bb" [label="detects"];
+}

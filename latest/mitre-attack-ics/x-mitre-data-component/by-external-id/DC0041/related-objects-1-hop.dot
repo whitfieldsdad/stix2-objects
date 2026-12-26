@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="DC0041: Service Metadata", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" [label="AN1897: Analytic 1897"];
+        "x-mitre-analytic--8e055360-9991-43ef-bd20-2b3f40432c78" [label="AN2268: Analytic 2268"];
+    }
+    "x-mitre-analytic--6b3b3e92-bef7-4977-9895-29036bab29f1" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+    "x-mitre-analytic--8e055360-9991-43ef-bd20-2b3f40432c78" -> "x-mitre-data-component--74fa567d-bc90-425c-8a41-3c703abb221c" [label="related-to"];
+}

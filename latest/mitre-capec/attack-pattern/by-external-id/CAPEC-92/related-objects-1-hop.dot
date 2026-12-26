@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="CAPEC-92: Forced Integer Overflow", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" [label="CAPEC-128: Integer Attacks"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a253c485-f225-4dd3-b0ba-dbe4b29fa134" [label="coa-100-0"];
+        "course-of-action--286c9aaa-2118-48dc-bce6-6e3f41adc043" [label="coa-14-4"];
+        "course-of-action--15bb56ee-cdaf-431b-8136-e8cf24a3ca11" [label="coa-92-1"];
+        "course-of-action--875120c6-9f3e-4fed-88f3-1683f497e905" [label="coa-92-3"];
+    }
+    "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" -> "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" [label="child-of"];
+    "course-of-action--a253c485-f225-4dd3-b0ba-dbe4b29fa134" -> "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="mitigates"];
+    "course-of-action--286c9aaa-2118-48dc-bce6-6e3f41adc043" -> "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="mitigates"];
+    "course-of-action--15bb56ee-cdaf-431b-8136-e8cf24a3ca11" -> "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="mitigates"];
+    "course-of-action--875120c6-9f3e-4fed-88f3-1683f497e905" -> "attack-pattern--369d69a3-fb4a-49ac-8999-9b4ecfbf74c6" [label="mitigates"];
+}

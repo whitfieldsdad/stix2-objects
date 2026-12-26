@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0618a68a-c6e1-4370-82d3-c76fa2745905" [label="CAPEC-435: Target Influence via Instant Rapport", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="CAPEC-427: Influence via Psychological Principles"];
+    }
+    "attack-pattern--0618a68a-c6e1-4370-82d3-c76fa2745905" -> "attack-pattern--9e487767-c1e6-45f9-ae01-1fb1e2d6f030" [label="child-of"];
+}

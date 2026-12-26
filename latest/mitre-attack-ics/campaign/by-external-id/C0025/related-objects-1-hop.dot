@@ -1,0 +1,36 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" [label="C0025: 2016 Ukraine Electric Power Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="T0849: Masquerading"];
+        "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="T0859: Valid Accounts"];
+        "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="T0867: Lateral Tool Transfer"];
+        "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="T0886: Remote Services"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="T1701.002: Windows Command Shell"];
+        "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="T1701.004: Visual Basic"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="G0034: Sandworm Team"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--ba203963-3182-41ac-af14-7e7ebc83cd61" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--84acafb8-775e-4381-a156-876fd7ea129e" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "attack-pattern--d0225461-2610-469e-8c52-56ec12ac0c71" [label="uses"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192" [label="attributed-to"];
+    "campaign--aa73efef-1418-4dbe-b43c-87a498e97234" -> "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="uses"];
+}

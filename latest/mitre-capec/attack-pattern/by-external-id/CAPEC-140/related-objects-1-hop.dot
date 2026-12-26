@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--750dc5a2-e3c4-42d7-ad8a-25a7d1116f03" [label="CAPEC-140: Bypassing of Intermediate Forms in Multiple-Form Sets", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="CAPEC-74: Manipulating State"];
+    }
+    "attack-pattern--750dc5a2-e3c4-42d7-ad8a-25a7d1116f03" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="child-of"];
+}

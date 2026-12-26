@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" [label="AN2107: Analytic 2107", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="DC0061: File Modification"];
+        "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298" [label="DC0108: Device Alarm"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="DET0728: Detection of Alarm Suppression"];
+    }
+    "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" -> "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8" [label="related-to"];
+    "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" -> "x-mitre-data-component--9d56be63-3501-4dd3-bb5f-63c580833298" [label="related-to"];
+    "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+}

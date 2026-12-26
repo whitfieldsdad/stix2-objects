@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--c0e95b25-fa40-4794-a262-498aff3b9fd1" [label="AN2206: Analytic 2206", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--60a55b7b-29a5-437e-83a7-edbe6f3c4415" [label="DET0727: Detection of Monitor Process State"];
+    }
+    "x-mitre-analytic--c0e95b25-fa40-4794-a262-498aff3b9fd1" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--c0e95b25-fa40-4794-a262-498aff3b9fd1" -> "x-mitre-detection-strategy--60a55b7b-29a5-437e-83a7-edbe6f3c4415" [label="related-to"];
+}

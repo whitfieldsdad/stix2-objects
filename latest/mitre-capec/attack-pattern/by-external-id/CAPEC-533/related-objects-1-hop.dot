@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--83c7d2ff-f74e-471b-bd10-28421e818719" [label="CAPEC-533: Malicious Manual Software Update", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="CAPEC-186: Malicious Software Update"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--14bd0b42-4bad-4eca-8a98-142fd83e149b" [label="coa-533-0"];
+    }
+    "attack-pattern--83c7d2ff-f74e-471b-bd10-28421e818719" -> "attack-pattern--3c9e7b88-a1eb-4cfd-aa34-10df08b23317" [label="child-of"];
+    "course-of-action--14bd0b42-4bad-4eca-8a98-142fd83e149b" -> "attack-pattern--83c7d2ff-f74e-471b-bd10-28421e818719" [label="mitigates"];
+}

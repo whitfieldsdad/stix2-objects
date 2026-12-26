@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--d3adcced-e0c1-4b3c-8a54-f0edd3805df0" [label="AN2188: Analytic 2188", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="DET0728: Detection of Alarm Suppression"];
+    }
+    "x-mitre-analytic--d3adcced-e0c1-4b3c-8a54-f0edd3805df0" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--d3adcced-e0c1-4b3c-8a54-f0edd3805df0" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--11b4d80e-e15b-45b5-81c8-5ebbcdd814f1" [label="DET0640: Detection of Hide Artifacts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="T1628: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--964fc2e0-96fc-4992-b89a-8101d47b7d8c" [label="AN1715: Analytic 1715"];
+    }
+    "x-mitre-analytic--964fc2e0-96fc-4992-b89a-8101d47b7d8c" -> "x-mitre-detection-strategy--11b4d80e-e15b-45b5-81c8-5ebbcdd814f1" [label="related-to"];
+    "x-mitre-detection-strategy--11b4d80e-e15b-45b5-81c8-5ebbcdd814f1" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="detects"];
+}

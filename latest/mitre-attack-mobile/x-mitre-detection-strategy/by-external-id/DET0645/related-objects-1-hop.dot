@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="DET0645: Detection of Lockscreen Bypass", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="T1461: Lockscreen Bypass"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--52a370ec-dca2-45e0-bba7-7384816945e8" [label="AN1723: Analytic 1723"];
+        "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" [label="AN1724: Analytic 1724"];
+    }
+    "x-mitre-analytic--52a370ec-dca2-45e0-bba7-7384816945e8" -> "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="related-to"];
+    "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" -> "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="related-to"];
+    "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" -> "attack-pattern--dfe29258-ce59-421c-9dee-e85cb9fa90cd" [label="detects"];
+}

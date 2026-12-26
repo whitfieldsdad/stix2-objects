@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a0fc32ad-ef32-44d5-9937-5968f5e7b78c" [label="CAPEC-133: Try All Common Switches", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="CAPEC-113: Interface Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--98da757a-6fb3-4a86-b0b3-c7731ca1325b" [label="coa-133-0"];
+        "course-of-action--86466080-30aa-42b1-a6cc-f8103cf49498" [label="coa-133-1"];
+    }
+    "attack-pattern--a0fc32ad-ef32-44d5-9937-5968f5e7b78c" -> "attack-pattern--f4186110-0c20-42fa-bc6f-d0ff9f700f91" [label="child-of"];
+    "course-of-action--98da757a-6fb3-4a86-b0b3-c7731ca1325b" -> "attack-pattern--a0fc32ad-ef32-44d5-9937-5968f5e7b78c" [label="mitigates"];
+    "course-of-action--86466080-30aa-42b1-a6cc-f8103cf49498" -> "attack-pattern--a0fc32ad-ef32-44d5-9937-5968f5e7b78c" [label="mitigates"];
+}

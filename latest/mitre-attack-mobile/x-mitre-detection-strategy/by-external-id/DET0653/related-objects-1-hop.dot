@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" [label="DET0653: Detection of Execution Guardrails", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="T1627: Execution Guardrails"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--31d95dc7-aec7-47a2-bbb4-8b20ca3bc184" [label="AN1737: Analytic 1737"];
+        "x-mitre-analytic--28304317-cbde-45cd-bf0b-99b5cd8d1478" [label="AN1738: Analytic 1738"];
+    }
+    "x-mitre-analytic--31d95dc7-aec7-47a2-bbb4-8b20ca3bc184" -> "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" [label="related-to"];
+    "x-mitre-analytic--28304317-cbde-45cd-bf0b-99b5cd8d1478" -> "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" [label="related-to"];
+    "x-mitre-detection-strategy--80e1ef21-9454-4000-ae75-d7a5ae8e703b" -> "attack-pattern--498e7b81-238d-404c-aa5e-332904d63286" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b5b3a4ff-afa0-4a3a-9537-88ac953a41f7" [label="CAPEC-573: Process Footprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="T1057: Process Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--df51abec-081d-46dd-8f72-6ffd3d11d3dc" [label="coa-270-0"];
+    }
+    "attack-pattern--b5b3a4ff-afa0-4a3a-9537-88ac953a41f7" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--b5b3a4ff-afa0-4a3a-9537-88ac953a41f7" -> "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580" [label="related-to"];
+    "course-of-action--df51abec-081d-46dd-8f72-6ffd3d11d3dc" -> "attack-pattern--b5b3a4ff-afa0-4a3a-9537-88ac953a41f7" [label="mitigates"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" [label="DET0617: Detection of Dead Drop Resolver", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="T1481.001: Dead Drop Resolver"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8503331d-09f5-49d3-838c-f0d3b1d55e30" [label="AN1675: Analytic 1675"];
+        "x-mitre-analytic--acc1bb20-bd46-4228-abba-f4befe82e926" [label="AN1676: Analytic 1676"];
+    }
+    "x-mitre-analytic--8503331d-09f5-49d3-838c-f0d3b1d55e30" -> "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" [label="related-to"];
+    "x-mitre-analytic--acc1bb20-bd46-4228-abba-f4befe82e926" -> "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" [label="related-to"];
+    "x-mitre-detection-strategy--83a0e3a2-5828-4707-84f5-eec67cf6b50e" -> "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="detects"];
+}

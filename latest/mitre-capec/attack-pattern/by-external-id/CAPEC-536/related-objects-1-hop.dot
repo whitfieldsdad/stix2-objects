@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--be032a5f-7575-4e82-86d8-6c5cabb3d9dd" [label="CAPEC-536: Data Injected During Configuration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5a991a71-810a-4fb9-ba49-7ad88b6ccca5" [label="coa-536-0"];
+    }
+    "attack-pattern--be032a5f-7575-4e82-86d8-6c5cabb3d9dd" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "course-of-action--5a991a71-810a-4fb9-ba49-7ad88b6ccca5" -> "attack-pattern--be032a5f-7575-4e82-86d8-6c5cabb3d9dd" [label="mitigates"];
+}

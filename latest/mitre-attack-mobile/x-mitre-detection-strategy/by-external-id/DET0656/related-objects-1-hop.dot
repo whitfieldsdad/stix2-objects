@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--411f7c72-356c-4de6-bbf0-27a7952d3be5" [label="DET0656: Detection of Steal Application Access Token", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" [label="T1635: Steal Application Access Token"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--9253e546-bc55-42c1-bf8c-b4337a1ea5b5" [label="AN1743: Analytic 1743"];
+        "x-mitre-analytic--8a463850-89e6-4de8-bd8d-20fd70dff959" [label="AN1744: Analytic 1744"];
+    }
+    "x-mitre-analytic--9253e546-bc55-42c1-bf8c-b4337a1ea5b5" -> "x-mitre-detection-strategy--411f7c72-356c-4de6-bbf0-27a7952d3be5" [label="related-to"];
+    "x-mitre-analytic--8a463850-89e6-4de8-bd8d-20fd70dff959" -> "x-mitre-detection-strategy--411f7c72-356c-4de6-bbf0-27a7952d3be5" [label="related-to"];
+    "x-mitre-detection-strategy--411f7c72-356c-4de6-bbf0-27a7952d3be5" -> "attack-pattern--233fe2c0-cb41-4765-b454-e0087597fbce" [label="detects"];
+}

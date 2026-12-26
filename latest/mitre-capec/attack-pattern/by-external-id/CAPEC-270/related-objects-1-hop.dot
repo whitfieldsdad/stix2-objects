@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" [label="CAPEC-270: Modification of Registry Run Keys", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="CAPEC-203: Manipulate Registry Information"];
+        "attack-pattern--6f7f4589-3abb-4aa8-ac80-1a6715d75a8b" [label="CAPEC-529: Malware-Directed Internal Reconnaissance"];
+        "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" [label="CAPEC-568: Capture Credentials via Keylogger"];
+        "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" [label="CAPEC-646: Peripheral Footprinting"];
+        "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="T1547.001: Registry Run Keys / Startup Folder"];
+        "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="T1547.014: Active Setup"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--df51abec-081d-46dd-8f72-6ffd3d11d3dc" [label="coa-270-0"];
+    }
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--e283aef8-250b-4ac9-bf8b-34a6a70ed2f4" [label="child-of"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--6f7f4589-3abb-4aa8-ac80-1a6715d75a8b" [label="can-precede"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" [label="can-precede"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--658d6220-f15c-44fb-8690-1d14088ed637" [label="can-precede"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279" [label="related-to"];
+    "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" -> "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67" [label="related-to"];
+    "course-of-action--df51abec-081d-46dd-8f72-6ffd3d11d3dc" -> "attack-pattern--c8c9dfbe-7a40-4041-84ff-89942878a2f4" [label="mitigates"];
+}

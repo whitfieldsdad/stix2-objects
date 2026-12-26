@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" [label="DET0933: Behavioral Detection of Python Execution in ICS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" [label="T1701.005: Python"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" [label="AN2094: Analytic 2094"];
+        "x-mitre-analytic--bffafc31-542c-45f0-9af1-73e2a789f782" [label="AN2095: Analytic 2095"];
+    }
+    "x-mitre-analytic--d9d759b9-6bd5-4c26-8872-cd0ccc173959" -> "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" [label="related-to"];
+    "x-mitre-analytic--bffafc31-542c-45f0-9af1-73e2a789f782" -> "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" [label="related-to"];
+    "x-mitre-detection-strategy--045550b2-8bb3-43ee-92fc-214f955fabdc" -> "attack-pattern--2cbed5e4-65e3-40bf-a376-82c7a23e3665" [label="detects"];
+}

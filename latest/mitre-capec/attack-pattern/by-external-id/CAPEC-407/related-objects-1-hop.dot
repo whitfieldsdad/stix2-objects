@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="CAPEC-407: Pretexting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="CAPEC-163: Spear Phishing"];
+        "attack-pattern--2a8a634e-cf1f-4b2e-9a71-1ab8e6bb16d0" [label="CAPEC-383: Harvesting Information via API Event Monitoring"];
+        "attack-pattern--5c60a410-64a7-46e2-9d46-82a232a6ce3e" [label="CAPEC-410: Information Elicitation"];
+        "attack-pattern--2d533987-71b1-41a3-873b-38d63188d2eb" [label="CAPEC-412: Pretexting via Customer Service"];
+        "attack-pattern--5e0c909b-70a3-4275-a696-91801247ed68" [label="CAPEC-413: Pretexting via Tech Support"];
+        "attack-pattern--7ed74d19-ed2b-40c4-a63c-54367b2653c4" [label="CAPEC-414: Pretexting via Delivery Person"];
+        "attack-pattern--490fc09c-a624-44cd-8e9e-f4ce8ad2311e" [label="CAPEC-415: Pretexting via Phone"];
+        "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="CAPEC-416: Manipulate Human Behavior"];
+        "attack-pattern--5282dd9a-d26d-4e16-88b7-7c0f4553daf4" [label="T1589: Gather Victim Identity Information"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e2e37142-f4ef-407a-a43e-f0e3ecad8596" [label="coa-407-0"];
+    }
+    "attack-pattern--2a8a634e-cf1f-4b2e-9a71-1ab8e6bb16d0" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--ff3cf9fc-c308-4571-8a01-ecae629a49c1" [label="can-precede"];
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--5c60a410-64a7-46e2-9d46-82a232a6ce3e" [label="child-of"];
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--eedaef1c-c3fb-4135-a1b5-4b186b9da854" [label="child-of"];
+    "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" -> "attack-pattern--5282dd9a-d26d-4e16-88b7-7c0f4553daf4" [label="related-to"];
+    "attack-pattern--2d533987-71b1-41a3-873b-38d63188d2eb" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+    "attack-pattern--5e0c909b-70a3-4275-a696-91801247ed68" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+    "attack-pattern--7ed74d19-ed2b-40c4-a63c-54367b2653c4" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+    "attack-pattern--490fc09c-a624-44cd-8e9e-f4ce8ad2311e" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="child-of"];
+    "course-of-action--e2e37142-f4ef-407a-a43e-f0e3ecad8596" -> "attack-pattern--8b329689-f8f8-466e-a890-4e30b8d8ec30" [label="mitigates"];
+}

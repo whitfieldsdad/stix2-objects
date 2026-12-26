@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" [label="CAPEC-467: Cross Site Identification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="CAPEC-62: Cross Site Request Forgery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--af4647f0-e80a-49ba-a16d-3c064e63c678" [label="coa-467-0"];
+        "course-of-action--8127e61d-3ccd-4866-bd76-59c159eeeefe" [label="coa-467-1"];
+    }
+    "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" -> "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="child-of"];
+    "course-of-action--af4647f0-e80a-49ba-a16d-3c064e63c678" -> "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" [label="mitigates"];
+    "course-of-action--8127e61d-3ccd-4866-bd76-59c159eeeefe" -> "attack-pattern--c50d5a35-0010-422d-b6f7-d4b963c9bad4" [label="mitigates"];
+}

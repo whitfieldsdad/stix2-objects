@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--3f3f3518-90bb-44fc-8ef0-dbfab75b79cc" [label="DET0630: Detection of Device Administrator Permissions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9c049d7b-c92a-4733-9381-27e2bd2ccadc" [label="T1626.001: Device Administrator Permissions"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6852479f-7c3d-4c69-82b9-b5b9976e4101" [label="AN1701: Analytic 1701"];
+    }
+    "x-mitre-analytic--6852479f-7c3d-4c69-82b9-b5b9976e4101" -> "x-mitre-detection-strategy--3f3f3518-90bb-44fc-8ef0-dbfab75b79cc" [label="related-to"];
+    "x-mitre-detection-strategy--3f3f3518-90bb-44fc-8ef0-dbfab75b79cc" -> "attack-pattern--9c049d7b-c92a-4733-9381-27e2bd2ccadc" [label="detects"];
+}

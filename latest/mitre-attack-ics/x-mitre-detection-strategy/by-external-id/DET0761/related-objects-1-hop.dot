@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--6f921aa8-deb3-4286-8101-26a7cbe80c0e" [label="DET0761: Detection of Program Upload", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" [label="T0845: Program Upload"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--3c6a21cb-8643-41bc-94a1-e860b02a1cad" [label="AN1893: Analytic 1893"];
+    }
+    "x-mitre-analytic--3c6a21cb-8643-41bc-94a1-e860b02a1cad" -> "x-mitre-detection-strategy--6f921aa8-deb3-4286-8101-26a7cbe80c0e" [label="related-to"];
+    "x-mitre-detection-strategy--6f921aa8-deb3-4286-8101-26a7cbe80c0e" -> "attack-pattern--3067b85e-271e-4bc5-81ad-ab1a81d411e3" [label="detects"];
+}

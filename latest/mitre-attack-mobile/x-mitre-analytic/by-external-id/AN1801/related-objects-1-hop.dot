@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--176d2eda-e41b-48d0-b66a-daaccb5a77cd" [label="AN1801: Analytic 1801", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="DC0021: OS API Execution"];
+        "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="DC0040: File Deletion"];
+        "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="DC0114: Application Permission"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5a9d7ef3-35bf-4a89-8f61-084e2eecc070" [label="DET0690: Detection of Uninstall Malicious Application"];
+    }
+    "x-mitre-analytic--176d2eda-e41b-48d0-b66a-daaccb5a77cd" -> "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e" [label="related-to"];
+    "x-mitre-analytic--176d2eda-e41b-48d0-b66a-daaccb5a77cd" -> "x-mitre-data-component--e905dad2-00d6-477c-97e8-800427abd0e8" [label="related-to"];
+    "x-mitre-analytic--176d2eda-e41b-48d0-b66a-daaccb5a77cd" -> "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43" [label="related-to"];
+    "x-mitre-analytic--176d2eda-e41b-48d0-b66a-daaccb5a77cd" -> "x-mitre-detection-strategy--5a9d7ef3-35bf-4a89-8f61-084e2eecc070" [label="related-to"];
+}

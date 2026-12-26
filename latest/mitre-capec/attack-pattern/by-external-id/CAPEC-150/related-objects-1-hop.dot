@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="CAPEC-150: Collect Data from Common Resource Locations", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="CAPEC-116: Excavation"];
+        "attack-pattern--a20a3cc9-4a6a-4376-a2b4-777ee9df2a34" [label="CAPEC-143: Detect Unpublicized Web Pages"];
+        "attack-pattern--af65cbd9-cc10-4c4f-9cc3-843941cdf357" [label="CAPEC-144: Detect Unpublicized Web Services"];
+        "attack-pattern--7fea6e82-183a-4811-9b71-1ebe4d6c8b11" [label="CAPEC-155: Screen Temporary Files for Sensitive Information"];
+        "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" [label="CAPEC-406: Dumpster Diving"];
+        "attack-pattern--60ceb889-a284-44bb-ae05-4b7e347e1597" [label="CAPEC-637: Collect Data from Clipboard"];
+        "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" [label="CAPEC-647: Collect Data from Registries"];
+        "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" [label="CAPEC-648: Collect Data from Screen Capture"];
+        "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="T1003: OS Credential Dumping"];
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+        "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="T1213: Data from Information Repositories"];
+        "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="T1530: Data from Cloud Storage"];
+        "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="T1555: Credentials from Password Stores"];
+        "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="T1602: Data from Configuration Repository"];
+    }
+    "attack-pattern--a20a3cc9-4a6a-4376-a2b4-777ee9df2a34" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--af65cbd9-cc10-4c4f-9cc3-843941cdf357" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22" [label="related-to"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="related-to"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416" [label="related-to"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--3298ce88-1628-43b1-87d9-0b5336b193d7" [label="related-to"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--3fc9b85a-2862-4363-a64d-d692e3ffbee0" [label="related-to"];
+    "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" -> "attack-pattern--0ad7bc5c-235a-4048-944b-3b286676cb74" [label="related-to"];
+    "attack-pattern--7fea6e82-183a-4811-9b71-1ebe4d6c8b11" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--756a1a93-3734-426c-9e91-f9339de74a7a" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--60ceb889-a284-44bb-ae05-4b7e347e1597" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--ad242ccf-3578-4787-937c-22eb0ede3fb6" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+    "attack-pattern--140142cc-28cb-4506-bce6-b44128b7b9a7" -> "attack-pattern--797f4b4e-371a-4d06-9e98-5cccb8a7ebc1" [label="child-of"];
+}

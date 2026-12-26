@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" [label="CAPEC-669: Alteration of a Software Update", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="CAPEC-184: Software Integrity Attack"];
+        "attack-pattern--14ed805a-65a4-45c2-8e4e-626f22226465" [label="CAPEC-670: Software Development Tools Maliciously Altered"];
+        "attack-pattern--a7061d3b-6f93-440d-8b0d-4078e80eef88" [label="CAPEC-673: Developer Signing Maliciously Altered Software"];
+        "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="T1195.002: Compromise Software Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f7f5f2ab-7b9b-473b-9e09-91793b1951d8" [label="coa-669-0"];
+        "course-of-action--16492a56-a1ff-45ac-9d60-937a2b5faa49" [label="coa-669-1"];
+    }
+    "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" -> "attack-pattern--582f33d6-0aa7-4f34-a91e-d767a65adad1" [label="child-of"];
+    "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" -> "attack-pattern--a7061d3b-6f93-440d-8b0d-4078e80eef88" [label="can-precede"];
+    "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" -> "attack-pattern--bd369cd9-abb8-41ce-b5bb-fff23ee86c00" [label="related-to"];
+    "attack-pattern--14ed805a-65a4-45c2-8e4e-626f22226465" -> "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" [label="can-precede"];
+    "course-of-action--f7f5f2ab-7b9b-473b-9e09-91793b1951d8" -> "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" [label="mitigates"];
+    "course-of-action--16492a56-a1ff-45ac-9d60-937a2b5faa49" -> "attack-pattern--69b5d398-114d-437d-a8db-06f1382012b7" [label="mitigates"];
+}

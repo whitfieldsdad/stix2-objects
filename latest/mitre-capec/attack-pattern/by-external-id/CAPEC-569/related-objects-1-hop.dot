@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" [label="CAPEC-569: Collect Data as Provided by Users", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="CAPEC-116: Excavation"];
+        "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" [label="CAPEC-568: Capture Credentials via Keylogger"];
+        "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="T1056: Input Capture"];
+    }
+    "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" -> "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" [label="child-of"];
+    "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" -> "attack-pattern--913426fa-ea1f-43b0-8492-1d363ea109d6" [label="child-of"];
+    "attack-pattern--52103765-d380-42fc-aa4d-a8b24615548a" -> "attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2" [label="related-to"];
+}

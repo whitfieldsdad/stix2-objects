@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd" [label="G0097: Bouncing Golf", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--53263a67-075e-48fa-974b-91c5b5445db7" [label="T1476: Deliver Malicious Application via Other Means"];
+        "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="T1655.001: Match Legitimate Name or Location"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--c19cfc89-5ac6-4d2d-a236-70d2b32e007c" [label="S0421: GolfSpy"];
+    }
+    "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd" -> "attack-pattern--53263a67-075e-48fa-974b-91c5b5445db7" [label="uses"];
+    "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd" -> "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="uses"];
+    "intrusion-set--049cef3b-22d5-4be6-b50c-9839c7a34fdd" -> "malware--c19cfc89-5ac6-4d2d-a236-70d2b32e007c" [label="uses"];
+}

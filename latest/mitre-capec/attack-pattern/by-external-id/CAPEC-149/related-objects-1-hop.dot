@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bddd2549-167f-4f7b-8d0f-6d1e647b26f6" [label="CAPEC-149: Explore for Predictable Temporary File Names", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7fea6e82-183a-4811-9b71-1ebe4d6c8b11" [label="CAPEC-155: Screen Temporary Files for Sensitive Information"];
+        "attack-pattern--323ed142-7793-413d-838f-72626caf58da" [label="CAPEC-497: File Discovery"];
+    }
+    "attack-pattern--bddd2549-167f-4f7b-8d0f-6d1e647b26f6" -> "attack-pattern--7fea6e82-183a-4811-9b71-1ebe4d6c8b11" [label="can-precede"];
+    "attack-pattern--bddd2549-167f-4f7b-8d0f-6d1e647b26f6" -> "attack-pattern--323ed142-7793-413d-838f-72626caf58da" [label="child-of"];
+}

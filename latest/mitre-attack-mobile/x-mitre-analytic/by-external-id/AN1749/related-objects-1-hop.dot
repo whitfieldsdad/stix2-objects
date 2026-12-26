@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7247d454-c307-417a-90c7-a15452d0d83e" [label="AN1749: Analytic 1749", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--99db5782-6282-4626-901d-b57f8bb8a1f1" [label="DET0659: Detection of Conceal Multimedia Files"];
+    }
+    "x-mitre-analytic--7247d454-c307-417a-90c7-a15452d0d83e" -> "x-mitre-detection-strategy--99db5782-6282-4626-901d-b57f8bb8a1f1" [label="related-to"];
+}

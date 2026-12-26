@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c048a994-166a-42d0-a2d3-63e3cbc09117" [label="DET0637: Detection of Foreground Persistence", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--648f8051-1a35-46d3-b1d8-3a3f5cf2cc8e" [label="T1541: Foreground Persistence"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--2df1959e-8ec4-4193-9cb8-c089c78b4d1c" [label="AN1711: Analytic 1711"];
+    }
+    "x-mitre-analytic--2df1959e-8ec4-4193-9cb8-c089c78b4d1c" -> "x-mitre-detection-strategy--c048a994-166a-42d0-a2d3-63e3cbc09117" [label="related-to"];
+    "x-mitre-detection-strategy--c048a994-166a-42d0-a2d3-63e3cbc09117" -> "attack-pattern--648f8051-1a35-46d3-b1d8-3a3f5cf2cc8e" [label="detects"];
+}

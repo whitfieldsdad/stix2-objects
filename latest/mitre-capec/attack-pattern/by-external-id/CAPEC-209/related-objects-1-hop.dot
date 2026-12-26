@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b27e3b46-2838-4339-a570-006474c8c402" [label="CAPEC-209: XSS Using MIME Type Mismatch", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="CAPEC-592: Stored XSS"];
+    }
+    "attack-pattern--b27e3b46-2838-4339-a570-006474c8c402" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="child-of"];
+}

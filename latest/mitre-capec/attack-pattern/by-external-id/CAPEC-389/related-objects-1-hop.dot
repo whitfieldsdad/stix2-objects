@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--33370ee8-a290-42cc-b85d-5fd13f1f6fed" [label="CAPEC-389: Content Spoofing Via Application API Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="CAPEC-384: Application API Message Manipulation via Man-in-the-Middle"];
+    }
+    "attack-pattern--33370ee8-a290-42cc-b85d-5fd13f1f6fed" -> "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="child-of"];
+}

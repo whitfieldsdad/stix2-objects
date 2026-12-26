@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--98aa0d61-fc9d-4b2d-8f18-b25d03549f53" [label="M0815: Watchdog Timers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" [label="T0814: Denial of Service"];
+    }
+    "course-of-action--98aa0d61-fc9d-4b2d-8f18-b25d03549f53" -> "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" [label="mitigates"];
+}

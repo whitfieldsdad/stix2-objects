@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="T1481: Web Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" [label="T1481.001: Dead Drop Resolver"];
+        "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="T1481.002: Bidirectional Communication"];
+        "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" [label="T1481.003: One-Way Communication"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--f082d7dd-20a9-4157-93c0-75e7aea09e42" [label="S1214: Android/SpyAgent"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" [label="DET0672: Detection of Web Service"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--986f80f7-ff0e-4f48-87bd-0394814bbce5" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="subtechnique-of"];
+    "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="subtechnique-of"];
+    "attack-pattern--d916f176-a1ca-4a78-9fdd-4058bc28162e" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="subtechnique-of"];
+    "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "malware--f082d7dd-20a9-4157-93c0-75e7aea09e42" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="uses"];
+    "x-mitre-detection-strategy--69f0f372-4bb1-4c0e-b81a-d425b2f6f31f" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="detects"];
+}

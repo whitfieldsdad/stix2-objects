@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="DC0051: Firewall Rule Modification", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--d6db8902-24b1-4e69-bc3d-78585c78a5d4" [label="AN2264: Analytic 2264"];
+        "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" [label="AN2266: Analytic 2266"];
+    }
+    "x-mitre-analytic--d6db8902-24b1-4e69-bc3d-78585c78a5d4" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+    "x-mitre-analytic--869e2789-fd07-4bda-8d59-a6fc6c4ee96f" -> "x-mitre-data-component--d2ff4b56-8351-4ed8-b0fb-d8605366005f" [label="related-to"];
+}

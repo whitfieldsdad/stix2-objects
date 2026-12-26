@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" [label="CAPEC-580: System Footprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="CAPEC-169: Footprinting"];
+        "attack-pattern--c95fac2f-4305-4235-9228-a0551ec75c70" [label="CAPEC-581: Security Software Footprinting"];
+        "attack-pattern--94208f8a-f779-4be5-a97b-d9ab781a3f5e" [label="CAPEC-85: AJAX Footprinting"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a7d31992-837d-4b43-91fb-5fd7cffc161b" [label="coa-169-0"];
+        "course-of-action--a2404315-1d87-4e47-a8e4-c6b2cfe457d8" [label="coa-529-1"];
+    }
+    "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" -> "attack-pattern--87b0d2df-b246-4bf9-aee8-4912e2fa1a30" [label="child-of"];
+    "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="related-to"];
+    "attack-pattern--c95fac2f-4305-4235-9228-a0551ec75c70" -> "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" [label="child-of"];
+    "attack-pattern--94208f8a-f779-4be5-a97b-d9ab781a3f5e" -> "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" [label="child-of"];
+    "course-of-action--a7d31992-837d-4b43-91fb-5fd7cffc161b" -> "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" [label="mitigates"];
+    "course-of-action--a2404315-1d87-4e47-a8e4-c6b2cfe457d8" -> "attack-pattern--22a65c6a-9498-4e7f-a03a-030ab1c907dc" [label="mitigates"];
+}

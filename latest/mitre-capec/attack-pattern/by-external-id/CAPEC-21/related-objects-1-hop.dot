@@ -1,0 +1,45 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="CAPEC-21: Exploitation of Trusted Identifiers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" [label="CAPEC-12: Choosing Message Identifier"];
+        "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="CAPEC-196: Session Credential Falsification through Forging"];
+        "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" [label="CAPEC-510: SaaS User Request Forgery"];
+        "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="CAPEC-593: Session Hijacking"];
+        "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" [label="CAPEC-62: Cross Site Request Forgery"];
+        "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="T1134: Access Token Manipulation"];
+        "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="T1528: Steal Application Access Token"];
+        "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="T1539: Steal Web Session Cookie"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--de3ee34b-075a-4ee0-8aee-606adc412d09" [label="coa-21-0"];
+        "course-of-action--1b5eb714-1670-4a73-8ca3-0de95cf15371" [label="coa-21-1"];
+        "course-of-action--718ea228-55ed-4373-b43f-e69084b06529" [label="coa-21-2"];
+        "course-of-action--c1ce77d8-271a-4727-aafa-d0dad619d017" [label="coa-21-3"];
+        "course-of-action--a69d842f-709a-472e-a3e3-233815725789" [label="coa-21-4"];
+        "course-of-action--e5ebd596-622e-4395-b338-85a54ce00b34" [label="coa-21-5"];
+        "course-of-action--3daed4ec-09d3-48c0-ac50-b37755e9928c" [label="coa-21-6"];
+    }
+    "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="peer-of"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" -> "attack-pattern--dcaa092b-7de9-4a21-977f-7fcb77e89c48" [label="related-to"];
+    "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" -> "attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a" [label="related-to"];
+    "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" -> "attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff" [label="related-to"];
+    "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "attack-pattern--0939f361-ea31-454b-ae3d-4af2411b756d" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "course-of-action--de3ee34b-075a-4ee0-8aee-606adc412d09" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--1b5eb714-1670-4a73-8ca3-0de95cf15371" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--718ea228-55ed-4373-b43f-e69084b06529" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--c1ce77d8-271a-4727-aafa-d0dad619d017" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--a69d842f-709a-472e-a3e3-233815725789" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--e5ebd596-622e-4395-b338-85a54ce00b34" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+    "course-of-action--3daed4ec-09d3-48c0-ac50-b37755e9928c" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="mitigates"];
+}

@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f40c59ce-f023-4e3e-937e-07fa2b7bc3ec" [label="CAPEC-313: Passive OS Fingerprinting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--76e6fe1e-34f2-40cd-8f12-f4d4f9c41808" [label="CAPEC-224: Fingerprinting"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+    }
+    "attack-pattern--f40c59ce-f023-4e3e-937e-07fa2b7bc3ec" -> "attack-pattern--76e6fe1e-34f2-40cd-8f12-f4d4f9c41808" [label="child-of"];
+    "attack-pattern--f40c59ce-f023-4e3e-937e-07fa2b7bc3ec" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="related-to"];
+}

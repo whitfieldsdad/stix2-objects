@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="CAPEC-167: White Box Reverse Engineering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="CAPEC-188: Reverse Engineering"];
+        "attack-pattern--8756a1d3-9ffc-497f-a6c3-28325a891951" [label="CAPEC-190: Reverse Engineer an Executable to Expose Assumed Hidden Functionality"];
+        "attack-pattern--2231936f-0dda-4736-a089-9e734231907c" [label="CAPEC-191: Read Sensitive Constants Within an Executable"];
+        "attack-pattern--c2a87533-3c81-40b3-b529-9560c644f70d" [label="CAPEC-204: Lifting Sensitive Data Embedded in Cache"];
+        "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="CAPEC-37: Retrieve Embedded Sensitive Data"];
+    }
+    "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" -> "attack-pattern--25946b99-9827-40a6-99a4-ca15eea08e5d" [label="child-of"];
+    "attack-pattern--8756a1d3-9ffc-497f-a6c3-28325a891951" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+    "attack-pattern--2231936f-0dda-4736-a089-9e734231907c" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+    "attack-pattern--c2a87533-3c81-40b3-b529-9560c644f70d" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+    "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+}

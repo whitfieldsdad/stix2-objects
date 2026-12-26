@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" [label="CAPEC-564: Run Software at Logon", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+        "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="T1037: Boot or Logon Initialization Scripts"];
+        "attack-pattern--d10cbd34-42e3-45c0-84d2-535a09849584" [label="T1543.001: Launch Agent"];
+        "attack-pattern--573ad264-1371-4ae0-8482-d2673b719dba" [label="T1543.004: Launch Daemon"];
+        "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="T1547: Boot or Logon Autostart Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ac6fb253-4318-4476-bd92-98025e9f081b" [label="coa-564-0"];
+    }
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" -> "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="child-of"];
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" -> "attack-pattern--03259939-0b57-482f-8eb5-87c0e0d54334" [label="related-to"];
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" -> "attack-pattern--d10cbd34-42e3-45c0-84d2-535a09849584" [label="related-to"];
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" -> "attack-pattern--573ad264-1371-4ae0-8482-d2673b719dba" [label="related-to"];
+    "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" -> "attack-pattern--1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf" [label="related-to"];
+    "course-of-action--ac6fb253-4318-4476-bd92-98025e9f081b" -> "attack-pattern--b63b2869-11e6-4849-8ddf-ae2557bf554b" [label="mitigates"];
+}

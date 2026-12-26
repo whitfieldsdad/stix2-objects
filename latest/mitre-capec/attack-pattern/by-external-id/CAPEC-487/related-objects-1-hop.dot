@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2e017307-7bab-419b-972c-8dae9e089572" [label="CAPEC-487: ICMP Flood", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--fb127f46-6f57-4569-b6c8-e5ae71cdaee4" [label="coa-487-0"];
+    }
+    "attack-pattern--2e017307-7bab-419b-972c-8dae9e089572" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "course-of-action--fb127f46-6f57-4569-b6c8-e5ae71cdaee4" -> "attack-pattern--2e017307-7bab-419b-972c-8dae9e089572" [label="mitigates"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="CAPEC-65: Sniff Application Code", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks"];
+        "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="CAPEC-37: Retrieve Embedded Sensitive Data"];
+        "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="T1040: Network Sniffing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--c929e01c-c2b8-495f-bac3-4e6b80ae2d7b" [label="coa-65-0"];
+        "course-of-action--dd68f1a2-41e9-4d58-8759-18724265ed85" [label="coa-65-1"];
+        "course-of-action--f3d9104c-7744-4b8d-a0ad-eda7ccd58f13" [label="coa-65-2"];
+    }
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" -> "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="can-precede"];
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" -> "attack-pattern--3257eb21-f9a7-4430-8de1-d8b6e288f529" [label="related-to"];
+    "course-of-action--c929e01c-c2b8-495f-bac3-4e6b80ae2d7b" -> "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="mitigates"];
+    "course-of-action--dd68f1a2-41e9-4d58-8759-18724265ed85" -> "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="mitigates"];
+    "course-of-action--f3d9104c-7744-4b8d-a0ad-eda7ccd58f13" -> "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="mitigates"];
+}

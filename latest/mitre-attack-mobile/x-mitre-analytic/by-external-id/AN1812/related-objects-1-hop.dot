@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" [label="AN1812: Analytic 1812", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="DC0112: API Calls"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0c7e55b4-57b2-4a0f-ba0e-f50eab1a95f0" [label="DET0697: Detection of Abuse Accessibility Features"];
+    }
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" -> "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="related-to"];
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741" -> "x-mitre-detection-strategy--0c7e55b4-57b2-4a0f-ba0e-f50eab1a95f0" [label="related-to"];
+}

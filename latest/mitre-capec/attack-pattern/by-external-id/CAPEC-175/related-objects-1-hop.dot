@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--505cd025-b5c5-4393-a228-addace874465" [label="CAPEC-175: Code Inclusion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" [label="CAPEC-251: Local Code Inclusion"];
+        "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" [label="CAPEC-253: Remote Code Inclusion"];
+    }
+    "attack-pattern--283d665d-e109-4d5d-8993-6fb25e5923d6" -> "attack-pattern--505cd025-b5c5-4393-a228-addace874465" [label="child-of"];
+    "attack-pattern--5a33bee7-5ec9-4e75-9bf6-99fdaca8699c" -> "attack-pattern--505cd025-b5c5-4393-a228-addace874465" [label="child-of"];
+}

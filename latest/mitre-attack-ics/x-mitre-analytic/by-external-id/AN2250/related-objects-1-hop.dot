@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--04d594f0-5158-4965-a81d-f757f841bbe1" [label="AN2250: Analytic 2250", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3e884c49-75ca-449e-83cb-3517ee88e0f1" [label="DET0751: Detection of Screen Capture"];
+    }
+    "x-mitre-analytic--04d594f0-5158-4965-a81d-f757f841bbe1" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--04d594f0-5158-4965-a81d-f757f841bbe1" -> "x-mitre-detection-strategy--3e884c49-75ca-449e-83cb-3517ee88e0f1" [label="related-to"];
+}

@@ -1,0 +1,49 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="CAPEC-561: Windows Admin Shares with Stolen Credentials", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="CAPEC-151: Identity Spoofing"];
+        "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="CAPEC-165: File Manipulation"];
+        "attack-pattern--a9dc4914-409a-4f71-80df-c5cc3923d112" [label="CAPEC-16: Dictionary-based Password Attack"];
+        "attack-pattern--8d88a81c-bde9-4fb3-acbe-901c783d6427" [label="CAPEC-49: Password Brute Forcing"];
+        "attack-pattern--addd93c9-9278-4185-b402-e505d632c815" [label="CAPEC-50: Password Recovery Exploitation"];
+        "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="CAPEC-545: Pull Data from System Resources"];
+        "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="CAPEC-549: Local Execution of Code"];
+        "attack-pattern--a390cb72-b4de-4750-ae05-be556c89f4be" [label="CAPEC-55: Rainbow Table Password Cracking"];
+        "attack-pattern--f724f0f3-20e6-450c-be4a-f373ea08834d" [label="CAPEC-565: Password Spraying"];
+        "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" [label="CAPEC-568: Capture Credentials via Keylogger"];
+        "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" [label="CAPEC-643: Identify Shared Files/Directories on System"];
+        "attack-pattern--2618d0a4-06d0-4bde-8271-2df61ed8297a" [label="CAPEC-653: Use of Known Operating System Credentials"];
+        "attack-pattern--8c7bab16-5ecd-4778-9b04-c185bceed170" [label="CAPEC-70: Try Common or Default Usernames and Passwords"];
+        "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="T1021.002: SMB/Windows Admin Shares"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7c813ade-2f68-46ad-b0ff-b3aa1d6f16d0" [label="coa-560-3"];
+        "course-of-action--8e39cc3a-64c4-488e-84a3-e2613bdb1254" [label="coa-560-4"];
+        "course-of-action--9d97f821-8b04-46bf-a725-33db09a739da" [label="coa-560-5"];
+    }
+    "attack-pattern--a9dc4914-409a-4f71-80df-c5cc3923d112" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--8d88a81c-bde9-4fb3-acbe-901c783d6427" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--addd93c9-9278-4185-b402-e505d632c815" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--a390cb72-b4de-4750-ae05-be556c89f4be" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--22802ed6-ddc6-4da7-b6be-60b10d26198b" [label="can-precede"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="can-precede"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--191fbdab-d3b3-4ffd-8829-51331c20eaa7" [label="can-precede"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--2c74d7f3-ccb4-4aea-b7fc-8a4da900ec80" [label="can-precede"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--2618d0a4-06d0-4bde-8271-2df61ed8297a" [label="child-of"];
+    "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" -> "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541" [label="related-to"];
+    "attack-pattern--f724f0f3-20e6-450c-be4a-f373ea08834d" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--fab7fb48-4503-4e03-980f-9bc827be929f" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--9d08b257-08f6-42e3-ad7e-41aaf07789a1" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "attack-pattern--8c7bab16-5ecd-4778-9b04-c185bceed170" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="can-precede"];
+    "course-of-action--7c813ade-2f68-46ad-b0ff-b3aa1d6f16d0" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="mitigates"];
+    "course-of-action--8e39cc3a-64c4-488e-84a3-e2613bdb1254" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="mitigates"];
+    "course-of-action--9d97f821-8b04-46bf-a725-33db09a739da" -> "attack-pattern--f2654def-b86d-4ddb-888f-de6b50a103a2" [label="mitigates"];
+}

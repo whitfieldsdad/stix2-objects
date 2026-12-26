@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="CAPEC-240: Resource Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b5cd5231-d7ef-4366-b713-a44d3f1134b4" [label="CAPEC-610: Cellular Data Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ef62d977-a0fa-4d4d-a3c5-9830fba4f873" [label="coa-240-0"];
+        "course-of-action--fd7e89e0-c911-4768-a127-580a58a1c1bc" [label="coa-240-1"];
+        "course-of-action--f8d51fc9-bebb-4f00-9ce1-e0bcb3815d42" [label="coa-240-2"];
+    }
+    "attack-pattern--b5cd5231-d7ef-4366-b713-a44d3f1134b4" -> "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="child-of"];
+    "course-of-action--ef62d977-a0fa-4d4d-a3c5-9830fba4f873" -> "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="mitigates"];
+    "course-of-action--fd7e89e0-c911-4768-a127-580a58a1c1bc" -> "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="mitigates"];
+    "course-of-action--f8d51fc9-bebb-4f00-9ce1-e0bcb3815d42" -> "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="mitigates"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="CAPEC-153: Input Data Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" [label="CAPEC-126: Path Traversal"];
+        "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" [label="CAPEC-128: Integer Attacks"];
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    "attack-pattern--faf0ec21-da60-4efc-8c8e-7a6b63bea170" -> "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="child-of"];
+    "attack-pattern--1f3b920a-a706-494c-9486-69531a514912" -> "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="child-of"];
+    "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" -> "attack-pattern--71d31712-9174-4433-8e4f-8520a3ec1249" [label="child-of"];
+}

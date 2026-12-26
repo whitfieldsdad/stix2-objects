@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b5cd5231-d7ef-4366-b713-a44d3f1134b4" [label="CAPEC-610: Cellular Data Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="CAPEC-240: Resource Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--24c2c0ad-9606-42ff-bdd0-8c0cb09d28a2" [label="coa-610-0"];
+    }
+    "attack-pattern--b5cd5231-d7ef-4366-b713-a44d3f1134b4" -> "attack-pattern--12de9227-495b-49b2-859f-334a20197ba3" [label="child-of"];
+    "course-of-action--24c2c0ad-9606-42ff-bdd0-8c0cb09d28a2" -> "attack-pattern--b5cd5231-d7ef-4366-b713-a44d3f1134b4" [label="mitigates"];
+}

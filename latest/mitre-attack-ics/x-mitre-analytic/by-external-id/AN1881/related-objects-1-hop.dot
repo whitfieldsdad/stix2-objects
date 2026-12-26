@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--0099659c-6a20-4331-9d47-b1c0c380fd6b" [label="AN1881: Analytic 1881", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="DC0032: Process Creation"];
+        "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="DC0055: File Access"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--3a772c6d-fda2-404a-86aa-85a0bdbb43e9" [label="DET0749: Detection of Data from Local System"];
+    }
+    "x-mitre-analytic--0099659c-6a20-4331-9d47-b1c0c380fd6b" -> "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077" [label="related-to"];
+    "x-mitre-analytic--0099659c-6a20-4331-9d47-b1c0c380fd6b" -> "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71" [label="related-to"];
+    "x-mitre-analytic--0099659c-6a20-4331-9d47-b1c0c380fd6b" -> "x-mitre-detection-strategy--3a772c6d-fda2-404a-86aa-85a0bdbb43e9" [label="related-to"];
+}

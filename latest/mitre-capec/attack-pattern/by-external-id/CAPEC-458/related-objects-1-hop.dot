@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--96c60498-fdd4-4f9f-a21f-c1a4ee84f0f3" [label="CAPEC-458: Flash Memory Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dc05cb9b-00ae-4fd0-8743-b1fb507ea1d3" [label="CAPEC-456: Infected Memory"];
+        "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" [label="CAPEC-665: Exploitation of Thunderbolt Protection Flaws"];
+    }
+    "attack-pattern--96c60498-fdd4-4f9f-a21f-c1a4ee84f0f3" -> "attack-pattern--dc05cb9b-00ae-4fd0-8743-b1fb507ea1d3" [label="child-of"];
+    "attack-pattern--4317ab6c-93e4-4c5a-a814-0cd2752c61b9" -> "attack-pattern--96c60498-fdd4-4f9f-a21f-c1a4ee84f0f3" [label="peer-of"];
+}

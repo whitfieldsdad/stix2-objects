@@ -1,0 +1,44 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" [label="M0810: Out-of-Band Communications Channel", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+        "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="T0815: Denial of View"];
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="T0831: Manipulation of Control"];
+        "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="T0832: Manipulation of View"];
+        "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression"];
+        "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="T1691.001: Command Message"];
+        "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" [label="T1691.002: Reporting Message"];
+        "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="T1691: Block Operational Technology Message"];
+        "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" [label="T1695.001: Serial COM"];
+        "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="T1695.002: Ethernet"];
+        "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" [label="T1695.003: Wi-Fi"];
+        "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" [label="T1695: Block Communications"];
+    }
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--56ddc820-6cfb-407f-850b-52c035d123ac" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--1af9e3fd-2bcc-414d-adbd-fe3b95c02ca1" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--4c2e1408-9d68-4187-8e6b-a77bc52700ec" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--15ca2a99-2d3e-457f-b1d7-c52a1d5849c9" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--7866bb5f-98ee-45c2-984c-8a328c5176b2" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--338f4364-2269-4f70-9079-b20384b16628" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--6008c1f0-1b68-4614-8f5b-a547436b8855" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--71f2d49e-65dd-4fb6-a4cc-0d2b19d427fa" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--fbb67c2d-37c3-49ee-86e3-bf234cc48ca9" [label="mitigates"];
+}

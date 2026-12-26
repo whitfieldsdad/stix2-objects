@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" [label="CAPEC-671: Requirements for ASIC Functionality Maliciously Altered", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--cf550376-63ac-4b46-87d1-0e324c1c1c46" [label="CAPEC-447: Design Alteration"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--78bdd0d5-c5e0-4465-a8e8-2a5245673b43" [label="coa-671-0"];
+        "course-of-action--763090ea-507b-4958-869c-ecfd797d6d26" [label="coa-671-1"];
+        "course-of-action--bbe1a74c-b985-4607-a7aa-6a9cbf724b87" [label="coa-671-2"];
+        "course-of-action--0b60f2ad-a597-4f6d-8433-af47d2743270" [label="coa-671-3"];
+    }
+    "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" -> "attack-pattern--cf550376-63ac-4b46-87d1-0e324c1c1c46" [label="child-of"];
+    "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "course-of-action--78bdd0d5-c5e0-4465-a8e8-2a5245673b43" -> "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" [label="mitigates"];
+    "course-of-action--763090ea-507b-4958-869c-ecfd797d6d26" -> "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" [label="mitigates"];
+    "course-of-action--bbe1a74c-b985-4607-a7aa-6a9cbf724b87" -> "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" [label="mitigates"];
+    "course-of-action--0b60f2ad-a597-4f6d-8433-af47d2743270" -> "attack-pattern--5af917a8-becc-41ec-9053-6976a9da5b28" [label="mitigates"];
+}

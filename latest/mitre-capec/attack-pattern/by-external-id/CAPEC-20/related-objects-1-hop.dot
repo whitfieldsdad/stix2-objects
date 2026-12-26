@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="CAPEC-20: Encryption Brute Forcing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="CAPEC-112: Brute Force"];
+        "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="CAPEC-668: Key Negotiation of Bluetooth Attack (KNOB)"];
+        "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" [label="CAPEC-97: Cryptanalysis"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--14ea1dd8-a232-4071-897a-a930751702bb" [label="coa-20-0"];
+        "course-of-action--8ce2fd56-5e92-4999-b81d-697c7ddb5202" [label="coa-20-1"];
+    }
+    "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" -> "attack-pattern--7b423196-9de6-400f-91de-a1f26b3f19f1" [label="child-of"];
+    "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" -> "attack-pattern--8c806dfa-b8ca-45f9-9f97-09e4b5c1157b" [label="can-precede"];
+    "attack-pattern--f1336271-5f27-40de-a61b-aba6572d120f" -> "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="can-precede"];
+    "course-of-action--14ea1dd8-a232-4071-897a-a930751702bb" -> "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="mitigates"];
+    "course-of-action--8ce2fd56-5e92-4999-b81d-697c7ddb5202" -> "attack-pattern--86a5e931-7f53-46fe-b6f0-c88498f6557f" [label="mitigates"];
+}

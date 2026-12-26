@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" [label="AN1724: Analytic 1724", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="DC0115: Protected Configuration"];
+        "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="DC0123: Application State"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="DET0645: Detection of Lockscreen Bypass"];
+    }
+    "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" -> "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2" [label="related-to"];
+    "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" -> "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9" [label="related-to"];
+    "x-mitre-analytic--81a49b9b-c8cf-438c-bea0-e09149f50b34" -> "x-mitre-detection-strategy--338779e6-0413-43e3-bfc8-71064a27ebeb" [label="related-to"];
+}

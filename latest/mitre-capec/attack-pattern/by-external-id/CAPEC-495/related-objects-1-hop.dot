@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--428d5dc6-c2be-4a2a-aed1-1e794518b101" [label="CAPEC-495: UDP Fragmentation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--30d838cf-1c32-4edd-b3aa-796095ba5314" [label="coa-495-0"];
+    }
+    "attack-pattern--428d5dc6-c2be-4a2a-aed1-1e794518b101" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "course-of-action--30d838cf-1c32-4edd-b3aa-796095ba5314" -> "attack-pattern--428d5dc6-c2be-4a2a-aed1-1e794518b101" [label="mitigates"];
+}

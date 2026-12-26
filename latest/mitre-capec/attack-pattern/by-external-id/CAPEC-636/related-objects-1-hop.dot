@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="CAPEC-636: Hiding Malicious Data or Code within Files", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="CAPEC-165: File Manipulation"];
+        "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" [label="CAPEC-168: Windows ::DATA Alternate Data Stream"];
+        "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" [label="CAPEC-35: Leverage Executable Code in Non-Executable Files"];
+        "attack-pattern--eec23884-3fa1-4d8a-ac50-6f104d51e235" [label="T1001.002: Steganography"];
+        "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="T1027.003: Steganography"];
+        "attack-pattern--c726e0a2-a57a-4b7b-a973-d0f013246617" [label="T1027.004: Compile After Delivery"];
+        "attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d" [label="T1218.001: Compiled HTML File"];
+        "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="T1221: Template Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--9a689051-a57a-41f3-a56f-4caedb91d329" [label="coa-636-0"];
+    }
+    "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" -> "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="child-of"];
+    "attack-pattern--9a7c6cbc-e3f9-4925-992e-f07e1359de87" -> "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="child-of"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--eec23884-3fa1-4d8a-ac50-6f104d51e235" [label="related-to"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--c2e147a9-d1a8-4074-811a-d8789202d916" [label="related-to"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--c726e0a2-a57a-4b7b-a973-d0f013246617" [label="related-to"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d" [label="related-to"];
+    "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" -> "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534" [label="related-to"];
+    "course-of-action--9a689051-a57a-41f3-a56f-4caedb91d329" -> "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="mitigates"];
+}

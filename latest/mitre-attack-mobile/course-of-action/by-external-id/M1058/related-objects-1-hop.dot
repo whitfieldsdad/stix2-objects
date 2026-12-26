@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--78671282-26aa-486c-a7a5-5921e1616b58" [label="M1058: Antivirus/Antimalware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="T1660: Phishing"];
+        "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="T1664: Exploitation for Initial Access"];
+    }
+    "course-of-action--78671282-26aa-486c-a7a5-5921e1616b58" -> "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df" [label="mitigates"];
+    "course-of-action--78671282-26aa-486c-a7a5-5921e1616b58" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="mitigates"];
+}

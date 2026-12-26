@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--36a2f844-0c20-41d7-9a10-66f1e4c43db8" [label="CAPEC-25: Forced Deadlock", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" [label="T1499.004: Application or System Exploitation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3ed0f42c-e94a-4d92-be95-06df4d69c7b7" [label="coa-25-0"];
+        "course-of-action--7ce51af1-a48c-4762-97f7-120a71c115dc" [label="coa-25-1"];
+    }
+    "attack-pattern--36a2f844-0c20-41d7-9a10-66f1e4c43db8" -> "attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0" [label="related-to"];
+    "course-of-action--3ed0f42c-e94a-4d92-be95-06df4d69c7b7" -> "attack-pattern--36a2f844-0c20-41d7-9a10-66f1e4c43db8" [label="mitigates"];
+    "course-of-action--7ce51af1-a48c-4762-97f7-120a71c115dc" -> "attack-pattern--36a2f844-0c20-41d7-9a10-66f1e4c43db8" [label="mitigates"];
+}

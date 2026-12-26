@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" [label="C0063: 2025 Poland Wiper Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="T0809: Data Destruction"];
+        "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="T0816: Device Restart/Shutdown"];
+        "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="T0822: External Remote Services"];
+        "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" [label="T0823: Graphical User Interface"];
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" [label="T0840: Network Connection Enumeration"];
+        "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="T0846.001: Port Scan"];
+        "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="T0846.002: Broadcast Discovery"];
+        "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" [label="T0846: Remote System Discovery"];
+        "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="T0852: Screen Capture"];
+        "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="T0859: Valid Accounts"];
+        "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="T0882: Theft of Operational Information"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+        "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="T0886: Remote Services"];
+        "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="T0888: Remote System Information Discovery"];
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="T1701.003: Unix Shell"];
+    }
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--493832d9-cea6-4b63-abe7-9a65a6473675" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--25dfc8ad-bd73-4dfd-84a9-3c3d383f76e9" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--8d2f3bab-507c-4424-b58b-edc977bd215c" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--b0628bfc-5376-4a38-9182-f324501cb4cf" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--ea0c980c-5cf0-43a7-a049-59c4c207566e" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--5d24bb1d-4487-4923-ae3a-8e679092ac7a" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--c55f0be5-044e-4577-8095-65b37680d28c" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--d5a69cfb-fc2a-46cb-99eb-74b236db5061" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--c5e3cdbc-0387-4be9-8f83-ff5c0865f377" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--b7e13ee8-182c-4f19-92a4-a88d7d855d54" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="uses"];
+    "campaign--a6aba167-5ada-4812-9da1-912c0e73335d" -> "attack-pattern--26659f1a-7557-4833-a42e-b6dba9104f4a" [label="uses"];
+}

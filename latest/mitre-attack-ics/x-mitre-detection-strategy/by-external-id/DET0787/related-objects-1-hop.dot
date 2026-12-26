@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" [label="DET0787: Detection of Remote System Information Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="T0888: Remote System Information Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f123f13f-b6f4-4e86-96cd-14df0e855e0f" [label="AN1919: Analytic 1919"];
+        "x-mitre-analytic--35b0fba9-70c7-420b-a9eb-b3caf6b9d87e" [label="AN2148: Analytic 2148"];
+        "x-mitre-analytic--736619f9-f636-4308-843b-83d38813982b" [label="AN2186: Analytic 2186"];
+        "x-mitre-analytic--4062a3b7-6859-4b28-b0d3-b0f71dc62f6a" [label="AN2249: Analytic 2249"];
+    }
+    "x-mitre-analytic--f123f13f-b6f4-4e86-96cd-14df0e855e0f" -> "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" [label="related-to"];
+    "x-mitre-analytic--35b0fba9-70c7-420b-a9eb-b3caf6b9d87e" -> "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" [label="related-to"];
+    "x-mitre-analytic--736619f9-f636-4308-843b-83d38813982b" -> "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" [label="related-to"];
+    "x-mitre-analytic--4062a3b7-6859-4b28-b0d3-b0f71dc62f6a" -> "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" [label="related-to"];
+    "x-mitre-detection-strategy--636329e6-32b9-4a71-acf8-ae6d01a6b4ef" -> "attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9" [label="detects"];
+}

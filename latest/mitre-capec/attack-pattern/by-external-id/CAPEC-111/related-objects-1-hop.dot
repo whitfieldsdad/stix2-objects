@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="CAPEC-111: JSON Hijacking (aka JavaScript Hijacking)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f87b1daf-edf4-4fb0-bc8e-a042d0c2d43e" [label="coa-111-0"];
+        "course-of-action--00b17d50-1313-4019-81d7-ac8cfda42439" [label="coa-111-1"];
+        "course-of-action--9085eee9-2f7e-4b3b-bbea-dbc4f0d0044f" [label="coa-111-2"];
+        "course-of-action--ec731c48-7174-45e1-85e5-b82150c25e2f" [label="coa-111-3"];
+    }
+    "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "course-of-action--f87b1daf-edf4-4fb0-bc8e-a042d0c2d43e" -> "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="mitigates"];
+    "course-of-action--00b17d50-1313-4019-81d7-ac8cfda42439" -> "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="mitigates"];
+    "course-of-action--9085eee9-2f7e-4b3b-bbea-dbc4f0d0044f" -> "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="mitigates"];
+    "course-of-action--ec731c48-7174-45e1-85e5-b82150c25e2f" -> "attack-pattern--5b2d7149-c0f3-4b42-9c10-febe7dfd3ea5" [label="mitigates"];
+}

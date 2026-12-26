@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--f12aa823-91cc-40e1-93b7-eaa5f5fa9c4d" [label="AN1888: Analytic 1888", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="DC0067: Logon Session Creation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b04e83cc-8ace-4880-8953-7ce55eb8c427" [label="DET0756: Detection of Default Credentials"];
+    }
+    "x-mitre-analytic--f12aa823-91cc-40e1-93b7-eaa5f5fa9c4d" -> "x-mitre-data-component--9ce98c86-8d30-4043-ba54-0784d478d0b5" [label="related-to"];
+    "x-mitre-analytic--f12aa823-91cc-40e1-93b7-eaa5f5fa9c4d" -> "x-mitre-detection-strategy--b04e83cc-8ace-4880-8953-7ce55eb8c427" [label="related-to"];
+}

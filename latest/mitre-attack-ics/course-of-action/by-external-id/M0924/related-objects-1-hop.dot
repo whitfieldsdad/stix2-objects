@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--3222a807-521b-4a1a-aa13-f1cda45734b3" [label="M0924: Restrict Registry Permissions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" [label="T0881: Service Stop"];
+    }
+    "course-of-action--3222a807-521b-4a1a-aa13-f1cda45734b3" -> "attack-pattern--063b5b92-5361-481a-9c3f-95492ed9a2d8" [label="mitigates"];
+}

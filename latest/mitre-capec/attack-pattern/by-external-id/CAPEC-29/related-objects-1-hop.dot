@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="CAPEC-29: Leveraging Time-of-Check and Time-of-Use (TOCTOU) Race Conditions", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c70d3f38-8efe-4f47-bba4-db807d270d94" [label="CAPEC-26: Leveraging Race Conditions"];
+        "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="CAPEC-27: Leveraging Race Conditions via Symbolic Links"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b7388e14-ef98-4bc5-be7a-571ffdbcdfb1" [label="coa-26-0"];
+        "course-of-action--88b1bbcd-1f8f-499c-8fd3-9fab64079613" [label="coa-26-1"];
+        "course-of-action--08e36a84-cc88-49b9-81f6-7dab06d12023" [label="coa-26-2"];
+        "course-of-action--9a50159f-7555-475f-984c-2cde660bb373" [label="coa-26-3"];
+        "course-of-action--512f7dee-4bbd-4203-8aa5-68af47c7ce2f" [label="coa-26-4"];
+    }
+    "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="child-of"];
+    "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" -> "attack-pattern--c70d3f38-8efe-4f47-bba4-db807d270d94" [label="child-of"];
+    "course-of-action--b7388e14-ef98-4bc5-be7a-571ffdbcdfb1" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="mitigates"];
+    "course-of-action--88b1bbcd-1f8f-499c-8fd3-9fab64079613" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="mitigates"];
+    "course-of-action--08e36a84-cc88-49b9-81f6-7dab06d12023" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="mitigates"];
+    "course-of-action--9a50159f-7555-475f-984c-2cde660bb373" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="mitigates"];
+    "course-of-action--512f7dee-4bbd-4203-8aa5-68af47c7ce2f" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="mitigates"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6a99b39b-b14a-4617-8aeb-bce85979f520" [label="CAPEC-102: Session Sidejacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="CAPEC-593: Session Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0002fa37-9334-41e2-971a-cc8cab6c00c4" [label="coa-102-0"];
+        "course-of-action--c2fe43b4-eb82-4bf6-b874-c2d9018c94fe" [label="coa-102-1"];
+    }
+    "attack-pattern--6a99b39b-b14a-4617-8aeb-bce85979f520" -> "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="child-of"];
+    "course-of-action--0002fa37-9334-41e2-971a-cc8cab6c00c4" -> "attack-pattern--6a99b39b-b14a-4617-8aeb-bce85979f520" [label="mitigates"];
+    "course-of-action--c2fe43b4-eb82-4bf6-b874-c2d9018c94fe" -> "attack-pattern--6a99b39b-b14a-4617-8aeb-bce85979f520" [label="mitigates"];
+}

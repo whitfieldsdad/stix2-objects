@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" [label="CAPEC-2: Inducing Account Lockout", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+        "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="T1531: Account Access Removal"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5d9b587f-481e-494f-a547-92de65b44c0a" [label="coa-2-0"];
+        "course-of-action--2b357357-88e4-40f9-9345-ada3db593ff5" [label="coa-2-1"];
+    }
+    "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" -> "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0" [label="related-to"];
+    "course-of-action--5d9b587f-481e-494f-a547-92de65b44c0a" -> "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" [label="mitigates"];
+    "course-of-action--2b357357-88e4-40f9-9345-ada3db593ff5" -> "attack-pattern--4ee9fc30-e736-4f4f-b55b-8a3008214042" [label="mitigates"];
+}

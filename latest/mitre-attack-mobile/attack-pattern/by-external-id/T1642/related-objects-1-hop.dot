@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="T1642: Endpoint Denial of Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--d1c600f8-0fb6-4367-921b-85b71947d950" [label="S0323: Charger"];
+        "malware--c91cec55-634c-4670-ba10-2dc7ceb28e98" [label="S0522: Exobot"];
+        "malware--a993495c-9813-4372-b9ec-d168c7f7ec0a" [label="S0536: GPlayed"];
+        "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" [label="S1185: LightSpy"];
+    }
+    subgraph cluster_2 {
+        label="tool";
+        "tool--da21929e-40c0-443d-bdf4-6b60d15448b4" [label="S0298: Xbot"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" [label="DET0627: Detection of Endpoint Denial of Service"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="TA0034: Impact"];
+    }
+    "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" -> "x-mitre-tactic--6ebce653-294a-444a-bffb-14c04c8d137e" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="mitigates"];
+    "malware--d1c600f8-0fb6-4367-921b-85b71947d950" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="uses"];
+    "malware--c91cec55-634c-4670-ba10-2dc7ceb28e98" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="uses"];
+    "malware--a993495c-9813-4372-b9ec-d168c7f7ec0a" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="uses"];
+    "malware--5b5d1e6c-e7de-4b46-ab8f-8556e8745927" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="uses"];
+    "tool--da21929e-40c0-443d-bdf4-6b60d15448b4" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="uses"];
+    "x-mitre-detection-strategy--bc10fb75-db07-4ace-843c-8bcfd4044a90" -> "attack-pattern--eb6cf439-1bcb-4d10-bc68-1eed844ed7b3" [label="detects"];
+}

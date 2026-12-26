@@ -1,0 +1,22 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="CAPEC-37: Retrieve Embedded Sensitive Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="CAPEC-167: White Box Reverse Engineering"];
+        "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="CAPEC-65: Sniff Application Code"];
+        "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" [label="CAPEC-675: Retrieve Data from Decommissioned Devices"];
+        "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="T1005: Data from Local System"];
+        "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="T1552.004: Private Keys"];
+    }
+    "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" -> "attack-pattern--d17eb5a5-1361-4e13-a969-e4d587d13b3d" [label="child-of"];
+    "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" -> "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5" [label="related-to"];
+    "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" -> "attack-pattern--60b508a1-6a5e-46b1-821a-9f7b78752abf" [label="related-to"];
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" -> "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="can-precede"];
+    "attack-pattern--a8b4faf6-2e52-434f-95a4-df5f9bdc985a" -> "attack-pattern--55ce63d0-6143-4b95-b70c-87c5b60aafa8" [label="can-precede"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--4041b489-71a4-4995-9419-04bd75628f89" [label="DET0683: Detection of Transmitted Data Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" [label="T1641.001: Transmitted Data Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6a3e1244-3832-4523-81bc-56598a280b16" [label="AN1790: Analytic 1790"];
+    }
+    "x-mitre-analytic--6a3e1244-3832-4523-81bc-56598a280b16" -> "x-mitre-detection-strategy--4041b489-71a4-4995-9419-04bd75628f89" [label="related-to"];
+    "x-mitre-detection-strategy--4041b489-71a4-4995-9419-04bd75628f89" -> "attack-pattern--74e6003f-c7f4-4047-983b-708cc19b96b6" [label="detects"];
+}

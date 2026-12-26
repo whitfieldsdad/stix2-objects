@@ -1,0 +1,30 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" [label="C0066: 2026 U.S. Water Utilities Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="T0813: Denial of Control"];
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="T0827: Loss of Control"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="T0836: Modify Parameter"];
+        "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="T0883: Internet Accessible Device"];
+        "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program"];
+        "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="T0892: Change Credential"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+    }
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--e33c7ecc-5a38-497f-beb2-a9a2049a4c20" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--a81696ef-c106-482c-8f80-59c30f2569fb" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--fab8fc7d-f27f-4fbb-9de6-44740aade05f" [label="uses"];
+    "campaign--5cae2d7e-ce03-4a20-b7a7-32e846d26121" -> "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="uses"];
+}

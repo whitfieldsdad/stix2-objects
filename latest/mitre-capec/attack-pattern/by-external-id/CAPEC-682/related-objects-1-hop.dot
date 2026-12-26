@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" [label="CAPEC-682: Exploitation of Firmware or ROM Code with Unpatchable Vulnerabilities", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="CAPEC-212: Functionality Misuse"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2ca1e82e-84ae-463a-adbf-1d60e3f3a72c" [label="coa-682-0"];
+        "course-of-action--9f1f6ddb-9f30-4b10-870f-d65ecbef0d8c" [label="coa-682-1"];
+    }
+    "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" -> "attack-pattern--c727c058-2c9d-4021-a1ec-81dd030dea59" [label="child-of"];
+    "course-of-action--2ca1e82e-84ae-463a-adbf-1d60e3f3a72c" -> "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" [label="mitigates"];
+    "course-of-action--9f1f6ddb-9f30-4b10-870f-d65ecbef0d8c" -> "attack-pattern--0cd20b07-0159-46ed-bff1-cf0dfd0b5a37" [label="mitigates"];
+}

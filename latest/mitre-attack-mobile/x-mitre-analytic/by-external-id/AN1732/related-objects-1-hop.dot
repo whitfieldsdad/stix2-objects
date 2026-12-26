@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--6c776c7a-0e2f-4963-9485-aa90149ae68e" [label="AN1732: Analytic 1732", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" [label="DET0650: Detection of Symmetric Cryptography"];
+    }
+    "x-mitre-analytic--6c776c7a-0e2f-4963-9485-aa90149ae68e" -> "x-mitre-detection-strategy--0c01c90a-c8a9-40ee-b143-1e5b00f11e1f" [label="related-to"];
+}

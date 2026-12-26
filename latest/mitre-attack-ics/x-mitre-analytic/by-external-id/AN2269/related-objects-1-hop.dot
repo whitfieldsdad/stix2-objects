@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--92483574-b54e-403d-a08b-f6e07a77f963" [label="AN2269: Analytic 2269", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="DC0079: Driver Load"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7f32731d-7800-483c-b077-c4a187a27ae5" [label="DET0726: Detection of Wireless Compromise"];
+    }
+    "x-mitre-analytic--92483574-b54e-403d-a08b-f6e07a77f963" -> "x-mitre-data-component--3551476e-14f5-4e48-a518-e82135329e03" [label="related-to"];
+    "x-mitre-analytic--92483574-b54e-403d-a08b-f6e07a77f963" -> "x-mitre-detection-strategy--7f32731d-7800-483c-b077-c4a187a27ae5" [label="related-to"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--49fd3a48-37db-4154-8068-deea00e3160b" [label="CAPEC-297: TCP ACK Ping", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="CAPEC-292: Host Discovery"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a2628777-4d20-43f3-bd8d-52cf8029182a" [label="coa-297-0"];
+    }
+    "attack-pattern--49fd3a48-37db-4154-8068-deea00e3160b" -> "attack-pattern--d780db94-413f-402d-a4d9-cf179b316c8c" [label="child-of"];
+    "course-of-action--a2628777-4d20-43f3-bd8d-52cf8029182a" -> "attack-pattern--49fd3a48-37db-4154-8068-deea00e3160b" [label="mitigates"];
+}

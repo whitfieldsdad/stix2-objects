@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="CAPEC-589: DNS Blocking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="CAPEC-603: Blockage"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--fb9140e4-e1c4-4b8c-9b1b-f14f81b478f8" [label="coa-589-0"];
+        "course-of-action--7e0432d6-34d5-4694-a138-b9561cac5a25" [label="coa-589-1"];
+        "course-of-action--e4470b31-8c3a-47da-a2b2-1fdf946e88f1" [label="coa-589-2"];
+        "course-of-action--278ea0bd-2f3e-44e3-8398-566da0f8b0a1" [label="coa-589-3"];
+        "course-of-action--8fb9876b-b0f0-4204-b8dc-c89ee967c2c8" [label="coa-589-4"];
+    }
+    "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" -> "attack-pattern--ec0de204-6b66-4c4f-a401-21afa72f3941" [label="child-of"];
+    "course-of-action--fb9140e4-e1c4-4b8c-9b1b-f14f81b478f8" -> "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="mitigates"];
+    "course-of-action--7e0432d6-34d5-4694-a138-b9561cac5a25" -> "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="mitigates"];
+    "course-of-action--e4470b31-8c3a-47da-a2b2-1fdf946e88f1" -> "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="mitigates"];
+    "course-of-action--278ea0bd-2f3e-44e3-8398-566da0f8b0a1" -> "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="mitigates"];
+    "course-of-action--8fb9876b-b0f0-4204-b8dc-c89ee967c2c8" -> "attack-pattern--5a002211-15f2-487f-8a5d-b09150ac1138" [label="mitigates"];
+}

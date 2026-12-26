@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="CAPEC-125: Flooding", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--172e2289-333b-4796-9afd-94140c9480e8" [label="CAPEC-482: TCP Flood"];
+        "attack-pattern--bb4d350b-c500-45d6-97c2-c0adccbe6bad" [label="CAPEC-486: UDP Flood"];
+        "attack-pattern--2e017307-7bab-419b-972c-8dae9e089572" [label="CAPEC-487: ICMP Flood"];
+        "attack-pattern--d43c7ffa-16a5-4eb9-8c29-3391cc7ff269" [label="CAPEC-488: HTTP Flood"];
+        "attack-pattern--f30a7c37-4d87-41d2-a103-c995948076f3" [label="CAPEC-489: SSL Flood"];
+        "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" [label="CAPEC-490: Amplification"];
+        "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" [label="CAPEC-528: XML Flood"];
+        "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" [label="CAPEC-666: BlueSmacking"];
+        "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="T1498.001: Direct Network Flood"];
+        "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="T1499: Endpoint Denial of Service"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--55bca578-149c-4129-a003-3c2d5bd54b5b" [label="coa-125-0"];
+        "course-of-action--c8dd811c-2eb5-418e-aeda-80170abad702" [label="coa-125-1"];
+        "course-of-action--6c5ef0e0-77e5-40d3-85bf-7c50693c211d" [label="coa-125-2"];
+    }
+    "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" -> "attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3" [label="related-to"];
+    "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" -> "attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4" [label="related-to"];
+    "attack-pattern--172e2289-333b-4796-9afd-94140c9480e8" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--bb4d350b-c500-45d6-97c2-c0adccbe6bad" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--2e017307-7bab-419b-972c-8dae9e089572" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--d43c7ffa-16a5-4eb9-8c29-3391cc7ff269" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--f30a7c37-4d87-41d2-a103-c995948076f3" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--e68b5623-7a7a-45f8-896f-12b38bedc838" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--ad3913be-6ca6-48e6-9e3b-7b67e4162612" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "attack-pattern--c3ce7043-a2cc-4686-945c-cf3b605b7c90" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="child-of"];
+    "course-of-action--55bca578-149c-4129-a003-3c2d5bd54b5b" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="mitigates"];
+    "course-of-action--c8dd811c-2eb5-418e-aeda-80170abad702" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="mitigates"];
+    "course-of-action--6c5ef0e0-77e5-40d3-85bf-7c50693c211d" -> "attack-pattern--6854fe89-0829-429f-a95c-89e77ab6c8ed" [label="mitigates"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" [label="CAPEC-38: Leveraging/Manipulating Configuration File Search Paths", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="CAPEC-159: Redirect Access to Libraries"];
+        "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="T1574.007: Path Interception by PATH Environment Variable"];
+        "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="T1574.009: Path Interception by Unquoted Path"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" [label="coa-17-0"];
+        "course-of-action--22eb9bea-93ce-4bec-b575-33aa10b6766a" [label="coa-38-1"];
+        "course-of-action--58265fa6-0c01-42ec-a9a5-1e3535b9b8cb" [label="coa-38-2"];
+    }
+    "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" -> "attack-pattern--d16af13f-5e0f-4a6b-bc1f-23f733d2229b" [label="child-of"];
+    "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" -> "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32" [label="related-to"];
+    "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" -> "attack-pattern--bf96a5a3-3bce-43b7-8597-88545984c07b" [label="related-to"];
+    "course-of-action--a4112a44-a0f9-4bde-bebe-74ed96c4cd3f" -> "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" [label="mitigates"];
+    "course-of-action--22eb9bea-93ce-4bec-b575-33aa10b6766a" -> "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" [label="mitigates"];
+    "course-of-action--58265fa6-0c01-42ec-a9a5-1e3535b9b8cb" -> "attack-pattern--2e603682-c08c-4af1-8e06-329dc8bbe4b4" [label="mitigates"];
+}

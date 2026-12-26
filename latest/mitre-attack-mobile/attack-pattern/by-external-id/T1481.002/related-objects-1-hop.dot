@@ -1,0 +1,37 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="T1481.002: Bidirectional Communication", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="T1481: Web Service"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" [label="S0485: Mandrake"];
+        "malware--e296b110-46d3-4f7a-894c-cc71ea50168c" [label="S0545: TERRACOTTA"];
+        "malware--e110f94a-e2c5-4f5f-ba78-9c2ab6d2d9e4" [label="S0655: BusyGasper"];
+        "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" [label="S9006: VajraSpy"];
+        "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726" [label="S9048: KoSpy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" [label="DET0700: Detection of Bidirectional Communication"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="TA0037: Command and Control"];
+    }
+    "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" -> "attack-pattern--c6a146ae-9c63-4606-97ff-e261e76e8380" [label="subtechnique-of"];
+    "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" -> "x-mitre-tactic--3f660805-fa2e-42e8-8851-57f9e9b653e3" [label="related-to"];
+    "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="uses"];
+    "malware--e296b110-46d3-4f7a-894c-cc71ea50168c" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="uses"];
+    "malware--e110f94a-e2c5-4f5f-ba78-9c2ab6d2d9e4" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="uses"];
+    "malware--8205a875-3ed5-4be2-ab9b-14a7d29431d0" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="uses"];
+    "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="uses"];
+    "x-mitre-detection-strategy--1da26733-88c3-4cc8-8758-e2d65934f713" -> "attack-pattern--939808a7-121d-467a-b028-4441ee8b7cee" [label="detects"];
+}

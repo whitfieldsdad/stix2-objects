@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--012db73f-2f3c-49f3-bdf3-12ec3eee01ce" [label="CAPEC-226: Session Credential Falsification through Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="CAPEC-196: Session Credential Falsification through Forging"];
+    }
+    "attack-pattern--012db73f-2f3c-49f3-bdf3-12ec3eee01ce" -> "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="child-of"];
+}

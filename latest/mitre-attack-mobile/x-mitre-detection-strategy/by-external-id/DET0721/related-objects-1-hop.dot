@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--1098f1d3-7dfa-4dc0-b524-98af5588f6f7" [label="DET0721: Detection of Compromise Software Supply Chain", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" [label="T1474.003: Compromise Software Supply Chain"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--b95bc556-c98c-459e-9327-49830ce9c77c" [label="AN1853: Analytic 1853"];
+        "x-mitre-analytic--c8eb9196-3134-4954-9331-838556db9aa1" [label="AN1854: Analytic 1854"];
+    }
+    "x-mitre-analytic--b95bc556-c98c-459e-9327-49830ce9c77c" -> "x-mitre-detection-strategy--1098f1d3-7dfa-4dc0-b524-98af5588f6f7" [label="related-to"];
+    "x-mitre-analytic--c8eb9196-3134-4954-9331-838556db9aa1" -> "x-mitre-detection-strategy--1098f1d3-7dfa-4dc0-b524-98af5588f6f7" [label="related-to"];
+    "x-mitre-detection-strategy--1098f1d3-7dfa-4dc0-b524-98af5588f6f7" -> "attack-pattern--9558a84e-2d5e-4872-918e-d847494a8ffc" [label="detects"];
+}

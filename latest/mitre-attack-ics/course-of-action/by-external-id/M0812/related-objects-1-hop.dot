@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" [label="M0812: Safety Instrumented Systems", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="T0879: Damage to Property"];
+        "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="T0880: Loss of Safety"];
+    }
+    "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" -> "attack-pattern--83ebd22f-b401-4d59-8219-2294172cf916" [label="mitigates"];
+    "course-of-action--da44255d-85c5-492c-baf3-ee823d44f848" -> "attack-pattern--5fa00fdd-4a55-4191-94a0-564181d7fec2" [label="mitigates"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" [label="CAPEC-201: Serialized Data External Linking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="CAPEC-122: Privilege Abuse"];
+        "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="CAPEC-278: Web Services Protocol Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--5e577722-adf8-4c68-bfc3-18c7b2e3cd69" [label="coa-201-0"];
+    }
+    "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" -> "attack-pattern--fd669b7d-0e79-473c-9808-a860dfb0c871" [label="child-of"];
+    "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" -> "attack-pattern--b6f5248a-346f-484f-8091-8ab84288aa81" [label="child-of"];
+    "course-of-action--5e577722-adf8-4c68-bfc3-18c7b2e3cd69" -> "attack-pattern--d9717514-c621-49cd-b8e1-fd7cc1daa8d1" [label="mitigates"];
+}

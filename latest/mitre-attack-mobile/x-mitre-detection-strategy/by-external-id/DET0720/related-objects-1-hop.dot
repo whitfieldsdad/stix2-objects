@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7c507410-2dc7-4159-88ec-b2228547ae67" [label="DET0720: Detection of Obfuscated Files or Information", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="T1406: Obfuscated Files or Information"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--6fb4668b-9c70-44d2-87a3-43ff2dc699f2" [label="AN1851: Analytic 1851"];
+        "x-mitre-analytic--739bd746-e98b-45cb-8bc6-3c8876745b4a" [label="AN1852: Analytic 1852"];
+    }
+    "x-mitre-analytic--6fb4668b-9c70-44d2-87a3-43ff2dc699f2" -> "x-mitre-detection-strategy--7c507410-2dc7-4159-88ec-b2228547ae67" [label="related-to"];
+    "x-mitre-analytic--739bd746-e98b-45cb-8bc6-3c8876745b4a" -> "x-mitre-detection-strategy--7c507410-2dc7-4159-88ec-b2228547ae67" [label="related-to"];
+    "x-mitre-detection-strategy--7c507410-2dc7-4159-88ec-b2228547ae67" -> "attack-pattern--d13fa042-8f26-44e1-a2a8-af0bf8e2ac9a" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" [label="DET0609: Detection of Match Legitimate Name or Location", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="T1655.001: Match Legitimate Name or Location"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" [label="AN1661: Analytic 1661"];
+        "x-mitre-analytic--155b0dfd-15d5-45bd-a8c4-249adc52f20d" [label="AN1662: Analytic 1662"];
+    }
+    "x-mitre-analytic--8f5e4bee-0677-41dd-89ad-8a467ae08eec" -> "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" [label="related-to"];
+    "x-mitre-analytic--155b0dfd-15d5-45bd-a8c4-249adc52f20d" -> "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" [label="related-to"];
+    "x-mitre-detection-strategy--91b70fb4-8e86-4dd2-a988-33d64cc46d4e" -> "attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b" [label="detects"];
+}

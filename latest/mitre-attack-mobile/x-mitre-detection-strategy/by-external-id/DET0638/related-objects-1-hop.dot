@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--5848450c-38a7-421d-910c-9a10870f4ea3" [label="DET0638: Detection of File Deletion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" [label="T1630.002: File Deletion"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--f6be418e-3fed-4026-b665-f055465c7359" [label="AN1712: Analytic 1712"];
+    }
+    "x-mitre-analytic--f6be418e-3fed-4026-b665-f055465c7359" -> "x-mitre-detection-strategy--5848450c-38a7-421d-910c-9a10870f4ea3" [label="related-to"];
+    "x-mitre-detection-strategy--5848450c-38a7-421d-910c-9a10870f4ea3" -> "attack-pattern--ab7400b7-3476-4776-9545-ef3fa373de63" [label="detects"];
+}

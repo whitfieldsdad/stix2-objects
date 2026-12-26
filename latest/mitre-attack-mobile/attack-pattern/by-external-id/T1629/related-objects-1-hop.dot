@@ -1,0 +1,48 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="T1629: Impair Defenses", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="T1629.001: Prevent Application Removal"];
+        "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" [label="T1629.002: Device Lockout"];
+        "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" [label="T1629.003: Disable or Modify Tools"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--7b1cf46f-784b-405a-a8dd-4624c19d8321" [label="M1004: System Partition Integrity"];
+        "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" [label="M1010: Deploy Compromised Device Detection Method"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--3cf81957-489a-469f-b013-362d548a96c1" [label="S1225: CherryBlos"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--5560747b-ad67-478e-b3f2-14e55864e532" [label="DET0687: Detection of Impair Defenses"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="subtechnique-of"];
+    "attack-pattern--acf8fd2a-dc98-43b4-8d37-64e10728e591" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="subtechnique-of"];
+    "attack-pattern--2aa78dfd-cb6f-4c70-9408-137cfd96be49" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="subtechnique-of"];
+    "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "course-of-action--7b1cf46f-784b-405a-a8dd-4624c19d8321" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "course-of-action--cf2cccb1-cab8-431a-8ecf-f7874d05f433" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="mitigates"];
+    "malware--3cf81957-489a-469f-b013-362d548a96c1" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="uses"];
+    "x-mitre-detection-strategy--5560747b-ad67-478e-b3f2-14e55864e532" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="detects"];
+}

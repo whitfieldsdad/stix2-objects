@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="T1629.001: Prevent Application Removal", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="T1629: Impair Defenses"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" [label="M1006: Use Recent OS Version"];
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--ca4f63b9-a358-4214-bb26-8c912318cfde" [label="S0286: OBAD"];
+        "malware--ff8e0c38-be47-410f-a2d3-a3d24a87c617" [label="S0406: Gustuff"];
+        "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" [label="S0422: Anubis"];
+        "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" [label="S0485: Mandrake"];
+        "malware--4b53eb01-57d7-47b4-b078-22766b002b36" [label="S1062: S.O.V.A."];
+        "malware--f5ff006c-702f-4ded-8e60-ca6c540d91bc" [label="S1067: FluBot"];
+        "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" [label="S1083: Chameleon"];
+        "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" [label="S1231: GodFather"];
+        "malware--eed7b988-0279-4c4f-bfa9-d81f5444a04b" [label="S9004: Crocodilus"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--7a9d4531-4ff8-4228-8abd-29da8bd2942f" [label="DET0598: Detection of Prevent Application Removal"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" -> "attack-pattern--20b0931a-8952-42ca-975f-775bad295f1a" [label="subtechnique-of"];
+    "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "course-of-action--0beabf44-e8d8-4ae4-9122-ef56369a2564" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="mitigates"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="mitigates"];
+    "malware--ca4f63b9-a358-4214-bb26-8c912318cfde" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--ff8e0c38-be47-410f-a2d3-a3d24a87c617" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--a3c59d82-2c7c-44e5-a869-68e0a3e5935e" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--52c994fa-b6c8-45a8-9586-a4275cf19307" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--4b53eb01-57d7-47b4-b078-22766b002b36" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--f5ff006c-702f-4ded-8e60-ca6c540d91bc" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--2cf00c5a-857d-4cb6-8f03-82f15bee0f6f" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--bf064476-25b8-493c-a1e7-dd707b3f7f52" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "malware--eed7b988-0279-4c4f-bfa9-d81f5444a04b" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="uses"];
+    "x-mitre-detection-strategy--7a9d4531-4ff8-4228-8abd-29da8bd2942f" -> "attack-pattern--dc01774a-d1c1-45fb-b506-0a5d1d6593d9" [label="detects"];
+}

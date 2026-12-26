@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" [label="G0069: MuddyWater", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--6d5c257d-e6de-4c95-a7e8-09ac9386007d" [label="S1243: DCHSpy"];
+    }
+    "intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2" -> "malware--6d5c257d-e6de-4c95-a7e8-09ac9386007d" [label="uses"];
+}

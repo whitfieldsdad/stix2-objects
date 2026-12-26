@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" [label="CAPEC-531: Hardware Component Substitution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b217a941-e854-468d-921b-beeba3c73a98" [label="CAPEC-530: Provide Counterfeit Component"];
+        "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="CAPEC-534: Malicious Hardware Update"];
+        "attack-pattern--cd81f98a-aa72-4331-a7dd-5f9cd92332e2" [label="CAPEC-535: Malicious Gray Market Hardware"];
+        "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="T1195.003: Compromise Hardware Supply Chain"];
+    }
+    "attack-pattern--b217a941-e854-468d-921b-beeba3c73a98" -> "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" [label="child-of"];
+    "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" -> "attack-pattern--a79f5cc6-781c-4e49-a00e-7aae93718f9e" [label="child-of"];
+    "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" -> "attack-pattern--39131305-9282-45e4-ac3b-591d2d4fc3ef" [label="related-to"];
+    "attack-pattern--cd81f98a-aa72-4331-a7dd-5f9cd92332e2" -> "attack-pattern--fda936c1-236d-4460-a5a9-4555d9583b2e" [label="child-of"];
+}

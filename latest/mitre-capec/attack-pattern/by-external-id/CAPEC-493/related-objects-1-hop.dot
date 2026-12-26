@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--c0166c89-dd49-46a7-9359-88a2c9d053e3" [label="CAPEC-493: SOAP Array Blowup", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="CAPEC-130: Excessive Allocation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0878f5f1-911e-488a-8d4e-1f242b96933f" [label="coa-493-0"];
+    }
+    "attack-pattern--c0166c89-dd49-46a7-9359-88a2c9d053e3" -> "attack-pattern--e171fd74-3ea6-4ad5-b0ff-71bb311c8024" [label="child-of"];
+    "course-of-action--0878f5f1-911e-488a-8d4e-1f242b96933f" -> "attack-pattern--c0166c89-dd49-46a7-9359-88a2c9d053e3" [label="mitigates"];
+}

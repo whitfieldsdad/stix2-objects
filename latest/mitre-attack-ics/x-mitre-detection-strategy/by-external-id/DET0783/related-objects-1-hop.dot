@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--7f41ed29-fdc6-4c28-ba10-9de1aa129f7e" [label="DET0783: Detection of Modify Program", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="T0889: Modify Program"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--882f2365-4c14-4c48-8eef-2a7c293c8569" [label="AN1915: Analytic 1915"];
+    }
+    "x-mitre-analytic--882f2365-4c14-4c48-8eef-2a7c293c8569" -> "x-mitre-detection-strategy--7f41ed29-fdc6-4c28-ba10-9de1aa129f7e" [label="related-to"];
+    "x-mitre-detection-strategy--7f41ed29-fdc6-4c28-ba10-9de1aa129f7e" -> "attack-pattern--fc5fda7e-6b2c-4457-b036-759896a2efa2" [label="detects"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--521fbe1c-28d6-4ca0-bc8b-6e2dbc91332e" [label="CAPEC-599: Terrestrial Jamming", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8711eca6-b3ad-40b7-b7ac-08be37885119" [label="CAPEC-195: Principal Spoof"];
+    }
+    "attack-pattern--521fbe1c-28d6-4ca0-bc8b-6e2dbc91332e" -> "attack-pattern--8711eca6-b3ad-40b7-b7ac-08be37885119" [label="child-of"];
+}

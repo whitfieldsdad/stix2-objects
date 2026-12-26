@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="CAPEC-110: SQL Injection through SOAP Parameter Tampering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--89acf77d-723b-43b4-b66d-6eaafed52369" [label="CAPEC-108: Command Line Execution through SQL Injection"];
+        "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" [label="CAPEC-279: SOAP Manipulation"];
+        "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="CAPEC-66: SQL Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b95cd192-7218-4771-85a6-6d6359c63b34" [label="coa-110-0"];
+        "course-of-action--b4508bd0-d52b-4b82-b35c-ba342a6d024b" [label="coa-110-1"];
+        "course-of-action--58d0cbaa-2fda-4d1c-bbe1-8405dc79acbb" [label="coa-110-2"];
+    }
+    "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" -> "attack-pattern--89acf77d-723b-43b4-b66d-6eaafed52369" [label="can-precede"];
+    "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "attack-pattern--8e3a14fd-870a-4286-866d-805107c7d922" -> "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="can-precede"];
+    "course-of-action--b95cd192-7218-4771-85a6-6d6359c63b34" -> "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="mitigates"];
+    "course-of-action--b4508bd0-d52b-4b82-b35c-ba342a6d024b" -> "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="mitigates"];
+    "course-of-action--58d0cbaa-2fda-4d1c-bbe1-8405dc79acbb" -> "attack-pattern--7c90bef7-530c-427b-8fb7-f9d3eda9c26a" [label="mitigates"];
+}

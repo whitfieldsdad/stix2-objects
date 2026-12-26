@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="CAPEC-27: Leveraging Race Conditions via Symbolic Links", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="CAPEC-29: Leveraging Time-of-Check and Time-of-Use (TOCTOU) Race Conditions"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--52565ad8-5be0-4c25-87fd-92394349bef7" [label="coa-27-0"];
+        "course-of-action--dc4fe24d-19d8-40da-a0a0-4f3ccb7efe44" [label="coa-27-1"];
+        "course-of-action--afcae1d6-a42b-4b90-b6fc-4f0ad039d576" [label="coa-27-2"];
+        "course-of-action--0deacbb8-6bed-42d8-843e-2f7ae16d93a7" [label="coa-27-3"];
+    }
+    "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" -> "attack-pattern--3da1844e-c905-420a-9179-260356a85a05" [label="child-of"];
+    "course-of-action--52565ad8-5be0-4c25-87fd-92394349bef7" -> "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="mitigates"];
+    "course-of-action--dc4fe24d-19d8-40da-a0a0-4f3ccb7efe44" -> "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="mitigates"];
+    "course-of-action--afcae1d6-a42b-4b90-b6fc-4f0ad039d576" -> "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="mitigates"];
+    "course-of-action--0deacbb8-6bed-42d8-843e-2f7ae16d93a7" -> "attack-pattern--fdeff5dd-62e2-43b2-8eea-5e97307cf973" [label="mitigates"];
+}

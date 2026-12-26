@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="CAPEC-630: TypoSquatting", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" [label="CAPEC-543: Counterfeit Websites"];
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+        "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" [label="CAPEC-691: Spoof Open-Source Software Metadata"];
+        "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="CAPEC-89: Pharming"];
+        "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" [label="CAPEC-98: Phishing"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--ba0348be-410d-4fe9-bf0e-bb5e48d5af8b" [label="coa-611-0"];
+        "course-of-action--57146b6f-bca0-47d6-9268-5475bdf66db1" [label="coa-630-1"];
+    }
+    "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" -> "attack-pattern--0d249bf9-13b3-4c13-9423-bcb1ea73c067" [label="can-precede"];
+    "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" -> "attack-pattern--5dec633b-7b10-4bfe-9270-e68b98112285" [label="can-precede"];
+    "attack-pattern--6ed35753-d365-4be2-a044-2fcc6e191b5a" -> "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="peer-of"];
+    "attack-pattern--a00c2cc2-bd4f-4594-9ec1-b021b62ac896" -> "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="can-precede"];
+    "course-of-action--ba0348be-410d-4fe9-bf0e-bb5e48d5af8b" -> "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="mitigates"];
+    "course-of-action--57146b6f-bca0-47d6-9268-5475bdf66db1" -> "attack-pattern--b6f0fd7e-6068-4557-976c-fd34914b11bf" [label="mitigates"];
+}

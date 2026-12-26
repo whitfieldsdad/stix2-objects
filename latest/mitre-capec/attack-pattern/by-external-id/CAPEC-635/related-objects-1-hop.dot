@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="CAPEC-635: Alternative Execution Due to Deceptive Filenames", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" [label="CAPEC-11: Cause Web Server Misclassification"];
+        "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="CAPEC-165: File Manipulation"];
+        "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" [label="CAPEC-649: Adding a Space to a File Extension"];
+        "attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e" [label="T1036.007: Double File Extension"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0ef2d26f-fc33-4b45-8b2f-ea08dd776b12" [label="coa-635-0"];
+    }
+    "attack-pattern--74a4fb36-83cb-4851-b09c-370f1a408523" -> "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="child-of"];
+    "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" -> "attack-pattern--f8533ce1-5f23-4660-8f70-1a05af2c70d3" [label="child-of"];
+    "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" -> "attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e" [label="related-to"];
+    "attack-pattern--f18ec51a-9ecd-49bf-9b91-5f5288306f70" -> "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="child-of"];
+    "course-of-action--0ef2d26f-fc33-4b45-8b2f-ea08dd776b12" -> "attack-pattern--95afb65f-ece7-4511-85a3-d7bfb9973022" [label="mitigates"];
+}

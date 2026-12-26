@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--d87dc800-38cb-4d82-b76e-3c501dbd9c0a" [label="DET0621: Detection of Stored Application Data", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="T1409: Stored Application Data"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7f84f2b8-6ef3-4167-b059-a455d7c40a7d" [label="AN1683: Analytic 1683"];
+        "x-mitre-analytic--b755f519-cc0c-44a4-865f-fa9ead44590f" [label="AN1684: Analytic 1684"];
+    }
+    "x-mitre-analytic--7f84f2b8-6ef3-4167-b059-a455d7c40a7d" -> "x-mitre-detection-strategy--d87dc800-38cb-4d82-b76e-3c501dbd9c0a" [label="related-to"];
+    "x-mitre-analytic--b755f519-cc0c-44a4-865f-fa9ead44590f" -> "x-mitre-detection-strategy--d87dc800-38cb-4d82-b76e-3c501dbd9c0a" [label="related-to"];
+    "x-mitre-detection-strategy--d87dc800-38cb-4d82-b76e-3c501dbd9c0a" -> "attack-pattern--702055ac-4e54-4ae9-9527-e23a38e0b160" [label="detects"];
+}

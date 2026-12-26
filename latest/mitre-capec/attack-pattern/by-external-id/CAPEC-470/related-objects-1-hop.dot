@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="CAPEC-470: Expanding Control over the Operating System from the Database", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="CAPEC-66: SQL Injection"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--95d0b674-30ae-40e9-8db2-38a8a211eb62" [label="coa-470-0"];
+        "course-of-action--57dfed23-ac96-435d-9b02-e9c712b0bb48" [label="coa-470-1"];
+        "course-of-action--4c4bd6ec-b943-4f42-a425-366871f00c6c" [label="coa-470-2"];
+        "course-of-action--8a0e8a90-0024-487b-a75a-38d27942b5c3" [label="coa-470-3"];
+        "course-of-action--a1e0c3a0-c417-4924-88b6-f2b4837968a9" [label="coa-470-4"];
+        "course-of-action--b79a6e4c-8a5d-4123-8504-1dbec2d44717" [label="coa-470-5"];
+        "course-of-action--f47f9885-ef51-4567-94af-f8a1a131599b" [label="coa-470-6"];
+        "course-of-action--82f878db-50ad-43ad-b106-177323a07ddc" [label="coa-470-7"];
+    }
+    "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" -> "attack-pattern--42acc604-a86c-46f7-bd03-6e532c02d85e" [label="child-of"];
+    "course-of-action--95d0b674-30ae-40e9-8db2-38a8a211eb62" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--57dfed23-ac96-435d-9b02-e9c712b0bb48" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--4c4bd6ec-b943-4f42-a425-366871f00c6c" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--8a0e8a90-0024-487b-a75a-38d27942b5c3" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--a1e0c3a0-c417-4924-88b6-f2b4837968a9" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--b79a6e4c-8a5d-4123-8504-1dbec2d44717" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--f47f9885-ef51-4567-94af-f8a1a131599b" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+    "course-of-action--82f878db-50ad-43ad-b106-177323a07ddc" -> "attack-pattern--35bde6ec-0a19-462c-92b4-9c481dc4986e" [label="mitigates"];
+}

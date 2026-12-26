@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" [label="CAPEC-168: Windows ::DATA Alternate Data Stream", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="CAPEC-636: Hiding Malicious Data or Code within Files"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--b9b195d3-d2c9-4bbd-b8b8-9d7f2bff641b" [label="coa-168-0"];
+        "course-of-action--b6c98ce1-49a6-42ed-9230-cfd7f708ea87" [label="coa-168-1"];
+        "course-of-action--82858217-6c8b-48b3-950e-5d75c257b76d" [label="coa-168-2"];
+    }
+    "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" -> "attack-pattern--7f2c0e10-0afe-4edf-bb23-43d6f29ec932" [label="child-of"];
+    "course-of-action--b9b195d3-d2c9-4bbd-b8b8-9d7f2bff641b" -> "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" [label="mitigates"];
+    "course-of-action--b6c98ce1-49a6-42ed-9230-cfd7f708ea87" -> "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" [label="mitigates"];
+    "course-of-action--82858217-6c8b-48b3-950e-5d75c257b76d" -> "attack-pattern--0d2d1e18-6e28-4c58-b442-c5450e6c1112" [label="mitigates"];
+}

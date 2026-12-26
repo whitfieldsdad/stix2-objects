@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" [label="M0948: Application Isolation and Sandboxing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="T0817: Drive-by Compromise"];
+        "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="T0819: Exploit Public-Facing Application"];
+        "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="T0820: Exploitation for Evasion"];
+        "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="T0866: Exploitation of Remote Services"];
+        "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" [label="T0890: Exploitation for Privilege Escalation"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--7830cfcf-b268-4ac0-a69e-73c6affbae9a" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--32632a95-6856-47b9-9ab7-fea5cd7dce00" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--9f947a1c-3860-48a8-8af0-a2dfa3efde03" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--85a45294-08f1-4539-bf00-7da08aa7b0ee" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--cfe68e93-ce94-4c0f-a57d-3aa72cedd618" [label="mitigates"];
+    "course-of-action--059ba11e-e3dc-49aa-84ca-88197f40d4ea" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="mitigates"];
+}

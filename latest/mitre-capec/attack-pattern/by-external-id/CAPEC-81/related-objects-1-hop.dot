@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" [label="CAPEC-81: Web Server Logs Tampering", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="CAPEC-268: Audit Log Manipulation"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--edac5c2c-7cfe-4047-b2f5-d1626f5c468b" [label="coa-81-0"];
+        "course-of-action--bc74e6ff-c1ac-4157-97f0-a457258b1503" [label="coa-81-1"];
+    }
+    "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" -> "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="child-of"];
+    "course-of-action--edac5c2c-7cfe-4047-b2f5-d1626f5c468b" -> "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" [label="mitigates"];
+    "course-of-action--bc74e6ff-c1ac-4157-97f0-a457258b1503" -> "attack-pattern--0b08a46d-d680-4f3d-91ad-f97e00878780" [label="mitigates"];
+}

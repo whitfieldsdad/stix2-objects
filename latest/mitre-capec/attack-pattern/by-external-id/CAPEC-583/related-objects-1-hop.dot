@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--0a765348-6b5a-4797-9724-44b4fc4f9c55" [label="CAPEC-583: Disabling Network Hardware", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="CAPEC-582: Route Disabling"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f175c018-1dfe-4c0d-bec0-f5b9afb1d6a7" [label="coa-583-0"];
+    }
+    "attack-pattern--0a765348-6b5a-4797-9724-44b4fc4f9c55" -> "attack-pattern--795c323b-cae6-4846-99f1-dad3fe0ab8e8" [label="child-of"];
+    "course-of-action--f175c018-1dfe-4c0d-bec0-f5b9afb1d6a7" -> "attack-pattern--0a765348-6b5a-4797-9724-44b4fc4f9c55" [label="mitigates"];
+}

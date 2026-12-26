@@ -1,0 +1,41 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="CAPEC-588: DOM-Based XSS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" [label="CAPEC-18: XSS Targeting Non-Script Elements"];
+        "attack-pattern--0e2bf24b-2931-45aa-a0e9-22eccfb310b2" [label="CAPEC-198: XSS Targeting Error Pages"];
+        "attack-pattern--b703f007-6e24-4365-b5f7-c5d249253b33" [label="CAPEC-199: XSS Using Alternate Syntax"];
+        "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" [label="CAPEC-243: XSS Targeting HTML Attributes"];
+        "attack-pattern--c77ec906-0371-482e-8b14-a4a41b6b5b74" [label="CAPEC-244: XSS Targeting URI Placeholders"];
+        "attack-pattern--66b042e0-f88f-4aa5-9d87-1e71a4b3dcd8" [label="CAPEC-245: XSS Using Doubled Characters"];
+        "attack-pattern--52b5f7dc-228b-44d5-865a-e4595b227ba2" [label="CAPEC-247: XSS Using Invalid Characters"];
+        "attack-pattern--28aff255-abc8-4392-872c-61f78d4fe55b" [label="CAPEC-32: XSS Through HTTP Query Strings"];
+        "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="CAPEC-63: Cross-Site Scripting (XSS)"];
+        "attack-pattern--39322012-07ba-4bfc-bac7-10891614ee3e" [label="CAPEC-86: XSS Through HTTP Headers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--7dc1cd16-6e36-4b01-bee9-f089fc544d5a" [label="coa-588-0"];
+        "course-of-action--581c316a-7f9b-45f5-bb4d-b096f6162dab" [label="coa-588-1"];
+        "course-of-action--2e2e8032-4e25-4013-b914-eb89f14df01f" [label="coa-588-2"];
+    }
+    "attack-pattern--89697649-1004-4130-a9dd-72182e4c6206" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--0e2bf24b-2931-45aa-a0e9-22eccfb310b2" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--b703f007-6e24-4365-b5f7-c5d249253b33" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--eade303a-1d70-4095-96da-5cf1d9f4333f" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--c77ec906-0371-482e-8b14-a4a41b6b5b74" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--66b042e0-f88f-4aa5-9d87-1e71a4b3dcd8" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--52b5f7dc-228b-44d5-865a-e4595b227ba2" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--28aff255-abc8-4392-872c-61f78d4fe55b" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" -> "attack-pattern--70b83583-ffe3-4e6d-b4a6-61a9b9efc346" [label="child-of"];
+    "attack-pattern--39322012-07ba-4bfc-bac7-10891614ee3e" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="child-of"];
+    "course-of-action--7dc1cd16-6e36-4b01-bee9-f089fc544d5a" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="mitigates"];
+    "course-of-action--581c316a-7f9b-45f5-bb4d-b096f6162dab" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="mitigates"];
+    "course-of-action--2e2e8032-4e25-4013-b914-eb89f14df01f" -> "attack-pattern--b1eef783-daae-494c-a418-cd9ada7cbe8b" [label="mitigates"];
+}

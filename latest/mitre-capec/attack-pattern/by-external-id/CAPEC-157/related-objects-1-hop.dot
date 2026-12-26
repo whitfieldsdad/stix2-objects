@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="CAPEC-157: Sniffing Attacks", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="CAPEC-117: Interception"];
+        "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" [label="CAPEC-158: Sniffing Network Traffic"];
+        "attack-pattern--cddb7bce-8d94-4eea-8e73-9f6ef66376c2" [label="CAPEC-31: Accessing/Intercepting/Modifying HTTP Cookies"];
+        "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" [label="CAPEC-57: Utilizing REST's Trust in the System Resource to Obtain Sensitive Data"];
+        "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" [label="CAPEC-609: Cellular Traffic Intercept"];
+        "attack-pattern--755bb5ac-2eee-4e54-9864-92812666120c" [label="CAPEC-652: Use of Known Kerberos Credentials"];
+        "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" [label="CAPEC-65: Sniff Application Code"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--8e8679ec-95e4-4391-abb4-9a40406a3476" [label="coa-157-0"];
+    }
+    "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" -> "attack-pattern--bdc2219a-ebe0-4372-90b8-841dd7bd4c8e" [label="child-of"];
+    "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" -> "attack-pattern--755bb5ac-2eee-4e54-9864-92812666120c" [label="can-precede"];
+    "attack-pattern--897a5506-45bb-4f6f-96e7-55f4c0b9021a" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--cddb7bce-8d94-4eea-8e73-9f6ef66376c2" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--359d056e-6d5c-4d54-97d6-5a9f586bcccf" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--c7f0c73b-fe94-49c9-89bb-a3ec4441e4ee" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "attack-pattern--3147f1c9-3043-40ca-ad42-c1be938820a4" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="child-of"];
+    "course-of-action--8e8679ec-95e4-4391-abb4-9a40406a3476" -> "attack-pattern--bdcdc784-d891-4ca8-847b-38ddca37a6ec" [label="mitigates"];
+}

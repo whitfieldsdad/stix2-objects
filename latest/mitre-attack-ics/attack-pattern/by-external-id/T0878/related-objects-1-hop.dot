@@ -1,0 +1,58 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" [label="C0020: Maroochy Water Breach"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" [label="M0807: Network Allowlists"];
+        "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" [label="M0810: Out-of-Band Communications Channel"];
+        "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" [label="M0814: Static Network Configuration"];
+        "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" [label="M0930: Network Segmentation"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-asset";
+        "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="A0002: Human-Machine Interface (HMI)"];
+        "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="A0003: Programmable Logic Controller (PLC)"];
+        "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="A0004: Remote Terminal Unit (RTU)"];
+        "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="A0005: Intelligent Electronic Device (IED)"];
+        "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="A0006: Data Historian"];
+        "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="A0007: Control Server"];
+        "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="A0009: Data Gateway"];
+        "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="A0010: Safety Controller"];
+        "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="A0017: Distributed Control System (DCS) Controller"];
+        "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="A0018: Programmable Automation Controller (PAC)"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="DET0728: Detection of Alarm Suppression"];
+    }
+    subgraph cluster_4 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="TA0107: Inhibit Response Function"];
+    }
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--3a95f7e4-4877-4967-b2e8-e287976c3e64" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--986c455b-0f43-42b6-8360-33ac48bd9990" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--1769c499-55e5-462f-bab2-c39b8cd5ae32" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--75f810ad-b678-4c57-b93b-fdc79bba0c04" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--e2c3336a-dd93-44d6-8246-f93cf132c499" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--ecb81a8b-022e-4529-a404-55cffca7d3a3" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--68388d4f-8138-420b-be2b-5a7dfe9ff6b4" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--69d1b1ef-e918-4cfd-9a98-29debd04cb32" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--85f285f9-0a48-4998-921d-8a47d81c0e6d" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-asset--459e4335-74e1-4136-b730-0f116f0d541d" [label="targets"];
+    "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" -> "x-mitre-tactic--298fe907-7931-4fd2-8131-2814dd493134" [label="related-to"];
+    "campaign--70cab19e-1745-425e-b3db-c02cd5ff157a" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="uses"];
+    "course-of-action--aadac250-bcdc-44e3-a4ae-f52bd0a7a16a" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "course-of-action--b11cad63-ef30-4eb8-af0d-6cc46eef3f3e" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "course-of-action--52c7a1a9-3a78-4528-a44f-cd7b0fa3541a" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "course-of-action--1e7ccfc0-94c8-496e-8d27-032120892291" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="mitigates"];
+    "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="detects"];
+}

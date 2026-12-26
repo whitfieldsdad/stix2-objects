@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--61546d1a-d720-4609-89ca-12039268d502" [label="CAPEC-548: Contaminate Resource", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--576968ad-12ef-46d8-bb10-63f496bcaccb" [label="CAPEC-607: Obstruction"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0aa74751-a02e-4235-a93e-f1aa62ed6b84" [label="coa-548-0"];
+        "course-of-action--5b0aac03-449e-47df-ad66-ee4ec2e0a095" [label="coa-548-1"];
+        "course-of-action--e121b3bf-219b-44cd-8130-05d74a7f55f8" [label="coa-548-2"];
+    }
+    "attack-pattern--61546d1a-d720-4609-89ca-12039268d502" -> "attack-pattern--576968ad-12ef-46d8-bb10-63f496bcaccb" [label="can-precede"];
+    "course-of-action--0aa74751-a02e-4235-a93e-f1aa62ed6b84" -> "attack-pattern--61546d1a-d720-4609-89ca-12039268d502" [label="mitigates"];
+    "course-of-action--5b0aac03-449e-47df-ad66-ee4ec2e0a095" -> "attack-pattern--61546d1a-d720-4609-89ca-12039268d502" [label="mitigates"];
+    "course-of-action--e121b3bf-219b-44cd-8130-05d74a7f55f8" -> "attack-pattern--61546d1a-d720-4609-89ca-12039268d502" [label="mitigates"];
+}

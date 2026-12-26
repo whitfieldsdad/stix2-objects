@@ -1,0 +1,18 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--d9069913-2a5f-4ad5-878e-73181f0b1067" [label="CAPEC-558: Replace Trusted Executable", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+        "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="T1505.005: Terminal Services DLL"];
+        "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="T1546.008: Accessibility Features"];
+    }
+    "attack-pattern--d9069913-2a5f-4ad5-878e-73181f0b1067" -> "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="child-of"];
+    "attack-pattern--d9069913-2a5f-4ad5-878e-73181f0b1067" -> "attack-pattern--379809f6-2fac-42c1-bd2e-e9dee70b27f8" [label="related-to"];
+    "attack-pattern--d9069913-2a5f-4ad5-878e-73181f0b1067" -> "attack-pattern--70e52b04-2a0c-4cea-9d18-7149f1df9dc5" [label="related-to"];
+}

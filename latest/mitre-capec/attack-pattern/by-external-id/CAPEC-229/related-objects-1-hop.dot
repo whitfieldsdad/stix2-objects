@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" [label="CAPEC-229: Serialized Data Parameter Blowup", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="CAPEC-231: Oversized Serialized Data Payloads"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2a9a6199-3e7e-4a2d-960a-04abb1fec1e0" [label="coa-229-0"];
+        "course-of-action--5dbcf5bb-4047-46ef-945a-d3b658626300" [label="coa-229-1"];
+    }
+    "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" -> "attack-pattern--247019da-353e-4910-9d11-7dc6c0421a17" [label="child-of"];
+    "course-of-action--2a9a6199-3e7e-4a2d-960a-04abb1fec1e0" -> "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" [label="mitigates"];
+    "course-of-action--5dbcf5bb-4047-46ef-945a-d3b658626300" -> "attack-pattern--da41d572-d779-44a8-b8bf-530f49c32861" [label="mitigates"];
+}

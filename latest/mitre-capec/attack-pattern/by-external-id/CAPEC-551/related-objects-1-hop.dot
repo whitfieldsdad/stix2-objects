@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--13e147c3-7baa-4ec4-aafd-9135d46545cc" [label="CAPEC-551: Modify Existing Service", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="CAPEC-542: Targeted Malware"];
+        "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="T1543: Create or Modify System Process"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f3d72fe1-750b-47c0-9526-4728852a4e5b" [label="coa-551-0"];
+    }
+    "attack-pattern--13e147c3-7baa-4ec4-aafd-9135d46545cc" -> "attack-pattern--482cb9fc-0122-49f0-b6df-6d2d42098b0a" [label="child-of"];
+    "attack-pattern--13e147c3-7baa-4ec4-aafd-9135d46545cc" -> "attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5" [label="related-to"];
+    "course-of-action--f3d72fe1-750b-47c0-9526-4728852a4e5b" -> "attack-pattern--13e147c3-7baa-4ec4-aafd-9135d46545cc" [label="mitigates"];
+}

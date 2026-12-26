@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="CAPEC-78: Using Escaped Slashes in Alternate Encoding", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--3833d761-4a54-4ed3-994b-c7c76c465ae0" [label="coa-120-3"];
+        "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" [label="coa-13-2"];
+        "course-of-action--380b117a-6169-466d-a7a6-7d6f047e19a0" [label="coa-78-0"];
+        "course-of-action--5f0544cb-d0a9-41fd-805f-5990ffb5833a" [label="coa-78-2"];
+        "course-of-action--8535a537-b407-4f8c-939a-b5ac6340509b" [label="coa-78-3"];
+        "course-of-action--c91ecbca-4b35-489b-a4c4-b298fd32b795" [label="coa-78-4"];
+        "course-of-action--d8d53c86-ce51-4374-9ba7-30c6af721c9b" [label="coa-78-6"];
+    }
+    "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--3833d761-4a54-4ed3-994b-c7c76c465ae0" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--523a56cb-eaa5-451a-8ba9-f85b37fad844" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--380b117a-6169-466d-a7a6-7d6f047e19a0" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--5f0544cb-d0a9-41fd-805f-5990ffb5833a" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--8535a537-b407-4f8c-939a-b5ac6340509b" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--c91ecbca-4b35-489b-a4c4-b298fd32b795" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+    "course-of-action--d8d53c86-ce51-4374-9ba7-30c6af721c9b" -> "attack-pattern--07e5901d-0f6d-41a9-ac19-e00eecece95f" [label="mitigates"];
+}

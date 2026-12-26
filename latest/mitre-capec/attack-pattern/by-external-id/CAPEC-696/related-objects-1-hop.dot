@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" [label="CAPEC-696: Load Value Injection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f448a9da-f220-4155-8e2d-9731566e757b" [label="coa-696-0"];
+        "course-of-action--75932c7c-caa1-4a40-8d0a-cd67606f00cd" [label="coa-696-1"];
+    }
+    "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" -> "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="child-of"];
+    "course-of-action--f448a9da-f220-4155-8e2d-9731566e757b" -> "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" [label="mitigates"];
+    "course-of-action--75932c7c-caa1-4a40-8d0a-cd67606f00cd" -> "attack-pattern--faa02de4-0f9b-4881-a088-b2a4d64475fd" [label="mitigates"];
+}

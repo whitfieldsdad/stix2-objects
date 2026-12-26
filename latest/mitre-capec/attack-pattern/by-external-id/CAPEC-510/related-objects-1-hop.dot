@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" [label="CAPEC-510: SaaS User Request Forgery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="CAPEC-21: Exploitation of Trusted Identifiers"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e62f0d4e-f4f4-4170-83dc-b3e1355d1c94" [label="coa-510-0"];
+        "course-of-action--ac725580-35cd-425b-84ba-2c7669ba0116" [label="coa-510-1"];
+    }
+    "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "course-of-action--e62f0d4e-f4f4-4170-83dc-b3e1355d1c94" -> "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" [label="mitigates"];
+    "course-of-action--ac725580-35cd-425b-84ba-2c7669ba0116" -> "attack-pattern--56b4150a-10fd-42cd-85ff-1063625ec5f4" [label="mitigates"];
+}

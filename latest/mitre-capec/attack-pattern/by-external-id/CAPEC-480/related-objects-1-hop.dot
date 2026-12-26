@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" [label="CAPEC-480: Escaping Virtualization", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="CAPEC-115: Authentication Bypass"];
+        "attack-pattern--1d1fb93d-ce79-4c64-9987-94577fb894ce" [label="CAPEC-237: Escaping a Sandbox by Calling Code in Another Language"];
+        "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="T1611: Escape to Host"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--f7d97bf5-f247-488c-9be8-811a887b8cfd" [label="coa-480-0"];
+        "course-of-action--bf819a99-45a3-4059-8c63-366a7fb34b88" [label="coa-480-1"];
+    }
+    "attack-pattern--1d1fb93d-ce79-4c64-9987-94577fb894ce" -> "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" [label="child-of"];
+    "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" -> "attack-pattern--8f665166-dfd1-40cb-91e8-b78bee1ceb6a" [label="child-of"];
+    "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" -> "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665" [label="related-to"];
+    "course-of-action--f7d97bf5-f247-488c-9be8-811a887b8cfd" -> "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" [label="mitigates"];
+    "course-of-action--bf819a99-45a3-4059-8c63-366a7fb34b88" -> "attack-pattern--4abd48c8-f737-45db-bd7b-97d989ebd471" [label="mitigates"];
+}

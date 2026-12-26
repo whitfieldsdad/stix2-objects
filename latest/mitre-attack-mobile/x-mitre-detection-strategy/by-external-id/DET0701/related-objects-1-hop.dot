@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="DET0701: Detection of Exfiltration Over Unencrypted Non-C2 Protocol", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="T1639.001: Exfiltration Over Unencrypted Non-C2 Protocol"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--ece5746f-194b-4564-9f5f-7ebf3b23542e" [label="AN1818: Analytic 1818"];
+        "x-mitre-analytic--111bf5b3-ce1c-4f60-b1b0-deef85fc6a0a" [label="AN1819: Analytic 1819"];
+    }
+    "x-mitre-analytic--ece5746f-194b-4564-9f5f-7ebf3b23542e" -> "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="related-to"];
+    "x-mitre-analytic--111bf5b3-ce1c-4f60-b1b0-deef85fc6a0a" -> "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" [label="related-to"];
+    "x-mitre-detection-strategy--c1ca9729-d9a0-47fd-98bf-8355ee9fc8e2" -> "attack-pattern--37047267-3e56-453c-833e-d92b68118120" [label="detects"];
+}

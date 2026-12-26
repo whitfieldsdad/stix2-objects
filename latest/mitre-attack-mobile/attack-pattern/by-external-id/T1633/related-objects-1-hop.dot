@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="T1633: Virtualization/Sandbox Evasion", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6ffad4be-bfe0-424f-abde-4d9a84a800ad" [label="T1633.001: System Checks"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--2aec175b-4429-4048-8e09-3ef6cbecfc64" [label="S1061: AbstractEmu"];
+        "malware--95811c0a-abe0-4e7f-a0cc-b0662ced5807" [label="S1195: SpyC23"];
+        "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726" [label="S9048: KoSpy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--a5f6a93c-a8f9-4660-a6bc-63761a9ee94b" [label="DET0616: Detection of Virtualization/Sandbox Evasion"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--6ffad4be-bfe0-424f-abde-4d9a84a800ad" -> "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="subtechnique-of"];
+    "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "malware--2aec175b-4429-4048-8e09-3ef6cbecfc64" -> "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="uses"];
+    "malware--95811c0a-abe0-4e7f-a0cc-b0662ced5807" -> "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="uses"];
+    "malware--3a647ddb-3867-4a17-a6ae-1f68f586a726" -> "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="uses"];
+    "x-mitre-detection-strategy--a5f6a93c-a8f9-4660-a6bc-63761a9ee94b" -> "attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f" [label="detects"];
+}

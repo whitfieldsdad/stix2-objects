@@ -1,0 +1,28 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="T1628: Hide Artifacts", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f05fc151-aa62-47e3-ae57-2d1b23d64bf6" [label="T1628.001: Suppress Application Icon"];
+        "attack-pattern--24a77e53-0751-46fc-b207-99378fb35c08" [label="T1628.002: User Evasion"];
+        "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" [label="T1628.003: Conceal Multimedia Files"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--11b4d80e-e15b-45b5-81c8-5ebbcdd814f1" [label="DET0640: Detection of Hide Artifacts"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="TA0030: Defense Evasion"];
+    }
+    "attack-pattern--f05fc151-aa62-47e3-ae57-2d1b23d64bf6" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="subtechnique-of"];
+    "attack-pattern--24a77e53-0751-46fc-b207-99378fb35c08" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="subtechnique-of"];
+    "attack-pattern--ea132c68-b518-4478-ae8d-1763cda26ee3" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="subtechnique-of"];
+    "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" -> "x-mitre-tactic--987cda6d-eb77-406b-bf68-bcb5f3d2e1df" [label="related-to"];
+    "x-mitre-detection-strategy--11b4d80e-e15b-45b5-81c8-5ebbcdd814f1" -> "attack-pattern--fc53309d-ebd5-4573-9242-57024ebdad4f" [label="detects"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--996f14f4-3419-45f6-af22-edc15f5d5d19" [label="DET0618: Detection of Download New Code at Runtime", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6c49d50f-494d-4150-b774-a655022d20a6" [label="T1407: Download New Code at Runtime"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--7b4c77fd-f350-48ec-abce-aac3e35c939f" [label="AN1677: Analytic 1677"];
+        "x-mitre-analytic--b6d9d5a1-5966-4888-b4ce-30b125043c4d" [label="AN1678: Analytic 1678"];
+    }
+    "x-mitre-analytic--7b4c77fd-f350-48ec-abce-aac3e35c939f" -> "x-mitre-detection-strategy--996f14f4-3419-45f6-af22-edc15f5d5d19" [label="related-to"];
+    "x-mitre-analytic--b6d9d5a1-5966-4888-b4ce-30b125043c4d" -> "x-mitre-detection-strategy--996f14f4-3419-45f6-af22-edc15f5d5d19" [label="related-to"];
+    "x-mitre-detection-strategy--996f14f4-3419-45f6-af22-edc15f5d5d19" -> "attack-pattern--6c49d50f-494d-4150-b774-a655022d20a6" [label="detects"];
+}

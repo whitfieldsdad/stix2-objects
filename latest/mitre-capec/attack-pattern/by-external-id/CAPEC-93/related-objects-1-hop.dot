@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="CAPEC-93: Log Injection-Tampering-Forging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="CAPEC-268: Audit Log Manipulation"];
+        "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="CAPEC-592: Stored XSS"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--08e36a84-cc88-49b9-81f6-7dab06d12023" [label="coa-26-2"];
+        "course-of-action--0f8223ee-d815-41b0-8f0f-a9b23de56d8b" [label="coa-93-0"];
+        "course-of-action--89cb136b-4f28-4cf2-a399-ea0e5451cdd1" [label="coa-93-1"];
+        "course-of-action--4e06b58a-2a51-45d2-84ef-bedcbb654515" [label="coa-93-3"];
+        "course-of-action--7e6b79fb-dad6-48d5-8cf7-178e70577c8a" [label="coa-93-4"];
+    }
+    "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" -> "attack-pattern--b3eaa7aa-9601-406c-ae82-0a0e2ea16116" [label="child-of"];
+    "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" -> "attack-pattern--800f8095-99b6-4bb9-8bc6-8b9727201a2f" [label="can-precede"];
+    "course-of-action--08e36a84-cc88-49b9-81f6-7dab06d12023" -> "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="mitigates"];
+    "course-of-action--0f8223ee-d815-41b0-8f0f-a9b23de56d8b" -> "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="mitigates"];
+    "course-of-action--89cb136b-4f28-4cf2-a399-ea0e5451cdd1" -> "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="mitigates"];
+    "course-of-action--4e06b58a-2a51-45d2-84ef-bedcbb654515" -> "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="mitigates"];
+    "course-of-action--7e6b79fb-dad6-48d5-8cf7-178e70577c8a" -> "attack-pattern--1dd1397d-816a-4093-86a6-cf28bb32e486" [label="mitigates"];
+}

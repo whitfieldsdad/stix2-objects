@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="CAPEC-60: Reusing Session IDs (aka Session Replay)", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="CAPEC-593: Session Hijacking"];
+        "attack-pattern--86850eff-2729-40c3-b85e-c4af26da4a2d" [label="T1134.001: Token Impersonation/Theft"];
+        "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="T1550.004: Web Session Cookie"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--e132b1ab-8471-4391-8be7-58657c09f46c" [label="coa-60-0"];
+        "course-of-action--887085f5-8775-46fa-bca9-fa2fa8d395a3" [label="coa-60-1"];
+        "course-of-action--4f370dea-3940-4d61-bccc-2945efaee2fc" [label="coa-60-2"];
+        "course-of-action--c2568b87-4ece-4f22-a1c1-5305dd455ab4" [label="coa-60-3"];
+        "course-of-action--bfd1036e-01fb-4b7d-a112-830c3c3a4b0e" [label="coa-60-4"];
+        "course-of-action--f8aa308d-e6bc-4de3-86be-da1213ff1371" [label="coa-60-5"];
+    }
+    "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" -> "attack-pattern--63f43efb-7a34-4302-b3dc-8245100fdea9" [label="child-of"];
+    "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" -> "attack-pattern--86850eff-2729-40c3-b85e-c4af26da4a2d" [label="related-to"];
+    "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" -> "attack-pattern--c3c8c916-2f3c-4e71-94b2-240bdfc996f0" [label="related-to"];
+    "course-of-action--e132b1ab-8471-4391-8be7-58657c09f46c" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+    "course-of-action--887085f5-8775-46fa-bca9-fa2fa8d395a3" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+    "course-of-action--4f370dea-3940-4d61-bccc-2945efaee2fc" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+    "course-of-action--c2568b87-4ece-4f22-a1c1-5305dd455ab4" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+    "course-of-action--bfd1036e-01fb-4b7d-a112-830c3c3a4b0e" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+    "course-of-action--f8aa308d-e6bc-4de3-86be-da1213ff1371" -> "attack-pattern--a15ef978-f79c-4a64-8c63-8ab413d42b0f" [label="mitigates"];
+}

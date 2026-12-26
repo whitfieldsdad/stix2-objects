@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="DET0728: Detection of Alarm Suppression", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="T0878: Alarm Suppression"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--edd8297d-ec63-4b54-8d28-106f228dd535" [label="AN1861: Analytic 1861"];
+        "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" [label="AN2107: Analytic 2107"];
+        "x-mitre-analytic--62dee878-27af-4620-b710-10b0ca373701" [label="AN2108: Analytic 2108"];
+        "x-mitre-analytic--d3adcced-e0c1-4b3c-8a54-f0edd3805df0" [label="AN2188: Analytic 2188"];
+    }
+    "x-mitre-analytic--edd8297d-ec63-4b54-8d28-106f228dd535" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+    "x-mitre-analytic--a7766ca3-ff83-48fe-b6aa-5a781c64d95b" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+    "x-mitre-analytic--62dee878-27af-4620-b710-10b0ca373701" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+    "x-mitre-analytic--d3adcced-e0c1-4b3c-8a54-f0edd3805df0" -> "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" [label="related-to"];
+    "x-mitre-detection-strategy--105c127f-2777-452e-bf61-b0786ee13861" -> "attack-pattern--2900bbd8-308a-4274-b074-5b8bde8347bc" [label="detects"];
+}

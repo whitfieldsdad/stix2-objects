@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="T1664: Exploitation for Initial Access", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="course-of-action";
+        "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" [label="M1001: Security Updates"];
+        "course-of-action--78671282-26aa-486c-a7a5-5921e1616b58" [label="M1058: Antivirus/Antimalware"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--33d9d91d-aad9-49d5-a516-220ce101ac8a" [label="S0289: Pegasus for iOS"];
+        "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" [label="S1094: BRATA"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--1cabf349-a457-422b-a179-475795013f8a" [label="DET0666: Detection of Exploitation for Initial Access"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="TA0027: Initial Access"];
+    }
+    "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" -> "x-mitre-tactic--0a93fd8e-4a83-4c15-8203-db290e5f2ac6" [label="related-to"];
+    "course-of-action--bcecd036-f40e-4916-9f8e-fd0ccf0ece8d" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="mitigates"];
+    "course-of-action--78671282-26aa-486c-a7a5-5921e1616b58" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="mitigates"];
+    "malware--33d9d91d-aad9-49d5-a516-220ce101ac8a" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="uses"];
+    "malware--5aff44ab-5a41-49bb-b5d1-b4876d0437f4" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="uses"];
+    "x-mitre-detection-strategy--1cabf349-a457-422b-a179-475795013f8a" -> "attack-pattern--6ecbc2eb-e85a-440a-ab68-4d98f8d56fbe" [label="detects"];
+}

@@ -1,0 +1,29 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="G1027: CyberAv3ngers", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" [label="T0814: Denial of Service"];
+        "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="T0826: Loss of Availability"];
+        "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue"];
+        "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="T0829: Loss of View"];
+        "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="T0883: Internet Accessible Device"];
+        "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="T1694.001: Default Credentials"];
+    }
+    subgraph cluster_1 {
+        label="campaign";
+        "campaign--8fda050f-470d-4401-994e-35c1a6c301de" [label="C0031: Unitronics Defacement Campaign"];
+    }
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--1b22b676-9347-4c55-9a35-ef0dc653db5b" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--b5b9bacb-97f2-4249-b804-47fd44de1f95" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--138979ba-0430-4de6-a128-2fc0b056ba36" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--f8df6b57-14bc-425f-9a91-6f59f6799307" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "attack-pattern--5658ad88-7510-490e-a351-95d50b1bcd91" [label="uses"];
+    "campaign--8fda050f-470d-4401-994e-35c1a6c301de" -> "intrusion-set--a07a367a-146c-45a8-a830-d3d337b9befa" [label="attributed-to"];
+}

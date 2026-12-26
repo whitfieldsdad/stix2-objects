@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" [label="CAPEC-30: Hijacking a Privileged Thread of Execution", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="CAPEC-233: Privilege Escalation"];
+        "attack-pattern--41d9846c-f6af-4302-a654-24bba2729bc6" [label="T1055.003: Thread Execution Hijacking"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--02bf1351-f6d0-4c6b-b664-db093ddd611f" [label="coa-30-0"];
+        "course-of-action--894bbc33-ad68-435b-a4b6-8b4711316c5b" [label="coa-30-1"];
+    }
+    "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" -> "attack-pattern--c05fff04-b965-4a11-9c18-379dac31969f" [label="child-of"];
+    "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" -> "attack-pattern--41d9846c-f6af-4302-a654-24bba2729bc6" [label="related-to"];
+    "course-of-action--02bf1351-f6d0-4c6b-b664-db093ddd611f" -> "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" [label="mitigates"];
+    "course-of-action--894bbc33-ad68-435b-a4b6-8b4711316c5b" -> "attack-pattern--1cc991f7-9f62-4e6b-9e37-70fa23ab23e9" [label="mitigates"];
+}

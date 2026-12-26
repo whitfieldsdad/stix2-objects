@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--a5942766-8bd2-4747-baaf-a5850f08f550" [label="DET0713: Detection of Data from Local System", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="T1533: Data from Local System"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--983ae9ea-a125-498a-862d-00d5bed2087a" [label="AN1840: Analytic 1840"];
+        "x-mitre-analytic--b7b70725-f1d8-4fad-8fc4-fc1b9cbf77ef" [label="AN1841: Analytic 1841"];
+    }
+    "x-mitre-analytic--983ae9ea-a125-498a-862d-00d5bed2087a" -> "x-mitre-detection-strategy--a5942766-8bd2-4747-baaf-a5850f08f550" [label="related-to"];
+    "x-mitre-analytic--b7b70725-f1d8-4fad-8fc4-fc1b9cbf77ef" -> "x-mitre-detection-strategy--a5942766-8bd2-4747-baaf-a5850f08f550" [label="related-to"];
+    "x-mitre-detection-strategy--a5942766-8bd2-4747-baaf-a5850f08f550" -> "attack-pattern--e1c912a9-e305-434b-9172-8a6ce3ec9c4a" [label="detects"];
+}

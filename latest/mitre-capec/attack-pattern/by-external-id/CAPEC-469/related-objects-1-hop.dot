@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" [label="CAPEC-469: HTTP DoS", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" [label="CAPEC-227: Sustained Client Engagement"];
+        "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="T1499.002: Service Exhaustion Flood"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--cac35d87-f34b-428c-95aa-1e5963873af5" [label="coa-469-0"];
+        "course-of-action--f1bbdc64-6921-4303-9b24-7f7f5e1d7220" [label="coa-469-1"];
+    }
+    "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" -> "attack-pattern--6e3dda09-c1da-4f44-a0b3-e0e3b6fe0601" [label="child-of"];
+    "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" -> "attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858" [label="related-to"];
+    "course-of-action--cac35d87-f34b-428c-95aa-1e5963873af5" -> "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" [label="mitigates"];
+    "course-of-action--f1bbdc64-6921-4303-9b24-7f7f5e1d7220" -> "attack-pattern--aa92a904-ed9d-4dc3-a01f-c965521e9934" [label="mitigates"];
+}

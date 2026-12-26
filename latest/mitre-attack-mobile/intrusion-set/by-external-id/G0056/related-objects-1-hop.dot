@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" [label="G0056: PROMETHIUM", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="campaign";
+        "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4" [label="C0033: C0033"];
+    }
+    subgraph cluster_1 {
+        label="malware";
+        "malware--20945359-3b39-4542-85ef-08ecb4e1c174" [label="S0491: StrongPity"];
+    }
+    "campaign--a82bc5ad-5f95-4c6a-9f25-aaf6f476a3c4" -> "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" [label="attributed-to"];
+    "intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c" -> "malware--20945359-3b39-4542-85ef-08ecb4e1c174" [label="uses"];
+}

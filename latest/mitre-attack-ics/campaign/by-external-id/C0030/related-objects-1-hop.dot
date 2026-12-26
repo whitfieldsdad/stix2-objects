@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" [label="C0030: Triton Safety Instrumented System Attack", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="T0828: Loss of Productivity and Revenue"];
+        "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="T0830: Adversary-in-the-Middle"];
+        "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="T0843.003: Program Append"];
+        "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="T0859: Valid Accounts"];
+        "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="T0867: Lateral Tool Transfer"];
+        "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" [label="T0872: Indicator Removal on Host"];
+        "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="T0886: Remote Services"];
+        "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="T1692.001: Command Message"];
+        "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="T1701.001: PowerShell"];
+        "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="T1701: Command and Scripting Interpreter"];
+    }
+    subgraph cluster_1 {
+        label="intrusion-set";
+        "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="G0088: TEMP.Veles"];
+    }
+    subgraph cluster_2 {
+        label="malware";
+        "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="S1009: Triton"];
+    }
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--63b6942d-8359-4506-bfb3-cf87aa8120ee" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--9a505987-ab05-4f46-a9a6-6441442eec3b" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--574d5bfb-9a7a-4b28-ab5c-743ac704c135" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--cd2c76a4-5e23-4ca5-9c40-d5e0604f7101" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--ead7bd34-186e-4c79-9a4d-b65bcce6ed9d" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--53a26eee-1080-4d17-9762-2027d5a1b805" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--e1f9cdd2-9511-4fca-90d7-f3e92cfdd0bf" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--4344d1b8-968b-4697-9ab9-f9abe5f52265" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--e3496d05-0826-4187-a993-80f29aa5a40a" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "attack-pattern--abc2529d-70c0-4971-b25f-0dce8cffb427" [label="uses"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "intrusion-set--9538b1a4-4120-4e2d-bf59-3b11fcab05a4" [label="attributed-to"];
+    "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf" -> "malware--80099a91-4c86-4bea-9ccb-dac55d61960e" [label="uses"];
+}

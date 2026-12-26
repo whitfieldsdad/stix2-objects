@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" [label="DET0644: Detection of Software Packing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="T1406.002: Software Packing"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--75a0da5c-9f2b-4e96-bb94-10c30f16a9a2" [label="AN1721: Analytic 1721"];
+        "x-mitre-analytic--d4dc642d-922b-4476-ad3f-ba23c43702f5" [label="AN1722: Analytic 1722"];
+    }
+    "x-mitre-analytic--75a0da5c-9f2b-4e96-bb94-10c30f16a9a2" -> "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" [label="related-to"];
+    "x-mitre-analytic--d4dc642d-922b-4476-ad3f-ba23c43702f5" -> "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" [label="related-to"];
+    "x-mitre-detection-strategy--34d06ebf-867e-4cd2-8e44-c849fcaab072" -> "attack-pattern--51636761-2e35-44bf-9e56-e337adf97174" [label="detects"];
+}

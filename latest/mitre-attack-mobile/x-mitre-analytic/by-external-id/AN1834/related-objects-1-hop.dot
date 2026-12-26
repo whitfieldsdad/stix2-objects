@@ -1,0 +1,23 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--ea9bb66e-1ced-4448-8d64-4184ae1c0ac9" [label="AN1834: Analytic 1834", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="DC0085: Network Traffic Content"];
+        "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="DC0112: API Calls"];
+        "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="DC0116: Permissions Request"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--f06f44c7-97ff-4f8d-8c72-650c98e0ebdc" [label="DET0709: Detection of Wi-Fi Discovery"];
+    }
+    "x-mitre-analytic--ea9bb66e-1ced-4448-8d64-4184ae1c0ac9" -> "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c" [label="related-to"];
+    "x-mitre-analytic--ea9bb66e-1ced-4448-8d64-4184ae1c0ac9" -> "x-mitre-data-component--5ae32c6a-2d12-4b8f-81ca-f862f2be0962" [label="related-to"];
+    "x-mitre-analytic--ea9bb66e-1ced-4448-8d64-4184ae1c0ac9" -> "x-mitre-data-component--e2f72131-14d1-411f-8e8c-aa3453dd5456" [label="related-to"];
+    "x-mitre-analytic--ea9bb66e-1ced-4448-8d64-4184ae1c0ac9" -> "x-mitre-detection-strategy--f06f44c7-97ff-4f8d-8c72-650c98e0ebdc" [label="related-to"];
+}

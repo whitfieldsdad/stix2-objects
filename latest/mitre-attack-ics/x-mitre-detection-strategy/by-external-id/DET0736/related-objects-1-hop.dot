@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="DET0736: Detection of Commonly Used Port", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--981b659b-992a-4d71-9404-0e1b2b598e50" [label="AN1869: Analytic 1869"];
+        "x-mitre-analytic--8aac97f9-602a-440f-b846-7a11e6a157ca" [label="AN2129: Analytic 2129"];
+        "x-mitre-analytic--5330f4ab-a6f0-411d-957d-bb7bd2a73ddf" [label="AN2221: Analytic 2221"];
+        "x-mitre-analytic--23d4c3a3-a195-4d5f-a5c5-ae4d23054ee4" [label="AN2271: Analytic 2271"];
+    }
+    "x-mitre-analytic--981b659b-992a-4d71-9404-0e1b2b598e50" -> "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="related-to"];
+    "x-mitre-analytic--8aac97f9-602a-440f-b846-7a11e6a157ca" -> "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="related-to"];
+    "x-mitre-analytic--5330f4ab-a6f0-411d-957d-bb7bd2a73ddf" -> "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="related-to"];
+    "x-mitre-analytic--23d4c3a3-a195-4d5f-a5c5-ae4d23054ee4" -> "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" [label="related-to"];
+    "x-mitre-detection-strategy--33dd1c37-1702-4de2-9712-fcc640e4b681" -> "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="detects"];
+}

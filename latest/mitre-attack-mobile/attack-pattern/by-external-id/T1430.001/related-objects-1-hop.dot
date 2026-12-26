@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" [label="T1430.001: Remote Device Management Services", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="T1430: Location Tracking"];
+        "attack-pattern--6f86d346-f092-4abc-80df-8558a90c426a" [label="attack-pattern--6f86d346-f092-4abc-80df-8558a90c426a"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" [label="M1011: User Guidance"];
+        "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" [label="M1012: Enterprise Policy"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--62779c6a-e43b-4ea8-be38-f40191338089" [label="DET0702: Detection of Remote Device Management Services"];
+    }
+    subgraph cluster_3 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="TA0032: Discovery"];
+        "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="TA0035: Collection"];
+    }
+    "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" -> "attack-pattern--99e6295e-741b-4857-b6e5-64989eb039b4" [label="subtechnique-of"];
+    "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" -> "x-mitre-tactic--d418cdeb-1b9f-4a6b-a15d-2f89f549f8c1" [label="related-to"];
+    "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" -> "x-mitre-tactic--7a0d25d3-f0c0-40bf-bf90-c743871b19ba" [label="related-to"];
+    "attack-pattern--6f86d346-f092-4abc-80df-8558a90c426a" -> "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" [label="revoked-by"];
+    "course-of-action--653492e3-27be-4a0e-b08c-938dd2b7e0e1" -> "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" [label="mitigates"];
+    "course-of-action--649f7268-4c12-483b-ac84-4b7bca9fe2ee" -> "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" [label="mitigates"];
+    "x-mitre-detection-strategy--62779c6a-e43b-4ea8-be38-f40191338089" -> "attack-pattern--9ef05e3d-52db-4c12-be4f-519214bbe91f" [label="detects"];
+}

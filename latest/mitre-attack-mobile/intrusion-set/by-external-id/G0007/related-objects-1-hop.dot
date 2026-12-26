@@ -1,0 +1,14 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" [label="G0007: APT28", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--56660521-6db4-4e5a-a927-464f22954b7c" [label="S0314: X-Agent for Android"];
+    }
+    "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c" -> "malware--56660521-6db4-4e5a-a927-464f22954b7c" [label="uses"];
+}

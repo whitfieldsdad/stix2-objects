@@ -1,0 +1,16 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--9a945a29-5233-4422-a9e3-3e957b0e8bce" [label="M0928: Operating System Configuration", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" [label="T0847: Replication Through Removable Media"];
+        "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="T0895: Autorun Image"];
+    }
+    "course-of-action--9a945a29-5233-4422-a9e3-3e957b0e8bce" -> "attack-pattern--c267bbee-bb59-47fe-85e0-3ed210337c21" [label="mitigates"];
+    "course-of-action--9a945a29-5233-4422-a9e3-3e957b0e8bce" -> "attack-pattern--77d9c726-b53e-481d-8bcc-1068aebfbb9d" [label="mitigates"];
+}

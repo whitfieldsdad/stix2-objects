@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" [label="M0808: Encrypt Network Traffic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="T0842: Network Sniffing"];
+        "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="T0860: Wireless Compromise"];
+        "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="T0887: Wireless Sniffing"];
+        "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="T1693.001: System Firmware"];
+        "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="T1693.002: Module Firmware"];
+        "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="T1693: Modify Firmware"];
+    }
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--38213338-1aab-479d-949b-c81b66ccca5c" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--2877063e-1851-48d2-bcc6-bc1d2733157e" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--0fe075d5-beac-4d02-b93e-0f874997db72" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--68a9324d-a524-4766-a899-a026f68a33df" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--75587e49-ab7e-44df-9549-faeb1da57f39" [label="mitigates"];
+    "course-of-action--7f153c28-e5f1-4764-88fb-eea1d9b0ad4a" -> "attack-pattern--7b4c0e19-a9b0-4a74-a196-b38c07b79f20" [label="mitigates"];
+}

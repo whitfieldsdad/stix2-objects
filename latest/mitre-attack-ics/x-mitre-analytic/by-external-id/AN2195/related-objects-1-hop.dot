@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-analytic--5346fb44-b04e-4820-8b14-eb62ee3a2ca8" [label="AN2195: Analytic 2195", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="x-mitre-data-component";
+        "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="DC0038: Application Log Content"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--b25c4621-5d38-43ee-871e-0e5c02f2f48c" [label="DET0765: Detection of Service Stop"];
+    }
+    "x-mitre-analytic--5346fb44-b04e-4820-8b14-eb62ee3a2ca8" -> "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa" [label="related-to"];
+    "x-mitre-analytic--5346fb44-b04e-4820-8b14-eb62ee3a2ca8" -> "x-mitre-detection-strategy--b25c4621-5d38-43ee-871e-0e5c02f2f48c" [label="related-to"];
+}

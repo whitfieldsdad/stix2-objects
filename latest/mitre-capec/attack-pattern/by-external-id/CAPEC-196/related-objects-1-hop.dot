@@ -1,0 +1,35 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="CAPEC-196: Session Credential Falsification through Forging", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="CAPEC-21: Exploitation of Trusted Identifiers"];
+        "attack-pattern--012db73f-2f3c-49f3-bdf3-12ec3eee01ce" [label="CAPEC-226: Session Credential Falsification through Manipulation"];
+        "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="CAPEC-384: Application API Message Manipulation via Man-in-the-Middle"];
+        "attack-pattern--7ee89c1f-50a5-42e6-abdb-6d8ba0349810" [label="CAPEC-59: Session Credential Falsification through Prediction"];
+        "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="CAPEC-61: Session Fixation"];
+        "attack-pattern--677569f9-a8b0-459e-ab24-7f18091fa7bf" [label="T1134.002: Create Process with Token"];
+        "attack-pattern--8cdeb020-e31e-4f88-a582-f53dcfbda819" [label="T1134.003: Make and Impersonate Token"];
+        "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="T1606: Forge Web Credentials"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--aba24572-8817-4d88-92bf-765eaa6ae508" [label="coa-196-0"];
+        "course-of-action--9403f5e9-5529-4e19-8b52-23c80494dc87" [label="coa-196-1"];
+    }
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--2351ee64-dd85-4bc3-bb43-aaa2ca5c1228" [label="child-of"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--ea07b1ea-c1b0-4923-8d25-a8fc39da040a" [label="can-precede"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--c1e3e934-5b43-4af9-b92b-9a4837a90c14" [label="can-precede"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--677569f9-a8b0-459e-ab24-7f18091fa7bf" [label="related-to"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--8cdeb020-e31e-4f88-a582-f53dcfbda819" [label="related-to"];
+    "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" -> "attack-pattern--94cb00a4-b295-4d06-aa2b-5653b9c1be9c" [label="related-to"];
+    "attack-pattern--012db73f-2f3c-49f3-bdf3-12ec3eee01ce" -> "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="child-of"];
+    "attack-pattern--7ee89c1f-50a5-42e6-abdb-6d8ba0349810" -> "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="child-of"];
+    "course-of-action--aba24572-8817-4d88-92bf-765eaa6ae508" -> "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="mitigates"];
+    "course-of-action--9403f5e9-5529-4e19-8b52-23c80494dc87" -> "attack-pattern--414d0884-4f46-4a51-b4ea-72125c7f5f9e" [label="mitigates"];
+}

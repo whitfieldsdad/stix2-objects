@@ -1,0 +1,24 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="T0837: Loss of Protection", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="malware";
+        "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" [label="S0604: Industroyer"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-detection-strategy";
+        "x-mitre-detection-strategy--c4777f1a-1481-4e8a-a3f4-0da57418c808" [label="DET0775: Detection of Loss of Protection"];
+    }
+    subgraph cluster_2 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="TA0105: Impact"];
+    }
+    "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" -> "x-mitre-tactic--77542f83-70d0-40c2-8a9d-ad2eb8b00279" [label="related-to"];
+    "malware--e401d4fe-f0c9-44f0-98e6-f93487678808" -> "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="uses"];
+    "x-mitre-detection-strategy--c4777f1a-1481-4e8a-a3f4-0da57418c808" -> "attack-pattern--2bb4d762-bf4a-4bc3-9318-15cc6a354163" [label="detects"];
+}

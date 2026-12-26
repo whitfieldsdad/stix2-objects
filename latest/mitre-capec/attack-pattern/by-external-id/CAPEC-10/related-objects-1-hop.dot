@@ -1,0 +1,31 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="CAPEC-10: Buffer Overflow via Environment Variables", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="CAPEC-100: Overflow Buffers"];
+        "attack-pattern--f190e1b3-e8d6-4aef-817c-b3e7782e2aed" [label="CAPEC-13: Subverting Environment Variable Values"];
+        "attack-pattern--8e403d18-af4e-4abd-bd38-0f99f74b4636" [label="CAPEC-46: Overflow Variables and Tags"];
+        "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" [label="CAPEC-69: Target Programs with Elevated Privileges"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--0dfd5de3-6691-47d2-abfd-21299e9f040b" [label="coa-10-0"];
+        "course-of-action--76f448da-5586-4aae-b516-46ff7c52ba87" [label="coa-10-1"];
+        "course-of-action--950e1236-9a75-40d0-a5f7-1c1777109da5" [label="coa-10-2"];
+        "course-of-action--9a8c3aec-f2ce-4b6e-b416-33f58933ac90" [label="coa-10-3"];
+    }
+    "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" -> "attack-pattern--77e51461-7843-411c-a90e-852498957f76" [label="child-of"];
+    "attack-pattern--f190e1b3-e8d6-4aef-817c-b3e7782e2aed" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="peer-of"];
+    "attack-pattern--8e403d18-af4e-4abd-bd38-0f99f74b4636" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="peer-of"];
+    "attack-pattern--ca989a50-b24e-4917-a234-ce4788fa21c7" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="can-precede"];
+    "course-of-action--0dfd5de3-6691-47d2-abfd-21299e9f040b" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="mitigates"];
+    "course-of-action--76f448da-5586-4aae-b516-46ff7c52ba87" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="mitigates"];
+    "course-of-action--950e1236-9a75-40d0-a5f7-1c1777109da5" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="mitigates"];
+    "course-of-action--9a8c3aec-f2ce-4b6e-b416-33f58933ac90" -> "attack-pattern--4a29d66d-8617-4382-b456-578ecdb1609e" [label="mitigates"];
+}

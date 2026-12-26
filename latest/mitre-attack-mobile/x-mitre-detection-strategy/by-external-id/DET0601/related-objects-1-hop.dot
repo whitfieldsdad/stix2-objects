@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-detection-strategy--0a60e161-3347-49e6-9687-123e8a06c620" [label="DET0601: Detection of System Information Discovery", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e2ea7f6b-8d4f-49c3-819d-660530d12b77" [label="T1426: System Information Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-analytic";
+        "x-mitre-analytic--55699534-c11f-4f9b-8908-a0c7d59160fd" [label="AN1648: Analytic 1648"];
+        "x-mitre-analytic--04e54116-5787-4bb0-9c4a-2b620a80b5dc" [label="AN1649: Analytic 1649"];
+    }
+    "x-mitre-analytic--55699534-c11f-4f9b-8908-a0c7d59160fd" -> "x-mitre-detection-strategy--0a60e161-3347-49e6-9687-123e8a06c620" [label="related-to"];
+    "x-mitre-analytic--04e54116-5787-4bb0-9c4a-2b620a80b5dc" -> "x-mitre-detection-strategy--0a60e161-3347-49e6-9687-123e8a06c620" [label="related-to"];
+    "x-mitre-detection-strategy--0a60e161-3347-49e6-9687-123e8a06c620" -> "attack-pattern--e2ea7f6b-8d4f-49c3-819d-660530d12b77" [label="detects"];
+}

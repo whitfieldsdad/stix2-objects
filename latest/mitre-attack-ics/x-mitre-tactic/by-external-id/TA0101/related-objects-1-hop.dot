@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="TA0101: Command and Control", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" [label="T0869.001: DNS"];
+        "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" [label="T0869.002: Publish/Subscribe Protocols"];
+        "attack-pattern--e076cca8-2f08-45c9-aff7-ea5ac798b387" [label="T0869: Standard Application Layer Protocol"];
+        "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" [label="T0884: Connection Proxy"];
+        "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" [label="T0885: Commonly Used Port"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-matrix";
+        "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" [label="ics-attack: ATT&CK for ICS"];
+    }
+    "attack-pattern--1aa2bf29-6015-4c8f-a15a-21ae0aff64de" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+    "attack-pattern--4b5c5ba1-46a6-4e10-b99b-7e0892368c06" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+    "attack-pattern--e076cca8-2f08-45c9-aff7-ea5ac798b387" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+    "attack-pattern--d67adac8-e3b9-44f9-9e6d-6c2a7d69dbe4" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+    "attack-pattern--e6c31185-8040-4267-83d3-b217b8a92f07" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+    "x-mitre-matrix--575f48f4-8897-4468-897b-48bb364af6c7" -> "x-mitre-tactic--97c8ff73-bd14-4b6c-ac32-3d91d2c41e3f" [label="related-to"];
+}

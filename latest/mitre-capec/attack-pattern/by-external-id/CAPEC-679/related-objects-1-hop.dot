@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="CAPEC-679: Exploitation of Improperly Configured or Implemented Memory Protections", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels"];
+        "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--d8644789-b5aa-430b-ba1a-8debdc9b27e0" [label="coa-679-0"];
+        "course-of-action--e00eb22c-824b-42c4-bbeb-869936a1019e" [label="coa-679-1"];
+        "course-of-action--a95b7f45-adeb-4411-b4f1-92dec47a8028" [label="coa-679-2"];
+        "course-of-action--861bcbd5-8263-435d-83cd-98b7a1297980" [label="coa-679-3"];
+    }
+    "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" -> "attack-pattern--aac17300-6cdd-4f50-82c3-da5a01d225ac" [label="child-of"];
+    "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" -> "attack-pattern--92cdcd3d-d734-4442-afc3-4599f261498b" [label="child-of"];
+    "course-of-action--d8644789-b5aa-430b-ba1a-8debdc9b27e0" -> "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="mitigates"];
+    "course-of-action--e00eb22c-824b-42c4-bbeb-869936a1019e" -> "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="mitigates"];
+    "course-of-action--a95b7f45-adeb-4411-b4f1-92dec47a8028" -> "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="mitigates"];
+    "course-of-action--861bcbd5-8263-435d-83cd-98b7a1297980" -> "attack-pattern--3ba20dcc-8fec-4d74-a472-eb9694fe8142" [label="mitigates"];
+}

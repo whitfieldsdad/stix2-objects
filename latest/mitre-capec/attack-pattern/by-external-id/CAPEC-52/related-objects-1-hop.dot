@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--7e2a629f-eb4d-4cc9-b086-42c7395b2c3e" [label="CAPEC-52: Embedding NULL Bytes", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="CAPEC-267: Leverage Alternate Encoding"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--64a972ab-fe03-40fb-86ba-13870ff9c74a" [label="coa-52-0"];
+    }
+    "attack-pattern--7e2a629f-eb4d-4cc9-b086-42c7395b2c3e" -> "attack-pattern--a1af7c24-25cb-46e5-a27b-ed316e1f91ce" [label="child-of"];
+    "course-of-action--64a972ab-fe03-40fb-86ba-13870ff9c74a" -> "attack-pattern--7e2a629f-eb4d-4cc9-b086-42c7395b2c3e" [label="mitigates"];
+}

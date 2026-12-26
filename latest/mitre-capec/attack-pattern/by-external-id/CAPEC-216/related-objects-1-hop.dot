@@ -1,0 +1,25 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="CAPEC-216: Communication Channel Manipulation", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" [label="CAPEC-12: Choosing Message Identifier"];
+        "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" [label="CAPEC-217: Exploiting Incorrectly Configured SSL/TLS"];
+        "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="CAPEC-94: Adversary in the Middle (AiTM)"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--6d7d16e2-5680-47ba-942a-5b43c3541123" [label="coa-216-0"];
+        "course-of-action--fdda562a-133a-447b-9a9c-764b70f09841" [label="coa-216-1"];
+    }
+    "attack-pattern--d9904019-98fa-4beb-ae5a-f667e516269e" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="child-of"];
+    "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" -> "attack-pattern--38964770-4f39-4191-89cf-73a625162b2b" [label="can-precede"];
+    "attack-pattern--1be52fc4-a498-4d01-9a68-b560e64e0abf" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="child-of"];
+    "course-of-action--6d7d16e2-5680-47ba-942a-5b43c3541123" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="mitigates"];
+    "course-of-action--fdda562a-133a-447b-9a9c-764b70f09841" -> "attack-pattern--861cfb48-ba7c-4568-86c9-43ac6985ac65" [label="mitigates"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="CAPEC-598: DNS Spoofing", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="CAPEC-194: Fake the Source of Data"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--818958f8-e5a6-4522-9a89-e48271100548" [label="coa-598-0"];
+        "course-of-action--0a399b26-688b-4a78-8d74-4d815dbc37ad" [label="coa-598-1"];
+        "course-of-action--ec56aac0-0a2d-4aad-b6c5-8afa9f5806f2" [label="coa-598-2"];
+        "course-of-action--9c484afc-3584-4587-a260-116ead182709" [label="coa-598-3"];
+        "course-of-action--38d9ad7c-d797-454b-a4b5-f9f3b392be10" [label="coa-598-4"];
+    }
+    "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" -> "attack-pattern--862d18f1-a87c-4f1b-acc2-882697d5d6e5" [label="child-of"];
+    "course-of-action--818958f8-e5a6-4522-9a89-e48271100548" -> "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="mitigates"];
+    "course-of-action--0a399b26-688b-4a78-8d74-4d815dbc37ad" -> "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="mitigates"];
+    "course-of-action--ec56aac0-0a2d-4aad-b6c5-8afa9f5806f2" -> "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="mitigates"];
+    "course-of-action--9c484afc-3584-4587-a260-116ead182709" -> "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="mitigates"];
+    "course-of-action--38d9ad7c-d797-454b-a4b5-f9f3b392be10" -> "attack-pattern--ed79989c-6824-4b9d-912d-8d1fffe93715" [label="mitigates"];
+}

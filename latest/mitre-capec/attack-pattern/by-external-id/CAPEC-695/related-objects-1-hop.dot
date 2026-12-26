@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="CAPEC-695: Repo Jacking", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="CAPEC-616: Establish Rogue Location"];
+        "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="T1195.001: Compromise Software Dependencies and Development Tools"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--2798a4f8-6cf8-4183-9aa4-0593c6240e67" [label="coa-695-0"];
+        "course-of-action--ddf12a53-6061-49a0-acd2-8888eafd9817" [label="coa-695-1"];
+        "course-of-action--50beff7f-09d4-4623-a555-68ed2973d99d" [label="coa-695-2"];
+        "course-of-action--14972566-8d51-44fb-adb1-2ba9e5872a5d" [label="coa-695-3"];
+    }
+    "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" -> "attack-pattern--e9d5d2e4-588f-43c1-bc98-73417abbb727" [label="child-of"];
+    "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" -> "attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720" [label="related-to"];
+    "course-of-action--2798a4f8-6cf8-4183-9aa4-0593c6240e67" -> "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="mitigates"];
+    "course-of-action--ddf12a53-6061-49a0-acd2-8888eafd9817" -> "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="mitigates"];
+    "course-of-action--50beff7f-09d4-4623-a555-68ed2973d99d" -> "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="mitigates"];
+    "course-of-action--14972566-8d51-44fb-adb1-2ba9e5872a5d" -> "attack-pattern--e3dd79e7-307b-42dd-9e22-d0345c0ec001" [label="mitigates"];
+}

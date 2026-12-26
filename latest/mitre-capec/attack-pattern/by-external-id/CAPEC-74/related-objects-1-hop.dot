@@ -1,0 +1,27 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="CAPEC-74: Manipulating State", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--750dc5a2-e3c4-42d7-ad8a-25a7d1116f03" [label="CAPEC-140: Bypassing of Intermediate Forms in Multiple-Form Sets"];
+        "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" [label="CAPEC-663: Exploitation of Transient Instruction Execution"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--426e0345-2074-48c8-9a3d-b7f7550e3712" [label="coa-74-0"];
+        "course-of-action--ea5c5ff6-e6bb-4b4a-8c73-9aa87a9f9974" [label="coa-74-1"];
+        "course-of-action--3d2a63b7-8651-46d9-9b31-187b55061c36" [label="coa-74-2"];
+        "course-of-action--638372f7-a792-4269-acd6-cfb761391fd6" [label="coa-74-3"];
+    }
+    "attack-pattern--750dc5a2-e3c4-42d7-ad8a-25a7d1116f03" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="child-of"];
+    "attack-pattern--efbf3dcf-9f19-45de-9f49-caa87fd34681" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="child-of"];
+    "course-of-action--426e0345-2074-48c8-9a3d-b7f7550e3712" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="mitigates"];
+    "course-of-action--ea5c5ff6-e6bb-4b4a-8c73-9aa87a9f9974" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="mitigates"];
+    "course-of-action--3d2a63b7-8651-46d9-9b31-187b55061c36" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="mitigates"];
+    "course-of-action--638372f7-a792-4269-acd6-cfb761391fd6" -> "attack-pattern--649abc91-f615-4c9e-91c9-9e66131e2d78" [label="mitigates"];
+}

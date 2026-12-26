@@ -1,0 +1,33 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" [label="CAPEC-578: Disable Security Software", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="CAPEC-176: Configuration/Environment Manipulation"];
+        "attack-pattern--b4409cd8-0da9-46e1-a401-a241afd4d1cc" [label="T1556.006: Multi-Factor Authentication"];
+        "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="T1685.001: Disable or Modify Windows Event Log"];
+        "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="T1685.002: Disable or Modify Cloud Log"];
+        "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="T1685: Disable or Modify Tools"];
+        "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="T1686.001: Cloud Firewall"];
+        "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="T1686: Disable or Modify System Firewall"];
+        "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="T1688: Safe Mode Boot"];
+    }
+    subgraph cluster_1 {
+        label="course-of-action";
+        "course-of-action--be1b899d-d3f2-4d8f-807f-c8a13d7c193c" [label="coa-578-0"];
+    }
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--f9f65fdd-5857-4a57-a725-066465397601" [label="child-of"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--b4409cd8-0da9-46e1-a401-a241afd4d1cc" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--34ff60a3-a3f8-42e4-bed0-af9a2cb563d7" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--ee474564-64be-4b83-a958-53f238f49b01" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--eec096b8-c207-43df-b6c1-11523861e452" [label="related-to"];
+    "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" -> "attack-pattern--c7660f19-f8c5-4ae3-a5e5-24381c270376" [label="related-to"];
+    "course-of-action--be1b899d-d3f2-4d8f-807f-c8a13d7c193c" -> "attack-pattern--a2f42e82-a184-4df7-a8bb-6fc34787d571" [label="mitigates"];
+}
