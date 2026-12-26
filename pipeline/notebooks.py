@@ -2,9 +2,8 @@ import glob
 import os
 import subprocess
 
-from hodgepodge.files import replace_file_when_complete
-
 from pipeline.constants import DATASET_DIRS, STIX_BUNDLE_FILENAME
+from pipeline.files import replace_file_when_complete
 
 
 def get_dataset_bundle_paths() -> list[str]:

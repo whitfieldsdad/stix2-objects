@@ -2,9 +2,7 @@ from collections import defaultdict
 import json
 import os
 
-from hodgepodge.files import replace_file_when_complete
 from hodgepodge.json_schema import to_json_file
-from hodgepodge.stix import new_bundle
 from metaflow import FlowSpec, Parameter, step
 from stix2graph.graph_builder import GraphBuilder, GraphBuilderConfig
 from stix2graph.stix_bundles import get_objects_from_edges
@@ -18,6 +16,8 @@ from pipeline.constants import (
     PROJECT_ROOT_DIR,
     STIX_BUNDLE_FILENAME,
 )
+from pipeline.files import replace_file_when_complete
+from hodgepodge.stix import new_bundle
 
 
 def log(message: str):

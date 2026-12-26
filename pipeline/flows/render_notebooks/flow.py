@@ -1,8 +1,8 @@
 import os
 
-from hodgepodge.concurrency import map_with_threads
 from metaflow import FlowSpec, Parameter, step
 
+from pipeline.concurrency import map_with_threads
 from pipeline.notebooks import get_dataset_bundle_paths, get_markdown_path, get_notebook_path, render_notebook
 
 

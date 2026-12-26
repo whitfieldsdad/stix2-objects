@@ -2,10 +2,9 @@ import csv
 import json
 import os
 
-from hodgepodge.concurrency import map_with_threads
-from hodgepodge.files import replace_file_when_complete
 from metaflow import FlowSpec, Parameter, step
 
+from pipeline.concurrency import map_with_threads
 from pipeline.constants import (
     DATASET_INDEX_FILES,
     MAPPING_NAME_PREFIX,
@@ -13,6 +12,7 @@ from pipeline.constants import (
     PROJECT_ROOT_DIR,
     STIX_BUNDLE_FILENAME,
 )
+from pipeline.files import replace_file_when_complete
 from pipeline.notebooks import get_dataset_bundle_paths, get_notebook_path
 
 

@@ -3,10 +3,10 @@ import os
 import re
 from urllib.parse import urlparse
 
-from hodgepodge.files import replace_file_when_complete
 from metaflow import FlowSpec, Parameter, step
 
 from pipeline.constants import DATASET_INDEX_FILES, MAPPING_NAME_PREFIX, MAPPING_SHORT_NAME_PREFIX, PROJECT_ROOT_DIR
+from pipeline.files import replace_file_when_complete
 from pipeline.notebooks import render_notebook
 
 NOTEBOOK_FILE = os.path.join(PROJECT_ROOT_DIR, "DATASETS.qmd")

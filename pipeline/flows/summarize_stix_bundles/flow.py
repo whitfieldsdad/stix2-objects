@@ -2,13 +2,13 @@ from collections import Counter
 import json
 import os
 
-from hodgepodge.files import iter_file_paths
 from metaflow import FlowSpec, Parameter, step
 from stix2graph.graph_builder import GraphBuilder
 from stix2graph.graph_operations import summarize_by_type
 
 from pipeline.constants import DATASET_DIRS, PROJECT_ROOT_DIR, STIX_BUNDLE_FILENAME
 from pipeline.csv_utils import write_csv_file_unless_empty
+from pipeline.files import iter_file_paths
 from pipeline.revocations import get_revocation_context
 
 OBJECTS_BY_TYPE_FILENAME = "total-objects-by-type.csv"

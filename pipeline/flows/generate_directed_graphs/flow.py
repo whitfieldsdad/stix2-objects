@@ -2,8 +2,6 @@ from functools import lru_cache
 import json
 import os
 
-from hodgepodge.concurrency import map_with_threads
-from hodgepodge.files import iter_file_paths, replace_file_when_complete
 from hodgepodge.json_schema import to_json_file
 from metaflow import FlowSpec, Parameter, step
 from networkx import MultiDiGraph
@@ -13,6 +11,7 @@ from stix2graph.graph_operations import summarize_by_type
 from stix2graph.graphviz import convert_directed_graph_to_dot_file, convert_directed_graph_to_image_file
 from stix2graph.stix2_parser import get_latest_versions, get_type_from_stix_id
 
+from pipeline.concurrency import map_with_threads
 from pipeline.constants import (
     DATASET_DIRS,
     MITRE_ATTACK_ENTERPRISE_BUNDLE,
@@ -20,6 +19,7 @@ from pipeline.constants import (
     STIX_BUNDLE_FILENAME,
 )
 from pipeline.csv_utils import write_csv_file_unless_empty
+from pipeline.files import iter_file_paths, replace_file_when_complete
 from pipeline.revocations import get_revocation_context, is_mapping
 
 NODES_FILENAME = "nodes-basic.json"
