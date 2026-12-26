@@ -37,6 +37,20 @@ def read_datasets(index_file: str) -> list[dict]:
         return [dataset for dataset in json.load(f)["datasets"] if dataset.get("enabled", True)]
 
 
+def get_version(dataset: dict) -> tuple[tuple[int, ...], bool, str]:
+    """
+    Get the version of a dataset as something that can be sorted (e.g. 9.0, 10.0-beta, 10.0, 10.1). As with semantic
+    versioning, pre-releases come before the release with the same number.
+    """
+    match = re.search(r"\((\d+(?:\.\d+)*)(?:-([^()]+))?\)$", dataset["name"])
+    if not match:
+        raise ValueError(f"No version in dataset name: {dataset['name']}")
+
+    numbers = [int(number) for number in match[1].split(".")]
+    numbers += [0] * (3 - len(numbers))
+    return tuple(numbers), match[2] is None, match[2] or ""
+
+
 def get_row(*cells: str) -> str:
     return f"| {' | '.join(cells)} |"
 
@@ -99,7 +113,7 @@ def get_notebook(latest: list[dict], historical: list[dict]) -> str:
     mappings = [dataset for dataset in latest if dataset["name"].startswith(MAPPING_NAME_PREFIX)]
     frameworks = [dataset for dataset in latest if dataset not in mappings]
 
-    # Group versions of the same dataset (e.g. MITRE ATT&CK Enterprise (1.0))
+    # Group versions of the same dataset (e.g. MITRE ATT&CK Enterprise (1.0)), which are listed from newest to oldest
     versions = {}
     for dataset in historical:
         versions.setdefault(re.sub(r" \([^()]+\)$", "", dataset["name"]), []).append(dataset)
@@ -146,7 +160,7 @@ def get_notebook(latest: list[dict], historical: list[dict]) -> str:
         "## Historical versions",
     ]
     for name, datasets in versions.items():
-        lines += ["", f"### {name}", "", *get_table(datasets)]
+        lines += ["", f"### {name}", "", *get_table(sorted(datasets, key=get_version, reverse=True))]
     return "\n".join(lines) + "\n"
 
 
