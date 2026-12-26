@@ -3,16 +3,17 @@ digraph G {
     splines=spline;
     node [shape=box, height=0.3, margin="0.08,0.04"];
     edge [color=blue, fontsize=11, arrowsize=0.7];
-    ranksep="0.25";
+    ranksep="0.35";
     nodesep="0.15";
-    "attack-pattern" [label="attack-pattern"];
+    "MITRE ATT&CK: attack-pattern" [label="MITRE ATT&CK: attack-pattern"];
+    "MITRE ATT&CK: malware" [label="MITRE ATT&CK: malware"];
     "indicator" [label="indicator"];
     "malware" [label="malware"];
     "malware-behavior" [label="malware-behavior"];
     "malware-method" [label="malware-method"];
     "indicator" -> "malware" [label="indicates (183)"];
-    "malware" -> "attack-pattern" [label="uses (149)"];
-    "malware" -> "malware" [label="related-to (20)"];
+    "malware" -> "MITRE ATT&CK: attack-pattern" [label="uses (149)"];
+    "malware" -> "MITRE ATT&CK: malware" [label="related-to (20)"];
     "malware" -> "malware-behavior" [label="uses (396)"];
     "malware" -> "malware-method" [label="uses (205)"];
 }

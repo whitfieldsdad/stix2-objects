@@ -3,13 +3,14 @@ digraph G {
     splines=spline;
     node [shape=box, height=0.3, margin="0.08,0.04"];
     edge [color=blue, fontsize=11, arrowsize=0.7];
-    ranksep="0.25";
+    ranksep="0.35";
     nodesep="0.15";
     "attack-pattern" [label="attack-pattern"];
     "course-of-action" [label="course-of-action"];
     "intrusion-set" [label="intrusion-set"];
     "malware" [label="malware"];
     "tool" [label="tool"];
+    "attack-pattern" -> "attack-pattern" [label="revoked-by (14)"];
     "course-of-action" -> "attack-pattern" [label="mitigates (160)"];
     "intrusion-set" -> "attack-pattern" [label="uses (21)"];
     "intrusion-set" -> "malware" [label="uses (5)"];

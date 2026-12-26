@@ -1,14 +1,14 @@
 digraph G {
-    rankdir=LR;
+    rankdir=TB;
     splines=spline;
     node [shape=box, height=0.3, margin="0.08,0.04"];
     edge [color=blue, fontsize=11, arrowsize=0.7];
-    ranksep="0.25";
+    ranksep="0.35";
     nodesep="0.15";
-    "attack-pattern" [label="attack-pattern (615)"];
+    "MITRE ATT&CK: attack-pattern" [label="MITRE ATT&CK: attack-pattern"];
+    "attack-pattern" [label="attack-pattern (558)"];
     "course-of-action" [label="course-of-action (877)"];
-    "attack-pattern" -> "attack-pattern" [label="can-precede (162)"];
-    "attack-pattern" -> "attack-pattern" [label="child-of (533)"];
-    "attack-pattern" -> "attack-pattern" [label="peer-of (19)"];
+    "attack-pattern" -> "MITRE ATT&CK: attack-pattern" [label="related-to (271)"];
+    "attack-pattern" -> "attack-pattern" [label="can-precede (162)\nchild-of (532)\npeer-of (19)"];
     "course-of-action" -> "attack-pattern" [label="mitigates (1,172)"];
 }

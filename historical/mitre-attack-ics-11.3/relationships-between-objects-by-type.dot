@@ -3,7 +3,7 @@ digraph G {
     splines=spline;
     node [shape=box, height=0.3, margin="0.08,0.04"];
     edge [color=blue, fontsize=11, arrowsize=0.7];
-    ranksep="0.25";
+    ranksep="0.35";
     nodesep="0.15";
     "attack-pattern" [label="attack-pattern (78)"];
     "course-of-action" [label="course-of-action (84)"];
@@ -17,6 +17,7 @@ digraph G {
     "attack-pattern" -> "x-mitre-tactic" [label="related-to (88)"];
     "course-of-action" -> "attack-pattern" [label="mitigates (314)"];
     "intrusion-set" -> "attack-pattern" [label="uses (47)"];
+    "intrusion-set" -> "intrusion-set" [label="revoked-by (2)"];
     "intrusion-set" -> "malware" [label="uses (14)"];
     "malware" -> "attack-pattern" [label="uses (127)"];
     "x-mitre-data-component" -> "attack-pattern" [label="detects (200)"];
