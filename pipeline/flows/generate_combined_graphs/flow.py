@@ -7,6 +7,7 @@ from typing import Iterable, NamedTuple
 from metaflow import FlowSpec, Parameter, step
 from networkx import MultiDiGraph
 from stix2graph.colors import get_distinct_colors
+from stix2graph.constants import REVOKED_BY
 from stix2graph.graph_builder import GraphBuilder
 from stix2graph.graphviz import convert_directed_graph_to_dot_file, convert_directed_graph_to_image_file
 
@@ -21,7 +22,7 @@ from pipeline.constants import (
     STIX_BUNDLE_FILENAME,
 )
 from pipeline.files import replace_file_when_complete
-from pipeline.revocations import get_revocation_context
+from pipeline.revocations import get_revocation_context, read_revoked_techniques
 
 # These aren't nodes in the graphs of each bundle either
 IGNORED_TYPES = {"relationship", "identity", "marking-definition", "extension-definition"}
@@ -220,8 +221,10 @@ class GenerateCombinedGraphsFlow(FlowSpec):
         objects_by_dataset = {bundle["name"]: read_objects(bundle["dataset_dir"]) for bundle in self.bundles}
         self.types_by_dataset = {name: get_types_by_id(objects) for name, objects in objects_by_dataset.items()}
 
-        # MITRE CAPEC refers to MITRE ATT&CK techniques by their external IDs, which can only be followed using the techniques
-        all_objects = [o for objects in objects_by_dataset.values() for o in objects]
+        # MITRE CAPEC refers to MITRE ATT&CK techniques by their external IDs, which can only be followed using the techniques,
+        # including the ones that have been revoked
+        all_objects = [o for objects in objects_by_dataset.values() for o in objects] + read_revoked_techniques()
+        known = {o["id"] for o in all_objects}
 
         self.edges = Counter()
         triples_by_dataset = {}
@@ -237,6 +240,9 @@ class GenerateCombinedGraphsFlow(FlowSpec):
             triples_by_dataset[name] = triples
             edges = count_edges_between_datasets(triples, self.types_by_dataset, name)
             print(f"{name}: {sum(edges.values()):,} edges to other datasets", flush=True)
+            missing = sum(r != REVOKED_BY and not (a in known and b in known) for a, r, b in triples)
+            if missing:
+                print(f"{name}: {missing:,} edges refer to objects that can't be found", flush=True)
             self.edges.update(edges)
 
         # Edges between datasets, and edges that are in both of them, are never the same ones

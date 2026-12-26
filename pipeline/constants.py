@@ -22,6 +22,10 @@ STIX_BUNDLE_FILENAME = "stix2-bundle.json"
 
 MITRE_ATTACK_ENTERPRISE_BUNDLE = os.path.join(PROJECT_ROOT_DIR, "latest", "mitre-attack-enterprise", STIX_BUNDLE_FILENAME)
 
+# These datasets refer to MITRE ATT&CK objects, but don't include them
+DATASETS_WITH_MITRE_ATTACK_REFERENCES = {"mitre-capec", "mitre-mbc"}
+MITRE_ATTACK_SHORT_NAMES = ["mitre-attack-enterprise", "mitre-attack-mobile", "mitre-attack-ics"]
+
 # Mappings are named after both datasets (e.g. `mitre-attack-enterprise-to-nist-800-53`)
 MITRE_ATTACK_ENTERPRISE_NAME = "MITRE ATT&CK Enterprise"
 MAPPING_NAME_PREFIX = f"{MITRE_ATTACK_ENTERPRISE_NAME} to "

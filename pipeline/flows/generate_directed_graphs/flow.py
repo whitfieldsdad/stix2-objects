@@ -8,7 +8,7 @@ from networkx import MultiDiGraph
 from stix2graph.constants import REVOKED_BY
 from stix2graph.graph_builder import GraphBuilder
 from stix2graph.graph_nodes import format_object
-from stix2graph.graph_operations import summarize_by_type
+from stix2graph.graph_operations import merge_loops, summarize_by_type
 from stix2graph.graphviz import convert_directed_graph_to_dot_file, convert_directed_graph_to_image_file
 from stix2graph.stix import get_latest_versions, get_type_from_stix_id
 
@@ -21,14 +21,14 @@ from pipeline.constants import (
 )
 from pipeline.csv_utils import write_csv_file_unless_empty
 from pipeline.files import iter_file_paths, replace_file_when_complete
-from pipeline.revocations import get_revocation_context, is_mapping
+from pipeline.revocations import get_revocation_context, is_mapping, refers_to_mitre_attack
 
 NODES_FILENAME = "nodes-basic.json"
 EDGE_TRIPLES_HEADER = ["source", "relationship", "target"]
 
 RELATIONSHIP_GRAPH_NAME = "relationships-between-objects-by-type"
 
-RELATIONSHIP_GRAPH_ATTRIBUTES = {"ranksep": 0.25, "nodesep": 0.15}
+RELATIONSHIP_GRAPH_ATTRIBUTES = {"ranksep": 0.35, "nodesep": 0.15}
 
 
 def get_basic_objects(objects: list[dict]) -> dict[str, dict]:
@@ -68,14 +68,27 @@ def get_nodes(graph: MultiDiGraph, objects: list[dict], directory: str) -> dict[
     }
 
 
-def remove_revoked_by_edges(graph: MultiDiGraph) -> MultiDiGraph:
+def count_missing_references(graph: MultiDiGraph, known: set[str]) -> int:
     """
-    Get a copy of a graph without `revoked-by` edges, or revoked objects that aren't in the bundle and aren't used elsewhere.
+    Count the edges to or from objects that can't be found. `revoked-by` edges aren't counted, since revoked objects are
+    supposed to be left out.
     """
-    graph = graph.copy()
-    graph.remove_edges_from([edge for edge in graph.edges(keys=True) if edge[2] == REVOKED_BY])
-    graph.remove_nodes_from([node for node, data in graph.nodes(data=True) if not data and not graph.degree(node)])
-    return graph
+    return sum(
+        relationship != REVOKED_BY and not (source in known and target in known)
+        for source, target, relationship in graph.edges(keys=True)
+    )
+
+
+def get_mitre_attack_types(graph: MultiDiGraph, context: list[dict]) -> dict[str, str]:
+    """
+    Get a name for the type of each MITRE ATT&CK object that a dataset refers to (e.g. `MITRE ATT&CK: malware`), so that it
+    isn't mistaken for the same type of object in the dataset itself.
+    """
+    ids = {o["id"] for o in context}
+    return {
+        node: f"MITRE ATT&CK: {get_type_from_stix_id(node)}"
+        for node, data in graph.nodes(data=True) if not data and node in ids
+    }
 
 
 def get_relationship_graph_direction(summary: MultiDiGraph) -> str:
@@ -88,15 +101,14 @@ def get_relationship_graph_direction(summary: MultiDiGraph) -> str:
     return "LR" if len(summary) <= 2 else "TB"
 
 
-def write_relationship_graph(graph: MultiDiGraph, directory: str):
+def write_relationship_graph(graph: MultiDiGraph, directory: str, types: dict[str, str]):
     """
     Draw how each type of object is related, with the number of objects and edges (e.g. malware uses attack-pattern), since
     graphs with thousands of objects are too large to draw.
 
-    Only objects in the bundle are counted. `revoked-by` edges are left out, since they're usually from objects that aren't.
+    Only objects in the bundle are counted. Use `types` to replace the types of some objects.
     """
-    graph = remove_revoked_by_edges(graph)
-    summary = summarize_by_type(graph)
+    summary = merge_loops(summarize_by_type(graph, types))
     for extension, convert in (
         ("dot", convert_directed_graph_to_dot_file),
         ("svg", convert_directed_graph_to_image_file),
@@ -123,7 +135,7 @@ def generate_directed_graph_files(bundle_path: str):
     - `nodes-basic.json`: basic details of each object in the graph, including objects that are only referred to
     - `edge-triples.csv`: each edge, with the STIX 2 IDs of the objects at both ends
     - `relationships-between-objects-by-type.{dot,svg}`: how each type of object is related, with the number of objects and
-      edges. `revoked-by` edges are left out
+      edges
 
     References to revoked objects are replaced with the objects that they were revoked by.
 
@@ -133,11 +145,23 @@ def generate_directed_graph_files(bundle_path: str):
         objects = json.load(f)["objects"]
 
     directory = os.path.dirname(bundle_path)
-    graph = GraphBuilder().get_directed_graph_from_stix_objects(objects, get_revocation_context(directory))
+    context = get_revocation_context(directory)
+    graph = GraphBuilder().get_directed_graph_from_stix_objects(objects, context)
     nodes = get_nodes(graph, objects, directory)
+
+    # Bundles with one type of object usually refer to objects that aren't in them, so only check whole datasets
+    if os.path.dirname(directory) in DATASET_DIRS:
+        known = {o["id"] for o in [*objects, *context]}
+        if is_mapping(directory):
+            known |= read_basic_objects(MITRE_ATTACK_ENTERPRISE_BUNDLE).keys()
+        missing = count_missing_references(graph, known)
+        if missing:
+            print(f"{os.path.relpath(directory, PROJECT_ROOT_DIR)}: {missing:,} edges refer to objects that can't be found", flush=True)
+
     triples = sorted((source, relationship, target) for source, target, relationship in graph.edges(keys=True))
     write_csv_file_unless_empty(os.path.join(directory, "edge-triples.csv"), EDGE_TRIPLES_HEADER, triples)
-    write_relationship_graph(graph, directory)
+    types = get_mitre_attack_types(graph, context) if refers_to_mitre_attack(directory) else {}
+    write_relationship_graph(graph, directory, types)
 
     # Write this file last, since every bundle has one, and it's how we know that the other files are complete
     with replace_file_when_complete(os.path.join(directory, NODES_FILENAME)) as path:

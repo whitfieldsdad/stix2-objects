@@ -51,6 +51,11 @@ DEFAULT_DEPRECATION_KEYS = [
     'x_mitre_deprecated'
 ]
 
+# Statuses that mean that an object is deprecated (e.g. in MITRE CAPEC)
+DEFAULT_DEPRECATION_VALUES = {
+    'x_capec_status': {'Deprecated', 'Obsolete'},
+}
+
 DOWNLOAD_TIMEOUT = (10, 60) # connect and read timeouts in seconds
 
 
@@ -209,7 +214,10 @@ def read_stix_objects(
             if include_revoked is False and any(k in o and o[k] for k in revocation_keys):
                 continue
 
-            if include_deprecated is False and any(k in o and o[k] for k in deprecation_keys):
+            if include_deprecated is False and (
+                any(k in o and o[k] for k in deprecation_keys)
+                or any(o.get(k) in values for k, values in DEFAULT_DEPRECATION_VALUES.items())
+            ):
                 continue
 
             yield o
