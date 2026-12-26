@@ -1,0 +1,42 @@
+digraph G {
+    rankdir=LR;
+    splines=polyline;
+    ranksep=0.75;
+    nodesep=0.15;
+    node [shape=box];
+    edge [color=blue, arrowhead=vee, headport=w, tailport=e];
+
+    "id" [label="id"];
+    "objects[]" [label="objects[]"];
+    "type" [label="type"];
+    "objects[].created" [label="created"];
+    "objects[].created_by_ref" [label="created_by_ref"];
+    "objects[].description" [label="description"];
+    "objects[].id" [label="id"];
+    "objects[].indicator_types[]" [label="indicator_types[]"];
+    "objects[].modified" [label="modified"];
+    "objects[].name" [label="name"];
+    "objects[].object_marking_refs[]" [label="object_marking_refs[]"];
+    "objects[].pattern" [label="pattern"];
+    "objects[].pattern_type" [label="pattern_type"];
+    "objects[].pattern_version" [label="pattern_version"];
+    "objects[].spec_version" [label="spec_version"];
+    "objects[].type" [label="type"];
+    "objects[].valid_from" [label="valid_from"];
+
+    "objects[]" -> "objects[].created";
+    "objects[]" -> "objects[].created_by_ref";
+    "objects[]" -> "objects[].description";
+    "objects[]" -> "objects[].id";
+    "objects[]" -> "objects[].indicator_types[]";
+    "objects[]" -> "objects[].modified";
+    "objects[]" -> "objects[].name";
+    "objects[]" -> "objects[].object_marking_refs[]";
+    "objects[]" -> "objects[].pattern";
+    "objects[]" -> "objects[].pattern_type";
+    "objects[]" -> "objects[].pattern_version";
+    "objects[]" -> "objects[].spec_version";
+    "objects[]" -> "objects[].type";
+    "objects[]" -> "objects[].valid_from";
+
+}
