@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--8c6e9947-f7b1-4bd3-9d5d-cc7d39934989" [label="S1176: attrib", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" [label="T1564.001: Hidden Files and Directories"];
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="T1564: Hide Artifacts"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="TA0005: Stealth"];
+    }
+    "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" -> "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8" [label="subtechnique-of"];
+    "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" -> "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a" [label="related-to"];
+    "tool--8c6e9947-f7b1-4bd3-9d5d-cc7d39934989" -> "attack-pattern--ec8fc7e2-b356-455c-8db5-2e37be158e7d" [label="uses"];
+}

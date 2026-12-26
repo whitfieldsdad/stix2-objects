@@ -1,0 +1,19 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--362dc67f-4e85-4562-9dac-1b6b7f3ec4b5" [label="S0101: ifconfig", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="T1016: System Network Configuration Discovery"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+    }
+    "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "tool--362dc67f-4e85-4562-9dac-1b6b7f3ec4b5" -> "attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0" [label="uses"];
+}

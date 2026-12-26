@@ -1,0 +1,67 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" [label="S0699: Mythic", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433" [label="T1008: Fallback Channels"];
+        "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="T1030: Data Transfer Size Limits"];
+        "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="T1071.001: Web Protocols"];
+        "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="T1071.002: File Transfer Protocols"];
+        "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72" [label="T1071.004: DNS"];
+        "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="T1071: Application Layer Protocol"];
+        "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="T1090.001: Internal Proxy"];
+        "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="T1090.002: External Proxy"];
+        "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="T1090.004: Domain Fronting"];
+        "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="T1090: Proxy"];
+        "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="T1095: Non-Application Layer Protocol"];
+        "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="T1119: Automated Collection"];
+        "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="T1132: Data Encoding"];
+        "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="T1572: Protocol Tunneling"];
+        "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="T1573.002: Asymmetric Cryptography"];
+        "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="T1573: Encrypted Channel"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="TA0009: Collection"];
+        "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="TA0010: Exfiltration"];
+        "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="TA0011: Command and Control"];
+    }
+    "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" -> "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462" [label="related-to"];
+    "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="subtechnique-of"];
+    "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="subtechnique-of"];
+    "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72" -> "attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6" [label="subtechnique-of"];
+    "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="subtechnique-of"];
+    "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="subtechnique-of"];
+    "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" -> "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea" [label="subtechnique-of"];
+    "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" -> "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe" [label="related-to"];
+    "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" -> "attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118" [label="subtechnique-of"];
+    "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" -> "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813" [label="related-to"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--c3888c54-775d-4b2f-b759-75a2ececcbfd" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--9a60a291-8960-4387-8a4a-2ab5c18bb50b" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--ca9d3402-ada3-484d-876a-d717bd6e05f2" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--30208d3e-0d6b-43c8-883e-44462a514619" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--4fe28b27-b13c-453e-a386-c2ef362a573b" [label="uses"];
+    "tool--d505fc8b-2e64-46eb-96d6-9ef7ffca5b66" -> "attack-pattern--bf176076-b789-408e-8cba-7275e81c0ada" [label="uses"];
+}

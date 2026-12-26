@@ -1,0 +1,40 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" [label="S9002: Diskpart", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="T1059.003: Windows Command Shell"];
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="T1059: Command and Scripting Interpreter"];
+        "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="T1082: System Information Discovery"];
+        "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="T1083: File and Directory Discovery"];
+        "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" [label="T1222.001: Windows Permissions"];
+        "attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196" [label="T1222: File and Directory Permissions Modification"];
+        "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="T1561.002: Disk Structure Wipe"];
+        "attack-pattern--1988cc35-ced8-4dad-b2d1-7628488fa967" [label="T1561: Disk Wipe"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="TA0002: Execution"];
+        "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="TA0007: Discovery"];
+        "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="TA0040: Impact"];
+        "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="TA0112: Defense Impairment"];
+    }
+    "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" -> "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830" [label="subtechnique-of"];
+    "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" -> "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5" [label="related-to"];
+    "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" -> "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9" [label="related-to"];
+    "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" -> "attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196" [label="subtechnique-of"];
+    "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" -> "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef" [label="related-to"];
+    "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" -> "attack-pattern--1988cc35-ced8-4dad-b2d1-7628488fa967" [label="subtechnique-of"];
+    "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" -> "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8" [label="related-to"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62" [label="uses"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1" [label="uses"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18" [label="uses"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--34e793de-0274-4982-9c1a-246ed1c19dee" [label="uses"];
+    "tool--080f872e-f1a3-4d42-bb00-9eb55949f6a9" -> "attack-pattern--0af0ca99-357d-4ba1-805f-674fdfb7bef9" [label="uses"];
+}

@@ -1,0 +1,21 @@
+digraph G {
+    rankdir=LR;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="2";
+    nodesep="0.08";
+    "tool--102c3898-85e0-43ee-ae28-62a0a3ed9507" [label="S0116: UACMe", style=filled, fillcolor=gold];
+    subgraph cluster_0 {
+        label="attack-pattern";
+        "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="T1548.002: Bypass User Account Control"];
+        "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="T1548: Abuse Elevation Control Mechanism"];
+    }
+    subgraph cluster_1 {
+        label="x-mitre-tactic";
+        "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="TA0004: Privilege Escalation"];
+    }
+    "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" -> "attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b" [label="subtechnique-of"];
+    "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" -> "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd" [label="related-to"];
+    "tool--102c3898-85e0-43ee-ae28-62a0a3ed9507" -> "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073" [label="uses"];
+}

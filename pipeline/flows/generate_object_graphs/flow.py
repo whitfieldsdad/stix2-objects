@@ -26,7 +26,7 @@ OBJECT_GRAPH_DATASETS_DIR = os.path.join(PROJECT_ROOT_DIR, "latest")
 
 # Every type of object gets a graph with one hop, and these types get larger graphs too
 DEFAULT_HOPS = (1,)
-HOPS_BY_TYPE = {"intrusion-set": (1, 2), "malware": (1, 2)}
+HOPS_BY_TYPE = {"intrusion-set": (1, 2), "malware": (1, 2), "tool": (1, 2)}
 
 # Leave enough space between columns for hundreds of edges to fan out
 GRAPH_ATTRIBUTES = {"ranksep": 2, "nodesep": 0.08}
@@ -168,7 +168,7 @@ class GenerateObjectGraphsFlow(FlowSpec):
     These files are written next to each bundle with one type of object:
 
     - `by-external-id/$external_id/related-objects-1-hop.{dot,svg}`
-    - `by-external-id/$external_id/related-objects-2-hop.{dot,svg}`: only for intrusion sets and malware, and includes what the
+    - `by-external-id/$external_id/related-objects-2-hop.{dot,svg}`: only for intrusion sets, malware, and tools, and includes what the
       objects that they're related to are related to (e.g. the techniques used by malware that's used by Wizard Spider)
 
     Objects that aren't related to anything are left out.
