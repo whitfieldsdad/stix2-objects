@@ -5,6 +5,7 @@ import os
 from hodgepodge.json_schema import to_json_file
 from metaflow import FlowSpec, Parameter, step
 from stix2graph.graph_builder import GraphBuilder, GraphBuilderConfig
+from stix2graph.stix import new_bundle
 from stix2graph.stix_bundles import get_objects_from_edges
 from stix2graph.uniqueness import get_deterministic_uuid_from_json_like_data
 
@@ -17,7 +18,6 @@ from pipeline.constants import (
     STIX_BUNDLE_FILENAME,
 )
 from pipeline.files import replace_file_when_complete
-from hodgepodge.stix import new_bundle
 
 
 def log(message: str):

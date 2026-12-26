@@ -9,7 +9,7 @@ from stix2graph.graph_builder import GraphBuilder
 from stix2graph.graph_nodes import format_object
 from stix2graph.graph_operations import summarize_by_type
 from stix2graph.graphviz import convert_directed_graph_to_dot_file, convert_directed_graph_to_image_file
-from stix2graph.stix2_parser import get_latest_versions, get_type_from_stix_id
+from stix2graph.stix import get_latest_versions, get_type_from_stix_id
 
 from pipeline.concurrency import map_with_threads
 from pipeline.constants import (
