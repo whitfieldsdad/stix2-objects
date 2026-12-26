@@ -5,7 +5,7 @@
 
 |                  |     |
 |------------------|----:|
-| Total objects    | 983 |
+| Total objects    | 955 |
 | Total edges      | 797 |
 | Types of objects |  12 |
 | Types of edges   |   7 |
@@ -18,8 +18,8 @@
 
 | Type                     | Objects | JSON schema                                                                                                                             |
 |--------------------------|--------:|-----------------------------------------------------------------------------------------------------------------------------------------|
-| `relationship`           |     726 | [JSON](relationship/stix2-bundle.json.json-schema.json) · [SVG](relationship/stix2-bundle.json.json-schema.dot.svg)                     |
-| `course-of-action`       |      86 | [JSON](course-of-action/stix2-bundle.json.json-schema.json) · [SVG](course-of-action/stix2-bundle.json.json-schema.dot.svg)             |
+| `relationship`           |     700 | [JSON](relationship/stix2-bundle.json.json-schema.json) · [SVG](relationship/stix2-bundle.json.json-schema.dot.svg)                     |
+| `course-of-action`       |      84 | [JSON](course-of-action/stix2-bundle.json.json-schema.json) · [SVG](course-of-action/stix2-bundle.json.json-schema.dot.svg)             |
 | `attack-pattern`         |      78 | [JSON](attack-pattern/stix2-bundle.json.json-schema.json) · [SVG](attack-pattern/stix2-bundle.json.json-schema.dot.svg)                 |
 | `x-mitre-data-component` |      32 | [JSON](x-mitre-data-component/stix2-bundle.json.json-schema.json) · [SVG](x-mitre-data-component/stix2-bundle.json.json-schema.dot.svg) |
 | `malware`                |      19 | [JSON](malware/stix2-bundle.json.json-schema.json) · [SVG](malware/stix2-bundle.json.json-schema.dot.svg)                               |

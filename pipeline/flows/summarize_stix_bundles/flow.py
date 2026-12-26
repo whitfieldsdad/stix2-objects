@@ -19,6 +19,15 @@ def get_rows(totals: Counter) -> list:
     return [[*key, total] for key, total in sorted(totals.items(), key=lambda item: (-item[1], item[0]))]
 
 
+def count_objects_by_type(objects: list[dict]) -> Counter:
+    """
+    Count the objects of each type. Objects that are listed more than once are only counted once (e.g. MITRE ATT&CK ICS 11.0
+    has two mitigations that are listed twice).
+    """
+    types = {o["id"]: o["type"] for o in objects}
+    return Counter((object_type,) for object_type in types.values())
+
+
 def summarize_stix_bundle(bundle_path: str):
     """
     Count the objects and edges in a STIX 2 bundle by type, and write the results next to it.
@@ -26,7 +35,7 @@ def summarize_stix_bundle(bundle_path: str):
     with open(bundle_path) as f:
         objects = json.load(f)["objects"]
 
-    objects_by_type = Counter((o["type"],) for o in objects)
+    objects_by_type = count_objects_by_type(objects)
     edges_by_type, edges_by_source, edges_by_target = Counter(), Counter(), Counter()
     directory = os.path.dirname(bundle_path)
     graph = GraphBuilder().get_directed_graph_from_stix_objects(objects, get_revocation_context(directory))
