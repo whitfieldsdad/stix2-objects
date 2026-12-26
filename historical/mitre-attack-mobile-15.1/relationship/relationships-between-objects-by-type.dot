@@ -1,15 +1,17 @@
 digraph G {
-    rankdir=LR;
-    node [shape=box];
-    edge [color=blue];
-    "attack-pattern" [label="attack-pattern (171)"];
-    "campaign" [label="campaign (2)"];
-    "course-of-action" [label="course-of-action (13)"];
-    "intrusion-set" [label="intrusion-set (12)"];
-    "malware" [label="malware (111)"];
-    "tool" [label="tool (2)"];
-    "x-mitre-data-component" [label="x-mitre-data-component (16)"];
-    "attack-pattern" -> "attack-pattern" [label="revoked-by (50)"];
+    rankdir=TB;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="0.25";
+    nodesep="0.15";
+    "attack-pattern" [label="attack-pattern"];
+    "campaign" [label="campaign"];
+    "course-of-action" [label="course-of-action"];
+    "intrusion-set" [label="intrusion-set"];
+    "malware" [label="malware"];
+    "tool" [label="tool"];
+    "x-mitre-data-component" [label="x-mitre-data-component"];
     "attack-pattern" -> "attack-pattern" [label="subtechnique-of (46)"];
     "campaign" -> "attack-pattern" [label="uses (24)"];
     "campaign" -> "intrusion-set" [label="attributed-to (1)"];

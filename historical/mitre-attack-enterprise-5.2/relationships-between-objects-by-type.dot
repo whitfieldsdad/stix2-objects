@@ -1,11 +1,14 @@
 digraph G {
-    rankdir=LR;
-    node [shape=box];
-    edge [color=blue];
+    rankdir=TB;
+    splines=spline;
+    node [shape=box, height=0.3, margin="0.08,0.04"];
+    edge [color=blue, fontsize=11, arrowsize=0.7];
+    ranksep="0.25";
+    nodesep="0.15";
     "attack-pattern" [label="attack-pattern (244)"];
-    "course-of-action" [label="course-of-action (281)"];
-    "intrusion-set" [label="intrusion-set (93)"];
-    "malware" [label="malware (298)"];
+    "course-of-action" [label="course-of-action (40)"];
+    "intrusion-set" [label="intrusion-set (91)"];
+    "malware" [label="malware (296)"];
     "tool" [label="tool (56)"];
     "x-mitre-collection" [label="x-mitre-collection (1)"];
     "x-mitre-matrix" [label="x-mitre-matrix (1)"];
@@ -13,11 +16,9 @@ digraph G {
     "attack-pattern" -> "x-mitre-tactic" [label="related-to (314)"];
     "course-of-action" -> "attack-pattern" [label="mitigates (656)"];
     "intrusion-set" -> "attack-pattern" [label="uses (1,220)"];
-    "intrusion-set" -> "intrusion-set" [label="revoked-by (2)"];
     "intrusion-set" -> "malware" [label="uses (245)"];
     "intrusion-set" -> "tool" [label="uses (204)"];
     "malware" -> "attack-pattern" [label="uses (3,006)"];
-    "malware" -> "malware" [label="revoked-by (1)"];
     "tool" -> "attack-pattern" [label="uses (339)"];
     "x-mitre-matrix" -> "x-mitre-tactic" [label="related-to (12)"];
 }
